@@ -1,0 +1,2129 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第11讲 重力与弹力 · 可视化课件 · Lemin Huang</title>
+<meta name="description" content="升高一暑假第11讲：上讲回顾（竖直上抛多解）、力与三要素、重力与重心、微小形变放大、弹力方向与假设法、胡克定律 F = kx、课堂小结。单文件离线可用。">
+<script>try{if(localStorage.getItem('wb-courseware-theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}</script>
+<style>
+
+/* ==== 源件内联样式（补 style.css 未定义类；style.css 在后覆盖同名规则） ==== */
+
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 2rem 1rem 4rem; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: #FAFAF8; color: #2C2C2A; font-size: 14px; line-height: 1.6; }
+  h1 { font-size: 22px; font-weight: 500; margin: 0 0 6px; }
+  .sub { color: #5F5E5A; font-size: 13px; margin-bottom: 2rem; }
+  h2 { font-size: 17px; font-weight: 500; margin: 3rem 0 0.4rem; padding-left: 12px; border-left: 4px solid #534AB7; }
+  .intro { color: #5F5E5A; font-size: 13px; margin: 0 0 1rem; }
+  .card { background: #fff; border: 0.5px solid rgba(0,0,0,.15); border-radius: 12px; padding: 1.25rem 1.4rem; margin-top: 1rem; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 640px){ .grid2 { grid-template-columns: 1fr; } }
+  .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin: 14px 0 8px; }
+  .metric { background: #F1EFE8; border-radius: 8px; padding: 0.7rem 0.8rem; }
+  .metric .lab { font-size: 12px; color: #5F5E5A; margin-bottom: 3px; }
+  .metric .val { font-size: 18px; font-weight: 500; }
+  .ok { color: #0F6E56; } .bad { color: #A32D2D; } .info { color: #185FA5; } .vio { color: #534AB7; } .amber { color: #854F0B; }
+  .ctls { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 6px; }
+  label.ctl { display: flex; flex-direction: column; gap: 5px; font-size: 13px; }
+  input[type=range] { width: 140px; accent-color: #534AB7; }
+  button { background: transparent; border: 0.5px solid rgba(0,0,0,.3); border-radius: 8px; padding: 6px 14px; font-size: 13px; cursor: pointer; font-family: inherit; }
+  button.pri { background: #534AB7; color: #fff; border-color: #534AB7; }
+  button.on { background: #534AB7; color: #fff; border-color: #534AB7; }
+  svg text { font-family: inherit; }
+  .key { border-left: 4px solid #0F6E56; background: #E1F5EE; border-radius: 0 8px 8px 0; padding: 0.6rem 1rem; font-size: 13px; margin: 8px 0; }
+  .pit { border-left: 4px solid #D85A30; background: #FAECE7; border-radius: 0 8px 8px 0; padding: 0.6rem 1rem; font-size: 13px; margin: 8px 0; }
+  .law { display: grid; gap: 10px; }
+  .law .item { background: #F7F6F1; border-radius: 8px; padding: 0.7rem 1rem; font-size: 13px; }
+  .law .item b { color: #534AB7; }
+  .foot { margin-top: 3.5rem; color: #888780; font-size: 12px; text-align: center; }
+  .tag { display: inline-block; font-size: 12px; color: #534AB7; background: #EFEDFA; border-radius: 6px; padding: 1px 8px; margin-bottom: 4px; font-weight: 500; }
+
+
+/* ===== 答案折叠 · 统一注入（2026-10-02）===== */
+.wb-ansbtn { display: inline-flex; align-items: center; gap: .42em; margin: .62em 0 .42em;
+  padding: .3em .95em; border: 1px solid #CFCBEF; border-radius: 999px; background: #F4F2FC;
+  color: #534AB7; font-family: inherit; font-size: 12.5px; font-weight: 600; line-height: 1.5;
+  cursor: pointer; -webkit-user-select: none; user-select: none;
+  transition: background .15s, border-color .15s; }
+.wb-ansbtn:hover { background: #E9E5F9; border-color: #534AB7; }
+.wb-ansbtn:focus-visible { outline: 2px solid #534AB7; outline-offset: 2px; }
+.wb-ansbtn::before { content: "\25B8"; font-size: .9em; line-height: 1; }
+.wb-ansbtn[aria-expanded="true"]::before { content: "\25BE"; }
+.wb-ansbody { display: none; }
+.wb-ansbody.wb-show { display: block !important; }
+
+details.wb-det > summary { display: inline-flex; align-items: center; gap: .42em; margin: .62em 0 .42em;
+  padding: .3em .95em; border: 1px solid #CFCBEF; border-radius: 999px; background: #F4F2FC;
+  color: #534AB7; font-size: 12.5px; font-weight: 600; line-height: 1.5; cursor: pointer;
+  list-style: none; -webkit-user-select: none; user-select: none;
+  transition: background .15s, border-color .15s; }
+details.wb-det > summary::-webkit-details-marker { display: none; }
+details.wb-det > summary::marker { content: ""; }
+details.wb-det > summary:hover { background: #E9E5F9; border-color: #534AB7; }
+details.wb-det > summary:focus-visible { outline: 2px solid #534AB7; outline-offset: 2px; }
+details.wb-det > summary::before { content: "\25B8"; font-size: .9em; line-height: 1; }
+details.wb-det[open] > summary::before { content: "\25BE"; }
+details.wb-det[open] > summary { margin-bottom: .3em; }
+
+#wbAnsBar { position: fixed; right: 16px; bottom: 16px; z-index: 9998; display: none;
+  align-items: center; gap: 9px; padding: 6px 8px 6px 13px; border: 1px solid #E2DFD6;
+  border-radius: 999px; background: rgba(255,255,255,.95); font-family: inherit;
+  box-shadow: 0 4px 18px rgba(44,44,42,.14);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+#wbAnsBar.wb-on { display: inline-flex; }
+#wbAnsCnt { font-size: 11.5px; color: #6B6A65; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#wbAnsAll { border: 1px solid #534AB7; border-radius: 999px; background: #534AB7; color: #fff;
+  font-family: inherit; font-size: 12px; font-weight: 600; line-height: 1.5; padding: .28em 1em;
+  cursor: pointer; white-space: nowrap; transition: background .15s; }
+#wbAnsAll:hover { background: #453CA0; }
+#wbAnsAll:focus-visible { outline: 2px solid #534AB7; outline-offset: 2px; }
+@media print { #wbAnsBar { display: none !important; } }
+
+/* ==========================================================================
+   第20讲 · 可视化课件 设计系统 v4
+   参考「波的干涉与衍射」互动课件的信息层级：粘性导航 / 大字首屏 / 章节骨架 /
+   舞台化演示区 / 数据条。全部为本地内联样式，零外链，可离线打开。
+   ========================================================================== */
+
+/* ---------- 1. 设计令牌 ---------- */
+:root{
+  --bg:#F4F3EE; --bg-2:#FBFAF6;
+  --surface:#FFFFFF; --surface-2:#F4F2EC; --surface-3:#EDEAE2;
+  --ink:#1B1A17; --ink-2:#3B3934; --muted:#6B6860; --faint:#8D8A82;
+  --line:rgba(24,22,18,.16); --line-soft:rgba(24,22,18,.085);
+  --primary:#4B42AE; --primary-2:#6A61D6; --primary-soft:#EDEAFB; --primary-ink:#3E36A0;
+  --ok:#0F6E56; --warn:#A9550A; --danger:#A32D2D; --blue:#185FA5;
+  --viz-bg:#FFFFFF; --grid:rgba(75,66,174,.085);
+  --c-curve:#534AB7; --c-ok:#0F6E56; --c-red:#A32D2D; --c-warn:#B45309;
+  --c-blue:#185FA5; --c-axis:#888780; --c-text:#5F5E5A;
+  --nav-bg:rgba(244,243,238,.86);
+  --shadow:0 1px 2px rgba(24,22,18,.05), 0 12px 32px -16px rgba(24,22,18,.22);
+  --shadow-lg:0 30px 70px -34px rgba(24,22,18,.34);
+  --r:16px; --r-md:12px; --r-sm:9px;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --maxw:1160px;
+}
+html[data-theme="dark"]{
+  --bg:#070B14; --bg-2:#0A101C;
+  --surface:#0F1726; --surface-2:#141D2E; --surface-3:#1A2438;
+  --ink:#E9EEF9; --ink-2:#C6D2E5; --muted:#8C9BB5; --faint:#6F7D95;
+  --line:rgba(255,255,255,.16); --line-soft:rgba(255,255,255,.075);
+  --primary:#8E86F2; --primary-2:#A79FF7; --primary-soft:rgba(124,116,232,.16); --primary-ink:#B7B0FB;
+  --ok:#4ADE80; --warn:#F5B544; --danger:#FF8585; --blue:#6CB6F0;
+  --viz-bg:#0B1220; --grid:rgba(142,134,242,.12);
+  --c-curve:#A79FF7; --c-ok:#4ADE80; --c-red:#FF8F8F; --c-warn:#F5B544;
+  --c-blue:#74BCF2; --c-axis:#7C8AA3; --c-text:#AEBACE;
+  --nav-bg:rgba(7,11,20,.84);
+  --shadow:0 1px 0 rgba(255,255,255,.04), 0 20px 44px -22px rgba(0,0,0,.85);
+  --shadow-lg:0 40px 90px -40px rgba(0,0,0,.95);
+}
+
+/* ---------- 2. 基础 ---------- */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--sans); font-size:16px; line-height:1.85;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  background-image:
+    radial-gradient(1100px 520px at 18% -8%, rgba(75,66,174,.055), transparent 62%),
+    radial-gradient(900px 460px at 92% 2%, rgba(24,95,165,.04), transparent 60%);
+  background-repeat:no-repeat;
+}
+html[data-theme="dark"] body{
+  background-image:
+    radial-gradient(1100px 560px at 16% -6%, rgba(124,116,232,.16), transparent 64%),
+    radial-gradient(900px 480px at 94% 0%, rgba(64,140,220,.10), transparent 62%);
+}
+img{max-width:100%}
+a{color:var(--primary);text-decoration:none}
+code,kbd{font-family:var(--mono);font-size:.92em}
+
+.doc{max-width:var(--maxw);margin:0 auto;padding:0 26px 80px}
+
+/* 章节骨架 */
+.sec{padding:72px 0 26px;border-top:1px solid var(--line-soft);scroll-margin-top:88px}
+.sec:first-of-type{border-top:0}
+.sec-head{max-width:860px;margin:0 0 26px}
+.sec-tag{
+  display:flex;align-items:center;gap:10px;
+  font:600 11.5px/1 var(--mono);letter-spacing:.2em;color:var(--primary);
+  text-transform:uppercase;
+}
+.sec-tag::before{content:"";width:28px;height:1px;background:currentColor;opacity:.55}
+.sec h2{
+  font-size:clamp(24px,2.9vw,33px);font-weight:780;line-height:1.28;
+  letter-spacing:-.018em;margin:14px 0 0;color:var(--ink);
+}
+.sec-lead{margin:12px 0 0;color:var(--muted);font-size:16.5px;line-height:1.95;max-width:74ch}
+
+/* ---------- 3. 顶部导航 ---------- */
+.nav{
+  position:sticky;top:0;z-index:120;
+  background:var(--nav-bg);
+  -webkit-backdrop-filter:saturate(160%) blur(14px);backdrop-filter:saturate(160%) blur(14px);
+  border-bottom:1px solid var(--line-soft);
+}
+.nav-inner{
+  max-width:var(--maxw);margin:0 auto;padding:0 26px;height:58px;
+  display:flex;align-items:center;gap:22px;
+}
+.nav-brand{display:flex;align-items:center;gap:10px;color:var(--ink);flex:0 0 auto}
+.nav-idx{
+  width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+  background:var(--primary);color:#fff;font:700 12.5px/1 var(--mono);
+  box-shadow:0 4px 14px -6px rgba(75,66,174,.75);
+}
+html[data-theme="dark"] .nav-idx{color:#080D17}
+.nav-tt{font-size:14px;font-weight:650;letter-spacing:-.01em;white-space:nowrap}
+.nav-tt small{display:block;font:500 10.5px/1.4 var(--mono);color:var(--faint);letter-spacing:.06em}
+.nav-links{display:flex;align-items:center;gap:2px;margin-left:auto;flex-wrap:nowrap;overflow:hidden}
+.nav-links a{
+  font-size:13px;color:var(--muted);padding:8px 11px;border-radius:8px;white-space:nowrap;
+  transition:color .16s,background .16s;
+}
+.nav-links a:hover{color:var(--ink);background:var(--surface-2)}
+.nav-links a.active{color:var(--primary);background:var(--primary-soft)}
+.nav-act{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.icon-btn{
+  width:34px;height:34px;padding:0;border-radius:10px;display:grid;place-items:center;
+  border:1px solid var(--line-soft);background:var(--surface);color:var(--muted);
+}
+.icon-btn:hover{color:var(--primary);border-color:var(--primary)}
+.icon-btn svg{width:17px;height:17px;display:block}
+.nav-back{
+  font-size:12.5px;font-weight:600;padding:7px 13px;border-radius:999px;
+  background:var(--surface);border:1px solid var(--line-soft);color:var(--ink-2);
+}
+.nav-back:hover{border-color:var(--primary);color:var(--primary)}
+.nav-prog{height:2px;background:transparent}
+.nav-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--primary),var(--primary-2))}
+
+/* ---------- 4. 首屏 ---------- */
+.hero{
+  display:grid;grid-template-columns:1.06fr .94fr;gap:56px;align-items:center;
+  padding:64px 0 40px;
+}
+.hero-eyebrow{
+  font:600 12px/1 var(--mono);letter-spacing:.22em;color:var(--primary);
+  display:flex;align-items:center;gap:9px;
+}
+.hero-eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;
+  box-shadow:0 0 0 4px var(--primary-soft)}
+.hero h1{
+  font-size:clamp(34px,4.5vw,54px);font-weight:820;line-height:1.14;
+  letter-spacing:-.035em;margin:18px 0 0;color:var(--ink);
+}
+.hero h1 em{
+  font-style:normal;color:var(--primary);
+  background:linear-gradient(transparent 66%, var(--primary-soft) 66%, var(--primary-soft) 94%, transparent 94%);
+  padding:0 2px;
+}
+.hero-lead{margin:20px 0 0;font-size:16.5px;line-height:1.95;color:var(--muted);max-width:52ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0}
+.chip{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:12.5px;color:var(--ink-2);
+  background:var(--surface);border:1px solid var(--line-soft);
+  padding:7px 12px;border-radius:999px;box-shadow:var(--shadow);
+}
+.chip b{font-family:var(--mono);font-size:12px;color:var(--primary);font-weight:700}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0 0}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:11px 20px;border-radius:11px;font-size:14px;font-weight:650;
+  background:var(--primary);color:#fff;border:1px solid var(--primary);
+  box-shadow:0 10px 24px -14px rgba(75,66,174,.9);
+  transition:transform .16s,box-shadow .16s,background .16s;
+}
+html[data-theme="dark"] .btn{color:#080D17}
+.btn:hover{transform:translateY(-1px);box-shadow:0 16px 30px -14px rgba(75,66,174,.95);color:#fff}
+.btn.ghost{background:var(--surface);color:var(--ink-2);border-color:var(--line);box-shadow:var(--shadow)}
+.btn.ghost:hover{color:var(--primary);border-color:var(--primary)}
+.btn::after{content:"→";font-family:var(--mono);opacity:.7}
+.btn.ghost::after{content:"↓"}
+
+.hero-fig{
+  margin:0;background:var(--surface);border:1px solid var(--line-soft);border-radius:20px;
+  box-shadow:var(--shadow-lg);overflow:hidden;
+}
+.hero-fig-top{
+  display:flex;align-items:center;gap:8px;padding:13px 16px;
+  border-bottom:1px solid var(--line-soft);
+  font:600 11.5px/1 var(--mono);letter-spacing:.08em;color:var(--faint);
+}
+.hero-fig-top .dot{width:7px;height:7px;border-radius:50%;background:var(--ok);
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 18%,transparent)}
+#heroSvg{padding:10px 8px 4px}
+.hero-fig figcaption{
+  padding:10px 16px 14px;font-size:12.5px;color:var(--faint);line-height:1.7;
+}
+.hero-fig figcaption b{color:var(--primary);font-family:var(--mono);font-weight:600}
+
+/* ---------- 5. 卡片 ---------- */
+.card{
+  background:var(--surface);border:1px solid var(--line-soft);border-radius:var(--r);
+  padding:24px 26px;margin:18px 0;box-shadow:var(--shadow);
+}
+.card-lab{padding-bottom:18px}
+.q-t{margin:0;font-size:15.5px;line-height:1.95;color:var(--ink-2)}
+.q-t b{color:var(--ink);font-weight:650}
+.card + .card{margin-top:14px}
+.hr{height:1px;background:var(--line-soft);margin:26px 0}
+
+/* 本讲主线 */
+.thesis{position:relative;overflow:hidden}
+.thesis::before{
+  content:"";position:absolute;inset:0 auto 0 0;width:4px;
+  background:linear-gradient(180deg,var(--primary),var(--primary-2));
+}
+.thesis .q-t{font-size:16px}
+.thesis .lead-line{font-size:17px;color:var(--ink);font-weight:600;margin:0 0 10px;letter-spacing:-.01em}
+
+/* ---------- 6. 控件 ---------- */
+.rw{
+  display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+  margin:16px 0 10px;padding:12px 15px;
+  background:var(--surface-2);border:1px solid var(--line-soft);border-radius:var(--r-md);
+}
+.rw label{min-width:0;flex:0 1 auto;font-size:13.5px;color:var(--muted);line-height:1.5}
+.rw label b,.rw label strong{color:var(--ink-2)}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;flex:1 1 220px;min-width:160px;height:22px;
+  background:transparent;cursor:pointer;accent-color:var(--primary);
+}
+input[type=range]::-webkit-slider-runnable-track{
+  height:4px;border-radius:999px;background:var(--surface-3);
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:17px;height:17px;border-radius:50%;margin-top:-6.5px;
+  background:var(--surface);border:2.5px solid var(--primary);
+  box-shadow:0 2px 6px rgba(24,22,18,.22);transition:transform .12s;
+}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.12)}
+input[type=range]::-moz-range-track{height:4px;border-radius:999px;background:var(--surface-3)}
+input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;
+  background:var(--surface);border:2.5px solid var(--primary)}
+.num{
+  min-width:92px;text-align:right;flex:0 0 auto;
+  font:700 13.5px/1.4 var(--mono);font-variant-numeric:tabular-nums;
+  color:var(--primary-ink);background:var(--primary-soft);
+  padding:5px 10px;border-radius:8px;
+}
+button{
+  font:inherit;font-size:13.5px;font-weight:600;
+  border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);
+  padding:8px 16px;cursor:pointer;transition:all .16s;
+}
+button:hover{border-color:var(--primary);color:var(--primary)}
+button.on{background:var(--primary);border-color:var(--primary);color:#fff}
+html[data-theme="dark"] button.on{color:#080D17}
+.rw button{margin:0}
+
+/* ---------- 7. 数据条 ---------- */
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));
+  gap:9px;margin:16px 0 4px;
+}
+.cell{
+  background:var(--surface-2);border:1px solid var(--line-soft);
+  border-radius:var(--r-sm);padding:10px 13px 11px;
+}
+.cell b{
+  display:block;font-size:11.5px;font-weight:500;letter-spacing:.02em;
+  color:var(--faint);margin-bottom:3px;line-height:1.5;
+}
+.cell span{
+  font:700 16.5px/1.4 var(--mono);font-variant-numeric:tabular-nums;color:var(--ink);
+}
+.cell span.k{color:var(--primary-ink)}
+.cell span.e{color:var(--ok)}
+.cell span.p{color:var(--warn)}
+.cell span.f{color:var(--blue)}
+.cell span.r{color:var(--danger)}
+.k{color:var(--primary-ink)}
+.e{color:var(--ok)}
+.p{color:var(--warn)}
+.f{color:var(--blue)}
+.r{color:var(--danger)}
+
+/* ---------- 8. 解析 / 提示 ---------- */
+.note{
+  background:var(--primary-soft);border-left:3px solid var(--primary);
+  border-radius:0 var(--r-md) var(--r-md) 0;
+  padding:15px 19px;margin:16px 0 2px;
+  font-size:14.5px;line-height:1.95;color:var(--ink-2);
+}
+.note b{color:var(--ink)}
+.pill{
+  display:inline-block;border-radius:999px;padding:2px 10px;font-size:11.5px;
+  background:var(--surface-2);color:var(--muted);margin-right:6px;
+  font-family:var(--mono);letter-spacing:.03em;
+}
+.tag{font-size:11.5px;color:var(--faint);font-family:var(--mono)}
+
+/* 橙色「这是考点」框 */
+.why{
+  background:color-mix(in srgb,var(--warn) 8%,var(--surface));
+  border-left:4px solid var(--warn);border-radius:var(--r-md);
+  padding:16px 20px;font-size:14px;line-height:1.95;color:var(--ink-2);
+}
+.why .hd{color:var(--warn);font-weight:650}
+.why b{color:var(--ink)}
+
+/* 选读折叠 */
+details{margin-top:12px}
+summary{cursor:pointer;font-size:13px;color:var(--primary);font-weight:600}
+details.more{
+  margin:16px 0 4px;background:var(--surface-2);
+  border:1px solid var(--line-soft);border-radius:var(--r-md);padding:12px 16px;
+}
+details.more > summary{font-size:12.5px;color:var(--primary-ink);list-style:none}
+details.more > summary::-webkit-details-marker{display:none}
+details.more[open] > summary{padding-bottom:9px;border-bottom:1px solid var(--line-soft);margin-bottom:10px}
+details.more .more-body{font-size:13px;line-height:1.95;color:var(--ink-2)}
+details.more .more-body b{color:var(--ink)}
+details.more .more-body .warn{color:var(--danger)}
+
+/* 解析正文 */
+.ex{
+  display:none;margin-top:12px;font-size:13.8px;line-height:1.95;color:var(--ink-2);
+  border-top:1px dashed var(--line);padding-top:12px;
+}
+.ex.show{display:block}
+details[open] > .ex, details[open] .ex{display:block}
+
+/* 答案折叠：默认收起，答案与解析一起藏在面板里 */
+details.wb-det{margin:12px 0 6px}
+details.wb-det > summary{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:0;                     /* 文本节点隐藏，文案交给 ::after，便于展开时换字 */
+  font-weight:600;color:var(--primary);
+  background:var(--primary-soft);
+  border:1px solid color-mix(in srgb,var(--primary) 24%,transparent);
+  border-radius:999px;padding:5px 15px 5px 12px;
+  cursor:pointer;list-style:none;user-select:none;transition:all .16s;
+}
+details.wb-det > summary::-webkit-details-marker{display:none}
+details.wb-det > summary::marker{content:""}
+details.wb-det > summary::before{
+  content:"▸";font-size:10.5px;line-height:1;transition:transform .16s;
+}
+details.wb-det > summary::after{content:"显示答案与解析";font-size:13px}
+details.wb-det[open] > summary::before{transform:rotate(90deg)}
+details.wb-det[open] > summary::after{content:"收起答案与解析"}
+details.wb-det > summary:hover{
+  background:color-mix(in srgb,var(--primary) 15%,var(--surface));
+  border-color:var(--primary);
+}
+details.wb-det .ansline{display:block;width:fit-content;margin:12px 0 8px}
+details.wb-det .ex{margin-top:0;border-top:0;padding-top:0}
+
+/* ---------- 9. 演示舞台 ---------- */
+.figure{
+  margin:14px 0 4px;padding:10px;
+  background:var(--viz-bg);
+  border:1px solid var(--line-soft);border-radius:var(--r-md);
+  background-image:radial-gradient(var(--grid) 1px, transparent 1px);
+  background-size:19px 19px;background-position:0 0;
+  overflow:hidden;
+}
+.figure svg{display:block;width:100%;height:auto}
+.figcap{
+  display:flex;gap:8px;align-items:baseline;
+  font-size:12.5px;line-height:1.7;color:var(--faint);margin:8px 3px 16px;
+}
+.figcap b{font:700 11px/1.6 var(--mono);letter-spacing:.08em;color:var(--primary);flex:0 0 auto}
+
+/* 例题里的可视化块 */
+.viz{
+  margin:16px 0 10px;padding:14px 15px 8px;
+  border:1px solid color-mix(in srgb,var(--primary) 24%,transparent);
+  border-radius:var(--r-md);
+  background:color-mix(in srgb,var(--primary) 3.5%,var(--surface));
+}
+.viz-h{font-size:12.5px;font-weight:650;color:var(--primary-ink);margin-bottom:8px;letter-spacing:.01em}
+.viz .rw{background:transparent;border:0;padding:6px 0;margin:8px 0 4px}
+.viz .rw label{font-size:12.5px}
+.viz button{
+  font-size:12.5px;padding:5px 13px;border-radius:7px;
+  border:1px solid color-mix(in srgb,var(--primary) 45%,transparent);
+  color:var(--primary);background:var(--surface);
+}
+.viz button.on{background:var(--primary);color:#fff}
+html[data-theme="dark"] .viz button.on{color:#080D17}
+.viz .figure{margin:6px 0 4px;background:var(--viz-bg)}
+
+/* 积累进度条 + 阶段条 */
+.pbar-wrap{margin:18px 0 12px}
+.pbar-lab{display:flex;justify-content:space-between;align-items:baseline;gap:14px;
+  font-size:12.5px;color:var(--muted);margin-bottom:7px}
+.pbar-lab b{font-weight:600;color:var(--ink-2)}
+.pbar-lab .pv{font:700 13px var(--mono);color:var(--primary-ink);font-variant-numeric:tabular-nums}
+.pbar{height:9px;border-radius:999px;background:var(--surface-3);overflow:hidden}
+.pbar i{display:block;height:100%;width:0;border-radius:999px;
+  background:linear-gradient(90deg,var(--primary-2),var(--ok));transition:width .12s linear}
+.stage{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 6px}
+.stage span{
+  font-size:12px;line-height:1.6;color:var(--faint);
+  padding:9px 11px;border-radius:9px;background:var(--surface-2);
+  border:1px solid transparent;
+}
+.stage span.on{
+  color:var(--ink);background:var(--primary-soft);
+  border-color:color-mix(in srgb,var(--primary) 35%,transparent);
+}
+
+/* ---------- 10. 例题 ---------- */
+.q{
+  background:var(--surface);border:1px solid var(--line-soft);border-radius:var(--r);
+  padding:24px 26px 22px;margin:22px 0;box-shadow:var(--shadow);
+  scroll-margin-top:88px;
+}
+.q-h{
+  font:600 11.5px/1.6 var(--mono);letter-spacing:.05em;color:var(--primary);
+  margin:0 0 10px;padding-bottom:10px;border-bottom:1px solid var(--line-soft);
+}
+.q-t{font-size:15.5px;line-height:1.95}
+.q-img{background:#fff;border-radius:10px;padding:8px;margin:12px 0;text-align:center;
+  border:1px solid var(--line-soft)}
+.q-img img{max-width:100%;height:auto;border-radius:4px}
+.opts{font-size:13.8px;color:var(--ink-2);margin:10px 0 6px}
+.opts div{padding:3px 0}
+.opt{
+  display:block;width:100%;text-align:left;margin:6px 0;padding:9px 13px;
+  border-radius:9px;border:1px solid var(--line-soft);background:var(--surface);
+  font-size:13.8px;line-height:1.7;color:var(--ink-2);
+}
+.opt:hover{border-color:var(--primary);background:var(--primary-soft)}
+.opt.sel{border-color:var(--primary);background:var(--primary-soft)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--surface));color:var(--ok)}
+.opt.no{border-color:var(--danger);background:color-mix(in srgb,var(--danger) 9%,var(--surface));color:var(--danger)}
+.ansline{
+  display:inline-block;font:700 13.5px var(--mono);color:var(--ok);
+  background:color-mix(in srgb,var(--ok) 10%,var(--surface));
+  border:1px solid color-mix(in srgb,var(--ok) 28%,transparent);
+  padding:3px 11px;border-radius:999px;margin:8px 0 6px;
+}
+.ogrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 6px}
+.ogrid figure{margin:0}
+.ogrid img{width:100%;border:1px solid var(--line);border-radius:8px;background:#fff}
+.ogrid figcaption{font-size:11.5px;color:var(--faint);text-align:center;padding-top:5px}
+.ogrid figcaption.no{color:var(--danger);font-weight:600}
+
+/* 表格 */
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px;margin-top:8px;
+  border:1px solid var(--line-soft);border-radius:var(--r-md);overflow:hidden}
+.tbl th,.tbl td{padding:10px 13px;text-align:left;vertical-align:top;
+  border-bottom:1px solid var(--line-soft);line-height:1.8}
+.tbl tr:last-child td{border-bottom:0}
+.tbl th{background:var(--surface-2);color:var(--muted);font-weight:600;font-size:12.5px}
+.tbl td:first-child{color:var(--muted);white-space:nowrap}
+
+/* ---------- 11. 公式 ---------- */
+math{
+  font-size:1.04em;
+  font-family:"Cambria Math","Latin Modern Math","STIX Two Math","Times New Roman",serif;
+  color:inherit;
+}
+math[display="block"]{display:block;margin:10px 0;text-align:center}
+.fx{background:var(--surface-2);border-radius:6px;padding:2px 7px;display:inline-block}
+
+/* ---------- 12. 总结页 ---------- */
+.sum-wrap{display:grid;grid-template-columns:1.12fr .88fr;gap:26px;align-items:start}
+.sum-fig{margin:0;padding:14px;background:var(--surface);border:1px solid var(--line-soft);
+  border-radius:var(--r);box-shadow:var(--shadow)}
+.sum-fig svg{display:block;width:100%;height:auto}
+.take{display:flex;flex-direction:column;gap:10px}
+.take-item{
+  display:flex;gap:13px;padding:15px 17px;background:var(--surface);
+  border:1px solid var(--line-soft);border-radius:var(--r-md);box-shadow:var(--shadow);
+}
+.take-item i{
+  flex:0 0 auto;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;
+  background:var(--primary-soft);color:var(--primary-ink);font:700 11.5px/1 var(--mono);font-style:normal;
+}
+.take-item p{margin:0;font-size:13.8px;line-height:1.85;color:var(--ink-2)}
+.take-item p b{color:var(--ink)}
+
+/* ---------- 13. 页脚 ---------- */
+.foot{
+  margin-top:64px;padding:26px 0 0;border-top:1px solid var(--line-soft);
+  display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
+  font-size:12.5px;color:var(--faint);
+}
+.foot a{color:var(--muted);border-bottom:1px dotted var(--line)}
+.foot a:hover{color:var(--primary)}
+
+/* ---------- 14. 答案折叠（覆盖注入样式，深色适配） ---------- */
+html[data-theme="dark"] .wb-ansbtn,
+html[data-theme="dark"] details.wb-det > summary{
+  background:var(--primary-soft);border-color:color-mix(in srgb,var(--primary) 45%,transparent);
+  color:var(--primary-ink);
+}
+html[data-theme="dark"] .wb-ansbtn:hover,
+html[data-theme="dark"] details.wb-det > summary:hover{
+  background:color-mix(in srgb,var(--primary) 26%,transparent);
+}
+html[data-theme="dark"] #wbAnsBar{
+  background:rgba(15,23,38,.94);border-color:var(--line);box-shadow:var(--shadow);
+}
+html[data-theme="dark"] #wbAnsCnt{color:var(--muted)}
+html[data-theme="dark"] #wbAnsAll{
+  background:var(--primary);border-color:var(--primary);color:#080D17;
+}
+
+/* ---------- 15. 响应式 ---------- */
+@media (max-width:1080px){
+  .nav-links{display:none}
+}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;gap:32px;padding-top:44px}
+  .hero-lead{max-width:none}
+  .sum-wrap{grid-template-columns:1fr}
+  .doc{padding:0 20px 60px}
+  .nav-inner{padding:0 20px}
+  .sec{padding:52px 0 20px}
+  .card,.q{padding:20px}
+  .ogrid{grid-template-columns:repeat(2,1fr)}
+  .stage{grid-template-columns:1fr}
+}
+@media screen and (max-width:900px){
+  math{max-inline-size:100%;overflow-x:auto}
+  .mtbl{max-width:100%;overflow-x:auto}
+  table.cmp{display:block;max-width:100%;overflow-x:auto}
+  .mtbl math, table.cmp math{max-inline-size:none;overflow:visible}
+}
+@media (max-width:560px){
+  body{font-size:15.5px}
+  .nav-tt{display:none}
+  .hero h1{font-size:31px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .cell span{font-size:15px}
+}
+
+/* ---------- 16. 动效 ---------- */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .55s cubic-bezier(.22,.61,.36,1),transform .55s cubic-bezier(.22,.61,.36,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .btn{transition:none}
+}
+
+/* ---------- 17. 打印 ---------- */
+@media print{
+  html[data-theme]{--bg:#fff;--surface:#fff;--surface-2:#fff;--surface-3:#eee;
+    --ink:#000;--ink-2:#222;--muted:#444;--faint:#666;--line:rgba(0,0,0,.3);
+    --line-soft:rgba(0,0,0,.14);--viz-bg:#fff;--primary:#3B3390;--primary-ink:#3B3390;
+    --primary-soft:#F3F1FB;--ok:#0B5A46;--warn:#8A4400;--danger:#8A2020}
+  body{background:#fff;font-size:11.5pt}
+  .nav,.hero-fig,.hero-cta,.chips,#wbAnsBar{display:none!important}
+  .hero{padding:0 0 12pt;display:block}
+  .hero h1{font-size:22pt}
+  .doc{max-width:none;padding:0}
+  .card,.q,.sum-fig,.take-item{box-shadow:none;break-inside:avoid;page-break-inside:avoid}
+  .sec{padding:14pt 0 6pt}
+  .figure,.viz{background:#fff}
+  a{color:#000;text-decoration:none}
+}
+
+/* ---------- 18. 结论卡 / 总结路径 ---------- */
+.concl{
+  display:flex;gap:15px;align-items:flex-start;
+  margin:22px 0 6px;padding:18px 21px;
+  background:var(--primary-soft);
+  border:1px solid color-mix(in srgb,var(--primary) 26%,transparent);
+  border-radius:var(--r-md);
+}
+.concl .lab{
+  flex:0 0 auto;margin-top:3px;padding:5px 10px;border-radius:999px;
+  border:1px solid color-mix(in srgb,var(--primary) 50%,transparent);
+  font:700 10.5px/1 var(--mono);letter-spacing:.12em;color:var(--primary-ink);
+  background:var(--surface);white-space:nowrap;
+}
+.concl p{margin:0;font-size:14.5px;line-height:1.9;color:var(--ink-2)}
+.concl p b{color:var(--ink);font-weight:650}
+
+.q-index{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.q-index a{
+  font-size:12.5px;padding:6px 12px;border-radius:999px;
+  background:var(--surface);border:1px solid var(--line-soft);color:var(--muted);
+  box-shadow:var(--shadow);
+}
+.q-index a:hover{border-color:var(--primary);color:var(--primary)}
+.q-index a b{font-family:var(--mono);color:var(--primary);font-weight:700;margin-right:5px}
+
+.path{display:flex;flex-direction:column}
+.path-step{position:relative;padding:0 0 22px 30px;border-left:1px dashed var(--line)}
+.path-step:last-child{border-left-color:transparent;padding-bottom:0}
+.path-step::before{
+  content:"";position:absolute;left:-5.5px;top:7px;width:11px;height:11px;
+  border-radius:50%;background:var(--primary);box-shadow:0 0 0 4px var(--primary-soft);
+}
+.path-step h4{margin:0 0 5px;font-size:14.5px;font-weight:650;color:var(--ink);letter-spacing:-.01em}
+.path-step p{margin:0;font-size:13.5px;line-height:1.9;color:var(--muted)}
+.path-step .fx{margin-top:8px;font-family:var(--mono);font-size:12.5px;color:var(--primary-ink);
+  background:var(--primary-soft);padding:3px 9px;border-radius:6px;display:inline-block}
+
+@media print{
+  html[data-theme]{--c-curve:#3B3390;--c-ok:#0B5A46;--c-red:#8A2020;--c-warn:#8A4400;
+    --c-blue:#12467A;--c-axis:#6B6B6B;--c-text:#333}
+}
+
+/* ---------- 19. U1 打印态 reveal 展开（t10 用户授权；唯一允许的公共样式改动）。
+   干净冷打印时 IntersectionObserver 不触发、.reveal{opacity:0} 会把卡片印成空白页。
+   此独立 @media print 块只在打印态强制展开，不影响浅色/深色非打印态任何规则。 */
+@media print{
+  .reveal{opacity:1!important;transform:none!important;transition:none!important}
+}
+
+
+/* ---- v2 整屏外壳归一：源件讲稿型全局规则让位（不作为对 style.css 的修改） ---- */
+body { padding: 0; }
+h2 { border-left: 0; padding-left: 0; }
+
+/* ==== t8 深色态浅底白字修复：仅 html[data-theme="dark"] 生效；浅色/打印态不变。
+   颜色一律 v2 深色令牌，不动正文/题图/绘图/折叠机制。源件 <style> 硬编码浅底/深字，
+   style.css 对这些源件专属类 0 定义。==== */
+html[data-theme="dark"] .mini,
+html[data-theme="dark"] .metric,
+html[data-theme="dark"] .phase,
+html[data-theme="dark"] .phase.run,
+html[data-theme="dark"] .sol,
+html[data-theme="dark"] .key,
+html[data-theme="dark"] .pit,
+html[data-theme="dark"] .law .item,
+html[data-theme="dark"] .item,
+html[data-theme="dark"] table.cmp th,
+html[data-theme="dark"] table.cmp td,
+html[data-theme="dark"] th,
+html[data-theme="dark"] td,
+html[data-theme="dark"] .q .hint,
+html[data-theme="dark"] .vscale,
+html[data-theme="dark"] .satbar,
+html[data-theme="dark"] .tag,
+html[data-theme="dark"] .note,
+html[data-theme="dark"] .ex,
+html[data-theme="dark"] .ex.show,
+html[data-theme="dark"] .eqbox,
+html[data-theme="dark"] .eq,
+html[data-theme="dark"] .fx,
+html[data-theme="dark"] .step .no,
+html[data-theme="dark"] code,
+html[data-theme="dark"] .cell,
+html[data-theme="dark"] .wb-ansbtn,
+html[data-theme="dark"] .wb-ansbtn:hover,
+html[data-theme="dark"] details.wb-det > summary,
+html[data-theme="dark"] details.wb-det > summary:hover,
+html[data-theme="dark"] #wbAnsBar,
+html[data-theme="dark"] #wbAnsCnt,
+html[data-theme="dark"] #wbAnsAll {
+  background: var(--surface-2); border-color: var(--line);
+}
+
+html[data-theme="dark"] .intro,
+html[data-theme="dark"] .sub,
+html[data-theme="dark"] .foot,
+html[data-theme="dark"] .mini .cap,
+html[data-theme="dark"] .mini .cap b,
+html[data-theme="dark"] .metric .lab,
+html[data-theme="dark"] .metric .val,
+html[data-theme="dark"] .pllab,
+html[data-theme="dark"] .q-h,
+html[data-theme="dark"] .cell b,
+html[data-theme="dark"] .rw label,
+html[data-theme="dark"] label.ctl,
+html[data-theme="dark"] .law .item b,
+html[data-theme="dark"] table.cmp td.hl,
+html[data-theme="dark"] .vscale .vttl,
+html[data-theme="dark"] .vrow .vl,
+html[data-theme="dark"] .vrow .vn,
+html[data-theme="dark"] .satbar span,
+html[data-theme="dark"] .eq,
+html[data-theme="dark"] .eq *,
+html[data-theme="dark"] .eq .no,
+html[data-theme="dark"] .eqbox .cap,
+html[data-theme="dark"] .step .no,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] h4,
+html[data-theme="dark"] .q .tag,
+html[data-theme="dark"] .q .hint,
+html[data-theme="dark"] th,
+html[data-theme="dark"] .tbl th,
+html[data-theme="dark"] code,
+html[data-theme="dark"] .note,
+html[data-theme="dark"] .ex,
+html[data-theme="dark"] .ex.show,
+html[data-theme="dark"] .wb-ansbtn,
+html[data-theme="dark"] details.wb-det > summary,
+html[data-theme="dark"] #wbAnsCnt,
+html[data-theme="dark"] #wbAnsAll,
+html[data-theme="dark"] .sol,
+html[data-theme="dark"] .sol b,
+html[data-theme="dark"] .fx {
+  color: var(--ink-2);
+}
+
+html[data-theme="dark"] .ok,
+html[data-theme="dark"] .e,
+html[data-theme="dark"] .vok,
+html[data-theme="dark"] .ansline,
+html[data-theme="dark"] .vscale .vttl b,
+html[data-theme="dark"] .vrow.cur .vl,
+html[data-theme="dark"] .vrow.cur .vn,
+html[data-theme="dark"] .step .no {
+  color: var(--c-ok);
+}
+
+html[data-theme="dark"] .bad,
+html[data-theme="dark"] .r,
+html[data-theme="dark"] .vno {
+  color: var(--c-red);
+}
+
+html[data-theme="dark"] .info,
+html[data-theme="dark"] .f,
+html[data-theme="dark"] .law .item b,
+html[data-theme="dark"] table.cmp td.hl {
+  color: var(--c-blue);
+}
+
+html[data-theme="dark"] .vio,
+html[data-theme="dark"] .k,
+html[data-theme="dark"] .num,
+html[data-theme="dark"] .tag,
+html[data-theme="dark"] .satbar,
+html[data-theme="dark"] .pllab {
+  color: var(--c-curve);
+}
+
+html[data-theme="dark"] .amber,
+html[data-theme="dark"] .p,
+html[data-theme="dark"] .warm {
+  color: var(--c-warn);
+}
+
+
+</style>
+<meta name="author" content="Lemin Huang">
+<style>
+.course-credit {
+  display:inline-block; white-space:nowrap; vertical-align:baseline;
+  font:italic 500 15px/1.15 Georgia, "Times New Roman", serif;
+  letter-spacing:.018em; color:inherit; border-inline-start:1px solid currentColor;
+  padding-inline-start:10px; margin-inline-start:12px;
+}
+.hero .hero-eyebrow {flex-wrap:wrap}
+.hero-eyebrow .course-credit {margin-inline-start:0; font-size:14px}
+</style>
+</head>
+<body>
+<div class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="#top">
+      <span class="nav-idx">11</span>
+      <span class="nav-tt">重力与弹力<small>LECTURE 11 · 相互作用</small></span>
+    </a>
+    <nav class="nav-links" aria-label="章节导航">
+      <a href="#m1">上讲回顾</a>
+      <a href="#m2">①三要素</a>
+      <a href="#m3">②重力重心</a>
+      <a href="#m4">③微小形变</a>
+      <a href="#m5">④弹力方向</a>
+      <a href="#m6">⑤假设法</a>
+      <a href="#m7">⑥胡克定律</a>
+      <a href="#m8">课堂小结</a>
+      <a href="#sum">带走一页</a>
+    </nav>
+    <div class="nav-act">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="切换到深色模式" title="切换深色 / 浅色">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/>
+        </svg>
+      </button>
+      <a class="nav-back" href="index.html">⌂ 目录</a>
+    </div>
+  </div>
+  <div class="nav-prog"><i id="navProg"></i></div>
+</div>
+<main class="doc" id="doc">
+<header class="hero" id="top">
+  <div class="hero-copy">
+    <div class="hero-eyebrow">高一物理 · 相互作用 · 第 11 讲<span class="course-credit" aria-label="课件制作 Lemin Huang">Lemin Huang</span></div>
+    <h1>弹力，<br>是<em>形变</em>要还的那口气</h1>
+    <p class="hero-lead">重力是场给的，弹力是形变要回来的。三要素决定力的效果，假设法判断弹力有无，胡克定律把形变量读成 F = kx —— 六个考点、十六张可交互图，全部由公式驱动。</p>
+    <div class="chips">
+      <span class="chip"><b>六大考点</b> 交互演示</span>
+      <span class="chip"><b>16 张</b> 公式驱动图</span>
+      <span class="chip"><b>零外链</b> 单文件离线</span>
+      <span class="chip"><b>答案</b> 默认折叠</span>
+    </div>
+    <div class="hero-cta">
+      <a class="btn" href="#m2">从力的三要素开始</a>
+      <a class="btn ghost" href="#m7">直接看胡克定律</a>
+    </div>
+  </div>
+  <figure class="hero-fig">
+    <div class="hero-fig-top"><span class="dot"></span>HOOKE · F = kx</div>
+    <div id="heroSvg"><svg viewBox="0 0 520 400" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="弹簧悬挂重物：重力与弹力、胡克定律示意"><rect x="18" y="18" width="484" height="364" rx="14" fill="var(--surface-2)" stroke="var(--line-soft)"/><text x="40" y="56" font-size="13" font-weight="700" fill="var(--ink)" font-family="var(--sans)">弹簧 · 重力与弹力</text><text x="40" y="76" font-size="10.5" fill="var(--faint)" font-family="var(--mono)">F = k·x，x 为形变量</text><line x1="120" y1="104" x2="400" y2="104" stroke="var(--ink)" stroke-width="3"/><line x1="140" y1="104" x2="130" y2="94" stroke="var(--faint)" stroke-width="1"/><line x1="180" y1="104" x2="170" y2="94" stroke="var(--faint)" stroke-width="1"/><line x1="220" y1="104" x2="210" y2="94" stroke="var(--faint)" stroke-width="1"/><line x1="260" y1="104" x2="250" y2="94" stroke="var(--faint)" stroke-width="1"/><line x1="300" y1="104" x2="290" y2="94" stroke="var(--faint)" stroke-width="1"/><line x1="340" y1="104" x2="330" y2="94" stroke="var(--faint)" stroke-width="1"/><line x1="380" y1="104" x2="370" y2="94" stroke="var(--faint)" stroke-width="1"/><path d="M260 104 L228 122 L292 142 L228 162 L292 182 L228 202 L292 222 L260 240" fill="none" stroke="var(--primary)" stroke-width="2.4" stroke-linejoin="round"/><rect x="222" y="240" width="76" height="54" rx="8" fill="var(--c-blue)" opacity=".86"/><text x="260" y="273" font-size="16" font-weight="700" fill="var(--surface)" text-anchor="middle" font-family="var(--mono)">m</text><line x1="342" y1="240" x2="342" y2="318" stroke="var(--c-red)" stroke-width="2.4"/><path d="M336 308 L342 320 L348 308 Z" fill="var(--c-red)"/><text x="352" y="292" font-size="11.5" fill="var(--c-red)" font-family="var(--mono)">G=mg</text><line x1="178" y1="296" x2="178" y2="222" stroke="var(--c-ok)" stroke-width="2.4"/><path d="M172 232 L178 220 L184 232 Z" fill="var(--c-ok)"/><text x="96" y="266" font-size="11.5" fill="var(--c-ok)" font-family="var(--mono)">F=kx</text><line x1="110" y1="240" x2="200" y2="240" stroke="var(--line-soft)" stroke-width="1" stroke-dasharray="4 4"/><text x="40" y="352" font-size="11" fill="var(--faint)" font-family="var(--mono)">平衡时 F = G；形变量 x = |现长 − 原长|，k 由弹簧本身决定</text><path data-orbit d="M260 330 C 300 330 330 350 380 342" fill="none" stroke="var(--line-soft)" stroke-width="1.2" stroke-dasharray="4 5"/><circle data-dot cx="260" cy="330" r="6" fill="var(--c-warn)"/></svg></div>
+    <figcaption>同一根弹簧上，<b>重力 G = mg</b> 向下、<b>弹力 F = kx</b> 向上；平衡时二者等大，k 只由弹簧本身决定。</figcaption>
+  </figure>
+</header>
+<div class="card thesis"><p class="lead-line">本讲主线</p><p class="q-t">力是物体间的相互作用，效果由大小、方向、作用点共同决定。重力 G = mg 来自地球，方向竖直向下；弹力来自形变，方向总指向施力物体恢复形变的方向，大小服从 F = kx。判断弹力有无用假设法，读大小用胡克定律 —— 全讲都挂在这两条主线上。</p></div>
+<!-- ============ 上讲回顾 ============ -->
+<section class="sec" id="m1">
+<header class="sec-head">
+<div class="sec-tag">01 · Review</div>
+<h2>上讲回顾 · 竖直上抛的多解问题</h2>
+<p class="sec-lead">从 H = 30 m 塔顶以 v₀ = 20 m/s 竖直上抛，拖动时间轴看位移大小为 15 m 的三个时刻。</p>
+</header>
+<p class="intro">从 H = 30 m 塔顶以 v₀ = 20 m/s 竖直上抛（g 取 10 m/s²，不计空气阻力）。拖动时间轴：位移大小为 15 m 的时刻有<b>几个</b>？</p>
+  <div class="card">
+    <div class="ctls">
+      <label class="ctl">时间 t = <b id="vIn">0.00</b> s<input type="range" id="sIn" min="0" max="5.16" step="0.01" value="0"></label>
+      <button id="bInPlay" class="pri">播放</button>
+    </div>
+    <div class="figure"><svg id="svgIn" viewBox="0 0 680 350" width="100%" role="img" aria-label="竖直上抛：位移大小15m的三个时刻"></svg></div>
+<div class="figcap"><b>FIG.01</b><span>竖直上抛：位移大小15m的三个时刻</span></div>
+    <div class="metrics">
+      <div class="metric"><div class="lab">离抛出点的高度 y = v₀t − ½gt²</div><div class="val info" id="mIny">0.0 m</div></div>
+      <div class="metric"><div class="lab">位移大小 |y|</div><div class="val vio" id="mIna">0.0 m</div></div>
+      <div class="metric"><div class="lab">全程飞行时间 2 + √10</div><div class="val">5.16 s</div></div>
+    </div>
+    <div class="key"><b>答案：A、B、D</b>。y = 15 m 解得 t = 1 s（A，上升途中）和 t = 3 s（B，回落途中）；落到抛出点<b>下方</b> 15 m 时 −15 = 20t − 5t²，解得 t = 2 + √7 s（D）。<b>位移大小相同，时刻可以不同</b>——这就是“多解”的来源：先分清是在抛出点上方还是下方。</div>
+  </div>
+
+  <!-- ============ 考点一 ============ -->
+<div class="concl"><span class="lab">一句话结论</span><p>位移大小给定 ↔ 时间可能多解；先按上升 / 下降分段，再逐段验证物体是否仍在空中。</p></div>
+</section>
+<section class="sec" id="m2">
+<header class="sec-head">
+<div class="sec-tag">02 · Three Elements</div>
+<h2>考点一 · 力与三要素：效果由“大小、方向、作用点”共同决定</h2>
+<p class="sec-lead">力是矢量，三要素是大小、方向、作用点。用「推门」拖动作用点 r、方向角 θ 和大小 F，看转动效果 τ = F·r·sinθ。</p>
+</header>
+<p class="intro">力是物体间的相互作用的矢量。用“推门”验证三要素：拖动<b>作用点位置 r</b>、<b>方向角 θ</b>（与门板的夹角）和<b>大小 F</b>，门的转动效果由 τ = F·r·sinθ 决定。</p>
+  <div class="card">
+    <div class="ctls">
+      <label class="ctl">作用点 r = <b id="vDr">1.0</b> m<input type="range" id="sDr" min="0.2" max="1" step="0.05" value="1"></label>
+      <label class="ctl">方向角 θ = <b id="vDth">90</b>°<input type="range" id="sDth" min="10" max="170" step="5" value="90"></label>
+      <label class="ctl">F = <b id="vDF">60</b> N<input type="range" id="sDF" min="10" max="100" step="5" value="60"></label>
+      <button id="bDPlay" class="pri">播放</button>
+      <button id="bDReset">复位</button>
+    </div>
+    <div class="figure"><svg id="svgDoor" viewBox="0 0 680 380" width="100%" role="img" aria-label="推门：力三要素决定转动效果"></svg></div>
+<div class="figcap"><b>FIG.02</b><span>推门：力三要素决定转动效果</span></div>
+    <div class="metrics">
+      <div class="metric"><div class="lab">转动效果 τ = F·r·sinθ</div><div class="val vio" id="mDtq">—</div></div>
+      <div class="metric"><div class="lab">垂直门板的有效分力 F sinθ</div><div class="val info" id="mDfp">—</div></div>
+      <div class="metric"><div class="lab">沿门板的分力 F cosθ（白费）</div><div class="val" id="mDfs">—</div></div>
+    </div>
+    <div class="law">
+      <div class="item"><b>物质性</b>：力不能脱离物体独立存在，每个力都有施力物体和受力物体——“无中生有”的力不存在。</div>
+      <div class="item"><b>相互性</b>：力总是成对出现，一对相互作用力同时产生、同时消失，没有先后之分。</div>
+      <div class="item"><b>矢量性</b>：力既有大小又有方向；正负号只表示方向与正方向的关系，与大小无关。</div>
+    </div>
+    <div class="pit">易错：按性质分（重力、弹力、摩擦力……）与按效果分（拉力、压力、支持力、动力、阻力……）是两套名字——<b>同一个力可以有两个名字</b>，受力分析时按性质找，不重复不遗漏。</div>
+  </div>
+
+  <!-- ============ 考点二 ============ -->
+<div class="concl"><span class="lab">一句话结论</span><p>力的效果由三要素共同决定，缺一不可；在刚体上沿同一作用线移动作用点，力矩不变。改变作用线可能改变力臂。</p></div>
+</section>
+<section class="sec" id="m3">
+<header class="sec-head">
+<div class="sec-tag">03 · Gravity & Centroid</div>
+<h2>考点二 · 重力与重心</h2>
+<p class="sec-lead">重力 G = mg，方向竖直向下（不是「指向地心」！）；g 随纬度增大、随高度减小，月球表面约为地球的 1/6。</p>
+</header>
+<p class="intro">重力 G = mg，方向<b>竖直向下</b>（不是“指向地心”！）。g 随纬度增大而增大、随高度增大而减小；月球表面 g 约为地球的 1/6。</p>
+  <div class="card">
+    <div class="ctls">
+      <label class="ctl">质量 m = <b id="vGm">2.0</b> kg<input type="range" id="sGm" min="0.5" max="20" step="0.5" value="2"></label>
+      <button id="bGe1" class="on">地球 g = 9.8</button>
+      <button id="bGe2">粗算 g = 10</button>
+      <button id="bGe3">月球 g ≈ 1.6</button>
+    </div>
+    <div class="figure"><svg id="svgG" viewBox="0 0 680 300" width="100%" role="img" aria-label="重力大小 G=mg"></svg></div>
+<div class="figcap"><b>FIG.03</b><span>重力大小 G=mg</span></div>
+    <div class="metrics">
+      <div class="metric"><div class="lab">G = mg</div><div class="val bad" id="mGv">—</div></div>
+      <div class="metric"><div class="lab">方向</div><div class="val">竖直向下</div></div>
+      <div class="metric"><div class="lab">施力物体</div><div class="val info">地球</div></div>
+    </div>
+    <div class="pit">易错：①“竖直向下”≠“垂直向下”、≠“指向地心”——只在南北两极重力才等于万有引力；②拉力或压力等于重力是有条件的，不能画等号；③重力是非接触力，与物体是否运动、是否受其他力无关。</div>
+  </div>
+
+  <div class="card">
+    <b>重心在哪里？——悬挂法现场演示</b>：重心是重力作用的<b>等效点</b>。悬起来后物体总转到“重心位于悬点正下方”才平衡。
+    <div class="ctls" style="margin-top:8px;">
+      <button id="bCmObj" class="pri">换物体：均匀圆板</button>
+      <button id="bCmHang">换悬点</button>
+      <button id="bCmPush">轻推一下</button>
+    </div>
+    <div class="figure"><svg id="svgCm" viewBox="0 0 680 360" width="100%" role="img" aria-label="悬挂法找重心"></svg></div>
+<div class="figcap"><b>FIG.04</b><span>悬挂法找重心</span></div>
+    <div class="key" id="mCmInfo">均匀圆板：质量分布均匀、形状规则 → 重心在<b>几何中心</b>（圆心），在物体上。</div>
+    <div class="pit">易错：①重心不是重力的“实际作用点”——物体各部分都受重力，重心只是等效集中点；②<b>重心可以在物体外</b>：均匀圆环的重心在圆心，并不在环上；③重心的位置由<b>形状和质量分布</b>共同决定，与放置方式、运动状态无关。</div>
+  </div>
+
+  <!-- ============ 考点三 ============ -->
+<div class="concl"><span class="lab">一句话结论</span><p>重心是重力的等效作用点，不一定落在物体上；形状规则、质量均匀的物体重心在几何中心，悬挂法两次交点即重心。</p></div>
+</section>
+<section class="sec" id="m4">
+<header class="sec-head">
+<div class="sec-tag">04 · Deformation</div>
+<h2>考点三 · 形变与微小形变：肉眼看不见，光看得见</h2>
+<p class="sec-lead">形变分拉伸、压缩、弯曲、扭转；能恢复的叫弹性形变，能恢复的最大限度叫弹性限度。用光杠杆把桌面微小形变放大到墙上的光点。</p>
+</header>
+<p class="intro">形变包括拉伸、压缩、弯曲、扭转；撤力后能恢复的叫<b>弹性形变</b>，不能完全恢复的叫<b>非弹性形变</b>，能恢复的最大限度叫<b>弹性限度</b>。压桌面的形变太小肉眼看不见——用<b>激光反射</b>把微小转角放大。</p>
+  <div class="card">
+    <div class="ctls">
+      <label class="ctl">压力 F = <b id="vDf">20</b> N<input type="range" id="sDf" min="0" max="40" step="1" value="20"></label>
+      <label class="ctl">镜到墙距离 L = <b id="vDL">2.0</b> m<input type="range" id="sDL" min="0.5" max="3" step="0.1" value="2"></label>
+      <label class="ctl">图示放大倍数 N = <b id="vDex">100</b>×<input type="range" id="sDex" min="20" max="200" step="5" value="100"></label>
+    </div>
+    <div class="figure"><svg id="svgDefo" viewBox="0 0 680 350" width="100%" role="img" aria-label="微小形变的光学放大"></svg></div>
+<div class="figcap"><b>FIG.05</b><span>微小形变的光学放大</span></div>
+    <div class="metrics">
+      <div class="metric"><div class="lab">桌面/镜面转角 θ = 10⁻⁴·F（示意标度）</div><div class="val amber" id="mTheta">—</div></div>
+      <div class="metric"><div class="lab">光点位移 d ≈ 2Lθ（小角度近似）</div><div class="val info" id="mDot">—</div></div>
+      <div class="metric"><div class="lab">光杠杆：转角 → 位移</div><div class="val ok">× 2L</div></div>
+    </div>
+    <div class="key">原理：镜面随桌面倾斜 θ，反射光线偏转 <b>2θ</b>，射到 L 远的墙上光点移动 <b>d ≈ 2Lθ</b>——转角被“杠杆放大”。肉眼看不见桌面的形变，却看得见光点移动，这就是<b>微小形变“放大法”</b>（实验中常用两面镜子往返反射，再放大一次）。<b>拖动 L 滑块：墙会跟着左右移动</b>——L 越大，同一 θ 下光点移动越远，光杠杆的“臂”越长、放大效果越强，所以实验中总把墙（光屏）放得远一些。弹力的产生条件由此确认：<b>直接接触 + 接触处发生弹性形变</b>，两者缺一不可。</div>
+  </div>
+
+  <!-- ============ 考点四 ============ -->
+<div class="concl"><span class="lab">一句话结论</span><p>弹力的产生条件是「直接接触 + 接触处发生弹性形变」，两者缺一不可；微小形变靠放大法（光杠杆 d ≈ 2Lθ）才看得见。</p></div>
+</section>
+<section class="sec" id="m5">
+<header class="sec-head">
+<div class="sec-tag">05 · Direction</div>
+<h2>考点四 · 弹力方向：“面面垂直、点面垂直、有绳沿绳”</h2>
+<p class="sec-lead">弹力方向总指向施力物体恢复形变的方向：点 / 面接触垂直于面，点与曲面接触垂直切面（指向圆心），绳沿绳，弹簧沿轴。</p>
+</header>
+<p class="intro">弹力方向总指向<b>施力物体恢复形变</b>的方向。四种典型接触逐个看：点/面与面接触 → 垂直于面；点与曲面接触 → 垂直于切面（指向圆心）；绳 → 沿绳指向收缩方向；弹簧 → 沿簧轴。</p>
+  <div class="grid2">
+    <div class="card">
+      <span class="tag">球面 与 斜面 + 竖直挡板</span>
+      <div class="figure"><svg id="svgF1" viewBox="0 0 320 280" width="100%" role="img" aria-label="斜面与挡板间的球"></svg></div>
+<div class="figcap"><b>FIG.06</b><span>斜面与挡板间的球</span></div>
+      <label style="font-size:13px;"><input type="checkbox" id="ckF1" checked> 显示弹力</label>
+      <div class="mini-cap" style="font-size:12.5px;color:#5F5E5A;margin-top:6px;">F₁ 垂直于<b>斜面</b>，F₂ 垂直于<b>挡板</b>（水平）——各自垂直于自己的接触面。</div>
+    </div>
+    <div class="card">
+      <span class="tag">竖直绳 + 斜面（经典陷阱）</span>
+      <div class="figure"><svg id="svgF2" viewBox="0 0 320 280" width="100%" role="img" aria-label="竖直绳悬挂的球靠在斜面上"></svg></div>
+<div class="figcap"><b>FIG.07</b><span>竖直绳悬挂的球靠在斜面上</span></div>
+      <label style="font-size:13px;"><input type="checkbox" id="ckF2" checked> 显示弹力</label>
+      <div class="mini-cap" style="font-size:12.5px;color:#5F5E5A;margin-top:6px;">绳竖直时，T 与 G 已能平衡——<b>斜面虽然接触，N = 0</b>（假设法：移走斜面，球纹丝不动）。</div>
+    </div>
+    <div class="card">
+      <span class="tag">球 与 半圆碗（点与曲面）</span>
+      <div class="figure"><svg id="svgF3" viewBox="0 0 320 280" width="100%" role="img" aria-label="半圆碗内的球"></svg></div>
+<div class="figcap"><b>FIG.08</b><span>半圆碗内的球</span></div>
+      <label style="font-size:13px;"><input type="checkbox" id="ckF3" checked> 显示弹力</label>
+      <div class="mini-cap" style="font-size:12.5px;color:#5F5E5A;margin-top:6px;">点与<b>曲面</b>接触：弹力垂直于过接触点的切面，即<b>沿半径指向圆心 O</b>。</div>
+    </div>
+    <div class="card">
+      <span class="tag">弹簧（弹力沿簧轴）</span>
+      <div class="figure"><svg id="svgF4" viewBox="0 0 320 280" width="100%" role="img" aria-label="弹簧弹力沿轴向"></svg></div>
+<div class="figcap"><b>FIG.09</b><span>弹簧弹力沿轴向</span></div>
+      <label style="font-size:13px;"><input type="checkbox" id="ckF4" checked> 显示弹力</label>
+      <div class="mini-cap" style="font-size:12.5px;color:#5F5E5A;margin-top:6px;">弹簧弹力<b>沿簧轴</b>指向形变反方向：压缩 → 推开，拉伸 → 拉回。杆的弹力<b>不一定沿杆</b>（两端铰接的轻杆才沿杆方向）。</div>
+    </div>
+  </div>
+
+  <!-- ============ 考点五 ============ -->
+<div class="concl"><span class="lab">一句话结论</span><p>记住十二字：「面面垂直、点面垂直、有绳沿绳」；先看接触类型，再定法线方向，弹力方向就唯一了。</p></div>
+</section>
+<section class="sec" id="m6">
+<header class="sec-head">
+<div class="sec-tag">06 · Hypothesis</div>
+<h2>考点五 · 弹力有无：假设法</h2>
+<p class="sec-lead">形变不明显时，假设把接触物拿走，看研究对象能否保持原来的运动状态；四种典型接触逐个验证。</p>
+</header>
+<p class="intro">形变不明显时，用“<b>假设法</b>”：假设把接触物<b>拿走</b>，看研究对象能否保持原来的运动状态——能保持 → 原来无弹力；不能保持 → 原来一定有弹力。（还可“替换法”：用易变形的海绵/轻弹簧替换接触面。）</p>
+  <div class="card">
+    <b>① 两球并排放在光滑水平面上</b>（相互接触，无挤压）——把乙球移走试试：
+    <div class="ctls" style="margin-top:8px;">
+      <button id="bAs1" class="pri">移走乙球</button>
+    </div>
+    <div class="figure"><svg id="svgAs1" viewBox="0 0 680 220" width="100%" role="img" aria-label="两球并排：假设移走乙球"></svg></div>
+<div class="figcap"><b>FIG.10</b><span>两球并排：假设移走乙球</span></div>
+    <div class="key" id="mAs1">甲、乙只是“刚好接触”，之间<b>没有弹力</b>——移走乙球，甲球纹丝不动，状态不变。</div>
+  </div>
+  <div class="card">
+    <b>② 双绳悬挂的小球</b>：绳 a 竖直，绳 b 倾斜。分别剪断试试：
+    <div class="ctls" style="margin-top:8px;">
+      <button id="bAs2a" class="pri">剪断 a 绳</button>
+      <button id="bAs2b">剪断 b 绳</button>
+      <button id="bAs2r">复原</button>
+    </div>
+    <div class="figure"><svg id="svgAs2" viewBox="0 0 680 300" width="100%" role="img" aria-label="双绳悬球：剪断实验"></svg></div>
+<div class="figcap"><b>FIG.11</b><span>双绳悬球：剪断实验</span></div>
+    <div class="metrics">
+      <div class="metric"><div class="lab">a 绳弹力</div><div class="val ok" id="mAs2a">有（竖直向上）</div></div>
+      <div class="metric"><div class="lab">b 绳弹力</div><div class="val bad" id="mAs2b">无</div></div>
+    </div>
+    <div class="key">剪断 b：球<b>不动</b> → b 原本无弹力（它只是“挂着没绷紧”）。剪断 a：球立即绕 b 摆动、状态改变 → a 原本一定有弹力。这就是“状态法”：弹力的有无必须与<b>运动状态（平衡条件）</b>自洽。</div>
+  </div>
+
+  <!-- ============ 考点六 ============ -->
+<div class="concl"><span class="lab">一句话结论</span><p>在其他受力条件不变、约束不重复时，比较移走接触物前后的加速度。刚移走时速度仍可相同。也可用「状态法」由运动状态反推受力。</p></div>
+</section>
+<section class="sec" id="m7">
+<header class="sec-head">
+<div class="sec-tag">07 · Hooke</div>
+<h2>考点六 · 胡克定律：F = kx</h2>
+<p class="sec-lead">在胡克定律的线性范围内，弹力大小 F 与形变量 x 成正比：F = kx。k 叫劲度系数，由材料、长度、粗细决定；串并联等效 k 不同。</p>
+</header>
+<p class="intro">在胡克定律的线性范围内，弹力大小 F 与<b>形变量 x</b>（弹簧现长与原长之差的绝对值）成正比：F = kx。k 叫<b>劲度系数</b>，由弹簧本身决定（材料、长度、粗细），单位 N/m。拖动滑块，看弹簧拉伸 / 压缩时弹力怎么变。</p>
+  <div class="card">
+    <div class="ctls">
+      <label class="ctl">劲度系数 k = <b id="vHk">200</b> N/m<input type="range" id="sHk" min="20" max="500" step="10" value="200"></label>
+      <label class="ctl">伸长量 Δl（压缩为负）= <b id="vHx">5.0</b> cm<input type="range" id="sHx" min="-10" max="10" step="0.5" value="5"></label>
+    </div>
+    <div class="figure"><svg id="svgHooke" viewBox="0 0 680 250" width="100%" role="img" aria-label="弹簧拉伸压缩与胡克定律"></svg></div>
+<div class="figcap"><b>FIG.12</b><span>弹簧拉伸压缩与胡克定律</span></div>
+    <div class="metrics">
+      <div class="metric"><div class="lab">弹力大小 F = k|Δl|</div><div class="val vio" id="mHf">—</div></div>
+      <div class="metric"><div class="lab">弹簧状态</div><div class="val info" id="mHs">—</div></div>
+      <div class="metric"><div class="lab">弹力方向（对右端物体）</div><div class="val ok" id="mHd">—</div></div>
+    </div>
+    <div class="key">三个高频考点：① <b>x 是形变量</b>，不是弹簧长度；② 伸长和压缩的形变量相同时，弹力大小相同、方向相反（拉→拉回，压→推开）；③ 弹力的变化量 <b>ΔF = k·Δx</b>——弹簧测力计的刻度均匀，正是这个道理。</div>
+  </div>
+
+  <div class="card">
+    <b>F–x 图像 vs F–l 图像</b>：同一根弹簧，横轴换成“总长 l”，直线就不再过原点——<b>横轴截距 = 原长 l₀</b>，拉伸支斜率为 k，压缩支斜率为 −k。这是读图题的核心。
+    <div class="ctls" style="margin-top:8px;">
+      <button id="bGx" class="on">横轴：形变量 x</button>
+      <button id="bGl">横轴：总长 l</button>
+      <label class="ctl">k = <b id="vGk">100</b> N/m<input type="range" id="sGk" min="20" max="300" step="10" value="100"></label>
+      <label class="ctl">原长 l₀ = <b id="vGl0">10</b> cm<input type="range" id="sGl0" min="6" max="18" step="1" value="10"></label>
+      <label class="ctl">伸长量 Δl（压缩为负）= <b id="vGx">4</b> cm<input type="range" id="sGx" min="-5" max="12" step="1" value="4"></label>
+    </div>
+    <div class="figure"><svg id="svgGraph" viewBox="0 0 680 340" width="100%" role="img" aria-label="F-x与F-l图像对比"></svg></div>
+<div class="figcap"><b>FIG.13</b><span>F-x与F-l图像对比</span></div>
+    <div class="metrics">
+      <div class="metric"><div class="lab">斜率绝对值（换算成 N/m）= k</div><div class="val vio" id="mGk">—</div></div>
+      <div class="metric"><div class="lab">横轴截距（F–l 图）= 原长</div><div class="val amber" id="mGl0">—</div></div>
+      <div class="metric"><div class="lab">当前弹力 F</div><div class="val info" id="mGF">—</div></div>
+    </div>
+    <div class="pit">读图口诀：<b>“过不过原点看横轴，截距读原长，斜率读 k”</b>。F–l 图中 l &lt; l₀ 的一段是<b>压缩</b>（图线在左侧向上折），l &gt; l₀ 是拉伸。若图线末端变弯，说明超出线性范围。是否发生永久形变需看卸载后能否恢复。</div>
+  </div>
+
+  <div class="card">
+    <b>读图速算</b>：图线上取两点 (l₁, F₁)、(l₂, F₂)，则 k = (F₂−F₁)/(l₂−l₁)，l₀ = (F₂l₁ − F₁l₂)/(F₂ − F₁)。
+    <div class="ctls" style="margin-top:8px;">
+      <label class="ctl">l₁ = <b id="vR1">10</b> cm<input type="range" id="sR1" min="4" max="14" step="1" value="10"></label>
+      <label class="ctl">F₁ = <b id="vR2">2</b> N<input type="range" id="sR2" min="0" max="8" step="1" value="2"></label>
+      <label class="ctl">l₂ = <b id="vR3">18</b> cm<input type="range" id="sR3" min="8" max="24" step="1" value="18"></label>
+      <label class="ctl">F₂ = <b id="vR4">6</b> N<input type="range" id="sR4" min="1" max="12" step="1" value="6"></label>
+    </div>
+    <div class="figure"><svg id="svgRead" viewBox="0 0 680 250" width="100%" role="img" aria-label="由两点读出k与原长"></svg></div>
+<div class="figcap"><b>FIG.14</b><span>由两点读出k与原长</span></div>
+    <div class="metrics">
+      <div class="metric"><div class="lab">k = (F₂−F₁)/(l₂−l₁)</div><div class="val vio" id="mRk">—</div></div>
+      <div class="metric"><div class="lab">原长 l₀</div><div class="val amber" id="mRl0">—</div></div>
+      <div class="metric"><div class="lab">验算 F₁ = k(l₁−l₀)</div><div class="val ok" id="mRck">—</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <b>弹簧的串联与并联</b>：串联时<b>每根受力相同</b>都等于 F，伸长相加；并联时<b>形变相同</b>，受力按劲度分配。等效劲度系数：
+    串联 k = k₁k₂/(k₁+k₂)（越串越软）；并联 k = k₁+k₂（越并越硬）。
+    <div class="ctls" style="margin-top:8px;">
+      <button id="bSpS" class="on">串联</button>
+      <button id="bSpP">并联</button>
+      <label class="ctl">k₁ = <b id="vPk1">200</b> N/m<input type="range" id="sPk1" min="100" max="600" step="10" value="200"></label>
+      <label class="ctl">k₂ = <b id="vPk2">300</b> N/m<input type="range" id="sPk2" min="100" max="600" step="10" value="300"></label>
+      <label class="ctl">外力 F = <b id="vPF">10</b> N<input type="range" id="sPF" min="2" max="20" step="1" value="10"></label>
+    </div>
+    <div class="figure"><svg id="svgSP" viewBox="0 0 680 290" width="100%" role="img" aria-label="弹簧串并联对比"></svg></div>
+<div class="figcap"><b>FIG.15</b><span>弹簧串并联对比</span></div>
+    <div class="metrics">
+      <div class="metric"><div class="lab">等效劲度系数 k</div><div class="val vio" id="mSpKeq">—</div></div>
+      <div class="metric"><div class="lab">每根弹簧的弹力</div><div class="val info" id="mSpF">—</div></div>
+      <div class="metric"><div class="lab">每根弹簧伸长</div><div class="val ok" id="mSpX">—</div></div>
+    </div>
+    <div class="key">两根<b>相同</b>弹簧（劲度均为 k）：并联等效 2k → 每根只分担一半的力；串联等效 k/2 → 每根都承受全部的力。“探究弹力与形变”实验中两根相同弹簧并联后测得等效劲度 K，则单根为 K/2；串联测得 K，则单根为 2K。</div>
+  </div>
+
+  <!-- ============ 总结 ============ -->
+<div class="concl"><span class="lab">一句话结论</span><p>x 是形变量不是弹簧长度；F–x 图斜率就是 k，F–l 图与横轴交点是原长 l₀，两图不能混读。</p></div>
+</section>
+<section class="sec" id="m8">
+<header class="sec-head">
+<div class="sec-tag">08 · Mind Map</div>
+<h2>课堂小结 · 一张图带走</h2>
+<p class="sec-lead">一张思维导图把重力、弹力、形变、假设法、胡克定律的关系连成整体，带走这一讲。</p>
+</header>
+<div class="card">
+    <div class="figure"><svg id="svgMind" viewBox="0 0 680 430" width="100%" role="img" aria-label="重力与弹力思维导图"></svg></div>
+<div class="figcap"><b>FIG.16</b><span>重力与弹力思维导图</span></div>
+    <div class="key">下节课带走的三个“必不错”：① 竖直向下 ≠ 指向地心；② 重心可以在物体外（圆环）；③ F = kx 里的 x 是<b>形变量</b>，F–l 图像的横轴截距才是原长。配套例题（弹力方向判断、假设法、F–l 读图、串并联计算）将另立“例题”页面。</div>
+  </div>
+
+  <p class="foot">重力与弹力课件 · 配套星火《升高一暑假第11讲》· 全部图形由物理公式驱动</p>
+<div class="concl"><span class="lab">一句话结论</span><p>先判「有没有」（假设法），再定「朝哪」（接触类型），最后算「多大」（F = kx 或 G = mg）。</p></div>
+</section>
+<section class="sec" id="sum">
+<header class="sec-head"><div class="sec-tag">Summary · 带走一页</div><h2>重力与弹力 · 一页带走</h2><p class="sec-lead">弹力三问：有没有、朝哪、多大。三步走完，这一讲就结束了。</p></header>
+<div class="sum-wrap"><div class="sum-fig"><div class="path"><div class="path-step"><h4>① 有没有弹力</h4><p>先看是否直接接触、接触处是否有形变；不明显时用假设法移走接触物。</p><span class="fx">直接接触 + 弹性形变</span></div><div class="path-step"><h4>② 朝哪个方向</h4><p>按接触类型定法线：面面垂直、点面垂直、曲面沿接触处法线、有绳沿绳。</p><span class="fx">指向恢复形变的方向</span></div><div class="path-step"><h4>③ 有多大</h4><p>弹簧用 F = kx（x 是形变量），重力用 G = mg；平衡 / 加速再列方程。</p><span class="fx">F = kx　G = mg</span></div><div class="path-step"><h4>④ 重心在哪</h4><p>规则均匀物体在几何中心；不规则物体用悬挂法，两次悬挂线交点即重心。</p><span class="fx">重心可在物体外</span></div></div></div><div class="take"><div class="take-item"><i>01</i><p><b>力的三要素</b>：大小、方向、作用点；沿同一作用线移动作用点时，对同一转轴的力臂不变。</p></div><div class="take-item"><i>02</i><p><b>重力方向竖直向下</b>，受自转等因素影响，未必指向地心；g 随纬度、高度变化。</p></div><div class="take-item"><i>03</i><p><b>微小形变靠放大法</b>：光杠杆 d ≈ 2Lθ，L 越大越明显。</p></div><div class="take-item"><i>04</i><p><b>F–x 图斜率是 k</b>，F–l 图横轴截距是原长，别把 x 读成长度。</p></div></div></div>
+</section>
+</main>
+<footer class="foot">
+  <div>第 11 讲 · 重力与弹力 · 单文件离线课件</div>
+  <div><a href="index.html">⌂ 返回课件目录</a> · 答案默认折叠，打印前点「全部显示」即教师版</div>
+</footer>
+<script>
+/* ============ 工具：箭头 marker ============ */
+function mkDefs(pre, colors){
+  var d = '<defs>';
+  for (var i = 0; i < colors.length; i++){
+    d += '<marker id="' + pre + colors[i][0] + '" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="' + colors[i][1] + '" stroke-width="1.5" stroke-linecap="round"/></marker>';
+  }
+  return d + '</defs>';
+}
+var CC = [['r','#A32D2D'],['b','#185FA5'],['g','#0F6E56'],['p','#534AB7'],['y','#854F0B'],['n','#5F5E5A']];
+function arrow(x1,y1,x2,y2,color,pre,w){
+  return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+color+'" stroke-width="'+(w||2.5)+'" marker-end="url(#'+pre+({ '#A32D2D':'r','#185FA5':'b','#0F6E56':'g','#534AB7':'p','#854F0B':'y','#5F5E5A':'n'})[color]+')"/>';
+}
+function hatch(x,y,w,h,gap){
+  var s='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="#EDEBE3" stroke="#888780" stroke-width="1"/>';
+  for(var i=6;i<w;i+=gap||12) s+='<line x1="'+(x+i)+'" y1="'+(y+(h>10?10:h))+'" x2="'+(x+i-6)+'" y2="'+(y+h)+'" stroke="#888780" stroke-width="0.8"/>';
+  return s;
+}
+function springZig(x0,y0,len,n,amp){
+  var s='<path d="M'+x0+' '+y0, seg=len/(n*2), i;
+  for(i=1;i<=n*2;i++){ s+=' L'+(x0+seg*i)+' '+(y0+(i%2? -amp: amp)); }
+  return s+'" fill="none" stroke="#5F5E5A" stroke-width="1.6"/>';
+}
+
+/* ============ 上讲回顾：竖直上抛 ============ */
+(function(){
+  var g=function(i){return document.getElementById(i);};
+  var V0=20, TMAX=2+Math.sqrt(10), playing=false, raf=null;
+  var marks=[[1,'A'],[3,'B'],[2+Math.sqrt(7),'D']];
+  function pyL(y){ return 320-(y+30)*4; }          /* 左场景：y=-30(地)~+20 */
+  function pyR(y){ return 40+(20-y)*5.6; }          /* 右图：同一纵尺度 */
+  function draw(){
+    var t=+g('sIn').value;if(t>=5.16)t=TMAX;
+    g('vIn').textContent=t.toFixed(2);
+    var y=V0*t-5*t*t;
+    g('mIny').textContent=(y>0?'+':'')+y.toFixed(1)+' m';
+    g('mIna').textContent=Math.abs(y).toFixed(1)+' m';
+    var d=mkDefs('in_',CC);
+    /* 左：塔与球 */
+    d+='<text x="40" y="30" font-size="13" fill="#2C2C2A">剖面图（H=30 m，v₀=20 m/s）</text>';
+    d+=hatch(60,322,180,14,14);
+    d+='<rect x="118" y="'+pyL(0)+'" width="84" height="'+(322-pyL(0))+'" fill="#F1EFE8" stroke="#888780" stroke-width="1"/>';
+    d+='<text x="150" y="316" font-size="11" fill="#5F5E5A">H=30m</text>';
+    d+='<line x1="160" y1="60" x2="160" y2="'+pyL(20)+'" stroke="#D3D1C7" stroke-width="0.8" stroke-dasharray="4 4"/>';
+    var by=pyL(y);
+    d+='<circle cx="160" cy="'+by+'" r="9" fill="#534AB7"/>';
+    d+=arrow(160,pyL(0),160,by,'#534AB7','in_',1.4);
+    d+='<text x="172" y="'+(by+4)+'" font-size="11" fill="#534AB7">'+(y>=0?'+':'')+y.toFixed(1)+' m</text>';
+    d+='<circle cx="160" cy="'+pyL(0)+'" r="2.5" fill="#A32D2D"/>';
+    d+='<text x="168" y="'+(pyL(0)+4)+'" font-size="11" fill="#A32D2D">抛出点</text>';
+    /* 右：y-t 图 */
+    d+='<text x="330" y="30" font-size="13" fill="#2C2C2A">y–t 图像</text>';
+    d+=arrow(340,pyR(-30),660,pyR(-30),'#5F5E5A','in_',1);
+    d+=arrow(340,pyR(22),340,pyR(-34),'#5F5E5A','in_',1);
+    d+='<text x="650" y="'+(pyR(-30)+16)+'" font-size="12" fill="#5F5E5A">t/s</text>';
+    d+='<text x="322" y="'+(pyR(20)+4)+'" font-size="12" fill="#5F5E5A">y/m</text>';
+    var i,pts='';
+    for(i=0;i<=5.16;i+=0.02){ var yy=V0*i-5*i*i; pts+=(i?' L':'M')+(340+i*60)+' '+pyR(yy); }
+    d+='<path d="'+pts+'" fill="none" stroke="#185FA5" stroke-width="2"/>';
+    d+='<line x1="340" y1="'+pyR(15)+'" x2="655" y2="'+pyR(15)+'" stroke="#0F6E56" stroke-width="0.8" stroke-dasharray="5 4"/>';
+    d+='<line x1="340" y1="'+pyR(-15)+'" x2="655" y2="'+pyR(-15)+'" stroke="#0F6E56" stroke-width="0.8" stroke-dasharray="5 4"/>';
+    d+='<text x="600" y="'+(pyR(15)-6)+'" font-size="11" fill="#0F6E56">|y|=15 m</text>';
+    d+='<text x="600" y="'+(pyR(-15)+16)+'" font-size="11" fill="#0F6E56">|y|=15 m</text>';
+    for(i=0;i<marks.length;i++){
+      var mt=marks[i][0], my=V0*mt-5*mt*mt;
+      d+='<circle cx="'+(340+mt*60)+'" cy="'+pyR(my)+'" r="4" fill="#A32D2D"/>';
+      d+='<text x="'+(340+mt*60-10)+'" y="'+(pyR(my)+(my>0?16:-8))+'" font-size="11" fill="#A32D2D">'+marks[i][1]+' t='+mt.toFixed(2).replace(/\.?0+$/,'')+'s</text>';
+    }
+    d+='<line x1="'+(340+t*60)+'" y1="'+pyR(22)+'" x2="'+(340+t*60)+'" y2="'+pyR(-30)+'" stroke="#534AB7" stroke-width="0.8" stroke-dasharray="3 3"/>';
+    d+='<circle cx="'+(340+t*60)+'" cy="'+pyR(y)+'" r="5.5" fill="#534AB7"/>';
+    g('svgIn').innerHTML=d;
+  }
+  function loop(){
+    if(!playing) return;
+    var s=g('sIn'); var t=Math.min(TMAX,+s.value+0.02);
+    s.value=t; draw();
+    if(t>=TMAX){ playing=false; g('bInPlay').textContent='再播一遍'; return; }
+    raf=requestAnimationFrame(loop);
+  }
+  g('sIn').addEventListener('input',function(){ playing=false; g('bInPlay').textContent='播放'; draw(); });
+  g('bInPlay').addEventListener('click',function(){
+    if(playing){ playing=false; this.textContent='播放'; }
+    else{ if(+g('sIn').value>=TMAX-0.005) g('sIn').value=0; playing=true; this.textContent='暂停'; loop(); }
+  });
+  draw();
+})();
+
+/* ============ 考点一：推门 ============ */
+(function(){
+  var g=function(i){return document.getElementById(i);};
+  var HX=150,HY=90,PX=180, playing=false, phi=0, raf=null;
+  function draw(){
+    var r=+g('sDr').value, th=+g('sDth').value, F=+g('sDF').value;
+    g('vDr').textContent=r.toFixed(2); g('vDth').textContent=th; g('vDF').textContent=F;
+    var rad=th*Math.PI/180, pr=phi*Math.PI/180;
+    var tq=F*r*Math.sin(rad);
+    g('mDtq').textContent=tq.toFixed(1)+' N·m';
+    g('mDfp').textContent=(F*Math.sin(rad)).toFixed(1)+' N';
+    g('mDfs').textContent=(F*Math.cos(rad)).toFixed(1)+' N';
+    var ax=HX+PX*r*Math.cos(pr), ay=HY+PX*r*Math.sin(pr);
+    var d=mkDefs('dr_',CC);
+    d+=hatch(120,66,520,16,16);
+    d+='<text x="560" y="60" font-size="11" fill="#5F5E5A">门框（俯视）</text>';
+    d+='<line x1="'+HX+'" y1="'+HY+'" x2="'+(HX+PX)+'" y2="'+HY+'" stroke="#C9C6BC" stroke-width="1" stroke-dasharray="4 4"/>';
+    d+='<line x1="'+HX+'" y1="'+HY+'" x2="'+(HX+PX*Math.cos(pr))+'" y2="'+(HY+PX*Math.sin(pr))+'" stroke="#534AB7" stroke-width="7" stroke-linecap="round"/>';
+    d+='<circle cx="'+HX+'" cy="'+HY+'" r="7" fill="#2C2C2A"/>';
+    d+='<text x="'+(HX-26)+'" y="'+(HY-12)+'" font-size="11" fill="#5F5E5A">门轴</text>';
+    d+='<circle cx="'+ax+'" cy="'+ay+'" r="5" fill="#A32D2D"/>';
+    var fd=1.0;   /* 箭头 px/N */
+    var fex=Math.cos(pr+rad), fey=Math.sin(pr+rad);
+    d+=arrow(ax,ay,ax+F*fd*fex,ay+F*fd*fey,'#A32D2D','dr_',3);
+    d+='<text x="'+(ax+F*fd*fex+6)+'" y="'+(ay+F*fd*fey+4)+'" font-size="12" fill="#A32D2D">F='+F+' N</text>';
+    /* 分力：沿门 + 垂直门 */
+    var fpx=Math.cos(pr),fpy=Math.sin(pr);
+    d+='<line x1="'+ax+'" y1="'+ay+'" x2="'+(ax+F*Math.cos(rad)*fd*fpx)+'" y2="'+(ay+F*Math.cos(rad)*fd*fpy)+'" stroke="#888780" stroke-width="1.2" stroke-dasharray="4 3"/>';
+    d+='<text x="'+(ax+F*Math.cos(rad)*fd*fpx+4)+'" y="'+(ay+F*Math.cos(rad)*fd*fpy-4)+'" font-size="10" fill="#888780">Fcosθ（白费）</text>';
+    d+='<line x1="'+ax+'" y1="'+ay+'" x2="'+(ax+F*Math.sin(rad)*fd*(-fpy))+'" y2="'+(ay+F*Math.sin(rad)*fd*fpx)+'" stroke="#185FA5" stroke-width="2" stroke-dasharray="4 3"/>';
+    d+='<text x="'+(ax+F*Math.sin(rad)*fd*(-fpy)+4)+'" y="'+(ay+F*Math.sin(rad)*fd*fpx)+'" font-size="10" fill="#185FA5">Fsinθ（起作用）</text>';
+    d+='<path d="M'+(HX+90)+' '+HY+' A90 90 0 '+(phi>90?1:0)+' 1 '+(HX+90*Math.cos(pr))+' '+(HY+90*Math.sin(pr))+'" fill="none" stroke="#888780" stroke-width="1"/>';
+    d+='<text x="'+(HX+96)+'" y="'+(HY+34)+'" font-size="11" fill="#5F5E5A">门已开 φ='+phi.toFixed(0)+'°</text>';
+    d+='<text x="120" y="352" font-size="12.5" fill="#5F5E5A">门的转动快慢正比于 τ = F·r·sinθ（动画驱动量）——离门轴越远、越垂直于门板，越省力。</text>';
+    g('svgDoor').innerHTML=d;
+  }
+  function loop(){
+    if(!playing) return;
+    var r=+g('sDr').value, th=+g('sDth').value, F=+g('sDF').value;
+    var tq=F*r*Math.sin(th*Math.PI/180);
+    phi=Math.min(90,phi+tq*2.2e-4);
+    draw();
+    if(phi>=90){ playing=false; g('bDPlay').textContent='再推一扇'; return; }
+    raf=requestAnimationFrame(loop);
+  }
+  ['sDr','sDth','sDF'].forEach(function(i){ g(i).addEventListener('input',draw); });
+  g('bDPlay').addEventListener('click',function(){
+    if(playing){ playing=false; this.textContent='播放'; }
+    else{ if(phi>=90) phi=0; playing=true; this.textContent='暂停'; loop(); }
+  });
+  g('bDReset').addEventListener('click',function(){ playing=false; phi=0; g('bDPlay').textContent='播放'; draw(); });
+  draw();
+})();
+
+/* ============ 考点二：G=mg ============ */
+(function(){
+  var g=function(i){return document.getElementById(i);};
+  var gv=9.8;
+  function draw(){
+    var m=+g('sGm').value;
+    g('vGm').textContent=m.toFixed(1);
+    var G=m*gv;
+    g('mGv').textContent=G.toFixed(1)+' N'+(gv===1.62?'（月球）':'');
+    var bx=250, len=10+G*0.42;
+    var d=mkDefs('gg_',CC);
+    d+=hatch(bx-60,180,120,14,12);
+    d+='<rect x="'+(bx-34)+'" y="130" width="68" height="50" rx="6" fill="#CECBF6" stroke="#534AB7" stroke-width="1.2"/>';
+    d+='<text x="'+bx+'" y="160" font-size="13" fill="#534AB7" text-anchor="middle">m='+m.toFixed(1)+'kg</text>';
+    d+=arrow(bx,182,bx,182+len,'#A32D2D','gg_',3);
+    d+='<text x="'+(bx+8)+'" y="'+(182+len)+'" font-size="12" fill="#A32D2D">G='+G.toFixed(1)+' N</text>';
+    d+='<text x="360" y="120" font-size="13" fill="#2C2C2A">G = mg（箭头长度随 G 增大，示意）</text>';
+    d+='<text x="360" y="146" font-size="12.5" fill="#5F5E5A">g 取 '+gv+' N/kg'+(gv===1.62?'（约为地球的 1/6）':'')+'</text>';
+    d+='<text x="360" y="172" font-size="12.5" fill="#5F5E5A">纬度越高 g 越大；离地面越高 g 越小；</text>';
+    d+='<text x="360" y="192" font-size="12.5" fill="#5F5E5A">地面附近一般取 9.8，粗算取 10。</text>';
+    g('svgG').innerHTML=d;
+  }
+  function setg(v,btn){ gv=v; ['bGe1','bGe2','bGe3'].forEach(function(i){ g(i).className=''; }); g(btn).className='on'; draw(); }
+  g('sGm').addEventListener('input',draw);
+  g('bGe1').addEventListener('click',function(){ setg(9.8,'bGe1'); });
+  g('bGe2').addEventListener('click',function(){ setg(10,'bGe2'); });
+  g('bGe3').addEventListener('click',function(){ setg(1.62,'bGe3'); });
+  draw();
+})();
+
+/* ============ 考点二：悬挂法找重心 ============ */
+(function(){
+  var g=function(i){return document.getElementById(i);};
+  var OBJS=[
+    { name:'均匀圆板', info:'均匀圆板：质量分布均匀、形状规则 → 重心在<b>几何中心</b>（圆心），在物体上。',
+      draw:function(){ var s='<circle cx="0" cy="0" r="70" fill="#F3D9C9" stroke="#B98055" stroke-width="1.5"/>'; return { s:s, P:[0,-70], extra:'' }; } },
+    { name:'均匀圆环', info:'均匀圆环：重心仍在<b>圆心</b>——但圆心处<b>什么都没有</b>！重心可以在物体外。',
+      draw:function(){ var s='<circle cx="0" cy="0" r="66" fill="none" stroke="#9DB8D8" stroke-width="26"/>'; return { s:s, P:[0,-79], extra:'<line x1="-12" y1="0" x2="12" y2="0" stroke="#534AB7" stroke-width="2"/><line x1="0" y1="-12" x2="0" y2="12" stroke="#534AB7" stroke-width="2"/>' }; } },
+    { name:'不规则纸板', info:'不规则纸板：重心偏向“质量集中”的一侧，用<b>两次悬挂、画竖直线</b>，交点就是重心。',
+      poly:[[-80,-40],[60,-40],[60,-8],[-16,-8],[-16,70],[-80,70]],
+      draw:function(){ return { s:'', P:null, extra:'' }; } }
+  ];
+  var oi=0, hi=0, phi=0.5, om=0, running=false, raf=null;
+  function geom(){
+    if(oi<2){ return { C:[0,0], P:OBJS[oi].draw().P }; }
+    var pd=polyDef(); return { C:pd.C, P:pd.hangs[hi%3] };
+  }
+  /* 平衡角：把“悬点→重心”方向转到竖直向下（屏幕 +y）所需的转角 */
+  function phiEq(){
+    var G=geom();
+    return Math.PI/2 - Math.atan2(G.C[1]-G.P[1], G.C[0]-G.P[0]);
+  }
+  function polyDef(){
+    var pts=OBJS[2].poly, A=0, cx=0, cy=0, i, j=pts.length-1;
+    for(i=0;i<pts.length;i++){
+      var cr=pts[j][0]*pts[i][1]-pts[i][0]*pts[j][1];
+      A+=cr; cx+=(pts[j][0]+pts[i][0])*cr; cy+=(pts[j][1]+pts[i][1])*cr; j=i;
+    }
+    A/=2; cx/=6*A; cy/=6*A;
+    var hangs=[[60,-40],[-80,-40],[-16,70]];
+    return { C:[cx,cy], hangs:hangs };
+  }
+  function objInfo(){
+    if(oi===2){ var pd=polyDef(); return { C:pd.C, P:pd.hangs[hi%3] }; }
+    return null;
+  }
+  function draw(){
+    var d=mkDefs('cm_',CC);
+    d+=hatch(240,26,200,14,14);
+    var PX=340, PY=70;
+    var C,P,shape='',extra='';
+    if(oi<2){ var o=OBJS[oi].draw(); shape=o.s; P=o.P; C=[0,0]; extra=o.extra; }
+    else{ var pd=polyDef(); C=pd.C; P=pd.hangs[hi%3];
+      var pts=OBJS[2].poly, i;
+      shape='<polygon points="';
+      for(i=0;i<pts.length;i++){ shape+=pts[i][0]+','+pts[i][1]+' '; }
+      shape+='" fill="#D8E5D0" stroke="#6E8F5E" stroke-width="1.5"/>';
+    }
+    var pcx=C[0]-P[0], pcy=C[1]-P[1];
+    var Lc=Math.hypot(pcx,pcy);
+    var rad=phi;
+    var cth=Math.cos(rad), sth=Math.sin(rad);
+    function W(px,py){ var dx=px-P[0], dy=py-P[1]; return [PX+dx*cth-dy*sth, PY+dx*sth+dy*cth]; }
+    var Cw=W(C[0],C[1]);
+    /* 绳 */
+    d+='<line x1="'+PX+'" y1="38" x2="'+PX+'" y2="'+PY+'" stroke="#5F5E5A" stroke-width="1.5"/>';
+    d+='<circle cx="'+PX+'" cy="'+PY+'" r="4" fill="#2C2C2A"/>';
+    /* 物体（绕 P 旋转） */
+    if(oi<2){
+      d+='<g transform="translate('+PX+','+PY+') rotate('+(rad*180/Math.PI)+') translate('+(-P[0])+','+(-P[1])+')">'+shape+extra+'</g>';
+    } else {
+      var pts=OBJS[2].poly, ps='';
+      for(var i2=0;i2<pts.length;i2++){ var w=W(pts[i2][0],pts[i2][1]); ps+=w[0].toFixed(1)+','+w[1].toFixed(1)+' '; }
+      d+='<polygon points="'+ps+'" fill="#D8E5D0" stroke="#6E8F5E" stroke-width="1.5"/>';
+    }
+    /* 重心与竖直线 */
+    d+='<line x1="'+PX+'" y1="'+PY+'" x2="'+PX+'" y2="330" stroke="#C9C6BC" stroke-width="0.8" stroke-dasharray="3 4"/>';
+    d+='<line x1="'+Cw[0]+'" y1="'+(PY-20)+'" x2="'+Cw[0]+'" y2="330" stroke="#888780" stroke-width="0.8" stroke-dasharray="5 4"/>';
+    d+='<circle cx="'+Cw[0]+'" cy="'+Cw[1]+'" r="4.5" fill="#A32D2D"/>';
+    d+='<text x="'+(Cw[0]+8)+'" y="'+(Cw[1]-6)+'" font-size="12" fill="#A32D2D">C（重心）</text>';
+    d+=arrow(Cw[0],Cw[1]+8,Cw[0],Cw[1]+52,'#A32D2D','cm_',2.4);
+    d+='<text x="60" y="330" font-size="12.5" fill="#5F5E5A">平衡条件：重心 C 落到悬点正下方——两条竖线重合时即平衡（重力作用线过悬点）。摆动快慢由摆长 PC='+Lc.toFixed(0)+' px 按单摆公式驱动。</text>';
+    g('svgCm').innerHTML=d;
+    if(oi===2) g('mCmInfo').innerHTML=OBJS[2].info; else g('mCmInfo').innerHTML=OBJS[oi].info;
+  }
+  function loop(){
+    var G=geom(), pe=phiEq();
+    var Lc=Math.hypot(G.C[0]-G.P[0],G.C[1]-G.P[1]);
+    var al=-3200/Lc*Math.sin(phi-pe);
+    om+=al/60; om*=0.965; phi+=om/60;
+    draw();
+    if(Math.abs(om)<0.003 && Math.abs(phi-pe)<0.003){ phi=pe; om=0; running=false; draw(); return; }
+    raf=requestAnimationFrame(loop);
+  }
+  function kick(){ if(running) return; if(Math.abs(phi-phiEq())<0.001) phi=phiEq()+0.5; om=(om||0)+0.35; running=true; loop(); }
+  g('bCmObj').addEventListener('click',function(){
+    oi=(oi+1)%3; hi=0; om=0; phi=phiEq()+0.5;
+    this.textContent='换物体：'+OBJS[oi].name; draw(); kick();
+  });
+  g('bCmHang').addEventListener('click',function(){ hi++; om=0; phi=phiEq()+0.55; draw(); kick(); });
+  g('bCmPush').addEventListener('click',kick);
+  phi=phiEq()+0.5; draw(); kick();
+})();
+
+/* ============ 考点三：微小形变光学放大 ============ */
+(function(){
+  var g=function(i){return document.getElementById(i);};
+  var MX=290;                    /* 镜面中心横坐标（桌面右端） */
+  var K=100;                     /* L 的屏幕比例：100 px = 1 m */
+  var PH0=2*Math.PI/180;         /* 镜面初始倾角（很小，近水平）：留足高度余量给偏转 */
+  function draw(){
+    var F=+g('sDf').value, L=+g('sDL').value, ex=+g('sDex').value;
+    g('vDf').textContent=F; g('vDL').textContent=L.toFixed(1); g('vDex').textContent=ex;
+    var th=F*1e-4;                          /* 真实转角 rad（示意标度） */
+    var dmm=2*L*th*1000;                    /* 真实光点位移 mm */
+    g('mTheta').textContent=(th*1e3).toFixed(3)+'×10⁻³ rad';
+    g('mDot').textContent=dmm.toFixed(2)+' mm';
+
+    /* —— L 是本模块的主角：墙随 L 左右移动，光杠杆臂长随之改变 —— */
+    var Lpx=K*L, wallX=MX+Lpx;              /* 镜到墙的屏幕距离 ∝ L */
+    var thd=Math.min(2.7e-5*F*ex, 0.22);    /* 图示倾角增量：全量程线性，F·N 最大 8000 时仍不触顶 */
+    var ph=PH0+thd;                         /* 镜面倾角 = 初始倾角 + θ */
+    var sag=F*ex*0.0035;                    /* 桌面下凹（放大示意） */
+    var tM=(MX-100)/200;                    /* 镜面在桌面曲线上的位置参数 */
+    var BY=220+2*tM*(1-tM)*sag-4;           /* 光束/镜面高度，随桌面下沉微动 */
+    var spotY=Math.max(BY-Lpx*Math.tan(2*ph), 46);   /* 当前光斑 */
+    var refY =BY-Lpx*Math.tan(2*PH0);               /* F=0（不压桌面）时光斑 */
+
+    var d=mkDefs('df_',CC);
+    d+='<text x="120" y="22" font-size="12" fill="#A32D2D">图中桌面的下凹与光线的偏转都已放大（非真实比例）；真实 θ 仅 10⁻⁴～10⁻³ rad 量级，肉眼不可见。</text>';
+    /* 地面 */
+    d+=hatch(40,296,620,14,14);
+    /* 墙面（在光斑之后绘制的元素会盖在上面） */
+    d+='<rect x="'+wallX+'" y="40" width="'+(660-wallX)+'" height="256" fill="#F1EFE8"/>';
+    d+='<line x1="'+wallX+'" y1="40" x2="'+wallX+'" y2="296" stroke="#888780" stroke-width="2"/>';
+    d+='<text x="'+(wallX+6)+'" y="52" font-size="11" fill="#5F5E5A">墙</text>';
+    /* 桌面（中间下凹，放大示意）与桌腿 */
+    d+='<path d="M100 220 Q200 '+(220+sag).toFixed(1)+' 300 220" fill="none" stroke="#8A6D45" stroke-width="7" stroke-linecap="round"/>';
+    d+='<rect x="110" y="226" width="14" height="70" fill="#C9A87C" stroke="#8A6D45" stroke-width="1"/>';
+    d+='<rect x="236" y="226" width="14" height="70" fill="#C9A87C" stroke="#8A6D45" stroke-width="1"/>';
+    /* 手压桌面 */
+    if(F>0){
+      var tipY=220+0.5*sag-6;
+      d+='<ellipse cx="200" cy="'+(tipY-34).toFixed(1)+'" rx="34" ry="22" fill="#F3D9C9" stroke="#B98055" stroke-width="1.2"/>';
+      d+=arrow(200,(tipY-14).toFixed(1),200,tipY.toFixed(1),'#A32D2D','df_',2.2);
+      d+='<text x="212" y="'+(tipY-18).toFixed(1)+'" font-size="12" fill="#A32D2D">F='+F+' N</text>';
+    }
+    /* 激光笔（支架落地） */
+    d+='<rect x="58" y="'+(BY-8).toFixed(1)+'" width="20" height="16" fill="#5F5E5A"/>';
+    d+='<line x1="68" y1="'+(BY+8).toFixed(1)+'" x2="68" y2="296" stroke="#5F5E5A" stroke-width="1.4"/>';
+    d+='<text x="44" y="'+(BY-14).toFixed(1)+'" font-size="11" fill="#5F5E5A">激光笔</text>';
+    /* 平面镜：几乎水平地平放在桌面上（近竖直的镜面会把水平入射光反射回左边，是错画法），随桌面倾斜 θ */
+    var hx=13*Math.cos(ph), hy=13*Math.sin(ph);
+    d+='<line x1="'+(MX-hx).toFixed(1)+'" y1="'+(BY+hy).toFixed(1)+'" x2="'+(MX+hx).toFixed(1)+'" y2="'+(BY-hy).toFixed(1)+'" stroke="#534AB7" stroke-width="4" stroke-linecap="round"/>';
+    d+='<text x="252" y="'+(BY+24).toFixed(1)+'" font-size="11" fill="#534AB7">平面镜</text>';
+    /* 入射光：水平射向镜面 */
+    d+='<line x1="78" y1="'+BY.toFixed(1)+'" x2="'+MX+'" y2="'+BY.toFixed(1)+'" stroke="#D85A30" stroke-width="1.6"/>';
+    /* 反射光：镜面倾斜 θ → 反射光偏转 2θ，打在墙上 */
+    d+='<line x1="'+MX+'" y1="'+BY.toFixed(1)+'" x2="'+wallX+'" y2="'+spotY.toFixed(1)+'" stroke="#D85A30" stroke-width="1.6"/>';
+    /* F=0 时的参考光斑（空心）与当前光斑（实心），两者之差即 d */
+    d+='<circle cx="'+wallX+'" cy="'+refY.toFixed(1)+'" r="5" fill="#FFFFFF" stroke="#D85A30" stroke-width="1.2" stroke-dasharray="3 2"/>';
+    d+='<circle cx="'+wallX+'" cy="'+spotY.toFixed(1)+'" r="5" fill="#D85A30"/>';
+    if(Math.abs(spotY-refY)>2){
+      d+=arrow(wallX+20,refY.toFixed(1),wallX+20,spotY.toFixed(1),'#A32D2D','df_',1.6);
+      d+='<text x="'+(wallX+24)+'" y="'+((refY+spotY)/2+4).toFixed(1)+'" font-size="11" fill="#A32D2D">d</text>';
+    }
+    /* 镜到墙的距离 L：随滑块变化，是光杠杆的"臂长" */
+    d+='<line x1="'+MX+'" y1="262" x2="'+wallX+'" y2="262" stroke="#185FA5" stroke-width="1.2" stroke-dasharray="5 3"/>';
+    d+='<line x1="'+MX+'" y1="256" x2="'+MX+'" y2="268" stroke="#185FA5" stroke-width="1.2"/>';
+    d+='<line x1="'+wallX+'" y1="256" x2="'+wallX+'" y2="268" stroke="#185FA5" stroke-width="1.2"/>';
+    d+='<text x="'+((MX+wallX)/2).toFixed(1)+'" y="254" font-size="12" fill="#185FA5" text-anchor="middle">L = '+L.toFixed(1)+' m</text>';
+    /* 图注 */
+    d+='<text x="60" y="322" font-size="12.5" fill="#5F5E5A">空心圈 = 不压桌面（F=0）时光点的位置；实心红点 = 当前压力下的位置，两者之差即光点位移 d。紫色短线为平面镜，它随桌面一起倾斜 θ。</text>';
+    d+='<text x="60" y="340" font-size="12.5" fill="#5F5E5A">拖动 L 可以看到：墙越远，同一 θ 下光点移动越大（d ≈ 2Lθ）——这就是"光杠杆"，用距离换放大倍数。</text>';
+    g('svgDefo').innerHTML=d;
+  }
+  ['sDf','sDL','sDex'].forEach(function(i){ g(i).addEventListener('input',draw); });
+  draw();
+})();
+
+/* ============ 考点四：弹力方向四景 ============ */
+(function(){
+  var g=function(i){return document.getElementById(i);};
+  function scene1(show){
+    var d=mkDefs('f1_',CC);
+    var cx0=110,cy0=250;                        /* 斜面基准 */
+    var sl=Math.tan(30*Math.PI/180);
+    d+='<polygon points="40,250 300,250 300,'+(250-260*sl)+'" fill="#F1EFE8" stroke="#888780" stroke-width="1"/>';
+    var R=26, tX=200;
+    var sy=250-sl*(tX-40);
+    var nx=-0.5, ny=-0.866;
+    var cx=tX+R*nx, cy=sy+R*ny;
+    var wx=cx+R;
+    d+='<rect x="'+wx+'" y="'+(cy-90)+'" width="10" height="150" fill="#C9C6BC" stroke="#888780" stroke-width="1"/>';
+    d+=hatch(wx+10,cy-90,16,150,8);
+    d+='<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="#F3D9C9" stroke="#B98055" stroke-width="1.4"/>';
+    if(show){
+      d+=arrow(cx,cy,cx+56*nx,cy+56*ny,'#0F6E56','f1_',2.6);
+      d+='<text x="'+(cx+56*nx+4)+'" y="'+(cy+56*ny)+'" font-size="12" fill="#0F6E56">F₁</text>';
+      d+=arrow(cx,cy,cx-56,cy,'#185FA5','f1_',2.6);
+      d+='<text x="'+(cx-72)+'" y="'+(cy+4)+'" font-size="12" fill="#185FA5">F₂</text>';
+    }
+    d+='<circle cx="'+cx+'" cy="'+cy+'" r="2" fill="#2C2C2A"/>';
+    d+='<text x="20" y="276" font-size="12" fill="#5F5E5A">F₁⊥斜面、F₂⊥挡板（水平）</text>';
+    return d;
+  }
+  function scene2(show){
+    var d=mkDefs('f2_',CC);
+    d+=hatch(60,30,200,14,14);
+    var cx=160,cy=150,R=28;
+    d+='<line x1="160" y1="44" x2="160" y2="'+(cy-R)+'" stroke="#5F5E5A" stroke-width="1.6"/>';
+    /* 斜面贴在球右下 */
+    var ctX=cx+R*Math.sin(0.6), ctY=cy+R*Math.cos(0.6);
+    var tdx=Math.cos(0.6), tdy=-Math.sin(0.6);
+    d+='<line x1="'+(ctX-tdx*95)+'" y1="'+(ctY-tdy*95)+'" x2="'+(ctX+tdx*95)+'" y2="'+(ctY+tdy*95)+'" stroke="#888780" stroke-width="2"/>';
+    d+=hatch(ctX+tdx*60,ctY+tdy*60+6,60,10,10);
+    d+='<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="#F3D9C9" stroke="#B98055" stroke-width="1.4"/>';
+    if(show){
+      d+=arrow(cx,cy,cx,cy-58,'#185FA5','f2_',2.6);
+      d+='<text x="'+(cx+8)+'" y="'+(cy-50)+'" font-size="12" fill="#185FA5">T（沿绳）</text>';
+      d+=arrow(cx,cy,cx,cy+58,'#A32D2D','f2_',2.6);
+      d+='<text x="'+(cx+8)+'" y="'+(cy+62)+'" font-size="12" fill="#A32D2D">G</text>';
+      d+='<text x="'+(ctX+8)+'" y="'+(ctY+16)+'" font-size="11.5" fill="#D85A30">N = 0！</text>';
+    }
+    d+='<text x="20" y="276" font-size="12" fill="#5F5E5A">绳竖直 → 斜面虽接触却无弹力</text>';
+    return d;
+  }
+  function scene3(show){
+    var d=mkDefs('f3_',CC);
+    var O=[160,96], R=118;
+    var A0=30*Math.PI/180, A1=150*Math.PI/180;
+    d+='<path d="M'+(O[0]+R*Math.cos(A0))+' '+(O[1]+R*Math.sin(A0))+' A'+R+' '+R+' 0 0 1 '+(O[0]+R*Math.cos(A1))+' '+(O[1]+R*Math.sin(A1))+'" fill="none" stroke="#888780" stroke-width="3"/>';
+    d+=hatch(30,218,270,12,12);
+    var Ac=58*Math.PI/180;
+    var ct=[O[0]+R*Math.cos(Ac), O[1]+R*Math.sin(Ac)];
+    var rb=30;
+    var bx=ct[0]-rb*Math.cos(Ac), by=ct[1]-rb*Math.sin(Ac);
+    d+='<circle cx="'+bx+'" cy="'+by+'" r="'+rb+'" fill="#F3D9C9" stroke="#B98055" stroke-width="1.4"/>';
+    d+='<circle cx="'+O[0]+'" cy="'+O[1]+'" r="3" fill="#2C2C2A"/>';
+    d+='<text x="'+(O[0]-18)+'" y="'+(O[1]-8)+'" font-size="12" fill="#2C2C2A">O</text>';
+    if(show){
+      var ux=-Math.cos(Ac), uy=-Math.sin(Ac);
+      d+=arrow(ct[0],ct[1],ct[0]+ux*58,ct[1]+uy*58,'#0F6E56','f3_',2.6);
+      d+='<text x="'+(ct[0]+ux*58+6)+'" y="'+(ct[1]+uy*58)+'" font-size="12" fill="#0F6E56">F₁</text>';
+      d+='<line x1="'+ct[0]+'" y1="'+ct[1]+'" x2="'+O[0]+'" y2="'+O[1]+'" stroke="#888780" stroke-width="0.8" stroke-dasharray="4 3"/>';
+      d+=arrow(bx,by,bx,by+50,'#A32D2D','f3_',2.4);
+      d+='<text x="'+(bx+6)+'" y="'+(by+58)+'" font-size="12" fill="#A32D2D">G</text>';
+    }
+    d+='<text x="20" y="276" font-size="12" fill="#5F5E5A">弹力沿半径指向圆心 O（⊥切面）</text>';
+    return d;
+  }
+  function scene4(show){
+    var d=mkDefs('f4_',CC);
+    d+=hatch(30,60,14,160,10);
+    var x0=46,len=150,amp=12,n=7, y0=140;
+    var push=true;  /* 压缩 */
+    var blk=len+ (push? 0:0);
+    /* 压缩弹簧：自然长 170，现长 150 */
+    var L=150;
+    d+='<path d="M'+x0+' '+y0;
+    var seg=L/(n*2), i;
+    for(i=1;i<=n*2;i++){ d+=' L'+(x0+seg*i)+' '+(y0+(i%2?-amp:amp)); }
+    d+='" fill="none" stroke="#5F5E5A" stroke-width="1.6"/>';
+    d+='<rect x="'+(x0+L)+'" y="'+(y0-22)+'" width="52" height="44" rx="5" fill="#CECBF6" stroke="#534AB7" stroke-width="1.2"/>';
+    d+='<text x="'+(x0+L+26)+'" y="'+(y0+6)+'" font-size="12" fill="#534AB7" text-anchor="middle">物块</text>';
+    if(show){
+      d+=arrow(x0+L+52,y0,x0+L+108,y0,'#0F6E56','f4_',2.6);
+      d+='<text x="'+(x0+L+56)+'" y="'+(y0-10)+'" font-size="12" fill="#0F6E56">F（沿轴向推开）</text>';
+      d+=arrow(x0,y0,x0-46,y0,'#0F6E56','f4_',2.2);
+      d+='<text x="'+(x0-44)+'" y="'+(y0-10)+'" font-size="12" fill="#0F6E56">F</text>';
+    }
+    d+='<text x="20" y="276" font-size="12" fill="#5F5E5A">压缩 → 两端被向外推；拉伸 → 拉回</text>';
+    return d;
+  }
+  function drawAll(){
+    g('svgF1').innerHTML=scene1(g('ckF1').checked);
+    g('svgF2').innerHTML=scene2(g('ckF2').checked);
+    g('svgF3').innerHTML=scene3(g('ckF3').checked);
+    g('svgF4').innerHTML=scene4(g('ckF4').checked);
+  }
+  ['ckF1','ckF2','ckF3','ckF4'].forEach(function(i){ g(i).addEventListener('change',drawAll); });
+  drawAll();
+})();
+
+/* ============ 考点五：假设法 ============ */
+(function(){
+  var g=function(i){return document.getElementById(i);};
+  /* ① 两球并排 */
+  var moved=false, anim1=null;
+  function draw1(){
+    var d=mkDefs('a1_',CC);
+    d+=hatch(120,180,440,14,14);
+    d+='<circle cx="320" cy="148" r="30" fill="#F3D9C9" stroke="#B98055" stroke-width="1.4"/>';
+    d+='<text x="320" y="153" font-size="12" fill="#2C2C2A" text-anchor="middle">甲</text>';
+    var ex=moved? 470: 382;
+    if(moved){ d+='<circle cx="382" cy="148" r="30" fill="none" stroke="#C9C6BC" stroke-width="1.2" stroke-dasharray="4 4"/>'; }
+    d+='<circle cx="'+ex+'" cy="148" r="30" fill="#D8E5D0" stroke="#6E8F5E" stroke-width="1.4"/>';
+    d+='<text x="'+ex+'" y="153" font-size="12" fill="#2C2C2A" text-anchor="middle">乙</text>';
+    d+='<text x="200" y="214" font-size="12.5" fill="#5F5E5A">光滑水平面 · 接触但无挤压</text>';
+    g('svgAs1').innerHTML=d;
+  }
+  g('bAs1').addEventListener('click',function(){
+    moved=!moved; this.textContent=moved? '放回乙球':'移走乙球';
+    g('mAs1').innerHTML=moved? '乙球移走后，甲球<b>纹丝不动</b>——说明两球之间原本<b>没有弹力</b>（只是刚好接触，未发生弹性形变）。':'甲、乙只是“刚好接触”，之间<b>没有弹力</b>——移走乙球，甲球纹丝不动，状态不变。';
+    draw1();
+  });
+  draw1();
+  /* ② 双绳悬球 */
+  var aOK=true,bOK=true,phi2=0,om2=0,run2=false,vy=0,ballY=0;
+  var PIV=[480,60], REST=[340,170];
+  var LB=Math.hypot(PIV[0]-REST[0],PIV[1]-REST[1]);   /* 绳 b 的长（剪断 a 后绷直） */
+  var PH0=Math.atan2(REST[0]-PIV[0],REST[1]-PIV[1]);  /* 相对竖直方向的角 */
+  function draw2(){
+    var d=mkDefs('a2_',CC);
+    d+=hatch(220,40,300,14,14);
+    var bx,by;
+    if(aOK&&bOK){ bx=REST[0]; by=REST[1]; }
+    else if(!aOK&&bOK){ bx=PIV[0]+LB*Math.sin(phi2); by=PIV[1]+LB*Math.cos(phi2); }
+    else if(aOK&&!bOK){ bx=REST[0]; by=REST[1]; }
+    else{ bx=REST[0]; by=REST[1]+ballY; }
+    /* a 绳 */
+    if(aOK){ d+='<line x1="340" y1="54" x2="340" y2="'+(by-16)+'" stroke="#185FA5" stroke-width="1.8"/>'; }
+    else{ d+='<line x1="336" y1="54" x2="344" y2="66" stroke="#D85A30" stroke-width="1.4"/><line x1="344" y1="54" x2="336" y2="66" stroke="#D85A30" stroke-width="1.4"/>'; }
+    /* b 绳 */
+    if(bOK){
+      if(aOK){ d+='<path d="M480 54 Q420 '+(90+18)+' '+bx+' '+(by-16)+'" fill="none" stroke="#C9C6BC" stroke-width="1.4" stroke-dasharray="5 4"/>'; }
+      else{ d+='<line x1="480" y1="54" x2="'+bx+'" y2="'+(by)+'" stroke="#185FA5" stroke-width="1.8"/>'; }
+    } else {
+      d+='<line x1="476" y1="54" x2="484" y2="66" stroke="#D85A30" stroke-width="1.4"/><line x1="484" y1="54" x2="476" y2="66" stroke="#D85A30" stroke-width="1.4"/>';
+    }
+    d+='<circle cx="'+bx+'" cy="'+by+'" r="16" fill="#F3D9C9" stroke="#B98055" stroke-width="1.4"/>';
+    d+='<text x="150" y="290" font-size="12.5" fill="#5F5E5A">a 绳竖直绷紧（有弹力）；b 绳倾斜、只是挂着（无弹力）</text>';
+    g('svgAs2').innerHTML=d;
+  }
+  function loop2(){
+    if(!aOK&&bOK){
+      var al=-3200/LB*Math.sin(phi2);
+      om2+=al/60; om2*=0.965; phi2+=om2/60;
+      draw2();
+      if(Math.abs(om2)<0.003&&Math.abs(phi2)<0.003){ phi2=0; om2=0; draw2(); run2=false; return; }
+      requestAnimationFrame(loop2); return;
+    }
+    if(!aOK&&!bOK){
+      vy+=1600/3600; ballY+=vy; draw2();
+      if(ballY<110){ requestAnimationFrame(loop2); return; }
+    }
+    run2=false;
+  }
+  g('bAs2a').addEventListener('click',function(){
+    if(aOK){ aOK=false; phi2=PH0; om2=0.0; vy=0; ballY=0; this.textContent='接回 a 绳'; g('mAs2a').textContent='已剪断'; g('mAs2a').className='val bad'; if(!run2){ run2=true; loop2(); } }
+    else{ aOK=true; phi2=0; om2=0; vy=0; ballY=0; this.textContent='剪断 a 绳'; g('mAs2a').textContent='有（竖直向上）'; g('mAs2a').className='val ok'; draw2(); }
+  });
+  g('bAs2b').addEventListener('click',function(){
+    if(bOK){ bOK=false; this.textContent='接回 b 绳'; g('mAs2b').textContent='已剪断（球不动 → 原本无力）'; }
+    else{ bOK=true; this.textContent='剪断 b 绳'; g('mAs2b').textContent='无'; }
+    draw2();
+  });
+  g('bAs2r').addEventListener('click',function(){
+    aOK=true;bOK=true;phi2=0;om2=0;vy=0;ballY=0;run2=false;
+    g('bAs2a').textContent='剪断 a 绳'; g('bAs2b').textContent='剪断 b 绳';
+    g('mAs2a').textContent='有（竖直向上）'; g('mAs2a').className='val ok';
+    g('mAs2b').textContent='无'; draw2();
+  });
+  draw2();
+})();
+
+/* ============ 考点六：弹簧 F=kx ============ */
+(function(){
+  var g=function(i){return document.getElementById(i);};
+  function draw(){
+    var k=+g('sHk').value, x=+g('sHx').value;
+    g('vHk').textContent=k; g('vHx').textContent=x.toFixed(1);
+    var F=Math.abs(k*x)/100;
+    g('mHf').textContent=F.toFixed(2)+' N';
+    g('mHs').textContent=x>0? '拉伸':(x<0? '压缩':'原长');
+    g('mHd').textContent=x>0? '向左（拉回）':(x<0? '向右（推开）':'—');
+    var L0=170, L=L0+x*6;
+    var x0=110, y0=125;
+    var d=mkDefs('hk_',CC);
+    d+=hatch(86,60,14,130,10);
+    d+='<text x="60" y="46" font-size="12" fill="#5F5E5A">墙</text>';
+    d+='<path d="M'+x0+' '+y0;
+    var n=8, seg=L/(n*2), amp=13, i;
+    for(i=1;i<=n*2;i++){ d+=' L'+(x0+seg*i)+' '+(y0+(i%2?-amp:amp)); }
+    d+='" fill="none" stroke="#5F5E5A" stroke-width="1.7"/>';
+    var bxs=x0+L;
+    d+='<rect x="'+bxs+'" y="'+(y0-26)+'" width="56" height="52" rx="5" fill="#CECBF6" stroke="#534AB7" stroke-width="1.3"/>';
+    d+='<text x="'+(bxs+28)+'" y="'+(y0+5)+'" font-size="12" fill="#534AB7" text-anchor="middle">物块</text>';
+    d+='<line x1="'+x0+'" y1="'+(y0+52)+'" x2="'+(x0+L0)+'" y2="'+(y0+52)+'" stroke="#888780" stroke-width="0.8" stroke-dasharray="4 3"/>';
+    d+='<text x="'+(x0+L0/2-24)+'" y="'+(y0+68)+'" font-size="11" fill="#888780">原长 l₀</text>';
+    if(F>0.001){
+      var dir=x>0? -1: 1;
+      d+=arrow(bxs+(dir<0?0:56),y0,bxs+(dir<0?0:56)+dir*(30+F*1.5),y0,'#0F6E56','hk_',3);
+      d+='<text x="'+(bxs+(dir<0?0:56)+dir*(34+F*1.5))+'" y="'+(y0+4)+'" font-size="12" fill="#0F6E56">F='+F.toFixed(1)+' N</text>';
+    }
+    d+='<text x="120" y="222" font-size="12.5" fill="#5F5E5A">弹簧现长 = 原长 '+(x>0?'+':'')+x.toFixed(1)+' cm → 形变量 x = |Δl|，F = kx = '+k+'×'+Math.abs(x/100).toFixed(3)+' m</text>';
+    g('svgHooke').innerHTML=d;
+  }
+  ['sHk','sHx'].forEach(function(i){ g(i).addEventListener('input',draw); });
+  draw();
+})();
+
+/* ============ 考点六：F-x / F-l 图像 ============ */
+(function(){
+  var g=function(i){return document.getElementById(i);};
+  var mode='x';
+  var OX=90, OY=290, SX=(620-90)/30, SY=240/60;   /* x轴 0~30cm；y轴 0~60N */
+  function draw(){
+    var k=+g('sGk').value, l0=+g('sGl0').value, x=+g('sGx').value;
+    g('vGk').textContent=k; g('vGl0').textContent=l0; g('vGx').textContent=x;
+    g('mGk').textContent=k+' N/m';
+    g('mGl0').textContent=(mode==='l')? (l0+' cm'):'—';
+    var Fc=Math.abs(k*x)/100;
+    g('mGF').textContent=Fc.toFixed(2)+' N';
+    var d=mkDefs('gp_',CC);
+    d+=arrow(OX,OY,650,OY,'#5F5E5A','gp_',1);
+    d+=arrow(OX,OY,OX,36,'#5F5E5A','gp_',1);
+    d+='<text x="640" y="'+(OY+18)+'" font-size="12" fill="#5F5E5A">'+(mode==='x'?'|x|/cm':'l/cm')+'</text>';
+    d+='<text x="'+(OX-30)+'" y="48" font-size="12" fill="#5F5E5A">F/N</text>';
+    var i;
+    for(i=0;i<=30;i+=6){ d+='<line x1="'+(OX+i*SX)+'" y1="'+OY+'" x2="'+(OX+i*SX)+'" y2="'+(OY-5)+'" stroke="#888780" stroke-width="0.8"/><text x="'+(OX+i*SX-6)+'" y="'+(OY+16)+'" font-size="11" fill="#888780">'+i+'</text>'; }
+    for(i=0;i<=60;i+=20){ d+='<line x1="'+OX+'" y1="'+(OY-i*SY)+'" x2="'+(OX+5)+'" y2="'+(OY-i*SY)+'" stroke="#888780" stroke-width="0.8"/><text x="'+(OX-26)+'" y="'+(OY-i*SY+4)+'" font-size="11" fill="#888780">'+i+'</text>'; }
+    var pts=[], t;
+    if(mode==='x'){
+      for(t=0;t<=12;t+=0.25){ pts.push([OX+t*SX, OY-k*t/100*SY]); }
+    } else {
+      for(t=0;t<=30;t+=0.25){ var F=k*Math.abs(t-l0)/100; if(F<=60.01) pts.push([OX+t*SX, OY-F*SY]); }
+    }
+    var ps='';
+    for(i=0;i<pts.length;i++){ ps+=(i?' L':'M')+pts[i][0].toFixed(1)+' '+pts[i][1].toFixed(1); }
+    d+='<path d="'+ps+'" fill="none" stroke="#534AB7" stroke-width="2.4"/>';
+    if(mode==='l'){
+      d+='<line x1="'+(OX+l0*SX)+'" y1="'+OY+'" x2="'+(OX+l0*SX)+'" y2="60" stroke="#854F0B" stroke-width="0.9" stroke-dasharray="5 4"/>';
+      d+='<text x="'+(OX+l0*SX-14)+'" y="52" font-size="11.5" fill="#854F0B">l₀='+l0+'（原长）</text>';
+    } else {
+      d+='<text x="'+(OX+8.6*SX)+'" y="'+(OY-k*8.6/100*SY-12)+'" font-size="11.5" fill="#534AB7">过原点，斜率=k</text>';
+    }
+    var cx=(mode==='x')? Math.abs(x): (l0+x);
+    var cy=k*Math.abs(x)/100;
+    d+='<circle cx="'+(OX+cx*SX)+'" cy="'+(OY-cy*SY)+'" r="5.5" fill="#A32D2D"/>';
+    d+='<text x="'+(OX+cx*SX+8)+'" y="'+(OY-cy*SY-8)+'" font-size="11.5" fill="#A32D2D">F='+cy.toFixed(1)+' N</text>';
+    g('svgGraph').innerHTML=d;
+  }
+  function setm(m){
+    mode=m; g('bGx').className=m==='x'? 'on':''; g('bGl').className=m==='l'? 'on':'';
+    var sx=g('sGx'); sx.min=(m==='x')? 0: -5;
+    if(+sx.value<+sx.min) sx.value=sx.min;
+    draw();
+  }
+  g('bGx').addEventListener('click',function(){ setm('x'); });
+  g('bGl').addEventListener('click',function(){ setm('l'); });
+  ['sGk','sGl0','sGx'].forEach(function(i){ g(i).addEventListener('input',draw); });
+  setm('x');
+})();
+
+/* ============ 考点六：读图速算 ============ */
+(function(){
+  var g=function(i){return document.getElementById(i);};
+  var OX=90, OY=210, SX=(620-90)/24, SY=170/14;
+  function draw(){
+    var l1=+g('sR1').value, F1=+g('sR2').value, l2=+g('sR3').value, F2=+g('sR4').value;
+    g('vR1').textContent=l1; g('vR2').textContent=F1; g('vR3').textContent=l2; g('vR4').textContent=F2;
+    var d=mkDefs('rd_',CC);
+    d+=arrow(OX,OY,650,OY,'#5F5E5A','rd_',1);
+    d+=arrow(OX,OY,OX,36,'#5F5E5A','rd_',1);
+    d+='<text x="638" y="'+(OY+16)+'" font-size="12" fill="#5F5E5A">l/cm</text>';
+    d+='<text x="'+(OX-30)+'" y="46" font-size="12" fill="#5F5E5A">F/N</text>';
+    var i;
+    for(i=0;i<=24;i+=6){ d+='<line x1="'+(OX+i*SX)+'" y1="'+OY+'" x2="'+(OX+i*SX)+'" y2="'+(OY-4)+'" stroke="#888780" stroke-width="0.8"/><text x="'+(OX+i*SX-6)+'" y="'+(OY+15)+'" font-size="11" fill="#888780">'+i+'</text>'; }
+    for(i=0;i<=14;i+=2){ d+='<line x1="'+OX+'" y1="'+(OY-i*SY)+'" x2="'+(OX+4)+'" y2="'+(OY-i*SY)+'" stroke="#888780" stroke-width="0.8"/><text x="'+(OX-22)+'" y="'+(OY-i*SY+4)+'" font-size="11" fill="#888780">'+i+'</text>'; }
+    if((F2-F1)*(l2-l1)>0 && (F2*l1-F1*l2)/(F2-F1)>0){
+      var k=(F2-F1)/(l2-l1);           /* N/cm */
+      var l0=(F2*l1-F1*l2)/(F2-F1);
+      var km=k*100;
+      g('mRk').textContent=km.toFixed(1)+' N/m';
+      g('mRl0').textContent=l0.toFixed(2)+' cm'+(l0<0? '（数据不合理）':'');
+      g('mRck').textContent=(k*(l1-l0)).toFixed(2)+' N ✓';
+      var t0=Math.max(0,l0);
+      var ps='M'+(OX+t0*SX)+' '+(OY-Math.min(14,k*(t0-l0))*SY).toFixed(1);
+      var t;
+      for(t=t0;t<=24;t+=0.2){ var F=k*(t-l0); if(F>14) break; ps+=' L'+(OX+t*SX).toFixed(1)+' '+(OY-F*SY).toFixed(1); }
+      d+='<path d="'+ps+'" fill="none" stroke="#534AB7" stroke-width="2.2"/>';
+      if(l0>=0){
+        d+='<line x1="'+(OX+l0*SX)+'" y1="'+OY+'" x2="'+(OX+l0*SX)+'" y2="'+(OY-30)+'" stroke="#854F0B" stroke-width="0.9" stroke-dasharray="5 4"/>';
+        d+='<text x="'+(OX+l0*SX-16)+'" y="'+(OY-36)+'" font-size="11.5" fill="#854F0B">l₀='+l0.toFixed(1)+'</text>';
+      }
+      [[l1,F1],[l2,F2]].forEach(function(p){
+        d+='<circle cx="'+(OX+p[0]*SX)+'" cy="'+(OY-p[1]*SY)+'" r="5" fill="#A32D2D"/>';
+        d+='<text x="'+(OX+p[0]*SX+7)+'" y="'+(OY-p[1]*SY-6)+'" font-size="11.5" fill="#A32D2D">('+p[0]+', '+p[1]+')</text>';
+      });
+    } else {
+      g('mRk').textContent='拉伸支需正斜率、正原长且两点不同'; g('mRl0').textContent='—'; g('mRck').textContent='—';
+    }
+    g('svgRead').innerHTML=d;
+  }
+  ['sR1','sR2','sR3','sR4'].forEach(function(i){ g(i).addEventListener('input',draw); });
+  draw();
+})();
+
+/* ============ 考点六：串并联 ============ */
+(function(){
+  var g=function(i){return document.getElementById(i);};
+  var mode='s';
+  function draw(){
+    var k1=+g('sPk1').value, k2=+g('sPk2').value, F=+g('sPF').value;
+    g('vPk1').textContent=k1; g('vPk2').textContent=k2; g('vPF').textContent=F;
+    var keq, f1, f2, x1, x2;
+    if(mode==='s'){
+      keq=k1*k2/(k1+k2); f1=F; f2=F;
+      x1=F/k1*100; x2=F/k2*100;
+      g('mSpKeq').textContent=keq.toFixed(0)+' N/m';
+      g('mSpF').textContent='均为 '+F.toFixed(1)+' N';
+      g('mSpX').textContent=x1.toFixed(2)+' / '+x2.toFixed(2)+' cm';
+    } else {
+      keq=k1+k2; x1=F/keq*100; x2=x1;
+      f1=F*k1/keq; f2=F*k2/keq;
+      g('mSpKeq').textContent=keq.toFixed(0)+' N/m';
+      g('mSpF').textContent=f1.toFixed(2)+' N + '+f2.toFixed(2)+' N';
+      g('mSpX').textContent='均为 '+x1.toFixed(2)+' cm';
+    }
+    var d=mkDefs('sp_',CC);
+    var y0=120, x0=90, L=110, sc=5;   /* 弹簧自然画长110px，伸长 5px/cm */
+    d+=hatch(66,y0-70,14,150,10);
+    if(mode==='s'){
+      var L1=L+x1*sc, L2=L+x2*sc;
+      var i;
+      d+='<path d="M'+x0+' '+y0;
+      var n=6, amp=11, seg=L1/(n*2);
+      for(i=1;i<=n*2;i++){ d+=' L'+(x0+seg*i)+' '+(y0+(i%2?-amp:amp)); }
+      d+='" fill="none" stroke="#185FA5" stroke-width="1.6"/>';
+      var jx=x0+L1;
+      d+='<circle cx="'+jx+'" cy="'+y0+'" r="4" fill="#2C2C2A"/>';
+      d+='<path d="M'+jx+' '+y0;
+      seg=L2/(n*2);
+      for(i=1;i<=n*2;i++){ d+=' L'+(jx+seg*i)+' '+(y0+(i%2?-amp:amp)); }
+      d+='" fill="none" stroke="#0F6E56" stroke-width="1.6"/>';
+      var ex2=jx+L2;
+      d+='<rect x="'+ex2+'" y="'+(y0-22)+'" width="46" height="44" rx="5" fill="#CECBF6" stroke="#534AB7" stroke-width="1.2"/>';
+      d+=arrow(ex2+46,y0,ex2+100,y0,'#A32D2D','sp_',2.6);
+      d+='<text x="'+(ex2+52)+'" y="'+(y0-10)+'" font-size="12" fill="#A32D2D">F='+F+' N</text>';
+      d+='<text x="'+(x0+L1/2-30)+'" y="'+(y0-34)+'" font-size="11.5" fill="#185FA5">k₁ 伸长 '+x1.toFixed(2)+'cm</text>';
+      d+='<text x="'+(jx+L2/2-34)+'" y="'+(y0-34)+'" font-size="11.5" fill="#0F6E56">k₂ 伸长 '+x2.toFixed(2)+'cm</text>';
+      d+='<text x="90" y="212" font-size="12.5" fill="#5F5E5A">串联：弹力处处相等 = F；伸长相加 → k = k₁k₂/(k₁+k₂) = '+keq.toFixed(0)+' N/m（越串越软）</text>';
+    } else {
+      var Lp=L+x1*sc;
+      var i2;
+      d+='<path d="M'+x0+' '+(y0-34);
+      var n2=6, amp2=10, seg2=Lp/(n2*2);
+      for(i2=1;i2<=n2*2;i2++){ d+=' L'+(x0+seg2*i2)+' '+((y0-34)+(i2%2?-amp2:amp2)); }
+      d+='" fill="none" stroke="#185FA5" stroke-width="1.6"/>';
+      d+='<path d="M'+x0+' '+(y0+34);
+      for(i2=1;i2<=n2*2;i2++){ d+=' L'+(x0+seg2*i2)+' '+((y0+34)+(i2%2?-amp2:amp2)); }
+      d+='" fill="none" stroke="#0F6E56" stroke-width="1.6"/>';
+      var bx2=x0+Lp;
+      d+='<line x1="'+bx2+'" y1="'+(y0-46)+'" x2="'+bx2+'" y2="'+(y0+46)+'" stroke="#534AB7" stroke-width="5" stroke-linecap="round"/>';
+      d+=arrow(bx2+6,y0,bx2+64,y0,'#A32D2D','sp_',2.6);
+      d+='<text x="'+(bx2+12)+'" y="'+(y0-10)+'" font-size="12" fill="#A32D2D">F='+F+' N</text>';
+      d+='<text x="'+(x0+10)+'" y="'+(y0-58)+'" font-size="11.5" fill="#185FA5">k₁ 受 '+f1.toFixed(1)+' N</text>';
+      d+='<text x="'+(x0+10)+'" y="'+(y0+66)+'" font-size="11.5" fill="#0F6E56">k₂ 受 '+f2.toFixed(1)+' N</text>';
+      d+='<text x="90" y="212" font-size="12.5" fill="#5F5E5A">并联：形变相同 '+x1.toFixed(2)+' cm；力按 k 分配 → k = k₁+k₂ = '+keq.toFixed(0)+' N/m（越并越硬）</text>';
+    }
+    g('svgSP').innerHTML=d;
+  }
+  function setm(m){ mode=m; g('bSpS').className=m==='s'? 'on':''; g('bSpP').className=m==='p'? 'on':''; draw(); }
+  g('bSpS').addEventListener('click',function(){ setm('s'); });
+  g('bSpP').addEventListener('click',function(){ setm('p'); });
+  ['sPk1','sPk2','sPF'].forEach(function(i){ g(i).addEventListener('input',draw); });
+  draw();
+})();
+
+/* ============ 思维导图 ============ */
+(function(){
+  var g=function(i){return document.getElementById(i);};
+  var d='';
+  d+='<line x1="250" y1="215" x2="120" y2="120" stroke="#888780" stroke-width="1.4"/>';
+  d+='<line x1="250" y1="215" x2="120" y2="320" stroke="#888780" stroke-width="1.4"/>';
+  d+='<rect x="150" y="185" width="110" height="60" rx="12" fill="#534AB7"/>';
+  d+='<text x="205" y="222" font-size="16" fill="#fff" text-anchor="middle" font-weight="500">重力与弹力</text>';
+  /* 重力支 */
+  d+='<rect x="30" y="86" width="86" height="34" rx="8" fill="#A32D2D"/>';
+  d+='<text x="73" y="108" font-size="14" fill="#fff" text-anchor="middle">重力</text>';
+  var gl=[['概念：由于地球吸引而受到的力',120],['方向：竖直向下（≠指向地心）',152],['大小：G = mg（g 随纬度/高度变）',184],['重心：等效作用点，可在物体外',216]];
+  gl.forEach(function(it){
+    d+='<line x1="116" y1="103" x2="280" y2="'+(it[1]-9)+'" stroke="#E5C9C9" stroke-width="1"/>';
+    d+='<rect x="280" y="'+(it[1]-24)+'" width="330" height="30" rx="7" fill="#F7F6F1"/>';
+    d+='<text x="292" y="'+(it[1]-4)+'" font-size="12.5" fill="#2C2C2A">'+it[0]+'</text>';
+  });
+  /* 弹力支 */
+  d+='<rect x="30" y="286" width="86" height="34" rx="8" fill="#0F6E56"/>';
+  d+='<text x="73" y="308" font-size="14" fill="#fff" text-anchor="middle">弹力</text>';
+  var el=[['条件：直接接触 + 弹性形变（缺一不可）',270],['方向：⊥面 / 沿绳 / 沿簧轴；杆不一定沿杆',302],['有无：假设法——拿走接触物看状态变不变',334],['大小：F = kx（x 是形变量！ΔF=kΔx）',366]];
+  el.forEach(function(it){
+    d+='<line x1="116" y1="303" x2="280" y2="'+(it[1]-9)+'" stroke="#CDE4DB" stroke-width="1"/>';
+    d+='<rect x="280" y="'+(it[1]-24)+'" width="380" height="30" rx="7" fill="#F7F6F1"/>';
+    d+='<text x="292" y="'+(it[1]-4)+'" font-size="12.5" fill="#2C2C2A">'+it[0]+'</text>';
+  });
+  d+='<rect x="280" y="392" width="380" height="30" rx="7" fill="#FAECE7"/>';
+  d+='<text x="292" y="412" font-size="12.5" fill="#712B13">图像：F–x 过原点；F–l 截距=原长、斜率=k；串 k₁k₂/(k₁+k₂)，并 k₁+k₂</text>';
+  g('svgMind').innerHTML=d;
+})();
+</script>
+<script id="wb-ans-js">
+(function () {
+  if (window.__wbAnsInit) { return; }
+  window.__wbAnsInit = 1;
+  var blocks = [], bar = null;
+
+  function isInDetails(el) {
+    var p = el.parentNode;
+    while (p && p.nodeType === 1) {
+      if (p.tagName === 'DETAILS') { return true; }
+      p = p.parentNode;
+    }
+    return false;
+  }
+  function mkBtn(t) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'wb-ansbtn';
+    b.appendChild(document.createTextNode(t));
+    b.setAttribute('aria-expanded', 'false');
+    return b;
+  }
+  function setOpen(it, on) {
+    it.open = !!on;
+    if (it.kind === 'det') { it.node.open = it.open; return; }
+    if (it.open) { it.node.classList.add('wb-show'); } else { it.node.classList.remove('wb-show'); }
+    it.btn.textContent = it.open ? '收起答案' : '显示答案';
+    it.btn.setAttribute('aria-expanded', it.open ? 'true' : 'false');
+  }
+  function sync() {
+    if (!bar) { return; }
+    var n = 0, i;
+    for (i = 0; i < blocks.length; i++) { if (blocks[i].open) { n++; } }
+    var c = document.getElementById('wbAnsCnt');
+    var a = document.getElementById('wbAnsAll');
+    if (c) { c.textContent = '答案 ' + n + ' / ' + blocks.length; }
+    if (a) { a.textContent = (blocks.length && n === blocks.length) ? '全部收起' : '全部显示'; }
+  }
+  function wrap(el) {
+    if (!el.parentNode || el.getAttribute('data-wb-ans')) { return; }
+    el.setAttribute('data-wb-ans', 'wrap');
+    var btn = mkBtn('显示答案');
+    el.parentNode.insertBefore(btn, el);
+    el.classList.add('wb-ansbody');
+    var it = { kind: 'wrap', node: el, btn: btn, open: false };
+    btn.addEventListener('click', function () { setOpen(it, !it.open); sync(); });
+    blocks.push(it);
+  }
+  function prepDet(d) {
+    if (d.getAttribute('data-wb-ans')) { return; }
+    // 已带自定义 class 的 details（如第20讲的 .more「选读」块）不是答案，保持原样
+    var cn = d.className || '';
+    if (cn && cn.indexOf('wb-det') < 0) { return; }
+    d.setAttribute('data-wb-ans', 'det');
+    d.classList.add('wb-det');
+    var it = { kind: 'det', node: d, btn: null, open: !!d.open };
+    d.addEventListener('toggle', function () { it.open = d.open; sync(); });
+    blocks.push(it);
+  }
+  function scan() {
+    var i, n, t;
+    n = document.querySelectorAll('div.sol, section.sol, div.ex, div.why, div.ansline');
+    for (i = 0; i < n.length; i++) { if (!isInDetails(n[i])) { wrap(n[i]); } }
+    /* div.key 在多数课件里是「口诀 / 小结」框，不该折；
+       只有整块就是答案的（文本以「答案：」开头）才收进来。 */
+    n = document.querySelectorAll('div.key');
+    for (i = 0; i < n.length; i++) {
+      t = (n[i].textContent || '').replace(/^[\s\u3000]+/, '');
+      if (/^\u7b54\u6848\s*[\uff1a:]/.test(t) && !isInDetails(n[i])) { wrap(n[i]); }
+    }
+    n = document.querySelectorAll('details');
+    for (i = 0; i < n.length; i++) { prepDet(n[i]); }
+    if (!bar && blocks.length) {
+      bar = document.createElement('div');
+      bar.id = 'wbAnsBar';
+      var c = document.createElement('span'); c.id = 'wbAnsCnt';
+      var a = document.createElement('button'); a.id = 'wbAnsAll'; a.type = 'button';
+      bar.appendChild(c); bar.appendChild(a);
+      document.body.appendChild(bar);
+      a.addEventListener('click', function () {
+        var i, on = 0;
+        for (i = 0; i < blocks.length; i++) { if (blocks[i].open) { on++; } }
+        var target = !(blocks.length && on === blocks.length);
+        for (i = 0; i < blocks.length; i++) { setOpen(blocks[i], target); }
+        sync();
+      });
+      bar.classList.add('wb-on');
+    }
+    sync();
+  }
+  window.wbAnsScan = scan;
+  function boot() { scan(); }
+  /* 本脚本就放在 body 结束标签之前，此时 body 已可访问 —— 直接先跑一次，
+     再挂 DOMContentLoaded 兜底（scan 幂等，跑两次无副作用）。
+     ※ 注释里刻意不写 body 结束标签的字面量：将来若有脚本按该字面量定位插入点，
+       会误插到这行注释里，导致注入的代码被注释吞掉（2026-10-02 踩过）。 */
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+    if (document.body) { boot(); }
+  } else { boot(); }
+})();
+</script>
+
+
+<script>
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  var btn = document.getElementById('themeBtn');
+  var KEY = 'wb-courseware-theme';
+  function setTheme(t) {
+    var dark = (t === 'dark');
+    root.setAttribute('data-theme', dark ? 'dark' : 'light');
+    if (btn) btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+    try { localStorage.setItem(KEY, dark ? 'dark' : 'light'); } catch (e) {}
+  }
+  if (btn) btn.addEventListener('click', function () {
+    setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+  var prog = document.getElementById('navProg');
+  function onScroll() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var y = window.pageYOffset || h.scrollTop || 0;
+    if (prog) prog.style.width = (max > 0 ? (y / max * 100) : 0).toFixed(2) + '%';
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+  var links = [].slice.call(document.querySelectorAll('.nav-links a'));
+  var map = {};
+  links.forEach(function (a) {
+    var id = (a.getAttribute('href') || '').replace('#', '');
+    var el = id && document.getElementById(id);
+    if (el) map[id] = a;
+  });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (a) { a.classList.remove('active'); });
+        if (map[e.target.id]) map[e.target.id].classList.add('active');
+      });
+    }, { rootMargin: '-44% 0px -50% 0px' });
+    Object.keys(map).forEach(function (id) { io.observe(document.getElementById(id)); });
+  }
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce && 'IntersectionObserver' in window) {
+    var ro = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
+    [].slice.call(document.querySelectorAll('.card, .q, .sec-head, .concl, .take-item, .path-step')).forEach(function (el) {
+      el.classList.add('reveal'); ro.observe(el);
+    });
+  }
+  var hero = document.getElementById('heroSvg');
+  var paths = hero ? [].slice.call(hero.querySelectorAll('path[data-orbit]')) : [];
+  var dots = hero ? [].slice.call(hero.querySelectorAll('circle[data-dot]')) : [];
+  if (hero && !reduce && paths.length && paths.length === dots.length) {
+    var lens = paths.map(function (p) { return p.getTotalLength(); });
+    var t0 = null, DUR = 5600;
+    var frame = function (now) {
+      if (t0 === null) t0 = now;
+      var t = ((now - t0) % DUR) / DUR;
+      var e = t < 0.10 ? 0 : (t > 0.90 ? 1 : (t - 0.10) / 0.80);
+      e = e < 0 ? 0 : (e > 1 ? 1 : e);
+      var fade = (e <= 0.001 || e >= 0.999) ? 0.3 : 1;
+      for (var i = 0; i < paths.length; i++) {
+        var pt = paths[i].getPointAtLength(lens[i] * e);
+        var d = dots[i];
+        if (!d) continue;
+        d.setAttribute('cx', pt.x.toFixed(1));
+        d.setAttribute('cy', pt.y.toFixed(1));
+        d.setAttribute('opacity', fade);
+      }
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  }
+})();
+</script>
+
+</body>
+</html>

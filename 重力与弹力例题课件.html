@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>重力与弹力 · 例题课件 · Lemin Huang</title>
+<style>
+  body{margin:0;background:#FAFAF8;color:#2C2C2A;font-family:"Microsoft YaHei","PingFang SC",sans-serif;line-height:1.65;}
+  main{max-width:760px;margin:0 auto;padding:12px 14px 60px;}
+  header{max-width:760px;margin:0 auto;padding:26px 14px 6px;}
+  h1{font-size:24px;margin:0 0 4px;color:#534AB7;}
+  .sub{color:#6B6B66;font-size:13px;}
+  section.q{background:#fff;border:1px solid #E4E2DC;border-radius:12px;padding:18px 20px 14px;margin-top:18px;}
+  h2{font-size:18px;margin:0 0 6px;color:#534AB7;border-left:4px solid #534AB7;padding-left:10px;}
+  .stem{background:#F4F3EE;border-radius:8px;padding:10px 14px;font-size:14px;margin:8px 0;}
+  .stem b{color:#534AB7;}
+  svg{display:block;width:100%;height:auto;}
+  .ctrl{display:flex;flex-wrap:wrap;gap:8px 18px;margin:6px 0 2px;font-size:13.5px;align-items:center;}
+  .ctrl label{display:flex;align-items:center;gap:6px;min-width:250px;}
+  .ctrl input[type=range]{flex:1;accent-color:#534AB7;}
+  .vv{color:#534AB7;font-weight:600;min-width:74px;text-align:right;}
+  .opts{margin:8px 0;}
+  .opt{display:flex;gap:8px;align-items:flex-start;padding:5px 10px;border-radius:7px;margin:3px 0;font-size:14px;}
+  .opt.ok{background:#E8F4EE;color:#0F6E56;}
+  .opt.no{background:#F7ECEC;color:#A32D2D;}
+  .opt .tag{font-weight:700;flex-shrink:0;}
+  .card{display:flex;flex-wrap:wrap;gap:6px 16px;background:#F4F3EE;border-radius:8px;padding:9px 14px;font-size:13.5px;margin:8px 0;}
+  .card b{color:#534AB7;}
+  details{margin:8px 0 2px;font-size:14px;}
+  summary{cursor:pointer;color:#185FA5;font-weight:600;}
+  .why{padding:8px 14px;background:#F4F3EE;border-radius:8px;font-size:13.5px;}
+  .btn{background:#534AB7;color:#fff;border:none;border-radius:8px;padding:7px 18px;font-size:14px;cursor:pointer;margin:4px 6px 4px 0;}
+  .btn.ghost{background:#fff;color:#534AB7;border:1.5px solid #534AB7;}
+  .note{font-size:12.5px;color:#6B6B66;margin:4px 0 0;}
+  footer{max-width:760px;margin:0 auto;padding:10px 14px 30px;color:#8A8A84;font-size:12.5px;}
+</style>
+<style id="wb-ans-css">
+/* ===== 答案折叠 · 统一注入（2026-10-02）===== */
+.wb-ansbtn { display: inline-flex; align-items: center; gap: .42em; margin: .62em 0 .42em;
+  padding: .3em .95em; border: 1px solid #CFCBEF; border-radius: 999px; background: #F4F2FC;
+  color: #534AB7; font-family: inherit; font-size: 12.5px; font-weight: 600; line-height: 1.5;
+  cursor: pointer; -webkit-user-select: none; user-select: none;
+  transition: background .15s, border-color .15s; }
+.wb-ansbtn:hover { background: #E9E5F9; border-color: #534AB7; }
+.wb-ansbtn:focus-visible { outline: 2px solid #534AB7; outline-offset: 2px; }
+.wb-ansbtn::before { content: "\25B8"; font-size: .9em; line-height: 1; }
+.wb-ansbtn[aria-expanded="true"]::before { content: "\25BE"; }
+.wb-ansbody { display: none; }
+.wb-ansbody.wb-show { display: block !important; }
+
+details.wb-det > summary { display: inline-flex; align-items: center; gap: .42em; margin: .62em 0 .42em;
+  padding: .3em .95em; border: 1px solid #CFCBEF; border-radius: 999px; background: #F4F2FC;
+  color: #534AB7; font-size: 12.5px; font-weight: 600; line-height: 1.5; cursor: pointer;
+  list-style: none; -webkit-user-select: none; user-select: none;
+  transition: background .15s, border-color .15s; }
+details.wb-det > summary::-webkit-details-marker { display: none; }
+details.wb-det > summary::marker { content: ""; }
+details.wb-det > summary:hover { background: #E9E5F9; border-color: #534AB7; }
+details.wb-det > summary:focus-visible { outline: 2px solid #534AB7; outline-offset: 2px; }
+details.wb-det > summary::before { content: "\25B8"; font-size: .9em; line-height: 1; }
+details.wb-det[open] > summary::before { content: "\25BE"; }
+details.wb-det[open] > summary { margin-bottom: .3em; }
+
+#wbAnsBar { position: fixed; right: 16px; bottom: 16px; z-index: 9998; display: none;
+  align-items: center; gap: 9px; padding: 6px 8px 6px 13px; border: 1px solid #E2DFD6;
+  border-radius: 999px; background: rgba(255,255,255,.95); font-family: inherit;
+  box-shadow: 0 4px 18px rgba(44,44,42,.14);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+#wbAnsBar.wb-on { display: inline-flex; }
+#wbAnsCnt { font-size: 11.5px; color: #6B6A65; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#wbAnsAll { border: 1px solid #534AB7; border-radius: 999px; background: #534AB7; color: #fff;
+  font-family: inherit; font-size: 12px; font-weight: 600; line-height: 1.5; padding: .28em 1em;
+  cursor: pointer; white-space: nowrap; transition: background .15s; }
+#wbAnsAll:hover { background: #453CA0; }
+#wbAnsAll:focus-visible { outline: 2px solid #534AB7; outline-offset: 2px; }
+@media print { #wbAnsBar { display: none !important; } }
+</style>
+<!-- local-offline-topic -->
+<meta name="author" content="Lemin Huang">
+<style>
+.course-credit {
+  display:inline-block; white-space:nowrap; vertical-align:baseline;
+  font:italic 500 15px/1.15 Georgia, "Times New Roman", serif;
+  letter-spacing:.018em; color:inherit; border-inline-start:1px solid currentColor;
+  padding-inline-start:10px; margin-inline-start:12px;
+}
+.hero .hero-eyebrow {flex-wrap:wrap}
+.hero-eyebrow .course-credit {margin-inline-start:0; font-size:14px}
+</style>
+</head>
+<body>
+<a href="index.html" style="position:fixed;top:12px;right:12px;z-index:999;background:#534AB7;color:#fff;padding:7px 14px;border-radius:999px;font-size:13px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.18);">⌂ 返回目录</a>
+
+<header>
+  <h1>重力与弹力 · 例题课件<span class="course-credit" aria-label="课件制作 Lemin Huang">Lemin Huang</span></h1>
+  <div class="sub">配套《升高一暑假第 11 讲 重力与弹力》（星火教育）｜ 7 道题 ｜ 图上一切物理量由公式实时算出，可拖动验证</div>
+</header>
+<main>
+
+<!-- ============ ① 典例2 ============ -->
+<section class="q">
+<h2>① 典例2 ｜ F–l 图像：截距 = 原长，斜率 = 劲度系数</h2>
+<div class="stem"><b>【原题】</b>在"探究弹力和弹簧伸长的关系"实验中，使用两条不同的轻质弹簧 a 和 b，得到弹力与弹簧长度的图像如图所示。下列表述正确的是（　）<br>
+A. a 的原长比 b 的长　B. a 的劲度系数比 b 的大　C. a 的劲度系数比 b 的小　D. 弹力与弹簧的伸长量成反比</div>
+<svg id="svg2" viewBox="0 0 680 300"></svg>
+<div class="ctrl">
+  <label>a 原长 l₀ <input type="range" id="s2la" min="2" max="8" step="0.5" value="4"><span class="vv" id="v2la"></span></label>
+  <label>a 劲度系数 k <input type="range" id="s2ka" min="20" max="150" step="5" value="50"><span class="vv" id="v2ka"></span></label>
+  <label>b 原长 l₀ <input type="range" id="s2lb" min="4" max="12" step="0.5" value="8"><span class="vv" id="v2lb"></span></label>
+  <label>b 劲度系数 k <input type="range" id="s2kb" min="20" max="200" step="5" value="100"><span class="vv" id="v2kb"></span></label>
+</div>
+<div class="opts" id="opts2"></div>
+<div class="card" id="card2"></div>
+<details class="wb-det"><summary>显示答案</summary><div class="why">
+胡克定律 F = k(l − l₀)：图像的<b>横截距表示原长 l₀</b>，<b>斜率表示劲度系数 k</b>。默认参数下 a 的截距小（原长短）、斜率小（劲度系数小），故 A 错、B 错、C 对；D 错——弹力与<b>形变量</b>成正比，不是反比。故选 <b>C</b>。拖动滑块可看到：选项判定随参数实时变化，但判定<b>方法</b>不变。
+</div></details>
+</section>
+
+<!-- ============ ② 典例4 ============ -->
+<section class="q">
+<h2>② 典例4 ｜ V 形 F–l 图像：两支斜率不同怎么读</h2>
+<div class="stem"><b>【读图改编】</b>以下劲度系数只问拉伸支，假设此支在所问范围内仍呈线性。一轻质弹簧的长度和弹力大小的关系如图所示，根据图像判断，下列结论正确的是（　）<br>
+A. 弹簧的劲度系数为 1 N/m　B. 弹簧的劲度系数为 100 N/m　C. 弹簧的原长为 8 cm　D. 弹簧伸长 0.2 m 时，弹力的大小为 4 N</div>
+<svg id="svg4" viewBox="0 0 680 340"></svg>
+<div class="ctrl">
+  <label>读数游标 l <input type="range" id="s4l" min="2" max="12" step="0.1" value="8"><span class="vv" id="v4l"></span></label>
+</div>
+<div class="card" id="card4"></div>
+<details class="wb-det"><summary>显示答案</summary><div class="why">
+弹簧处于原长时弹力为零 → 由图像 F = 0 处 l₀ = <b>6 cm</b>，C 错。<br>
+拉伸支：拉长 2 cm（l = 8 cm）时弹力 2 N → k = 2 N ÷ 0.02 m = <b>100 N/m</b>，B 对、A 错。<br>
+D：F = k·Δl = 100 × 0.2 = <b>20 N</b> ≠ 4 N，错。故选 <b>B</b>。<br>
+<b>注意</b>：本图按分段线性模型绘制，两侧斜率绝对值不同。理想胡克弹簧在同一线性范围内，压缩和拉伸的劲度系数相同。</div></details>
+</section>
+
+<!-- ============ ③ 典例5 ============ -->
+<section class="q">
+<h2>③ 典例5 ｜ 弹簧两状态：A 移动距离 = 压缩量 + 伸长量</h2>
+<div class="stem"><b>【原题】</b>两个质量均为 1 kg 的相同物块 A、B 用一个劲度系数为 500 N/m 的轻弹簧连接，两物块都处于静止状态。现用竖直力 F 缓慢地向上拉物块 A，直到物块 B 刚好离开水平地面为止。取 g = 10 m/s²，这个过程中物块 A 移动的距离是（　）<br>
+A. 1 cm　B. 2 cm　C. 4 cm　D. 8 cm</div>
+<svg id="svg5" viewBox="0 0 680 400"></svg>
+<div class="ctrl">
+  <label>A 上移距离 d <input type="range" id="s5d" min="0" max="4" step="0.05" value="0"><span class="vv" id="v5d"></span></label>
+  <button class="btn" id="b5play">▶ 播放全过程</button><button class="btn ghost" id="b5reset">复位</button>
+</div>
+<div class="card" id="card5"></div>
+<details class="wb-det"><summary>显示答案</summary><div class="why">
+初态：A 压在弹簧上，弹力 F₁ = mg = 10 N → 压缩量 x₁ = F₁/k = 10/500 m = <b>2 cm</b>。<br>
+末态：B 刚好离地时地面支持力为零，弹簧拉 B 的力 F₂ = mg = 10 N → 伸长量 x₂ = <b>2 cm</b>。<br>
+A 移动距离 x = x₁ + x₂ = <b>4 cm</b>，故选 <b>C</b>。<br>
+拖动滑块或播放动画：d = 2 cm 时弹簧恰好恢复原长，d = 4 cm 时 B 恰好离地（N 变为 0）。
+</div></details>
+</section>
+
+<!-- ============ ④ 典例8 ============ -->
+<section class="q">
+<h2>④ 典例8 ｜ 钢管竖起：重心升高多少</h2>
+<div class="stem"><b>【原题】</b>一根质量分布均匀、长为 L 的圆柱形钢管平放在水平地面上，工人将其竖直立起，则（　）<br>
+A. 钢管重心上升的高度为 L　B. 钢管重心上升的高度为 L/2　C. 地面对钢管的弹力方向始终沿钢管向上　D. 地面对钢管的弹力方向始终垂直钢管向上</div>
+<svg id="svg8" viewBox="0 0 680 400"></svg>
+<div class="ctrl">
+  <label>杆与地面夹角 θ <input type="range" id="s8t" min="0" max="90" step="1" value="35"><span class="vv" id="v8t"></span></label>
+  <button class="btn" id="b8play">▶ 播放立起过程</button>
+</div>
+<div class="card" id="card8"></div>
+<details class="wb-det"><summary>显示答案</summary><div class="why">
+均匀钢管重心在中点：平放时重心离地 ≈ 0（管半径 r 极小），竖直时重心离地 = L/2，故重心升高 Δh = L/2 − r ≈ <b>L/2</b>，A 错、B 对。<br>
+地面对钢管的弹力方向<b>始终垂直于地面向上</b>，与钢管姿态无关（弹力⊥接触面），C、D 都错。故选 <b>B</b>。<br>
+本课件按杆线模型 h = (L/2)·sinθ 计算重心高度；严格值为 Δh = L/2 − r，r ≪ L，与讲义取 Δh ≈ L/2 一致。
+</div></details>
+</section>
+
+<!-- ============ ⑤ 题18 ============ -->
+<section class="q">
+<h2>⑤ 题18 ｜ 半球碗内的细杆：支持力指向哪</h2>
+<div class="stem"><b>【辨析改编】</b>在光滑半球状容器内放置一细杆，细杆与容器的接触点分别为 A、B。下列关于细杆在两点所受支持力的说法正确的是（　）<br>
+A. A 点处支持力指向球心，是由于细杆的形变产生的　B. B 点处支持力竖直向上，是由于容器的形变产生的<br>
+C. B 点处支持力垂直细杆斜向左上方，是由于容器的形变产生的　D. A 点处支持力竖直向上，是由于细杆的形变产生的</div>
+<svg id="svg18" viewBox="0 0 680 400"></svg>
+<div class="ctrl">
+  <button class="btn" id="b18f">显示 / 隐藏支持力</button>
+  <button class="btn ghost" id="b18n">显示 / 隐藏球心·半径·三力汇交</button>
+</div>
+<div class="opts" id="opts18"></div>
+<details class="wb-det"><summary>显示答案</summary><div class="why">
+<b>点面接触（A 点，杆端顶在球面）</b>：支持力垂直于球面 → 沿半径<b>指向球心 O</b>，方向对；但它是<b>容器</b>形变施加给杆的力，A 说"细杆的形变产生的"——施力物体说反，错（D 的方向与施力物体都错）。<br>
+<b>点点接触（B 点，杆搭在碗缘尖角）</b>：支持力垂直于<b>杆</b>，斜向左上方，由容器形变产生——C 对、B 错。故选 <b>C</b>。<br>
+<div class="note">图中另设杆的重心恰在接触点 A、B 的中点，伸出部分质量忽略。取球心为原点，向右和向上为正，设 A = (−R/3, −2√2 R/3)，B = (R, 0)。两支持力的作用线交于 (R/3, 2√2 R/3)，恰在重心正上方。由水平和竖直方向的力平衡得 Nᴀ = mg/√2、Nʙ = mg/√6。这组数值仅用于检验示意图，题干只能确定方向。</div>
+</div></details>
+</section>
+
+<!-- ============ ⑥ 题25 欹器 ============ -->
+<section class="q">
+<h2>⑥ 题25 ｜ 欹器：虚则欹、中则正、满则覆</h2>
+<div class="stem"><b>【原题】</b>（25-26 南昌中学高一期中，多选）欹（qī）器是我国古代一种倾斜易覆的盛水器，其特点是"虚则欹，中则正，满则覆"（空的时候倾斜，加一半水后直立，加满水后翻倒）。桶可绕水平轴转动。<b>器形示意</b>：小口外敞、鼓腹、尖底；腹最大处<b>偏下</b>的两侧各有一枚提耳（乳钉轴），插进框架的针状轴中，两耳连线即转轴。下列说法正确的是（　）<br>
+A. 向桶中加水过程中重心一直升高　B. 向桶中加水过程中重心先降低再升高<br>
+C. 加了一半水后重心处于水平轴的上方　D. 加满水后重心处于水平轴的上方</div>
+<svg id="svg25" viewBox="0 0 680 430"></svg>
+<div class="ctrl">
+  <label>注水量 u <input type="range" id="s25u" min="0" max="1" step="0.01" value="0"><span class="vv" id="v25u"></span></label>
+  <button class="btn" id="b25play">▶ 注水演示</button>
+</div>
+<div class="opts" id="opts25"></div>
+<div class="card" id="card25"></div>
+<details class="wb-det"><summary>显示答案</summary><div class="why">
+加水过程中，整体重心先降低（水先积在尖底，把合成重心往下拉）再升高（水位过半后水自身重心上移），A 错、<b>B 对</b>。<br>
+"中则正"：直立要求重心降到<b>耳轴的下方</b>，故加一半水时重心在轴下方，C 错。"满则覆"：加满后重心又升回器身中心附近，高于耳轴，稍扰即翻，<b>D 对</b>。故选 <b>BD</b>。<br>
+<div class="note">示意模型采用自设的二维截面和质量比。右图按器身直立、尚未洒水时的水量计算重心，左图另外演示倾斜和溢水，两图的状态不同。按教材的简化判据，用直立时重心与轴的相对高度示意三种姿态。实际液体会重新分布，稳定性还取决于液面和器形，本图不预测真实倾覆角或临界水量。</div>
+</div></details>
+</section>
+
+<!-- ============ ⑦ 题45 ============ -->
+<section class="q">
+<h2>⑦ 题45 ｜ 双弹簧悬挂：谁承受了谁的重量</h2>
+<div class="stem"><b>【原题】</b>（2022·中山市第一中学月考）原长分别为 L₁ = 10 cm 和 L₂ = 20 cm、劲度系数分别为 k₁ = 1000 N/m 和 k₂ = 2000 N/m 的轻质弹簧竖直悬挂在天花板上，两弹簧之间有一质量 m₁ = 1 kg 的物体，最下端挂着质量 m₂ = 2 kg 的另一物体。整个装置静止时（g = 10 m/s²），两个弹簧的总长度为（　）<br>
+A. 31 cm　B. 32 cm　C. 33 cm　D. 34 cm</div>
+<svg id="svg45" viewBox="0 0 680 430"></svg>
+<div class="ctrl">
+  <label>从原长 → 平衡 <input type="range" id="s45t" min="0" max="1" step="0.01" value="1"><span class="vv" id="v45t"></span></label>
+  <button class="btn" id="b45play">▶ 播放悬挂过程</button>
+</div>
+<div class="card" id="card45"></div>
+<details class="wb-det"><summary>显示答案</summary><div class="why">
+以 m₂ 为对象：k₂ 只承受 m₂ → x₂ = m₂g/k₂ = 20/2000 m = <b>1 cm</b>。<br>
+以 m₁ + m₂ 整体为对象：k₁ 承受两者 → x₁ = (m₁ + m₂)g/k₁ = 30/1000 m = <b>3 cm</b>。<br>
+总长 = L₁ + x₁ + L₂ + x₂ = 10 + 3 + 20 + 1 = <b>34 cm</b>，故选 <b>D</b>。<br>
+错项追踪：A（31 cm）= 漏算 x₁；B（32 cm）= 把 x₁ 也当 1 cm；C（33 cm）= 漏算 x₂。口诀：<b>上面的弹簧承受下面所有物体，下面的弹簧只承受更下面的物体</b>。
+</div></details>
+</section>
+
+</main>
+<footer>题源：《升高一暑假第 11 讲 重力与弹力》教师版（星火教育），典例 2/4/5/8、课中巩固 18、本地真题 25、效果验证 45；题 25 原载 25-26 南昌中学高一期中，题 45 原载 2022 中山市第一中学月考。</footer>
+
+<script>
+"use strict";
+/* ============ 公共工具 ============ */
+function $(id){return document.getElementById(id);}
+function T(x,y,s,c,anchor,size){
+  return '<text x="'+(+x).toFixed(1)+'" y="'+(+y).toFixed(1)+'" fill="'+(c||"#2C2C2A")+'" font-size="'+(size||13)+'" text-anchor="'+(anchor||"middle")+'" stroke="#fff" stroke-width="3.2" paint-order="stroke">'+s+'</text>';
+}
+function AR(x1,y1,x2,y2,c,w){
+  var dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy);if(L<1e-6){L=1;}
+  var ux=dx/L,uy=dy/L,hx=x2-9*ux,hy=y2-9*uy,px=-uy,py=ux;
+  return '<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+hx.toFixed(1)+'" y2="'+hy.toFixed(1)+'" stroke="'+c+'" stroke-width="'+(w||2.5)+'"/>'+
+    '<polygon points="'+x2.toFixed(1)+','+y2.toFixed(1)+' '+(hx+4.6*px).toFixed(1)+','+(hy+4.6*py).toFixed(1)+' '+(hx-4.6*px).toFixed(1)+','+(hy-4.6*py).toFixed(1)+'" fill="'+c+'"/>';
+}
+function SPR(x,y1,y2,n,w,c){
+  var s='<path d="M'+x+' '+y1.toFixed(1),seg=(y2-y1)/n,i,xx,yy;
+  for(i=0;i<n;i++){yy=y1+seg*(i+0.5);xx=x+((i%2===0)?-w:w);s+=' L'+xx.toFixed(1)+' '+yy.toFixed(1);}
+  s+=' L'+x+' '+y2.toFixed(1)+'" fill="none" stroke="'+(c||"#534AB7")+'" stroke-width="2.2"/>';
+  return s;
+}
+function BLOCK(x,y,w,h,c,label,tc){
+  var s='<rect x="'+(x-w/2)+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" stroke="#2C2C2A" stroke-width="1.2" rx="3"/>';
+  if(label){s+=T(x,y+h/2+4.5,label,tc||'#2C2C2A','middle',12.5);}
+  return s;
+}
+var CC={main:'#534AB7',ok:'#0F6E56',grav:'#A32D2D',blue:'#185FA5',org:'#D97706',gray:'#8A8A84'};
+
+/* ============ ① 典例2：F-l 图像 ============ */
+(function(){
+  var X0=70,X1=630,Y0=250,Y1=40,LMAX=14,FMAX=5;
+  function X(l){return X0+(X1-X0)*l/LMAX;}
+  function Y(f){return Y0-(Y0-Y1)*f/FMAX;}
+  function draw(){
+    var la=+$("s2la").value, ka=+$("s2ka").value, lb=+$("s2lb").value, kb=+$("s2kb").value;
+    var kaN=ka/100, kbN=kb/100;                    /* N/m -> N/cm：1 N/cm = 100 N/m */
+    var s='';
+    s+='<line x1="'+X0+'" y1="'+Y0+'" x2="'+X1+'" y2="'+Y0+'" stroke="#2C2C2A" stroke-width="1.5"/>';
+    s+='<line x1="'+X0+'" y1="'+Y0+'" x2="'+X0+'" y2="'+(Y1-10)+'" stroke="#2C2C2A" stroke-width="1.5"/>';
+    var l,f;
+    for(l=0;l<=LMAX;l+=2){s+='<line x1="'+X(l).toFixed(1)+'" y1="'+Y0+'" x2="'+X(l).toFixed(1)+'" y2="'+(Y0+4)+'" stroke="#2C2C2A"/>'+T(X(l),Y0+18,l,' #6B6B66'.trim());}
+    for(f=1;f<=FMAX;f++){s+='<line x1="'+(X0-4)+'" y1="'+Y(f).toFixed(1)+'" x2="'+X0+'" y2="'+Y(f).toFixed(1)+'" stroke="#2C2C2A"/>'+T(X0-8,Y(f)+4,f,'#6B6B66','end');}
+    s+=T(X1-8,Y0+34,'l/cm','#2C2C2A','end');
+    s+=T(X0-30,Y1+2,'F/N','#2C2C2A');
+    function line(l0,kNcm,c,name){
+      var lEnd=l0+FMAX/kNcm;
+      if(lEnd>LMAX){lEnd=LMAX;}
+      if(lEnd<=l0+0.01){return '';}
+      var x2=X(lEnd),y2=Y((lEnd-l0)*kNcm);
+      return '<line x1="'+X(l0).toFixed(1)+'" y1="'+Y(0).toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="'+c+'" stroke-width="2.6"/>'+
+        T(x2-4,y2-8,name,c,'end',14);
+    }
+    s+=line(la,kaN,CC.grav,'a');
+    s+=line(lb,kbN,CC.blue,'b');
+    s+='<circle cx="'+X(la).toFixed(1)+'" cy="'+Y0+'" r="4" fill="'+CC.grav+'"/>';
+    s+='<circle cx="'+X(lb).toFixed(1)+'" cy="'+Y0+'" r="4" fill="'+CC.blue+'"/>';
+    s+=T(X(la),Y0+32,'l₀='+la.toFixed(1),CC.grav,'middle',12);
+    s+=T(X(lb),Y0+46,'l₀='+lb.toFixed(1),CC.blue,'middle',12);
+    $("svg2").innerHTML=s;
+    var A=(la>lb),B=(ka>kb),C=(ka<kb);
+    function row(t,ok,expl){return '<div class="opt '+(ok?'ok':'no')+'"><span class="tag">'+(ok?'✓ 成立':'✗ 不成立')+'</span><span>'+t+'　'+expl+'</span></div>';}
+    $("opts2").innerHTML=
+      row('A. a 的原长比 b 的长',A,'（l₀a='+la.toFixed(1)+' cm '+(la>lb?'＞':(la<lb?'＜':'='))+' l₀b='+lb.toFixed(1)+' cm，看截距）')+
+      row('B. a 的劲度系数比 b 的大',B,'（ka='+ka+' '+(ka>kb?'＞':(ka<kb?'＜':'='))+' kb='+kb+' N/m，看斜率）')+
+      row('C. a 的劲度系数比 b 的小',C,'（斜率 a '+(ka<kb?'＜':'≥')+' b）')+
+      row('D. 弹力与弹簧的伸长量成反比',false,'（胡克定律 F = kx，是正比）');
+    $("card2").innerHTML='<span><b>当前参数下成立</b>：'+([A?'A':null,B?'B':null,C?'C':null].filter(Boolean).join('、')||'无')+'</span><span><b>原题（默认参数）答案</b>：C</span><span><b>读图口诀</b>：截距 = 原长，斜率 = k</span>';
+    $("v2la").textContent=la.toFixed(1)+' cm';$("v2ka").textContent=ka+' N/m';
+    $("v2lb").textContent=lb.toFixed(1)+' cm';$("v2kb").textContent=kb+' N/m';
+  }
+  ["s2la","s2ka","s2lb","s2kb"].forEach(function(id){$(id).addEventListener("input",draw);});
+  draw();
+})();
+
+/* ============ ② 典例4：V 形读图 ============ */
+(function(){
+  var L0=6, KP=1.5, KT=1.0;            /* 原长 6cm；压缩支 1.5 N/cm；拉伸支 1.0 N/cm */
+  var X0=80, X1=630, Y0=290, Y1=45, LMIN=1, LMAX=13;
+  function X(l){return X0+(X1-X0)*(l-LMIN)/(LMAX-LMIN);}
+  function Y(f){return Y0-(Y0-Y1)*f/7;}
+  function Fof(l){return (l<=L0? KP*(L0-l) : KT*(l-L0));}
+  function draw(){
+    var lq=+$("s4l").value, fq=Fof(lq);
+    var s='';
+    s+='<line x1="'+X0+'" y1="'+Y0+'" x2="'+X1+'" y2="'+Y0+'" stroke="#2C2C2A" stroke-width="1.5"/>';
+    s+='<line x1="'+X0+'" y1="'+Y0+'" x2="'+X0+'" y2="'+(Y1-8)+'" stroke="#2C2C2A" stroke-width="1.5"/>';
+    var l,f;
+    for(l=2;l<=LMAX;l+=2){s+='<line x1="'+X(l).toFixed(1)+'" y1="'+Y0+'" x2="'+X(l).toFixed(1)+'" y2="'+(Y0+4)+'" stroke="#2C2C2A"/>'+T(X(l),Y0+18,l,'#6B6B66');}
+    for(f=1;f<=7;f++){s+='<line x1="'+(X0-4)+'" y1="'+Y(f).toFixed(1)+'" x2="'+X0+'" y2="'+Y(f).toFixed(1)+'" stroke="#2C2C2A"/>'+T(X0-8,Y(f)+4,f,'#6B6B66','end');}
+    s+=T(X1-6,Y0+18,'L/cm','#2C2C2A','end');
+    s+=T(X0-30,Y1+4,'F/N','#2C2C2A');
+    var path='M'+X(2).toFixed(1)+' '+Y(Fof(2)).toFixed(1);
+    for(l=2.1;l<=12.001;l+=0.1){path+=' L'+X(l).toFixed(1)+' '+Y(Fof(l)).toFixed(1);}
+    s+='<path d="'+path+'" fill="none" stroke="'+CC.main+'" stroke-width="2.8"/>';
+    /* 原长标注（x 轴下方，避开两支） */
+    s+='<line x1="'+X(L0).toFixed(1)+'" y1="'+Y0+'" x2="'+X(L0).toFixed(1)+'" y2="'+(Y0+26)+'" stroke="'+CC.gray+'" stroke-dasharray="4 3"/>';
+    s+=T(X(L0),Y0+40,'l₀ = 6 cm（F = 0）','#6B6B66','middle',12);
+    /* 读数点 + 双虚线 + 法向偏移标签 */
+    s+='<line x1="'+X0+'" y1="'+Y(fq).toFixed(1)+'" x2="'+X(lq).toFixed(1)+'" y2="'+Y(fq).toFixed(1)+'" stroke="'+CC.org+'" stroke-dasharray="4 3"/>';
+    s+='<line x1="'+X(lq).toFixed(1)+'" y1="'+Y0+'" x2="'+X(lq).toFixed(1)+'" y2="'+Y(fq).toFixed(1)+'" stroke="'+CC.org+'" stroke-dasharray="4 3"/>';
+    s+='<circle cx="'+X(lq).toFixed(1)+'" cy="'+Y(fq).toFixed(1)+'" r="5" fill="'+CC.org+'"/>';
+    if(lq>L0+0.05){s+=T(X(lq)-12,Y(fq)-12,'('+lq.toFixed(1)+', '+fq.toFixed(2)+' N)',CC.org,'end',12.5);}
+    else if(lq<L0-0.05){s+=T(X(lq)+12,Y(fq)-12,'('+lq.toFixed(1)+', '+fq.toFixed(2)+' N)',CC.org,'start',12.5);}
+    else{s+=T(X(lq),Y(fq)-16,'(原长, 0)',CC.org,'middle',12.5);}
+    /* 两支斜率标注 */
+    s+=T(X(3.6),Y(4.6),'压缩支 k = 150 N/m','#6B6B66','middle',12);
+    s+=T(X(9.8),Y(4.6),'拉伸支 k = 100 N/m','#6B6B66','middle',12);
+    $("svg4").innerHTML=s;
+    $("v4l").textContent=lq.toFixed(1)+' cm';
+    $("card4").innerHTML=
+      '<span><b>原长</b>：F = 0 → l₀ = 6 cm</span>'+
+      '<span><b>拉伸支 k</b> = 2 N ÷ 0.02 m = <b>100 N/m</b></span>'+
+      '<span><b>压缩支 k</b> = 6 N ÷ 0.04 m = <b>150 N/m</b></span>'+
+      '<span><b>当前读数</b>：'+(lq>L0+0.05?'拉伸':(lq<L0-0.05?'压缩':'原长'))+' '+(lq>L0+0.05||lq<L0-0.05?Math.abs(lq-L0).toFixed(1)+' cm':'')+' → F = '+fq.toFixed(2)+' N</span>';
+  }
+  $("s4l").addEventListener("input",draw);
+  draw();
+})();
+
+/* ============ ③ 典例5：弹簧两状态 ============ */
+(function(){
+  var M=1, K=500, G=10;
+  var X1C=M*G/K*100, X2C=X1C;          /* x1 = x2 = mg/k = 2 cm */
+  var PX=20, L0=130;                    /* 1 cm = 20 px；弹簧视觉原长 130 px */
+  var GY=366, BWH=30, AWH=30, BX=300;
+  var yBtop=GY-BWH;
+  var anim=null;
+  function draw(){
+    var d=+$("s5d").value;
+    var delta=d-X1C;
+    var Ls=L0+delta*PX;
+    var yAbot=yBtop-Ls;
+    var Fs=Math.abs(delta)/100*K;
+    var Nb=M*G-(delta/100)*K; if(Nb<0){Nb=0;}
+    var s='';
+    s+='<line x1="60" y1="'+GY+'" x2="620" y2="'+GY+'" stroke="#2C2C2A" stroke-width="2"/>';
+    var gx;
+    for(gx=80;gx<620;gx+=34){s+='<line x1="'+gx+'" y1="'+GY+'" x2="'+(gx-10)+'" y2="'+(GY+9)+'" stroke="#8A8A84"/>';}
+    s+=T(620,GY+22,'水平地面','#6B6B66','end',12.5);
+    /* 状态虚线：初态 A 底 / 原长 A 底 / 末态 A 底 */
+    var y0A=yBtop-(L0-X1C*PX), y1A=yBtop-L0, y2A=yBtop-(L0+X2C*PX);
+    s+='<line x1="200" y1="'+y0A+'" x2="480" y2="'+y0A+'" stroke="'+CC.gray+'" stroke-dasharray="3 4"/>';
+    s+='<line x1="200" y1="'+y1A+'" x2="480" y2="'+y1A+'" stroke="'+CC.gray+'" stroke-dasharray="3 4"/>';
+    s+='<line x1="200" y1="'+y2A+'" x2="480" y2="'+y2A+'" stroke="'+CC.gray+'" stroke-dasharray="3 4"/>';
+    s+=T(194,y0A+4,'初态',CC.gray,'end',12);
+    s+=T(194,y1A+4,'原长',CC.gray,'end',12);
+    s+=T(194,y2A+4,'末态',CC.gray,'end',12);
+    /* 弹簧（A 底 -> B 顶） */
+    s+=SPR(BX,yAbot,yBtop,12,9,CC.main);
+    /* A 物块 + 拉力 F（F=0→0，F=mg→70px） */
+    s+=BLOCK(BX,yAbot-AWH,64,AWH,'#C9C4E8','A');
+    var Fl=Math.min(Fs/(M*G),1.2)*70;
+    if(Fl>2){
+      s+=AR(BX,yAbot-AWH-6,BX,yAbot-AWH-6-Fl,CC.grav,3);
+      s+=T(BX+12,yAbot-AWH-14-Fl,'F = '+Fs.toFixed(1)+' N',CC.grav,'start',12.5);
+    }
+    /* B 物块 + 支持力 N */
+    s+=BLOCK(BX,yBtop,64,BWH,'#BFD9CC','B');
+    var Nl=Nb/(M*G)*50;
+    if(Nl>2){
+      s+=AR(BX+58,GY-4,BX+58,GY-4-Nl,CC.ok,3);
+      s+=T(BX+70,GY-12-Nl,'N = '+Nb.toFixed(1)+' N',CC.ok,'start',12.5);
+    }
+    /* 状态文字（弹簧左侧，避免压量尺） */
+    if(Math.abs(d-X1C)<0.03){s+=T(228,yAbot+16,'恰好恢复原长',CC.main,'end',12.5);}
+    if(d>=3.97){s+=T(228,yAbot+16,'B 恰好离地（N = 0）',CC.ok,'end',12.5);}
+    /* 右侧 d 量尺：初态 A 底 -> 末态 A 底 */
+    s+=AR(470,y0A,470,y2A,CC.grav,2);
+    s+=T(478,(y0A+y2A)/2-6,'d = x₁+x₂',CC.grav,'start',12.5);
+    s+=T(478,(y0A+y2A)/2+10,'= 4 cm',CC.grav,'start',12.5);
+    $("svg5").innerHTML=s;
+    $("v5d").textContent=d.toFixed(2)+' cm';
+    $("card5").innerHTML=
+      '<span><b>弹簧形变</b>：'+(Math.abs(delta)<0.005?'原长':(delta>0?'伸长 ':'压缩 ')+Math.abs(delta).toFixed(2)+' cm')+'</span>'+
+      '<span><b>弹力</b> F = k·|δ| = '+Fs.toFixed(2)+' N</span>'+
+      '<span><b>B 受支持力</b> N = mg + kδ = '+Nb.toFixed(2)+' N</span>'+
+      '<span><b>x₁</b> = '+X1C.toFixed(0)+' cm</span><span><b>x₂</b> = '+X2C.toFixed(0)+' cm</span>'+
+      '<span><b>x = x₁+x₂</b> = '+(X1C+X2C).toFixed(0)+' cm（答案 C）</span>';
+  }
+  $("s5d").addEventListener("input",function(){if(anim){cancelAnimationFrame(anim);anim=null;$("b5play").textContent='▶ 播放全过程';}draw();});
+  $("b5play").addEventListener("click",function(){
+    if(anim){cancelAnimationFrame(anim);anim=null;$("b5play").textContent='▶ 播放全过程';return;}
+    var t0=null;
+    function step(ts){
+      if(t0===null){t0=ts;}
+      var p=Math.min((ts-t0)/3000,1);
+      $("s5d").value=(p*4).toFixed(2);
+      draw();
+      if(p<1){anim=requestAnimationFrame(step);}else{anim=null;$("b5play").textContent='▶ 再播一遍';}
+    }
+    anim=requestAnimationFrame(step);
+  });
+  $("b5reset").addEventListener("click",function(){if(anim){cancelAnimationFrame(anim);anim=null;$("b5play").textContent='▶ 播放全过程';}$("s5d").value=0;draw();});
+  draw();
+})();
+
+/* ============ ④ 典例8：钢管立起 ============ */
+(function(){
+  var PX=200,PY=330,L=280;
+  var anim=null;
+  function draw(){
+    var th=+$("s8t").value*Math.PI/180;
+    var cx=PX+(L/2)*Math.cos(th), cy=PY-(L/2)*Math.sin(th);
+    var ux=Math.cos(th), uy=-Math.sin(th), nx=-uy, ny=ux;
+    var e1x=PX+L*ux, e1y=PY+L*uy;
+    var s='';
+    s+='<line x1="40" y1="'+PY+'" x2="640" y2="'+PY+'" stroke="#2C2C2A" stroke-width="2"/>';
+    var gx;
+    for(gx=60;gx<640;gx+=34){s+='<line x1="'+gx+'" y1="'+PY+'" x2="'+(gx-10)+'" y2="'+(PY+9)+'" stroke="#8A8A84"/>';}
+    /* 重心轨迹圆弧（半径 L/2） */
+    var arc='M'+(PX+L/2)+' '+PY,a;
+    for(a=0.05;a<=Math.PI/2+0.001;a+=Math.PI/60){arc+=' A'+(L/2)+' '+(L/2)+' 0 0 0 '+(PX+(L/2)*Math.cos(a)).toFixed(1)+' '+(PY-(L/2)*Math.sin(a)).toFixed(1);}
+    s+='<path d="'+arc+'" fill="none" stroke="'+CC.gray+'" stroke-dasharray="4 4"/>';
+    s+=T(PX+L/2,PY+26,'重心轨迹：半径 L/2 的圆弧','#6B6B66','middle',12.5);
+    /* 杆 */
+    var hx=nx*2.5, hy=ny*2.5;
+    s+='<polygon points="'+(PX+hx).toFixed(1)+','+(PY+hy).toFixed(1)+' '+(e1x+hx).toFixed(1)+','+(e1y+hy).toFixed(1)+' '+(e1x-hx).toFixed(1)+','+(e1y-hy).toFixed(1)+' '+(PX-hx).toFixed(1)+','+(PY-hy).toFixed(1)+'" fill="#C9C4E8" stroke="#534AB7" stroke-width="1.4"/>';
+    /* 重心 + 重力 */
+    s+='<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="5" fill="'+CC.grav+'"/>';
+    if(th>0.06){s+=AR(cx,cy+8,cx,cy+54,CC.grav,2.6);s+=T(cx+10,cy+40,'G',CC.grav,'start',14);}
+    /* 地面支持力（画在转轴端，竖直向上） */
+    s+=AR(PX,PY-3,PX,PY-52,CC.ok,2.8);
+    s+=T(PX+12,PY-40,'N',CC.ok,'start',14);
+    /* 高度量尺 */
+    var rx=560;
+    s+='<line x1="'+rx+'" y1="'+cy.toFixed(1)+'" x2="'+rx+'" y2="'+PY+'" stroke="'+CC.grav+'" stroke-dasharray="3 3"/>';
+    s+=T(rx+8,(cy+PY)/2,'h = (L/2)·sinθ','#2C2C2A','start',12.5);
+    s+='<line x1="'+rx+'" y1="'+(PY-L/2)+'" x2="'+rx+'" y2="'+PY+'" stroke="'+CC.ok+'" stroke-width="1.6"/>';
+    s+=T(rx+8,PY-L/2-8,'L/2（竖直时）',CC.ok,'start',12.5);
+    s+=T(PX+8,PY-10,'转轴端','#6B6B66','start',12);
+    /* 图例 */
+    s+=T(340,378,'绿箭头 N：地面给杆的支持力，始终⊥地面（不沿杆、不随杆转）',CC.ok,'middle',12.5);
+    $("svg8").innerHTML=s;
+    var thDeg=+$("s8t").value;
+    $("v8t").textContent=thDeg+'°';
+    $("card8").innerHTML=
+      '<span><b>重心高</b> h = (L/2)·sin'+thDeg+'° = '+(0.5*Math.sin(th)).toFixed(3)+' L</span>'+
+      '<span><b>竖直时</b> h = 0.5 L</span>'+
+      '<span><b>重心升高</b> Δh ≈ <b>0.5 L</b>（L/2 − r，r≪L）</span>'+
+      '<span><b>答案</b>：B</span>';
+  }
+  $("s8t").addEventListener("input",function(){if(anim){cancelAnimationFrame(anim);anim=null;$("b8play").textContent='▶ 播放立起过程';}draw();});
+  $("b8play").addEventListener("click",function(){
+    if(anim){cancelAnimationFrame(anim);anim=null;$("b8play").textContent='▶ 播放立起过程';return;}
+    var t0=null;
+    function step(ts){
+      if(t0===null){t0=ts;}
+      var p=Math.min((ts-t0)/3200,1);
+      $("s8t").value=(p*90).toFixed(0);
+      draw();
+      if(p<1){anim=requestAnimationFrame(step);}else{anim=null;$("b8play").textContent='▶ 再播一遍';}
+    }
+    anim=requestAnimationFrame(step);
+  });
+  draw();
+})();
+
+/* ============ ⑤ 题18：半球碗细杆 ============ */
+(function(){
+  var OX=300,OY=196,R=170;
+  var PHI=Math.acos(-1/3);              /* 三力汇交解出：cos φ = -1/3，φ ≈ 109.47° */
+  var EXT=52, K=78;                     /* 杆伸出碗外长度；力的比例尺（mg -> 78px） */
+  function geom(){
+    var ax=OX+R*Math.cos(PHI), ay=OY+R*Math.sin(PHI);
+    var bx=OX+R, by=OY;                 /* B：碗口右沿 */
+    var ux=bx-ax, uy=by-ay, ul=Math.hypot(ux,uy); ux/=ul; uy/=ul;
+    var nx=-uy, ny=ux;                  /* ⊥杆：(-uy, ux) */
+    if(ny>0){nx=-nx;ny=-ny;}            /* 取"向上顶住杆"的一侧 -> 斜向左上 */
+    var dax=(OX-ax)/R, day=(OY-ay)/R;   /* Nᴀ：沿半径指向球心 O */
+    var Nb=-1/(ny-nx*day/dax);          /* 三力平衡，取 G = 1 */
+    var Na=-Nb*nx/dax;
+    var mx=(ax+bx)/2, my=(ay+by)/2;     /* 杆中点（重力作用点） */
+    var px=OX-R*Math.cos(PHI), py=OY-R*Math.sin(PHI);   /* 汇交点：与 A 关于 O 对称 */
+    return {ax:ax,ay:ay,bx:bx,by:by,ux:ux,uy:uy,nx:nx,ny:ny,dax:dax,day:day,
+            Na:Na,Nb:Nb,mx:mx,my:my,px:px,py:py};
+  }
+  var showF=true, showN=false;
+  function draw(){
+    var g=geom(), s='', gx;
+    s+='<line x1="40" y1="372" x2="640" y2="372" stroke="#2C2C2A" stroke-width="2"/>';
+    for(gx=60;gx<640;gx+=34){s+='<line x1="'+gx+'" y1="372" x2="'+(gx-10)+'" y2="381" stroke="#8A8A84"/>';}
+    s+='<path d="M'+(OX-R)+' '+OY+' A '+R+' '+R+' 0 0 0 '+(OX+R)+' '+OY+'" fill="none" stroke="#2C2C2A" stroke-width="2.4"/>';
+    s+='<line x1="'+(OX-R-16)+'" y1="'+OY+'" x2="'+(OX+R+40)+'" y2="'+OY+'" stroke="#8A8A84" stroke-dasharray="4 3"/>';
+    s+=T(OX+R+46,OY+4,'碗口平面','#6B6B66','start',12);
+    if(showN){
+      s+='<circle cx="'+OX+'" cy="'+OY+'" r="3.6" fill="'+CC.grav+'"/>';
+      s+=T(OX-10,OY-9,'球心 O',CC.grav,'end',13);
+      s+='<line x1="'+OX+'" y1="'+OY+'" x2="'+g.ax.toFixed(1)+'" y2="'+g.ay.toFixed(1)+'" stroke="'+CC.grav+'" stroke-dasharray="4 3"/>';
+      s+=T((OX+g.ax)/2-12,(OY+g.ay)/2+2,'R',CC.grav,'end',12);
+    }
+    /* 细杆：A 为端点，另一端伸出碗外 */
+    s+='<line x1="'+g.ax.toFixed(1)+'" y1="'+g.ay.toFixed(1)+'" x2="'+(g.bx+g.ux*EXT).toFixed(1)+'" y2="'+(g.by+g.uy*EXT).toFixed(1)+'" stroke="#534AB7" stroke-width="4.5" stroke-linecap="round"/>';
+    s+=T(g.bx+g.ux*EXT+12,g.by+g.uy*EXT+5,'细杆','#534AB7','start',13.5);
+    s+='<circle cx="'+g.mx.toFixed(1)+'" cy="'+g.my.toFixed(1)+'" r="3.6" fill="'+CC.grav+'"/>';
+    s+=AR(g.mx,g.my,g.mx,g.my+K,CC.grav,2.6);
+    s+=T(g.mx+11,g.my+K*0.55,'mg',CC.grav,'start',13);
+    s+='<circle cx="'+g.ax.toFixed(1)+'" cy="'+g.ay.toFixed(1)+'" r="5" fill="'+CC.blue+'"/>'+T(g.ax-17,g.ay+20,'A',CC.blue,'middle',14);
+    s+='<circle cx="'+g.bx+'" cy="'+g.by+'" r="5" fill="'+CC.blue+'"/>'+T(g.bx+17,g.by-11,'B',CC.blue,'middle',14);
+    if(showF){
+      var la=K*g.Na, lb=K*g.Nb;
+      s+=AR(g.ax,g.ay,g.ax+g.dax*la,g.ay+g.day*la,CC.ok,3);
+      s+=T(g.ax+g.dax*la-3,g.ay+g.day*la+21,'Nᴀ = '+g.Na.toFixed(2)+'mg',CC.ok,'end',12.5);
+      s+=AR(g.bx,g.by,g.bx+g.nx*lb,g.by+g.ny*lb,CC.ok,3);
+      s+=T(g.bx+g.nx*lb-3,g.by+g.ny*lb-9,'Nʙ = '+g.Nb.toFixed(2)+'mg',CC.ok,'end',12.5);
+    }
+    if(showN){
+      s+='<line x1="'+g.mx.toFixed(1)+'" y1="'+g.my.toFixed(1)+'" x2="'+g.px.toFixed(1)+'" y2="'+g.py.toFixed(1)+'" stroke="'+CC.org+'" stroke-dasharray="5 4"/>';
+      s+='<line x1="'+g.ax.toFixed(1)+'" y1="'+g.ay.toFixed(1)+'" x2="'+g.px.toFixed(1)+'" y2="'+g.py.toFixed(1)+'" stroke="'+CC.ok+'" stroke-dasharray="5 4" opacity="0.55"/>';
+      s+='<line x1="'+g.bx+'" y1="'+g.by+'" x2="'+g.px.toFixed(1)+'" y2="'+g.py.toFixed(1)+'" stroke="'+CC.ok+'" stroke-dasharray="5 4" opacity="0.55"/>';
+      s+='<circle cx="'+g.px.toFixed(1)+'" cy="'+g.py.toFixed(1)+'" r="4.6" fill="'+CC.org+'"/>';
+      s+=T(g.px+11,g.py-5,'三力汇交点',CC.org,'start',12.5);
+      s+=T(g.px+11,g.py+12,'（在重心正上方 → 平衡成立）',CC.org,'start',11.5);
+    }
+    s+=T(528,314,'Nᴀ：沿半径指向球心 O，0.71mg',CC.ok,'start',12);
+    s+=T(528,334,'Nʙ：⊥杆、斜向左上，0.41mg',CC.ok,'start',12);
+    s+=T(528,354,'两个力都由容器形变产生',CC.ok,'start',12);
+    $("svg18").innerHTML=s;
+  }
+  $("b18f").addEventListener("click",function(){showF=!showF;draw();});
+  $("b18n").addEventListener("click",function(){showN=!showN;draw();});
+  (function(){
+    function row(t,ok,expl){return '<div class="opt '+(ok?'ok':'no')+'"><span class="tag">'+(ok?'✓':'✗')+'</span><span>'+t+'　'+expl+'</span></div>';}
+    $("opts18").innerHTML=
+      row('A. A 点支持力指向球心，由细杆形变产生',false,'方向对，施力物体应是容器')+
+      row('B. B 点支持力竖直向上，由容器形变产生',false,'应垂直杆指向左上方')+
+      row('C. B 点支持力垂直细杆斜向左上方，由容器形变产生',true,'点点接触：⊥杆，指向杆被顶起的一侧')+
+      row('D. A 点支持力竖直向上，由细杆形变产生',false,'方向（应沿半径指向球心）和施力物体都错')+
+      '<div class="note">（答案 C）</div>';
+  })();
+  draw();
+})();
+
+/* ============ ⑥ 题25：欹器（真实器形：小口外敞·鼓腹·尖底，双提耳为轴） ============ */
+(function(){
+  /* 器形：母线 r(y)，y 自口沿向下（0 口沿 → H 尖底）。
+     局部坐标原点 = 提耳轴（两耳连线），y 向下，与 SVG 同向。 */
+  var H=150, RM=17, RB=52, YB=70, WALL=3, FLARE=18;
+  var XE=0.44, WFULL=2.5;                 /* 提耳轴高 ξ耳（自尖底量）／满水重 2.5 M */
+  var PXX=170, PXY=178, XP=78, BEAM=60, GY=288;   /* 耳轴世界坐标／立柱内侧半距／横梁／地面 */
+  var YE=H*(1-XE);                        /* 耳轴距口沿 84 → 局部：口沿 −84、尖底 +66 */
+  function rm(y){
+    if(y>=H){return 0;}
+    if(y<=YB){var u=y/YB;return RM-FLARE*u+(3*RB-3*RM+2*FLARE)*u*u+(2*RM-2*RB-FLARE)*u*u*u;}
+    var t=(y-YB)/(H-YB);return RB*(1-2*t*t+t*t*t);
+  }
+  /* 剖面多边形（绕向：右侧口沿→尖底，再左侧尖底→口沿，保证有向面积为正） */
+  var SEG=90, OUT=[], INN=[], i, yy, rr;
+  for(i=0;i<=SEG;i++){yy=i*H/SEG;rr=rm(yy);OUT.push([rr,yy-YE]);}
+  for(i=SEG;i>=0;i--){yy=i*H/SEG;rr=rm(yy);OUT.push([-rr,yy-YE]);}
+  for(i=0;i<=SEG;i++){yy=i*H/SEG;rr=Math.max(rm(yy)-WALL,0);INN.push([rr,yy-YE]);}
+  for(i=SEG;i>=0;i--){yy=i*H/SEG;rr=Math.max(rm(yy)-WALL,0);INN.push([-rr,yy-YE]);}
+  function area(p){
+    if(p.length<3){return 0;}
+    var s=0,i,n=p.length;
+    for(i=0;i<n;i++){s+=p[i][0]*p[(i+1)%n][1]-p[(i+1)%n][0]*p[i][1];}
+    return Math.abs(s)/2;
+  }
+  function cen(p){
+    var a=area(p);
+    if(a<1e-9){return null;}
+    var cx=0,cy=0,i,n=p.length,f,q,r;
+    for(i=0;i<n;i++){q=p[i];r=p[(i+1)%n];f=q[0]*r[1]-r[0]*q[1];cx+=(q[0]+r[0])*f;cy+=(q[1]+r[1])*f;}
+    return [cx/(6*a),cy/(6*a)];
+  }
+  function clipBelow(poly,lvl){          /* 保留 y ≥ lvl（y 向下：水在下方） */
+    var out=[],i,n=poly.length,a,b,ai,bi,t;
+    for(i=0;i<n;i++){
+      a=poly[i];b=poly[(i+1)%n];ai=a[1]>=lvl;bi=b[1]>=lvl;
+      if(ai){out.push(a);}
+      if(ai!==bi){t=(lvl-a[1])/(b[1]-a[1]);out.push([a[0]+t*(b[0]-a[0]),lvl]);}
+    }
+    return out;
+  }
+  function rotP(x,y,th){var ca=Math.cos(th),sa=Math.sin(th);return [x*ca-y*sa,x*sa+y*ca];}
+  function rotPoly(p,th){var o=[],i;for(i=0;i<p.length;i++){o.push(rotP(p[i][0],p[i][1],th));}return o;}
+  function lvlFor(target,poly){          /* 二分：由水量反解世界水位 */
+    var lo=Infinity,hi=-Infinity,i,m,k;
+    for(i=0;i<poly.length;i++){if(poly[i][1]<lo){lo=poly[i][1];}if(poly[i][1]>hi){hi=poly[i][1];}}
+    for(k=0;k<48;k++){m=(lo+hi)/2;if(area(clipBelow(poly,m))<target){hi=m;}else{lo=m;}}
+    return (lo+hi)/2;
+  }
+  /* 器壁 = 外轮廓减内腔的环带；2D 柱体模型：画出来的面积就是算进去的质量 */
+  var AO=area(OUT), AF=area(INN), CO=cen(OUT), CI=cen(INN), ABW=AO-AF;
+  var GCUP=[(CO[0]*AO-CI[0]*AF)/ABW,(CO[1]*AO-CI[1]*AF)/ABW];
+  var XIC=(H-(GCUP[1]+YE))/H;            /* 空器重心 ξ（自尖底量）≈ 0.508 */
+  function xiOf(u){                      /* 合成重心 ξ(u)：自尖底量起，ξ 大 = 重心高 */
+    if(u<=1e-9){return XIC;}
+    var cw=cen(clipBelow(INN,lvlFor(u*AF,INN)));
+    return (XIC+WFULL*u*(H-(cw[1]+YE))/H)/(1+WFULL*u);
+  }
+  var UM=0,XM=Infinity,U1=0,U2=1;
+  (function(){                           /* 谷值与直立区间 ξ(u)=ξ耳 */
+    var i,v;
+    for(i=0;i<=800;i++){v=xiOf(i/800);if(v<XM){XM=v;UM=i/800;}}
+    function bs(a,b){var fa=xiOf(a)-XE,k,m;for(k=0;k<60;k++){m=(a+b)/2;if((fa>0)===(xiOf(m)-XE>0)){a=m;}else{b=m;}}return (a+b)/2;}
+    U1=bs(0,UM);U2=bs(UM,1);
+  })();
+  var CUR=[];                            /* ξ(u) 预采样：画图插值，每帧只算一次状态 */
+  (function(){var i;for(i=0;i<=100;i++){CUR.push(xiOf(i/100));}})();
+  function xiAt(u){
+    var t=u*100,k=Math.floor(t);
+    if(k>99){k=99;} if(k<0){k=0;}
+    return CUR[k]+(CUR[k+1]-CUR[k])*(t-k);
+  }
+  var THS=0;                             /* 限位角：器身转过去靠上框架立柱 */
+  (function(){
+    var k,j,pl,bad;
+    for(k=1;k<900;k++){
+      pl=rotPoly(OUT,-k*0.1*Math.PI/180);bad=false;
+      for(j=0;j<pl.length;j++){
+        if(Math.abs(pl[j][0])>XP-3){bad=true;break;}
+        if(PXY+pl[j][1]>GY-4||PXY+pl[j][1]<BEAM+4){bad=true;break;}
+      }
+      if(bad){THS=-(k-1)*0.1*Math.PI/180;return;}
+    }
+  })();
+  function state(u,th){
+    var poly=rotPoly(INN,th),m0=poly[0],m1=poly[poly.length-1];
+    var low=(m0[1]>=m1[1])?m0:m1;        /* 较低的口沿：水面高过它就泼出 */
+    var lvl=lvlFor(u*AF,poly),spill=lvl<low[1]-1e-9;
+    var lv2=spill?low[1]:lvl,w=clipBelow(poly,lv2),frac=area(w)/AF;
+    var gx=GCUP[0],gy=GCUP[1],cw=cen(w);
+    if(cw){
+      var loc=rotP(cw[0],cw[1],-th),Wm=WFULL*frac;   /* 转回器身坐标再质量加权 */
+      gx=(GCUP[0]+Wm*loc[0])/(1+Wm);gy=(GCUP[1]+Wm*loc[1])/(1+Wm);
+    }
+    return {poly:poly,water:w,lvl:lv2,frac:frac,spill:spill,low:low,g:[gx,gy]};
+  }
+  function targetAng(u){return xiAt(u)<XE?0:THS;}
+  var showAng=THS, anim=null;
+  function draw(){
+    var u=+$("s25u").value, th=showAng, st=state(u,th), s='', i, pts='';
+    /* 地面 + Π 形框架 */
+    s+='<line x1="40" y1="'+GY+'" x2="300" y2="'+GY+'" stroke="#2C2C2A" stroke-width="2"/>';
+    s+='<line x1="'+(PXX-XP-16)+'" y1="'+BEAM+'" x2="'+(PXX+XP+16)+'" y2="'+BEAM+'" stroke="'+CC.gray+'" stroke-width="4.5"/>';
+    s+='<line x1="'+(PXX-XP)+'" y1="'+BEAM+'" x2="'+(PXX-XP)+'" y2="'+GY+'" stroke="'+CC.gray+'" stroke-width="4.5"/>';
+    s+='<line x1="'+(PXX+XP)+'" y1="'+BEAM+'" x2="'+(PXX+XP)+'" y2="'+GY+'" stroke="'+CC.gray+'" stroke-width="4.5"/>';
+    s+='<line x1="'+(PXX-XP-16)+'" y1="'+GY+'" x2="'+(PXX+XP+16)+'" y2="'+GY+'" stroke="'+CC.gray+'" stroke-width="4.5"/>';
+    s+=T(PXX,BEAM-12,'小口 · 鼓腹 · 尖底（两侧提耳为轴）','#6B6B66','middle',12);
+    /* 转轴（过两提耳）示意 */
+    s+='<line x1="'+(PXX-XP-12)+'" y1="'+PXY+'" x2="'+(PXX+XP+12)+'" y2="'+PXY+'" stroke="'+CC.org+'" stroke-width="1" stroke-dasharray="5 4" opacity="0.45"/>';
+    /* 器身 */
+    var o=rotPoly(OUT,th);
+    for(i=0;i<o.length;i++){pts+=(PXX+o[i][0]).toFixed(1)+','+(PXY+o[i][1]).toFixed(1)+' ';}
+    s+='<polygon points="'+pts.slice(0,-1)+'" fill="#EFEDE6" stroke="#2C2C2A" stroke-width="1.8"/>';
+    var a0=rotP(0,-YE+5,th), a1=rotP(0,H-YE-8,th);
+    s+='<line x1="'+(PXX+a0[0]).toFixed(1)+'" y1="'+(PXY+a0[1]).toFixed(1)+'" x2="'+(PXX+a1[0]).toFixed(1)+'" y2="'+(PXY+a1[1]).toFixed(1)+'" stroke="#8A8A84" stroke-width="1" stroke-dasharray="4 4" opacity="0.5"/>';
+    /* 口沿（小口）加粗 */
+    var e0=rotP(OUT[0][0],OUT[0][1],th), e1=rotP(OUT[OUT.length-1][0],OUT[OUT.length-1][1],th);
+    s+='<line x1="'+(PXX+e0[0]).toFixed(1)+'" y1="'+(PXY+e0[1]).toFixed(1)+'" x2="'+(PXX+e1[0]).toFixed(1)+'" y2="'+(PXY+e1[1]).toFixed(1)+'" stroke="#2C2C2A" stroke-width="3.2"/>';
+    /* 水：世界水平面 + 多边形裁剪，水量守恒 */
+    if(st.frac>0.002){
+      var wp='';
+      for(i=0;i<st.water.length;i++){wp+=(PXX+st.water[i][0]).toFixed(1)+','+(PXY+st.water[i][1]).toFixed(1)+' ';}
+      s+='<polygon points="'+wp.slice(0,-1)+'" fill="#BFD8EB" opacity="0.9"/>';
+      var wl=st.lvl, xa=Infinity, xb=-Infinity, hit=0, pa, pb, tt2, xx2;
+      for(i=0;i<st.poly.length;i++){
+        pa=st.poly[i];pb=st.poly[(i+1)%st.poly.length];
+        if((pa[1]>=wl)!==(pb[1]>=wl)){
+          tt2=(wl-pa[1])/(pb[1]-pa[1]);xx2=pa[0]+tt2*(pb[0]-pa[0]);
+          if(xx2<xa){xa=xx2;} if(xx2>xb){xb=xx2;} hit++;
+        }
+      }
+      if(hit>=2){s+='<line x1="'+(PXX+xa).toFixed(1)+'" y1="'+(PXY+wl).toFixed(1)+'" x2="'+(PXX+xb).toFixed(1)+'" y2="'+(PXY+wl).toFixed(1)+'" stroke="'+CC.blue+'" stroke-width="1.8"/>';}
+    }
+    /* 泼出的水 */
+    if(st.spill){
+      var lx=PXX+st.low[0], ly=PXY+st.low[1];
+      s+='<path d="M'+lx.toFixed(1)+' '+ly.toFixed(1)+' C'+(lx-6).toFixed(1)+' '+(ly+22).toFixed(1)+' '+(lx+6).toFixed(1)+' '+(ly+40).toFixed(1)+' '+lx.toFixed(1)+' '+(GY-4)+'" fill="none" stroke="'+CC.blue+'" stroke-width="2.6" opacity="0.7"/>';
+      s+='<circle cx="'+(lx-2).toFixed(1)+'" cy="'+(ly+26).toFixed(1)+'" r="2.6" fill="'+CC.blue+'" opacity="0.8"/>';
+      s+='<circle cx="'+(lx+2).toFixed(1)+'" cy="'+(ly+48).toFixed(1)+'" r="2.2" fill="'+CC.blue+'" opacity="0.8"/>';
+      s+=T(lx+8,ly+18,'泼出 '+((u-st.frac)*100).toFixed(0)+'%',CC.blue,'start',12);
+    }
+    /* 提耳：框架的针状轴插进器壁，轴心始终不动 */
+    var cL=Infinity, cR=-Infinity, qa, qb, tt3, xx3;
+    for(i=0;i<o.length;i++){
+      qa=o[i];qb=o[(i+1)%o.length];
+      if((qa[1]>=0)!==(qb[1]>=0)){
+        tt3=(0-qa[1])/(qb[1]-qa[1]);xx3=qa[0]+tt3*(qb[0]-qa[0]);
+        if(xx3<cL){cL=xx3;} if(xx3>cR){cR=xx3;}
+      }
+    }
+    s+='<line x1="'+(PXX-XP)+'" y1="'+PXY+'" x2="'+(PXX+cL).toFixed(1)+'" y2="'+PXY+'" stroke="'+CC.org+'" stroke-width="3.2"/>';
+    s+='<line x1="'+(PXX+cR).toFixed(1)+'" y1="'+PXY+'" x2="'+(PXX+XP)+'" y2="'+PXY+'" stroke="'+CC.org+'" stroke-width="3.2"/>';
+    s+='<circle cx="'+(PXX+cL).toFixed(1)+'" cy="'+PXY+'" r="4.6" fill="'+CC.org+'" stroke="#2C2C2A" stroke-width="1.1"/>';
+    s+='<circle cx="'+(PXX+cR).toFixed(1)+'" cy="'+PXY+'" r="4.6" fill="'+CC.org+'" stroke="#2C2C2A" stroke-width="1.1"/>';
+    /* 重心 + 重力矢量 */
+    var gp=rotP(st.g[0],st.g[1],th), gcx=PXX+gp[0], gcy=PXY+gp[1];
+    s+='<circle cx="'+gcx.toFixed(1)+'" cy="'+gcy.toFixed(1)+'" r="5.6" fill="'+CC.grav+'"/>';
+    s+=AR(gcx,gcy,gcx,gcy+44,CC.grav,2.4);
+    s+=T(gcx+(gp[0]>=0?10:-10),gcy+58,'重心',CC.grav,gp[0]>=0?'start':'end',12.5);
+    /* 三态与倾角 */
+    var stNow=(u<U1)?'虚则欹':((u<=U2)?'中则正':'满则覆');
+    s+=T(72,310,'虚则欹',u<U1?CC.grav:'#8A8A84','middle',14);
+    s+=T(PXX,310,'中则正',(u>=U1&&u<=U2)?CC.ok:'#8A8A84','middle',14);
+    s+=T(268,310,'满则覆',u>U2?CC.grav:'#8A8A84','middle',14);
+    s+=T(PXX,332,'转轴：两侧提耳（在腹最大处偏下）',CC.org,'middle',12);
+    s+=T(PXX,352,'倾角 θ = '+(-th*180/Math.PI).toFixed(1)+'°'+(Math.abs(th)>1e-6?'（器身靠上立柱限位）':'（直立）'),'#6B6B66','middle',12);
+    /* 右侧 ξ(u) 曲线 */
+    var GX0=400,GX1=660,GY0=380,GY1=70;
+    function GX(uu){return GX0+(GX1-GX0)*uu;}
+    function GYv(x){return GY0-(GY0-GY1)*((x-0.40)/0.14);}
+    s+='<line x1="'+GX0+'" y1="'+GY0+'" x2="'+GX1+'" y2="'+GY0+'" stroke="#2C2C2A" stroke-width="1.4"/>';
+    s+='<line x1="'+GX0+'" y1="'+GY0+'" x2="'+GX0+'" y2="'+GY1+'" stroke="#2C2C2A" stroke-width="1.4"/>';
+    s+=T(GX1,GY0+16,'注水量 u','#2C2C2A','end',12);
+    s+=T(GX0-10,GY1+4,'ξ / h','#2C2C2A','end',12);
+    var TK=[0.40,0.42,0.44,0.46,0.48,0.50,0.52,0.54], ti;
+    for(ti=0;ti<TK.length;ti++){
+      s+='<line x1="'+(GX0-4)+'" y1="'+GYv(TK[ti]).toFixed(1)+'" x2="'+GX0+'" y2="'+GYv(TK[ti]).toFixed(1)+'" stroke="#2C2C2A"/>';
+      s+=T(GX0-8,GYv(TK[ti])+4,TK[ti].toFixed(2),'#6B6B66','end',11.5);
+    }
+    s+='<line x1="'+GX0+'" y1="'+GYv(XE).toFixed(1)+'" x2="'+GX1+'" y2="'+GYv(XE).toFixed(1)+'" stroke="'+CC.org+'" stroke-dasharray="4 3"/>';
+    s+=T(GX1-4,GYv(XE)-7,'提耳轴 ξ=0.44（直立参考）',CC.org,'end',12);
+    var pth='M'+GX(0).toFixed(1)+' '+GYv(CUR[0]).toFixed(1), q;
+    for(q=1;q<=100;q++){pth+=' L'+GX(q/100).toFixed(1)+' '+GYv(CUR[q]).toFixed(1);}
+    s+='<path d="'+pth+'" fill="none" stroke="'+CC.main+'" stroke-width="2.6"/>';
+    s+='<circle cx="'+GX(UM).toFixed(1)+'" cy="'+GYv(XM).toFixed(1)+'" r="3.4" fill="'+CC.main+'"/>';
+    s+=T(GX(UM)-6,GYv(XM)+17,'最低 '+XM.toFixed(3),CC.main,'end',11.5);
+    s+='<line x1="'+GX(U1).toFixed(1)+'" y1="'+GY0+'" x2="'+GX(U2).toFixed(1)+'" y2="'+GY0+'" stroke="'+CC.ok+'" stroke-width="4"/>';
+    s+=T((GX(U1)+GX(U2))/2,GY0+17,'中则正 '+U1.toFixed(3)+' ~ '+U2.toFixed(3),CC.ok,'middle',11.5);
+    s+='<circle cx="'+GX(u).toFixed(1)+'" cy="'+GYv(xiAt(u)).toFixed(1)+'" r="5" fill="'+CC.grav+'"/>';
+    $("svg25").innerHTML=s;
+    $("v25u").textContent=(u*100).toFixed(0)+' %';
+    $("card25").innerHTML=
+      '<span><b>注水量</b>：'+(u*100).toFixed(0)+'%'+(st.spill?'（器内剩 '+(st.frac*100).toFixed(0)+'%，其余泼出）':'')+'</span>'+
+      '<span><b>直立且未洒水时的重心</b> ξ = '+xiAt(u).toFixed(3)+' h（自尖底量，越大越高）</span>'+
+      '<span><b>提耳轴</b> ξ耳 = '+XE.toFixed(2)+' h</span>'+
+      '<span><b>简化模型示意</b>：'+stNow+'（重心在轴'+(xiAt(u)>XE?'上方 → 不稳，转过去靠立柱':'下方 → 稳定直立')+'）</span>';
+  }
+  function loop(){
+    var u=+$("s25u").value, tg=targetAng(u);
+    showAng+=(tg-showAng)*0.12;
+    if(Math.abs(tg-showAng)<0.002){showAng=tg;}
+    draw();
+    requestAnimationFrame(loop);
+  }
+  $("s25u").addEventListener("input",function(){if(anim){cancelAnimationFrame(anim);anim=null;$("b25play").textContent="▶ 注水演示";}draw();});
+  $("b25play").addEventListener("click",function(){
+    if(anim){cancelAnimationFrame(anim);anim=null;$("b25play").textContent='▶ 注水演示';return;}
+    var t0=null;
+    function step(ts){
+      if(t0===null){t0=ts;}
+      var p=Math.min((ts-t0)/7000,1);
+      $("s25u").value=p.toFixed(2);
+      draw();
+      if(p<1){anim=requestAnimationFrame(step);}else{anim=null;$("b25play").textContent='▶ 再播一遍';}
+    }
+    anim=requestAnimationFrame(step);
+  });
+  (function(){
+    function row(t,ok,expl){return '<div class="opt '+(ok?'ok':'no')+'"><span class="tag">'+(ok?'✓':'✗')+'</span><span>'+t+'　'+expl+'</span></div>';}
+    $("opts25").innerHTML=
+      row('A. 加水过程重心一直升高',false,'ξ(u) 先降后升：u≈0.31 处最低 0.410h')+
+      row('B. 加水过程重心先降低再升高',true,'水先积在尖底，把合成重心往下拉')+
+      row('C. 加一半水后重心在轴上方',false,'ξ(0.5) = 0.423 < 0.44，在耳轴下方 → 才能直立')+
+      row('D. 加满水后重心在轴上方',true,'ξ(1) = 0.524 > 0.44 → 满则覆')+
+      '<div class="note">（答案 BD）</div>';
+  })();
+  draw();loop();
+})();
+
+/* ============ ⑦ 题45：双弹簧悬挂 ============ */
+(function(){
+  var L1=10,L2=20,K1=1000,K2=2000,M1=1,M2=2,G=10;
+  var X1=(M1+M2)*G/K1*100, X2=M2*G/K2*100;    /* 3 cm / 1 cm */
+  var PXC=250, PXCM=9;
+  var TOP=46;
+  var anim=null;
+  function draw(){
+    var t=+$("s45t").value;
+    var l1=(L1+t*X1)*PXCM, l2=(L2+t*X2)*PXCM;
+    var MHW=64,MHH=24;
+    var y1=TOP, y2=y1+l1, y3=y2+MHH, y4=y3+l2, y5=y4+MHH;
+    var s='';
+    s+='<line x1="120" y1="'+TOP+'" x2="380" y2="'+TOP+'" stroke="#2C2C2A" stroke-width="3"/>';
+    var hx;
+    for(hx=130;hx<380;hx+=24){s+='<line x1="'+hx+'" y1="'+TOP+'" x2="'+(hx-9)+'" y2="'+(TOP-8)+'" stroke="#8A8A84"/>';}
+    s+=T(392,TOP+4,'天花板','#6B6B66','start',12.5);
+    s+=SPR(PXC,y1,y2,12,9,CC.main);
+    s+=T(PXC+36,(y1+y2)/2,'k₁ = '+K1+' N/m','#534AB7','start',12.5);
+    s+=T(PXC-36,(y1+y2)/2,'L₁+x₁ = '+(L1+t*X1).toFixed(1)+' cm','#534AB7','end',12.5);
+    s+=BLOCK(PXC,y2,MHW,MHH,'#E8C9C4','m₁ = '+M1+' kg');
+    s+=SPR(PXC,y3,y4,12,9,CC.blue);
+    s+=T(PXC+36,(y3+y4)/2,'k₂ = '+K2+' N/m','#185FA5','start',12.5);
+    s+=T(PXC-36,(y3+y4)/2,'L₂+x₂ = '+(L2+t*X2).toFixed(1)+' cm','#185FA5','end',12.5);
+    s+=BLOCK(PXC,y4,MHW,MHH,'#C4D9E8','m₂ = '+M2+' kg');
+    if(t>0.98){
+      s+=AR(PXC+86,y2+MHH/2+62,PXC+86,y2+MHH/2,CC.grav,2.4);
+      s+=T(PXC+98,y2+MHH/2+34,'k₁ 承受 (m₁+m₂)g = 30 N',CC.grav,'start',12);
+      s+=AR(PXC+86,y4+MHH/2+28,PXC+86,y4+MHH/2,CC.grav,2.4);
+      s+=T(PXC+98,y4+MHH/2+16,'k₂ 只承受 m₂g = 20 N',CC.grav,'start',12);
+    }
+    /* 右侧伸长量尺（条宽 ∝ 伸长量） */
+    var rx=560;
+    s+=T(rx,TOP+30,'伸长量（平衡时）','#2C2C2A','middle',13);
+    s+='<rect x="'+(rx-70)+'" y="'+(TOP+44)+'" width="'+(X1*PXCM*2.2).toFixed(1)+'" height="20" fill="#C9C4E8"/>';
+    s+=T(rx-76,TOP+59,'x₁ = '+X1.toFixed(0)+' cm','#534AB7','end',12.5);
+    s+='<rect x="'+(rx-70)+'" y="'+(TOP+76)+'" width="'+(X2*PXCM*2.2).toFixed(1)+'" height="20" fill="#B8CDE0"/>';
+    s+=T(rx-76,TOP+91,'x₂ = '+X2.toFixed(0)+' cm','#185FA5','end',12.5);
+    $("svg45").innerHTML=s;
+    $("v45t").textContent=(t*100).toFixed(0)+' %';
+    var tot=L1+X1+L2+X2;
+    $("card45").innerHTML=
+      '<span><b>x₁</b> = 30/1000 m = '+X1.toFixed(0)+' cm</span>'+
+      '<span><b>x₂</b> = 20/2000 m = '+X2.toFixed(0)+' cm</span>'+
+      '<span><b>总长</b> = 10 + '+X1.toFixed(0)+' + 20 + '+X2.toFixed(0)+' = <b>'+tot.toFixed(0)+' cm</b>（答案 D）</span>';
+  }
+  $("s45t").addEventListener("input",function(){if(anim){cancelAnimationFrame(anim);anim=null;$("b45play").textContent='▶ 播放悬挂过程';}draw();});
+  $("b45play").addEventListener("click",function(){
+    if(anim){cancelAnimationFrame(anim);anim=null;$("b45play").textContent='▶ 播放悬挂过程';return;}
+    var t0=null;
+    function step(ts){
+      if(t0===null){t0=ts;}
+      var p=Math.min((ts-t0)/2600,1);
+      $("s45t").value=p.toFixed(2);
+      draw();
+      if(p<1){anim=requestAnimationFrame(step);}else{anim=null;$("b45play").textContent='▶ 再播一遍';}
+    }
+    anim=requestAnimationFrame(step);
+  });
+  draw();
+})();
+</script>
+<script id="wb-ans-js">
+(function () {
+  if (window.__wbAnsInit) { return; }
+  window.__wbAnsInit = 1;
+  var blocks = [], bar = null;
+
+  function isInDetails(el) {
+    var p = el.parentNode;
+    while (p && p.nodeType === 1) {
+      if (p.tagName === 'DETAILS') { return true; }
+      p = p.parentNode;
+    }
+    return false;
+  }
+  function mkBtn(t) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'wb-ansbtn';
+    b.appendChild(document.createTextNode(t));
+    b.setAttribute('aria-expanded', 'false');
+    return b;
+  }
+  function setOpen(it, on) {
+    it.open = !!on;
+    if (it.kind === 'det') { it.node.open = it.open; return; }
+    if (it.open) { it.node.classList.add('wb-show'); } else { it.node.classList.remove('wb-show'); }
+    it.btn.textContent = it.open ? '收起答案' : '显示答案';
+    it.btn.setAttribute('aria-expanded', it.open ? 'true' : 'false');
+  }
+  function sync() {
+    if (!bar) { return; }
+    var n = 0, i;
+    for (i = 0; i < blocks.length; i++) { if (blocks[i].open) { n++; } }
+    var c = document.getElementById('wbAnsCnt');
+    var a = document.getElementById('wbAnsAll');
+    if (c) { c.textContent = '答案 ' + n + ' / ' + blocks.length; }
+    if (a) { a.textContent = (blocks.length && n === blocks.length) ? '全部收起' : '全部显示'; }
+  }
+  function wrap(el) {
+    if (!el.parentNode || el.getAttribute('data-wb-ans')) { return; }
+    el.setAttribute('data-wb-ans', 'wrap');
+    var btn = mkBtn('显示答案');
+    el.parentNode.insertBefore(btn, el);
+    el.classList.add('wb-ansbody');
+    var it = { kind: 'wrap', node: el, btn: btn, open: false };
+    btn.addEventListener('click', function () { setOpen(it, !it.open); sync(); });
+    blocks.push(it);
+  }
+  function prepDet(d) {
+    if (d.getAttribute('data-wb-ans')) { return; }
+    // 已带自定义 class 的 details（如第20讲的 .more「选读」块）不是答案，保持原样
+    var cn = d.className || '';
+    if (cn && cn.indexOf('wb-det') < 0) { return; }
+    d.setAttribute('data-wb-ans', 'det');
+    d.classList.add('wb-det');
+    var it = { kind: 'det', node: d, btn: null, open: !!d.open };
+    d.addEventListener('toggle', function () { it.open = d.open; sync(); });
+    blocks.push(it);
+  }
+  function scan() {
+    var i, n, t;
+    n = document.querySelectorAll('div.sol, section.sol, div.ex, div.why, div.ansline');
+    for (i = 0; i < n.length; i++) { if (!isInDetails(n[i])) { wrap(n[i]); } }
+    /* div.key 在多数课件里是「口诀 / 小结」框，不该折；
+       只有整块就是答案的（文本以「答案：」开头）才收进来。 */
+    n = document.querySelectorAll('div.key');
+    for (i = 0; i < n.length; i++) {
+      t = (n[i].textContent || '').replace(/^[\s\u3000]+/, '');
+      if (/^\u7b54\u6848\s*[\uff1a:]/.test(t) && !isInDetails(n[i])) { wrap(n[i]); }
+    }
+    n = document.querySelectorAll('details');
+    for (i = 0; i < n.length; i++) { prepDet(n[i]); }
+    if (!bar && blocks.length) {
+      bar = document.createElement('div');
+      bar.id = 'wbAnsBar';
+      var c = document.createElement('span'); c.id = 'wbAnsCnt';
+      var a = document.createElement('button'); a.id = 'wbAnsAll'; a.type = 'button';
+      bar.appendChild(c); bar.appendChild(a);
+      document.body.appendChild(bar);
+      a.addEventListener('click', function () {
+        var i, on = 0;
+        for (i = 0; i < blocks.length; i++) { if (blocks[i].open) { on++; } }
+        var target = !(blocks.length && on === blocks.length);
+        for (i = 0; i < blocks.length; i++) { setOpen(blocks[i], target); }
+        sync();
+      });
+      bar.classList.add('wb-on');
+    }
+    sync();
+  }
+  window.wbAnsScan = scan;
+  function boot() { scan(); }
+  /* 本脚本就放在 body 结束标签之前，此时 body 已可访问 —— 直接先跑一次，
+     再挂 DOMContentLoaded 兜底（scan 幂等，跑两次无副作用）。
+     ※ 注释里刻意不写 body 结束标签的字面量：将来若有脚本按该字面量定位插入点，
+       会误插到这行注释里，导致注入的代码被注释吞掉（2026-10-02 踩过）。 */
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+    if (document.body) { boot(); }
+  } else { boot(); }
+})();
+</script>
+</body>
+</html>

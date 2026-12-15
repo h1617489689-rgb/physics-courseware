@@ -1,0 +1,2163 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第18讲 带电粒子在磁场中的运动 · 可视化课件 · Lemin Huang</title>
+<meta name="description" content="高三物理一轮复习第18讲：有界磁场中的圆周运动几何、半径与周期、圆形边界对称性，含 3 道原卷例题与运动过程可视化。单文件离线可用。">
+<script>try{if(localStorage.getItem('wb-courseware-theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}</script>
+<style>
+/* ==========================================================================
+   第20讲 · 可视化课件 设计系统 v4
+   参考「波的干涉与衍射」互动课件的信息层级：粘性导航 / 大字首屏 / 章节骨架 /
+   舞台化演示区 / 数据条。全部为本地内联样式，零外链，可离线打开。
+   ========================================================================== */
+
+/* ---------- 1. 设计令牌 ---------- */
+:root{
+  --bg:#F4F3EE; --bg-2:#FBFAF6;
+  --surface:#FFFFFF; --surface-2:#F4F2EC; --surface-3:#EDEAE2;
+  --ink:#1B1A17; --ink-2:#3B3934; --muted:#6B6860; --faint:#8D8A82;
+  --line:rgba(24,22,18,.16); --line-soft:rgba(24,22,18,.085);
+  --primary:#4B42AE; --primary-2:#6A61D6; --primary-soft:#EDEAFB; --primary-ink:#3E36A0;
+  --ok:#0F6E56; --warn:#A9550A; --danger:#A32D2D; --blue:#185FA5;
+  --viz-bg:#FFFFFF; --grid:rgba(75,66,174,.085);
+  --c-curve:#534AB7; --c-ok:#0F6E56; --c-red:#A32D2D; --c-warn:#B45309;
+  --c-blue:#185FA5; --c-axis:#888780; --c-text:#5F5E5A;
+  --nav-bg:rgba(244,243,238,.86);
+  --shadow:0 1px 2px rgba(24,22,18,.05), 0 12px 32px -16px rgba(24,22,18,.22);
+  --shadow-lg:0 30px 70px -34px rgba(24,22,18,.34);
+  --r:16px; --r-md:12px; --r-sm:9px;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --maxw:1160px;
+}
+html[data-theme="dark"]{
+  --bg:#070B14; --bg-2:#0A101C;
+  --surface:#0F1726; --surface-2:#141D2E; --surface-3:#1A2438;
+  --ink:#E9EEF9; --ink-2:#C6D2E5; --muted:#8C9BB5; --faint:#6F7D95;
+  --line:rgba(255,255,255,.16); --line-soft:rgba(255,255,255,.075);
+  --primary:#8E86F2; --primary-2:#A79FF7; --primary-soft:rgba(124,116,232,.16); --primary-ink:#B7B0FB;
+  --ok:#4ADE80; --warn:#F5B544; --danger:#FF8585; --blue:#6CB6F0;
+  --viz-bg:#0B1220; --grid:rgba(142,134,242,.12);
+  --c-curve:#A79FF7; --c-ok:#4ADE80; --c-red:#FF8F8F; --c-warn:#F5B544;
+  --c-blue:#74BCF2; --c-axis:#7C8AA3; --c-text:#AEBACE;
+  --nav-bg:rgba(7,11,20,.84);
+  --shadow:0 1px 0 rgba(255,255,255,.04), 0 20px 44px -22px rgba(0,0,0,.85);
+  --shadow-lg:0 40px 90px -40px rgba(0,0,0,.95);
+}
+
+/* ---------- 2. 基础 ---------- */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--sans); font-size:16px; line-height:1.85;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  background-image:
+    radial-gradient(1100px 520px at 18% -8%, rgba(75,66,174,.055), transparent 62%),
+    radial-gradient(900px 460px at 92% 2%, rgba(24,95,165,.04), transparent 60%);
+  background-repeat:no-repeat;
+}
+html[data-theme="dark"] body{
+  background-image:
+    radial-gradient(1100px 560px at 16% -6%, rgba(124,116,232,.16), transparent 64%),
+    radial-gradient(900px 480px at 94% 0%, rgba(64,140,220,.10), transparent 62%);
+}
+img{max-width:100%}
+a{color:var(--primary);text-decoration:none}
+code,kbd{font-family:var(--mono);font-size:.92em}
+
+.doc{max-width:var(--maxw);margin:0 auto;padding:0 26px 80px}
+
+/* 章节骨架 */
+.sec{padding:72px 0 26px;border-top:1px solid var(--line-soft);scroll-margin-top:88px}
+.sec:first-of-type{border-top:0}
+.sec-head{max-width:860px;margin:0 0 26px}
+.sec-tag{
+  display:flex;align-items:center;gap:10px;
+  font:600 11.5px/1 var(--mono);letter-spacing:.2em;color:var(--primary);
+  text-transform:uppercase;
+}
+.sec-tag::before{content:"";width:28px;height:1px;background:currentColor;opacity:.55}
+.sec h2{
+  font-size:clamp(24px,2.9vw,33px);font-weight:780;line-height:1.28;
+  letter-spacing:-.018em;margin:14px 0 0;color:var(--ink);
+}
+.sec-lead{margin:12px 0 0;color:var(--muted);font-size:16.5px;line-height:1.95;max-width:74ch}
+
+/* ---------- 3. 顶部导航 ---------- */
+.nav{
+  position:sticky;top:0;z-index:120;
+  background:var(--nav-bg);
+  -webkit-backdrop-filter:saturate(160%) blur(14px);backdrop-filter:saturate(160%) blur(14px);
+  border-bottom:1px solid var(--line-soft);
+}
+.nav-inner{
+  max-width:var(--maxw);margin:0 auto;padding:0 26px;height:58px;
+  display:flex;align-items:center;gap:22px;
+}
+.nav-brand{display:flex;align-items:center;gap:10px;color:var(--ink);flex:0 0 auto}
+.nav-idx{
+  width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+  background:var(--primary);color:#fff;font:700 12.5px/1 var(--mono);
+  box-shadow:0 4px 14px -6px rgba(75,66,174,.75);
+}
+html[data-theme="dark"] .nav-idx{color:#080D17}
+.nav-tt{font-size:14px;font-weight:650;letter-spacing:-.01em;white-space:nowrap}
+.nav-tt small{display:block;font:500 10.5px/1.4 var(--mono);color:var(--faint);letter-spacing:.06em}
+.nav-links{display:flex;align-items:center;gap:2px;margin-left:auto;flex-wrap:nowrap;overflow:hidden}
+.nav-links a{
+  font-size:13px;color:var(--muted);padding:8px 11px;border-radius:8px;white-space:nowrap;
+  transition:color .16s,background .16s;
+}
+.nav-links a:hover{color:var(--ink);background:var(--surface-2)}
+.nav-links a.active{color:var(--primary);background:var(--primary-soft)}
+.nav-act{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.icon-btn{
+  width:34px;height:34px;padding:0;border-radius:10px;display:grid;place-items:center;
+  border:1px solid var(--line-soft);background:var(--surface);color:var(--muted);
+}
+.icon-btn:hover{color:var(--primary);border-color:var(--primary)}
+.icon-btn svg{width:17px;height:17px;display:block}
+.nav-back{
+  font-size:12.5px;font-weight:600;padding:7px 13px;border-radius:999px;
+  background:var(--surface);border:1px solid var(--line-soft);color:var(--ink-2);
+}
+.nav-back:hover{border-color:var(--primary);color:var(--primary)}
+.nav-prog{height:2px;background:transparent}
+.nav-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--primary),var(--primary-2))}
+
+/* ---------- 4. 首屏 ---------- */
+.hero{
+  display:grid;grid-template-columns:1.06fr .94fr;gap:56px;align-items:center;
+  padding:64px 0 40px;
+}
+.hero-eyebrow{
+  font:600 12px/1 var(--mono);letter-spacing:.22em;color:var(--primary);
+  display:flex;align-items:center;gap:9px;
+}
+.hero-eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;
+  box-shadow:0 0 0 4px var(--primary-soft)}
+.hero h1{
+  font-size:clamp(34px,4.5vw,54px);font-weight:820;line-height:1.14;
+  letter-spacing:-.035em;margin:18px 0 0;color:var(--ink);
+}
+.hero h1 em{
+  font-style:normal;color:var(--primary);
+  background:linear-gradient(transparent 66%, var(--primary-soft) 66%, var(--primary-soft) 94%, transparent 94%);
+  padding:0 2px;
+}
+.hero-lead{margin:20px 0 0;font-size:16.5px;line-height:1.95;color:var(--muted);max-width:52ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0}
+.chip{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:12.5px;color:var(--ink-2);
+  background:var(--surface);border:1px solid var(--line-soft);
+  padding:7px 12px;border-radius:999px;box-shadow:var(--shadow);
+}
+.chip b{font-family:var(--mono);font-size:12px;color:var(--primary);font-weight:700}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0 0}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:11px 20px;border-radius:11px;font-size:14px;font-weight:650;
+  background:var(--primary);color:#fff;border:1px solid var(--primary);
+  box-shadow:0 10px 24px -14px rgba(75,66,174,.9);
+  transition:transform .16s,box-shadow .16s,background .16s;
+}
+html[data-theme="dark"] .btn{color:#080D17}
+.btn:hover{transform:translateY(-1px);box-shadow:0 16px 30px -14px rgba(75,66,174,.95);color:#fff}
+.btn.ghost{background:var(--surface);color:var(--ink-2);border-color:var(--line);box-shadow:var(--shadow)}
+.btn.ghost:hover{color:var(--primary);border-color:var(--primary)}
+.btn::after{content:"→";font-family:var(--mono);opacity:.7}
+.btn.ghost::after{content:"↓"}
+
+.hero-fig{
+  margin:0;background:var(--surface);border:1px solid var(--line-soft);border-radius:20px;
+  box-shadow:var(--shadow-lg);overflow:hidden;
+}
+.hero-fig-top{
+  display:flex;align-items:center;gap:8px;padding:13px 16px;
+  border-bottom:1px solid var(--line-soft);
+  font:600 11.5px/1 var(--mono);letter-spacing:.08em;color:var(--faint);
+}
+.hero-fig-top .dot{width:7px;height:7px;border-radius:50%;background:var(--ok);
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 18%,transparent)}
+#heroSvg{padding:10px 8px 4px}
+.hero-fig figcaption{
+  padding:10px 16px 14px;font-size:12.5px;color:var(--faint);line-height:1.7;
+}
+.hero-fig figcaption b{color:var(--primary);font-family:var(--mono);font-weight:600}
+
+/* ---------- 5. 卡片 ---------- */
+.card{
+  background:var(--surface);border:1px solid var(--line-soft);border-radius:var(--r);
+  padding:24px 26px;margin:18px 0;box-shadow:var(--shadow);
+}
+.card-lab{padding-bottom:18px}
+.q-t{margin:0;font-size:15.5px;line-height:1.95;color:var(--ink-2)}
+.q-t b{color:var(--ink);font-weight:650}
+.card + .card{margin-top:14px}
+.hr{height:1px;background:var(--line-soft);margin:26px 0}
+
+/* 本讲主线 */
+.thesis{position:relative;overflow:hidden}
+.thesis::before{
+  content:"";position:absolute;inset:0 auto 0 0;width:4px;
+  background:linear-gradient(180deg,var(--primary),var(--primary-2));
+}
+.thesis .q-t{font-size:16px}
+.thesis .lead-line{font-size:17px;color:var(--ink);font-weight:600;margin:0 0 10px;letter-spacing:-.01em}
+
+/* ---------- 6. 控件 ---------- */
+.rw{
+  display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+  margin:16px 0 10px;padding:12px 15px;
+  background:var(--surface-2);border:1px solid var(--line-soft);border-radius:var(--r-md);
+}
+.rw label{min-width:0;flex:0 1 auto;font-size:13.5px;color:var(--muted);line-height:1.5}
+.rw label b,.rw label strong{color:var(--ink-2)}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;flex:1 1 220px;min-width:160px;height:22px;
+  background:transparent;cursor:pointer;accent-color:var(--primary);
+}
+input[type=range]::-webkit-slider-runnable-track{
+  height:4px;border-radius:999px;background:var(--surface-3);
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:17px;height:17px;border-radius:50%;margin-top:-6.5px;
+  background:var(--surface);border:2.5px solid var(--primary);
+  box-shadow:0 2px 6px rgba(24,22,18,.22);transition:transform .12s;
+}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.12)}
+input[type=range]::-moz-range-track{height:4px;border-radius:999px;background:var(--surface-3)}
+input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;
+  background:var(--surface);border:2.5px solid var(--primary)}
+.num{
+  min-width:92px;text-align:right;flex:0 0 auto;
+  font:700 13.5px/1.4 var(--mono);font-variant-numeric:tabular-nums;
+  color:var(--primary-ink);background:var(--primary-soft);
+  padding:5px 10px;border-radius:8px;
+}
+button{
+  font:inherit;font-size:13.5px;font-weight:600;
+  border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);
+  padding:8px 16px;cursor:pointer;transition:all .16s;
+}
+button:hover{border-color:var(--primary);color:var(--primary)}
+button.on{background:var(--primary);border-color:var(--primary);color:#fff}
+html[data-theme="dark"] button.on{color:#080D17}
+.rw button{margin:0}
+
+/* ---------- 7. 数据条 ---------- */
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));
+  gap:9px;margin:16px 0 4px;
+}
+.cell{
+  background:var(--surface-2);border:1px solid var(--line-soft);
+  border-radius:var(--r-sm);padding:10px 13px 11px;
+}
+.cell b{
+  display:block;font-size:11.5px;font-weight:500;letter-spacing:.02em;
+  color:var(--faint);margin-bottom:3px;line-height:1.5;
+}
+.cell span{
+  font:700 16.5px/1.4 var(--mono);font-variant-numeric:tabular-nums;color:var(--ink);
+}
+.cell span.k{color:var(--primary-ink)}
+.cell span.e{color:var(--ok)}
+.cell span.p{color:var(--warn)}
+.cell span.f{color:var(--blue)}
+.cell span.r{color:var(--danger)}
+.k{color:var(--primary-ink)}
+.e{color:var(--ok)}
+.p{color:var(--warn)}
+.f{color:var(--blue)}
+.r{color:var(--danger)}
+
+/* ---------- 8. 解析 / 提示 ---------- */
+.note{
+  background:var(--primary-soft);border-left:3px solid var(--primary);
+  border-radius:0 var(--r-md) var(--r-md) 0;
+  padding:15px 19px;margin:16px 0 2px;
+  font-size:14.5px;line-height:1.95;color:var(--ink-2);
+}
+.note b{color:var(--ink)}
+.pill{
+  display:inline-block;border-radius:999px;padding:2px 10px;font-size:11.5px;
+  background:var(--surface-2);color:var(--muted);margin-right:6px;
+  font-family:var(--mono);letter-spacing:.03em;
+}
+.tag{font-size:11.5px;color:var(--faint);font-family:var(--mono)}
+
+/* 橙色「这是考点」框 */
+.why{
+  background:color-mix(in srgb,var(--warn) 8%,var(--surface));
+  border-left:4px solid var(--warn);border-radius:var(--r-md);
+  padding:16px 20px;font-size:14px;line-height:1.95;color:var(--ink-2);
+}
+.why .hd{color:var(--warn);font-weight:650}
+.why b{color:var(--ink)}
+
+/* 选读折叠 */
+details{margin-top:12px}
+summary{cursor:pointer;font-size:13px;color:var(--primary);font-weight:600}
+details.more{
+  margin:16px 0 4px;background:var(--surface-2);
+  border:1px solid var(--line-soft);border-radius:var(--r-md);padding:12px 16px;
+}
+details.more > summary{font-size:12.5px;color:var(--primary-ink);list-style:none}
+details.more > summary::-webkit-details-marker{display:none}
+details.more[open] > summary{padding-bottom:9px;border-bottom:1px solid var(--line-soft);margin-bottom:10px}
+details.more .more-body{font-size:13px;line-height:1.95;color:var(--ink-2)}
+details.more .more-body b{color:var(--ink)}
+details.more .more-body .warn{color:var(--danger)}
+
+/* 解析正文 */
+.ex{
+  display:none;margin-top:12px;font-size:13.8px;line-height:1.95;color:var(--ink-2);
+  border-top:1px dashed var(--line);padding-top:12px;
+}
+.ex.show{display:block}
+details[open] > .ex, details[open] .ex{display:block}
+
+/* 答案折叠：默认收起，答案与解析一起藏在面板里 */
+details.wb-det{margin:12px 0 6px}
+details.wb-det > summary{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:0;                     /* 文本节点隐藏，文案交给 ::after，便于展开时换字 */
+  font-weight:600;color:var(--primary);
+  background:var(--primary-soft);
+  border:1px solid color-mix(in srgb,var(--primary) 24%,transparent);
+  border-radius:999px;padding:5px 15px 5px 12px;
+  cursor:pointer;list-style:none;user-select:none;transition:all .16s;
+}
+details.wb-det > summary::-webkit-details-marker{display:none}
+details.wb-det > summary::marker{content:""}
+details.wb-det > summary::before{
+  content:"▸";font-size:10.5px;line-height:1;transition:transform .16s;
+}
+details.wb-det > summary::after{content:"显示答案与解析";font-size:13px}
+details.wb-det[open] > summary::before{transform:rotate(90deg)}
+details.wb-det[open] > summary::after{content:"收起答案与解析"}
+details.wb-det > summary:hover{
+  background:color-mix(in srgb,var(--primary) 15%,var(--surface));
+  border-color:var(--primary);
+}
+details.wb-det .ansline{display:block;width:fit-content;margin:12px 0 8px}
+details.wb-det .ex{margin-top:0;border-top:0;padding-top:0}
+
+/* ---------- 9. 演示舞台 ---------- */
+.figure{
+  margin:14px 0 4px;padding:10px;
+  background:var(--viz-bg);
+  border:1px solid var(--line-soft);border-radius:var(--r-md);
+  background-image:radial-gradient(var(--grid) 1px, transparent 1px);
+  background-size:19px 19px;background-position:0 0;
+  overflow:hidden;
+}
+.figure svg{display:block;width:100%;height:auto}
+.figcap{
+  display:flex;gap:8px;align-items:baseline;
+  font-size:12.5px;line-height:1.7;color:var(--faint);margin:8px 3px 16px;
+}
+.figcap b{font:700 11px/1.6 var(--mono);letter-spacing:.08em;color:var(--primary);flex:0 0 auto}
+
+/* 例题里的可视化块 */
+.viz{
+  margin:16px 0 10px;padding:14px 15px 8px;
+  border:1px solid color-mix(in srgb,var(--primary) 24%,transparent);
+  border-radius:var(--r-md);
+  background:color-mix(in srgb,var(--primary) 3.5%,var(--surface));
+}
+.viz-h{font-size:12.5px;font-weight:650;color:var(--primary-ink);margin-bottom:8px;letter-spacing:.01em}
+.viz .rw{background:transparent;border:0;padding:6px 0;margin:8px 0 4px}
+.viz .rw label{font-size:12.5px}
+.viz button{
+  font-size:12.5px;padding:5px 13px;border-radius:7px;
+  border:1px solid color-mix(in srgb,var(--primary) 45%,transparent);
+  color:var(--primary);background:var(--surface);
+}
+.viz button.on{background:var(--primary);color:#fff}
+html[data-theme="dark"] .viz button.on{color:#080D17}
+.viz .figure{margin:6px 0 4px;background:var(--viz-bg)}
+
+/* 积累进度条 + 阶段条 */
+.pbar-wrap{margin:18px 0 12px}
+.pbar-lab{display:flex;justify-content:space-between;align-items:baseline;gap:14px;
+  font-size:12.5px;color:var(--muted);margin-bottom:7px}
+.pbar-lab b{font-weight:600;color:var(--ink-2)}
+.pbar-lab .pv{font:700 13px var(--mono);color:var(--primary-ink);font-variant-numeric:tabular-nums}
+.pbar{height:9px;border-radius:999px;background:var(--surface-3);overflow:hidden}
+.pbar i{display:block;height:100%;width:0;border-radius:999px;
+  background:linear-gradient(90deg,var(--primary-2),var(--ok));transition:width .12s linear}
+.stage{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 6px}
+.stage span{
+  font-size:12px;line-height:1.6;color:var(--faint);
+  padding:9px 11px;border-radius:9px;background:var(--surface-2);
+  border:1px solid transparent;
+}
+.stage span.on{
+  color:var(--ink);background:var(--primary-soft);
+  border-color:color-mix(in srgb,var(--primary) 35%,transparent);
+}
+
+/* ---------- 10. 例题 ---------- */
+.q{
+  background:var(--surface);border:1px solid var(--line-soft);border-radius:var(--r);
+  padding:24px 26px 22px;margin:22px 0;box-shadow:var(--shadow);
+  scroll-margin-top:88px;
+}
+.q-h{
+  font:600 11.5px/1.6 var(--mono);letter-spacing:.05em;color:var(--primary);
+  margin:0 0 10px;padding-bottom:10px;border-bottom:1px solid var(--line-soft);
+}
+.q-t{font-size:15.5px;line-height:1.95}
+.q-img{background:#fff;border-radius:10px;padding:8px;margin:12px 0;text-align:center;
+  border:1px solid var(--line-soft)}
+.q-img img{max-width:100%;height:auto;border-radius:4px}
+.opts{font-size:13.8px;color:var(--ink-2);margin:10px 0 6px}
+.opts div{padding:3px 0}
+.opt{
+  display:block;width:100%;text-align:left;margin:6px 0;padding:9px 13px;
+  border-radius:9px;border:1px solid var(--line-soft);background:var(--surface);
+  font-size:13.8px;line-height:1.7;color:var(--ink-2);
+}
+.opt:hover{border-color:var(--primary);background:var(--primary-soft)}
+.opt.sel{border-color:var(--primary);background:var(--primary-soft)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--surface));color:var(--ok)}
+.opt.no{border-color:var(--danger);background:color-mix(in srgb,var(--danger) 9%,var(--surface));color:var(--danger)}
+.ansline{
+  display:inline-block;font:700 13.5px var(--mono);color:var(--ok);
+  background:color-mix(in srgb,var(--ok) 10%,var(--surface));
+  border:1px solid color-mix(in srgb,var(--ok) 28%,transparent);
+  padding:3px 11px;border-radius:999px;margin:8px 0 6px;
+}
+.ogrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 6px}
+.ogrid figure{margin:0}
+.ogrid img{width:100%;border:1px solid var(--line);border-radius:8px;background:#fff}
+.ogrid figcaption{font-size:11.5px;color:var(--faint);text-align:center;padding-top:5px}
+.ogrid figcaption.no{color:var(--danger);font-weight:600}
+
+/* 表格 */
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px;margin-top:8px;
+  border:1px solid var(--line-soft);border-radius:var(--r-md);overflow:hidden}
+.tbl th,.tbl td{padding:10px 13px;text-align:left;vertical-align:top;
+  border-bottom:1px solid var(--line-soft);line-height:1.8}
+.tbl tr:last-child td{border-bottom:0}
+.tbl th{background:var(--surface-2);color:var(--muted);font-weight:600;font-size:12.5px}
+.tbl td:first-child{color:var(--muted);white-space:nowrap}
+
+/* ---------- 11. 公式 ---------- */
+math{
+  font-size:1.04em;
+  font-family:"Cambria Math","Latin Modern Math","STIX Two Math","Times New Roman",serif;
+  color:inherit;
+}
+math[display="block"]{display:block;margin:10px 0;text-align:center}
+.fx{background:var(--surface-2);border-radius:6px;padding:2px 7px;display:inline-block}
+
+/* ---------- 12. 总结页 ---------- */
+.sum-wrap{display:grid;grid-template-columns:1.12fr .88fr;gap:26px;align-items:start}
+.sum-fig{margin:0;padding:14px;background:var(--surface);border:1px solid var(--line-soft);
+  border-radius:var(--r);box-shadow:var(--shadow)}
+.sum-fig svg{display:block;width:100%;height:auto}
+.take{display:flex;flex-direction:column;gap:10px}
+.take-item{
+  display:flex;gap:13px;padding:15px 17px;background:var(--surface);
+  border:1px solid var(--line-soft);border-radius:var(--r-md);box-shadow:var(--shadow);
+}
+.take-item i{
+  flex:0 0 auto;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;
+  background:var(--primary-soft);color:var(--primary-ink);font:700 11.5px/1 var(--mono);font-style:normal;
+}
+.take-item p{margin:0;font-size:13.8px;line-height:1.85;color:var(--ink-2)}
+.take-item p b{color:var(--ink)}
+
+/* ---------- 13. 页脚 ---------- */
+.foot{
+  margin-top:64px;padding:26px 0 0;border-top:1px solid var(--line-soft);
+  display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
+  font-size:12.5px;color:var(--faint);
+}
+.foot a{color:var(--muted);border-bottom:1px dotted var(--line)}
+.foot a:hover{color:var(--primary)}
+
+/* ---------- 14. 答案折叠（覆盖注入样式，深色适配） ---------- */
+html[data-theme="dark"] .wb-ansbtn,
+html[data-theme="dark"] details.wb-det > summary{
+  background:var(--primary-soft);border-color:color-mix(in srgb,var(--primary) 45%,transparent);
+  color:var(--primary-ink);
+}
+html[data-theme="dark"] .wb-ansbtn:hover,
+html[data-theme="dark"] details.wb-det > summary:hover{
+  background:color-mix(in srgb,var(--primary) 26%,transparent);
+}
+html[data-theme="dark"] #wbAnsBar{
+  background:rgba(15,23,38,.94);border-color:var(--line);box-shadow:var(--shadow);
+}
+html[data-theme="dark"] #wbAnsCnt{color:var(--muted)}
+html[data-theme="dark"] #wbAnsAll{
+  background:var(--primary);border-color:var(--primary);color:#080D17;
+}
+
+/* ---------- 15. 响应式 ---------- */
+@media (max-width:1080px){
+  .nav-links{display:none}
+}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;gap:32px;padding-top:44px}
+  .hero-lead{max-width:none}
+  .sum-wrap{grid-template-columns:1fr}
+  .doc{padding:0 20px 60px}
+  .nav-inner{padding:0 20px}
+  .sec{padding:52px 0 20px}
+  .card,.q{padding:20px}
+  .ogrid{grid-template-columns:repeat(2,1fr)}
+  .stage{grid-template-columns:1fr}
+}
+@media screen and (max-width:900px){
+  math{max-inline-size:100%;overflow-x:auto}
+  .mtbl{max-width:100%;overflow-x:auto}
+  table.cmp{display:block;max-width:100%;overflow-x:auto}
+  .mtbl math, table.cmp math{max-inline-size:none;overflow:visible}
+}
+@media (max-width:560px){
+  body{font-size:15.5px}
+  .nav-tt{display:none}
+  .hero h1{font-size:31px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .cell span{font-size:15px}
+}
+
+/* ---------- 16. 动效 ---------- */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .55s cubic-bezier(.22,.61,.36,1),transform .55s cubic-bezier(.22,.61,.36,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .btn{transition:none}
+}
+
+/* ---------- 17. 打印 ---------- */
+@media print{
+  html[data-theme]{--bg:#fff;--surface:#fff;--surface-2:#fff;--surface-3:#eee;
+    --ink:#000;--ink-2:#222;--muted:#444;--faint:#666;--line:rgba(0,0,0,.3);
+    --line-soft:rgba(0,0,0,.14);--viz-bg:#fff;--primary:#3B3390;--primary-ink:#3B3390;
+    --primary-soft:#F3F1FB;--ok:#0B5A46;--warn:#8A4400;--danger:#8A2020}
+  body{background:#fff;font-size:11.5pt}
+  .nav,.hero-fig,.hero-cta,.chips,#wbAnsBar{display:none!important}
+  .hero{padding:0 0 12pt;display:block}
+  .hero h1{font-size:22pt}
+  .doc{max-width:none;padding:0}
+  .card,.q,.sum-fig,.take-item{box-shadow:none;break-inside:avoid;page-break-inside:avoid}
+  .sec{padding:14pt 0 6pt}
+  .figure,.viz{background:#fff}
+  a{color:#000;text-decoration:none}
+}
+
+/* ---------- 18. 结论卡 / 总结路径 ---------- */
+.concl{
+  display:flex;gap:15px;align-items:flex-start;
+  margin:22px 0 6px;padding:18px 21px;
+  background:var(--primary-soft);
+  border:1px solid color-mix(in srgb,var(--primary) 26%,transparent);
+  border-radius:var(--r-md);
+}
+.concl .lab{
+  flex:0 0 auto;margin-top:3px;padding:5px 10px;border-radius:999px;
+  border:1px solid color-mix(in srgb,var(--primary) 50%,transparent);
+  font:700 10.5px/1 var(--mono);letter-spacing:.12em;color:var(--primary-ink);
+  background:var(--surface);white-space:nowrap;
+}
+.concl p{margin:0;font-size:14.5px;line-height:1.9;color:var(--ink-2)}
+.concl p b{color:var(--ink);font-weight:650}
+
+.q-index{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.q-index a{
+  font-size:12.5px;padding:6px 12px;border-radius:999px;
+  background:var(--surface);border:1px solid var(--line-soft);color:var(--muted);
+  box-shadow:var(--shadow);
+}
+.q-index a:hover{border-color:var(--primary);color:var(--primary)}
+.q-index a b{font-family:var(--mono);color:var(--primary);font-weight:700;margin-right:5px}
+
+.path{display:flex;flex-direction:column}
+.path-step{position:relative;padding:0 0 22px 30px;border-left:1px dashed var(--line)}
+.path-step:last-child{border-left-color:transparent;padding-bottom:0}
+.path-step::before{
+  content:"";position:absolute;left:-5.5px;top:7px;width:11px;height:11px;
+  border-radius:50%;background:var(--primary);box-shadow:0 0 0 4px var(--primary-soft);
+}
+.path-step h4{margin:0 0 5px;font-size:14.5px;font-weight:650;color:var(--ink);letter-spacing:-.01em}
+.path-step p{margin:0;font-size:13.5px;line-height:1.9;color:var(--muted)}
+.path-step .fx{margin-top:8px;font-family:var(--mono);font-size:12.5px;color:var(--primary-ink);
+  background:var(--primary-soft);padding:3px 9px;border-radius:6px;display:inline-block}
+
+@media print{
+  html[data-theme]{--c-curve:#3B3390;--c-ok:#0B5A46;--c-red:#8A2020;--c-warn:#8A4400;
+    --c-blue:#12467A;--c-axis:#6B6B6B;--c-text:#333}
+}
+
+/* ---------- 19. U1 打印态 reveal 展开（t10 用户授权；唯一允许的公共样式改动）。
+   干净冷打印时 IntersectionObserver 不触发、.reveal{opacity:0} 会把卡片印成空白页。
+   此独立 @media print 块只在打印态强制展开，不影响浅色/深色非打印态任何规则。 */
+@media print{
+  .reveal{opacity:1!important;transform:none!important;transition:none!important}
+}
+
+</style>
+<meta name="author" content="Lemin Huang">
+<style>
+.course-credit {
+  display:inline-block; white-space:nowrap; vertical-align:baseline;
+  font:italic 500 15px/1.15 Georgia, "Times New Roman", serif;
+  letter-spacing:.018em; color:inherit; border-inline-start:1px solid currentColor;
+  padding-inline-start:10px; margin-inline-start:12px;
+}
+.hero .hero-eyebrow {flex-wrap:wrap}
+.hero-eyebrow .course-credit {margin-inline-start:0; font-size:14px}
+</style>
+</head>
+<body>
+<div class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="#top">
+      <span class="nav-idx">18</span>
+      <span class="nav-tt">有界磁场 · 圆周几何<small>LECTURE 18 · PHYSICS</small></span>
+    </a>
+    <nav class="nav-links" aria-label="章节导航">
+      <a href="#m1">条形边界</a>
+      <a href="#m2">半径与周期</a>
+      <a href="#m3">圆形边界</a>
+      <a href="#m4">例题 3</a>
+      <a href="#m5">说明</a>
+      <a href="#sum">带走一页</a>
+    </nav>
+    <div class="nav-act">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="切换到深色模式" title="切换深色 / 浅色">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/>
+        </svg>
+      </button>
+      <a class="nav-back" href="index.html">⌂ 目录</a>
+    </div>
+  </div>
+  <div class="nav-prog"><i id="navProg"></i></div>
+</div>
+<main class="doc">
+<header class="hero" id="top">
+  <div class="hero-copy">
+    <div class="hero-eyebrow">高三物理 · 一轮复习 · 第 18 讲<span class="course-credit" aria-label="课件制作 Lemin Huang">Lemin Huang</span></div>
+    <h1>磁场里没有加速，<br>只有<em>圆心与角</em></h1>
+    <p class="hero-lead">洛伦兹力始终垂直于速度、大小不变，粒子进磁场后只做匀速圆周运动：r = mv/qB、T = 2πm/qB。公式只有两条，难点全在几何——圆心在哪、圆心角多大、从哪条边界出去。本讲把有界磁场拆成条形与圆形两类，配一条固定流水线：定圆心 → 求半径 → 画弦 → 算圆心角。</p>
+    <div class="chips">
+      <span class="chip"><b>r = mv/qB</b> 与速率成正比</span>
+      <span class="chip"><b>T = 2πm/qB</b> 与速率无关</span>
+      <span class="chip"><b>t = (φ/2π)·T</b> 只由圆心角决定</span>
+    </div>
+    <div class="hero-cta">
+      <a class="btn" href="#m1">从条形边界开始</a>
+      <a class="btn ghost" href="#m4">直接刷 3 道例题</a>
+    </div>
+  </div>
+  <figure class="hero-fig">
+    <div class="hero-fig-top"><span class="dot"></span>LIVE · 圆心角 / 圆形边界 / r–v 与 T–v</div>
+    <div id="heroSvg"><svg viewBox="0 0 520 400" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="磁场中条形边界圆弧、r–v 与 T–v 图线、圆形边界径向射入射出三行示意"><rect x="24" y="24" width="472" height="352" rx="14" fill="var(--surface-2)" stroke="var(--line-soft)"/><line x1="30" y1="152" x2="490" y2="152" stroke="var(--line-soft)"/><line x1="30" y1="264" x2="490" y2="264" stroke="var(--line-soft)"/><line x1="210" y1="46" x2="210" y2="144" stroke="var(--c-axis)" stroke-width="1.3" stroke-dasharray="6 5"/><line x1="440" y1="46" x2="440" y2="144" stroke="var(--c-axis)" stroke-width="1.3" stroke-dasharray="6 5"/><circle cx="250" cy="64" r="1.6" fill="var(--c-blue)" opacity=".55"/><circle cx="250" cy="96" r="1.6" fill="var(--c-blue)" opacity=".55"/><circle cx="250" cy="128" r="1.6" fill="var(--c-blue)" opacity=".55"/><circle cx="300" cy="64" r="1.6" fill="var(--c-blue)" opacity=".55"/><circle cx="300" cy="96" r="1.6" fill="var(--c-blue)" opacity=".55"/><circle cx="300" cy="128" r="1.6" fill="var(--c-blue)" opacity=".55"/><circle cx="350" cy="64" r="1.6" fill="var(--c-blue)" opacity=".55"/><circle cx="350" cy="96" r="1.6" fill="var(--c-blue)" opacity=".55"/><circle cx="350" cy="128" r="1.6" fill="var(--c-blue)" opacity=".55"/><circle cx="400" cy="64" r="1.6" fill="var(--c-blue)" opacity=".55"/><circle cx="400" cy="96" r="1.6" fill="var(--c-blue)" opacity=".55"/><circle cx="400" cy="128" r="1.6" fill="var(--c-blue)" opacity=".55"/><path d="M210 118 A 70 70 0 0 0 280 48" fill="none" stroke="var(--primary)" stroke-width="2.6"/><line x1="210" y1="48" x2="210" y2="118" stroke="var(--c-warn)" stroke-width="1.2" stroke-dasharray="4 4"/><line x1="210" y1="48" x2="280" y2="48" stroke="var(--c-warn)" stroke-width="1.2" stroke-dasharray="4 4"/><circle cx="210" cy="48" r="3.2" fill="var(--c-red)"/><circle cx="210" cy="118" r="3.4" fill="var(--c-curve)"/><circle cx="280" cy="48" r="3.4" fill="var(--c-curve)"/><path d="M210 138 L232 138" stroke="var(--c-curve)" stroke-width="1.8"/><path d="M226 133 L232 138 L226 143 Z" fill="var(--c-curve)"/><text x="216" y="86" font-size="10.5" fill="var(--c-warn)" font-family="var(--mono)">r</text><text x="238" y="66" font-size="10.5" fill="var(--c-red)" font-family="var(--mono)">φ</text><text x="474" y="140" font-size="10" fill="var(--faint)" font-family="var(--mono)" text-anchor="end">找圆心 → 定半径 → 算圆心角</text><line x1="228" y1="246" x2="330" y2="246" stroke="var(--c-axis)" stroke-width="1.2"/><line x1="228" y1="246" x2="228" y2="168" stroke="var(--c-axis)" stroke-width="1.2"/><line x1="230" y1="244" x2="322" y2="180" stroke="var(--c-curve)" stroke-width="2.2"/><line x1="230" y1="244" x2="322" y2="212" stroke="var(--primary)" stroke-width="2.2"/><text x="324" y="262" font-size="10" fill="var(--faint)" font-family="var(--mono)" text-anchor="end">v</text><text x="222" y="172" font-size="10" fill="var(--faint)" font-family="var(--mono)" text-anchor="end">r</text><line x1="368" y1="246" x2="470" y2="246" stroke="var(--c-axis)" stroke-width="1.2"/><line x1="368" y1="246" x2="368" y2="168" stroke="var(--c-axis)" stroke-width="1.2"/><line x1="370" y1="204" x2="466" y2="204" stroke="var(--c-ok)" stroke-width="2.4"/><text x="464" y="262" font-size="10" fill="var(--faint)" font-family="var(--mono)" text-anchor="end">v</text><text x="362" y="172" font-size="10" fill="var(--faint)" font-family="var(--mono)" text-anchor="end">T</text><text x="474" y="252" font-size="9.5" fill="var(--c-ok)" font-family="var(--mono)" text-anchor="end">T 与 v 无关</text><circle cx="352" cy="322" r="46" fill="none" stroke="var(--c-axis)" stroke-width="1.4" stroke-dasharray="6 5"/><circle cx="352" cy="322" r="2.8" fill="var(--c-red)"/><text x="358" y="318" font-size="10" fill="var(--c-red)" font-family="var(--mono)">O</text><line x1="290" y1="322" x2="352" y2="322" stroke="var(--c-warn)" stroke-width="1.1" stroke-dasharray="4 4"/><line x1="352" y1="322" x2="375" y2="282" stroke="var(--c-warn)" stroke-width="1.1" stroke-dasharray="4 4"/><path d="M306 322 A 40 40 0 0 1 362 285" fill="none" stroke="var(--primary)" stroke-width="2.5"/><path d="M276 322 L300 322" stroke="var(--c-curve)" stroke-width="1.8"/><path d="M294 317 L300 322 L294 327 Z" fill="var(--c-curve)"/><circle cx="306" cy="322" r="3.4" fill="var(--c-curve)"/><circle cx="375" cy="282" r="3.4" fill="var(--c-curve)"/><text x="474" y="368" font-size="10" fill="var(--faint)" font-family="var(--mono)" text-anchor="end">沿半径射入 ⇒ 沿半径射出</text><text x="44" y="66" font-size="13.5" font-weight="700" fill="var(--ink)" font-family="var(--sans)">① 条形边界</text><text x="44" y="83" font-size="10.5" fill="var(--faint)" font-family="var(--mono)">圆心必在垂直 v 的线上</text><text x="44" y="178" font-size="13.5" font-weight="700" fill="var(--ink)" font-family="var(--sans)">② r–v / T–v</text><text x="44" y="195" font-size="10.5" fill="var(--faint)" font-family="var(--mono)">r ∝ v，T 与 v 无关</text><text x="44" y="290" font-size="13.5" font-weight="700" fill="var(--ink)" font-family="var(--sans)">③ 圆形边界</text><text x="44" y="307" font-size="10.5" fill="var(--faint)" font-family="var(--mono)">径向射入 · 径向射出</text><text x="470" y="46" font-size="10" fill="var(--c-blue)" font-family="var(--mono)" text-anchor="end">● ⊙ B 垂直纸面　━ 粒子轨迹</text></svg></div>
+    <figcaption>同一个 <b>r = mv/qB</b>，边界形状决定圆心角 <b>φ</b>；同一比荷、相同磁感应强度下，回旋周期相等，在场时间才可直接比较圆心角。</figcaption>
+  </figure>
+</header>
+<div class="card thesis">
+<p class="lead-line">本讲主线</p>
+<p class="q-t">先问"<b>受力方向</b>"（左手定则 / 洛伦兹力），再问"<b>几何关系</b>"（圆心、半径、圆心角）。
+所有磁场题都可以固定成一条流水线：<b>定圆心 → 求半径 → 画弦 → 算圆心角 → 代 <math><mi>t</mi><mo>=</mo><mfrac><mrow><mi>φ</mi></mrow><mrow><mn>2</mn><mi>π</mi></mrow></mfrac><mi>T</mi></math></b>。<br>
+边界形状只有三类：① 条形（平行）边界、② 圆形边界、③ 三角形 / 四边形边界，下面三个模块覆盖前两类，
+例题里三种边界都有。</p></div>
+<section class="sec" id="m1">
+<header class="sec-head">
+<div class="sec-tag">01 · Strip Boundary</div>
+<h2>① 条形（平行边界）磁场：圆心在哪、偏转多大</h2>
+<p class="sec-lead">带电粒子垂直进入匀强磁场后做匀速圆周运动：洛伦兹力始终指向圆心、大小不变，所以 r = mv/qB、T = 2πm/qB。难点从来不是公式，而是几何——圆心在哪、圆心角多大、从哪条边界出去。</p>
+</header>
+<div class="card">
+<p class="q-t">带电粒子垂直进入匀强磁场后做匀速圆周运动：洛伦兹力始终指向圆心、大小不变，所以
+<math><mi>r</mi><mo>=</mo><mfrac><mrow><mi>m</mi><mi>v</mi></mrow><mrow><mi>q</mi><mi>B</mi></mrow></mfrac></math>、<math><mi>T</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi><mi>m</mi></mrow><mrow><mi>q</mi><mi>B</mi></mrow></mfrac></math>。难点从来不是公式，而是<b>几何</b>——圆心在哪、圆心角多大、从哪条边界出去。</p>
+<div class="rw"><label for="sB1">磁感应强度 B / T</label><input type="range" id="sB1" min="0.1" max="0.6" step="0.02" value="0.3" data-unit="T" data-dig="2"><span class="num" id="sB1V">0.30 T</span></div><div class="rw"><label for="sV1">入射速率 v /(10⁶ m·s⁻¹)</label><input type="range" id="sV1" min="1" max="6" step="0.1" value="3" data-unit="×10⁶ m/s" data-dig="1"><span class="num" id="sV1V">3.0 ×10⁶ m/s</span></div><div class="rw"><label for="sTh1">入射方向与边界法线的夹角 θ / °</label><input type="range" id="sTh1" min="-60" max="60" step="5" value="0" data-unit="°" data-dig="0"><span class="num" id="sTh1V">0 °</span></div><div class="rw"><label for="sD1">磁场区域宽度 d / cm</label><input type="range" id="sD1" min="2" max="20" step="0.5" value="10" data-unit="cm" data-dig="1"><span class="num" id="sD1V">10.0 cm</span></div><div class="figure"><div id="svgMag"></div></div>
+<div class="figcap"><b>FIG.01</b><span>条形（平行边界）磁场：圆心在过入射点、垂直速度的直线上；拖 B / v / θ / d 看半径 r 与偏转角 φ 怎么变，以及能否穿出右边界。</span></div><div class="grid"><div class="cell"><b>轨道半径 r</b><span id="rR">—</span></div><div class="cell"><b>周期 T</b><span id="rT">—</span></div><div class="cell"><b>偏转角 φ</b><span id="rDev">—</span></div><div class="cell"><b>弦长</b><span id="rChord">—</span></div><div class="cell"><b>在场时间 t</b><span id="rTrav">—</span></div><div class="cell"><b>能否穿出右边界</b><span id="rPass">—</span></div></div><p class="note"><b>口诀：找圆心 → 定半径 → 画弦 → 算圆心角。</b>
+圆心一定在"过入射点、垂直于入射速度"的直线上，且洛伦兹力指向圆心那一侧。<br>
+垂直入射（<math><mi>θ</mi><mo>=</mo><mn>0</mn></math>）时：<math><mi>r</mi><mo>&gt;</mo><mi>d</mi></math> 才能穿出右边界。若 <math><mi>r</mi></math> 恰好等于 <math><mi>d</mi></math> 时仅相切，首次到达切点的圆心角 <math><mi>φ</mi><mo>=</mo><msup><mrow><mn>90</mn></mrow><mrow><mo>°</mo></mrow></msup></math>、
+弦长 <math><mo>=</mo><msqrt><mrow><mn>2</mn></mrow></msqrt><mspace width="0.167em"/><mi>r</mi></math>、<math><mi>t</mi><mo>=</mo><mfrac><mrow><mi>T</mi></mrow><mrow><mn>4</mn></mrow></mfrac></math>；<math><mi>r</mi></math> 越大偏转角越小，<math><mi>φ</mi><mo>=</mo><mi mathvariant="normal">arcsin</mi><mfrac><mrow><mi>d</mi></mrow><mrow><mi>r</mi></mrow></mfrac></math>。<br>
+斜射时圆心会偏到入射点一侧，能从右边界穿出的条件是 <math><mi>d</mi><mo>&lt;</mo><mi>r</mi><mo>(</mo><mn>1</mn><mo>−</mo><mi mathvariant="normal">sin</mi><mi>θ</mi><mo>)</mo></math> ——
+把 θ 拖到 <math><msup><mrow><mn>30</mn></mrow><mrow><mo>°</mo></mrow></msup></math> 看看半径要多大才够。</p></div>
+<div class="concl"><span class="lab">一句话结论</span><p><b>圆心必在「过入射点、垂直于入射速度」的直线上。</b>垂直入射（θ = 0）时 r > d 才能穿出右边界，r = d 时恰与右边界相切，首次到达切点的圆心角 φ = 90°、弦长 = √2·r、t = T/4；r 越大偏转角越小，φ = arcsin(d/r)。</p></div>
+</section>
+<section class="sec" id="m2">
+<header class="sec-head">
+<div class="sec-tag">02 · Radius & Period</div>
+<h2>② 半径与周期：r ∝ v，T 与 v 无关</h2>
+<p class="sec-lead">轨道半径 r = mv/qB 与速率成正比，而周期 T = 2πm/qB 与速率无关。这是磁场里最反直觉、也最常考的一句话。</p>
+</header>
+<div class="card">
+<p class="q-t">轨道半径 <math><mi>r</mi><mo>=</mo><mfrac><mrow><mi>m</mi><mi>v</mi></mrow><mrow><mi>q</mi><mi>B</mi></mrow></mfrac></math> 与速率成<b>正比</b>，而周期 <math><mi>T</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi><mi>m</mi></mrow><mrow><mi>q</mi><mi>B</mi></mrow></mfrac></math> 与速率<b>无关</b>。
+这是磁场里最反直觉、也最常考的一句话。</p>
+<div class="rw"><label for="sB2">磁感应强度 B / T</label><input type="range" id="sB2" min="0.05" max="0.5" step="0.01" value="0.2" data-unit="T" data-dig="2"><span class="num" id="sB2V">0.20 T</span></div><div class="figure"><div id="svgR"></div></div>
+<div class="figcap"><b>FIG.02</b><span>r–v 关系：四条参考线分别是 B = 0.05 / 0.10 / 0.20 / 0.50 T，同一条线上 r ∝ v，改变 B 只改变斜率。选取其他磁场强度时，红色虚线给出当前关系。</span></div><div class="figure"><div id="svgT"></div></div>
+<div class="figcap"><b>FIG.03</b><span>T–v 关系：同一粒子在同一匀强磁场中，非相对论近似下的周期与速率无关。</span></div><div class="grid"><div class="cell"><b>质子半径（v = 6×10⁶ m/s 时）</b><span id="rR2">—</span></div><div class="cell"><b>周期 T（与 v 无关）</b><span id="rT2">—</span></div><div class="cell"><b>旋转频率 f</b><span id="rF2">—</span></div><div class="cell"><b>质子质量</b><span id="rM2">—</span></div><div class="cell"><b>质子比荷 q/m</b><span id="rQm2">—</span></div></div><p class="note">上图四条参考线分别是 <math><mi>B</mi><mo>=</mo><mn>0.05</mn><mo>,</mo><mn>0.10</mn><mo>,</mo><mn>0.20</mn><mo>,</mo><mn>0.50</mn><mspace width="0.167em"/><mtext>T</mtext></math> 时的 <math><mi>r</mi></math>–<math><mi>v</mi></math> 关系：
+同一条直线上 <math><mi>r</mi><mo>∝</mo><mi>v</mi></math>，改变 <math><mi>B</mi></math> 只改变斜率。下图是 <math><mi>T</mi></math>–<math><mi>v</mi></math> 关系：<b>在非相对论近似下是水平线</b>。速率接近光速时不能再用这一结论。</p></div>
+<div class="concl"><span class="lab">一句话结论</span><p><b>r ∝ v，T 与 v 无关。</b>固定粒子种类和入射方向时，r–v 图中的斜率由 B 决定。在非相对论近似下，同一粒子在相同磁场中的回旋周期与速率无关，这正是回旋加速器能持续加速的前提。</p></div>
+</section>
+<section class="sec" id="m3">
+<header class="sec-head">
+<div class="sec-tag">03 · Circular Boundary</div>
+<h2>③ 圆形边界磁场：沿半径射入，沿半径射出</h2>
+<p class="sec-lead">圆形边界磁场有一条极好用的性质：沿半径方向射入的粒子一定沿半径方向射出；更一般地，射入时速度与半径的夹角 θ，射出时也是 θ（对称性）。</p>
+</header>
+<div class="card">
+<p class="q-t">圆形边界磁场有一条极好用的性质：<b>沿半径方向射入的粒子一定沿半径方向射出</b>；
+更一般地，粒子射入时速度与半径的夹角为 <math><mi>θ</mi></math>，射出时速度与半径的夹角也是 <math><mi>θ</mi></math>（"对称性"）。</p>
+<div class="rw"><label for="sRR3">轨道半径 r / R</label><input type="range" id="sRR3" min="0.4" max="2.2" step="any" value="1.7320508075688772" data-unit="" data-dig="3"><span class="num" id="sRR3V">1.732 </span></div><div class="rw"><label for="sTh3">入射方向与半径的夹角 θ / °</label><input type="range" id="sTh3" min="-60" max="60" step="5" value="0" data-unit="°" data-dig="0"><span class="num" id="sTh3V">0 °</span></div><div class="rw"><button id="b3_0">例3 的 P 粒子（r = √3R）</button><button id="b3_1">例3 的 Q 粒子（r = R/√3）</button><button id="b3_2">径向射入（r = R）</button><button id="b3_3">斜射入（r = 1.2R，θ = 30°）</button></div><div class="figure"><div id="svgCirc"></div></div>
+<div class="figcap"><b>FIG.04</b><span>圆形边界磁场：沿半径射入必沿半径射出；四个预设对应例3 的 P / Q 粒子与径向、斜射入，读圆心角与在场时间。</span></div><div class="grid"><div class="cell"><b>轨道半径 r</b><span id="rRad3">—</span></div><div class="cell"><b>偏转角 φ（圆心角）</b><span id="rPhi3">—</span></div><div class="cell"><b>在场时间</b><span id="rT3">—</span></div><div class="cell"><b>出射速度与半径的夹角</b><span id="rAng3">—</span></div></div><p class="note">点"例3 的 P 粒子"：<math><mi>r</mi><mo>=</mo><msqrt><mrow><mn>3</mn></mrow></msqrt><mi>R</mi></math>，圆心角 <math><mi>φ</mi><mo>=</mo><msup><mrow><mn>60</mn></mrow><mrow><mo>°</mo></mrow></msup></math>，在磁场中转 <math><mfrac><mrow><mi>T</mi></mrow><mrow><mn>6</mn></mrow></mfrac></math>；
+点"例3 的 Q 粒子"：<math><mi>r</mi><mo>=</mo><mfrac><mrow><mi>R</mi></mrow><mrow><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow></mfrac></math>，圆心角 <math><mi>φ</mi><mo>=</mo><msup><mrow><mn>120</mn></mrow><mrow><mo>°</mo></mrow></msup></math>，转 <math><mfrac><mrow><mi>T</mi></mrow><mrow><mn>6</mn></mrow></mfrac></math> 的两倍。
+两者半径之比 <math><mn>3</mn><mo>:</mo><mn>1</mn></math>。在同一磁场且比荷相同的条件下，两者时间之比为 1∶2。</p></div>
+<div class="concl"><span class="lab">一句话结论</span><p><b>沿半径射入必沿半径射出。</b>例3 的 P、Q 两粒子半径之比 3∶1，圆心角 60°∶120°，当比荷相同时，在场时间之比为 1∶2。若比荷不同，还要比较角速度。</p></div>
+</section>
+<section class="sec" id="m4">
+<header class="sec-head">
+<div class="sec-tag">04 · Three Problems</div>
+<h2>④ 例题精练（3 题 · 含原图、运动过程可视化与教师版解析）</h2>
+<p class="sec-lead">3 道题覆盖正方体边界（取过入射点的水平截面）、直线边界（质子与 α 粒子）、圆形边界（两粒子对比）。每题配原卷题图、双图联动的运动过程可视化和教师版解析，答案默认折叠。</p>
+</header>
+<div class="q-index">
+  <a href="#q1"><b>01</b>正方体边界 · 比荷之比</a>
+  <a href="#q2"><b>02</b>直线边界 · 质子与 α 粒子</a>
+  <a href="#q3"><b>03</b>圆形边界 · 两粒子对比</a>
+</div><div class="q" id="q1"><div class="q-h">考点五·考向1 例1 · 2025·广东广州·二模 · 正方体边界</div><div class="q-t">如图，<math><mi mathvariant="normal">ABCD</mi><mtext>-</mtext><mi>A</mi><mo>′</mo><mi>B</mi><mo>′</mo><mi>C</mi><mo>′</mo><mi>D</mi><mo>′</mo></math> 为上表面水平的正方体区域，整个正方体空间内存在竖直向上的匀强磁场。<math><mi mathvariant="normal">abcd</mi></math> 表面的正中央有一小孔 <math><mi>P</mi></math>。粒子源 <math><mi>S</mi></math> 发射了两个速度大小相同、比荷不同的粒子 <math><mi>M</mi></math>、<math><mi>N</mi></math>（重力不计），从 <math><mi>P</mi></math> 孔垂直于 <math><mi mathvariant="normal">abcd</mi></math> 表面射入后，<math><mi>M</mi></math> 打在 <math><mi mathvariant="normal">bc</mi></math> 边上，<math><mi>N</mi></math> 打在 <math><mi>b</mi><mo>′</mo><mi>c</mi><mo>′</mo></math> 边上，则粒子 <math><mi>M</mi></math>、<math><mi>N</mi></math> 的比荷之比为</div><div class="q-img"><img src="data:image/jpeg;base64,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xLC21oIzN8MIOE/894KYgScEgfiZoR5uiZZM8zbpbw3/AE+tkWVOFctQz1oIhAzJZxwrHvIW8ij44Sek15t/Df8AT61qhBqakZKnqBZVEaq3Xr+A3/T+P3/T+P3/AE/j4JrM7Zl7P//aAAwDAQACAAMAAAAQ8888888888888880888888888888888888888sok888888888888888888888888888888888888888888888888888888888888888I8wwwww4yk8888888888888888408888+M48888888888888888cY8E3r888Q840884ww888888g8sUT1wwwgUgc88Uk8888888I8889488888888s8cMwwwwQwg8888q888888888UkM888888M888864c8888888sMc8840iRbCLqNK0c888888888888oc8Iw888X8+C38888888888888888c088888MV8888888888888888cggAAAAATe08888888888888808888888Q88888888888888888888888888888888888888880888888888/8QAJhEAAgECBQQDAQEAAAAAAAAAAREhADFAQVFhgXGRobFgwdHwEP/aAAgBAwEBPxD5eVAzFDriCZwEy9Ebb4cjybjohfl1Ihw4gzh7Sm7rkcKiIKp7QYw5k5pjaEHmeaGb3pBnDpGntmfXFI2SHMGMPu3pkfca0BGZM7BGcCVoNpPLj9oFmAWcnxE+KlXMpP5QKmAlMlvtaupGpS7XpugJalvtZ0QOo7iiEJtOlhagogCCYlE+FnrzRuBhcZ/24jDXtu20OP8AAhB8Qe4mg8ZCT+AJ4nrTZMf3bEFCwRoVwdR1onDY7gG2pEruRnGJzTORyGL5m9QM3wv/xAAnEQACAQIEBQUBAAAAAAAAAAABESEAQTFAUZFhcYGhwRBgsdHh8P/aAAgBAgEBPxD3eVlacxEwtlwAcCebPhUyU2+sviOkbmlTBxtxy4iEKN5M+OlYJKN8Iy+tcbSY89aZIHG2E5fSqN5M+OlGExUZEIsnj+TSUyXaB3mkwkrkPuk6S+X7SuFch90rxfL9rUCFoIkxj160CIJIJCwj5dBCwb5ZpRbyfQ5MUVk4HS3zFIBOYOBsNOLaV2N+2ZDKQDff+FI4w9l//8QAKhAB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" alt="考点五·考向1 例1 题图"></div><div class="opts"><div>A．<math><mn>2</mn><mo>:</mo><mn>1</mn></math></div><div>B．<math><mn>1</mn><mo>:</mo><mn>2</mn></math></div><div>C．<math><mn>5</mn><mo>:</mo><mn>1</mn></math></div><div>D．<math><mn>1</mn><mo>:</mo><mn>5</mn></math></div></div><details class="wb-det"><summary>显示答案与解析</summary><div class="ansline">答案：C</div><div class="viz"><div class="viz-h">▶ 运动过程可视化 · 正方体边界 · 水平截面</div>长度以棱长 <math><mi>L</mi></math> 为单位、时间以 <math><mi>L</mi><mo>/</mo><mi>v</mi></math> 为单位。左边这张图就是本题最关键的一步化简：<b><math><mi>B</mi></math> 竖直 ⇒ 洛伦兹力恒在水平面内 ⇒ 取过 P 的正方形水平截面</b>。图中从下向上看，入射方向向右，bc 棱在图的上方（⊗ 表示 <math><mi>B</mi></math> 竖直向上）。点「播放」看 <math><mi>M</mi></math>、<math><mi>N</mi></math> 两个粒子从 <math><mi>P</mi></math> 出发各自绕行：紫色 <math><mi>M</mi></math> 半径只有 <math><mi>L</mi><mo>/</mo><mn>4</mn></math>，<b>走满半圆</b>（<math><mi mathvariant="normal">PM</mi></math> 恰好是它的直径）就被 <math><mi mathvariant="normal">bc</mi></math> 棱挡住；橙色 <math><mi>N</mi></math> 半径 <math><mn>5</mn><mi>L</mi><mo>/</mo><mn>4</mn></math>，沿着向里的方向继续运动，只转 53.13° 就打中 b′c′ 棱的中点。右边那张 <math><mi>φ</mi></math>–<math><mi>t</mi></math> 图说明：速率相同 ⇒ <math><mi>ω</mi><mo>=</mo><mi>v</mi><mo>/</mo><mi>r</mi></math> ⇒ 半径小的先转完。<div class="rw"><button id="q1b0">播放</button><button id="q1b1">重来</button></div><div class="rw"><label for="q1s">时间（以飞过一条棱长所需时间为单位）</label><input type="range" id="q1s" min="0" max="1.1591190225020152" step="any" value="0" data-unit="L/v" data-dig="3"><span class="num" id="q1sV">—</span></div><div class="figure"><div id="q1P"></div></div><div class="figure"><div id="q1D"></div></div><div class="grid"><div class="cell"><b>当前时刻</b><span id="q1ct">—</span></div><div class="cell"><b>M 的位移 PM</b><span id="q1m">—</span></div><div class="cell"><b>N 的位移 PN</b><span id="q1n">—</span></div><div class="cell"><b>M 的轨迹半径 r_M</b><span id="q1rm">—</span></div><div class="cell"><b>N 的轨迹半径 r_N</b><span id="q1rn">—</span></div><div class="cell"><b>比荷之比 (q/m)_M : (q/m)_N</b><span id="q1ra">—</span></div><div class="cell"><b>状态</b><span id="q1st">—</span></div></div></div><div class="ex"><b>先取过 P 的水平截面。</b>初速度水平，磁场竖直，故运动始终在这一水平面内。取 P 为原点，x 轴沿入射方向，y 轴指向 bc 棱。两条竖直棱的截点分别为 (0,L/2) 与 (L,L/2)，圆心为 (0,r)。<br>对 M，直径为 L/2，所以 r<sub>M</sub> = L/4。对 N，L² + (r<sub>N</sub> − L/2)² = r<sub>N</sub>²，所以 r<sub>N</sub> = 5L/4。两粒子打在相应棱的中点。<br>由 |q|/m = v/(Br)，速率相同时比荷大小之比为 5∶1，选 C。</div></details></div>
+<div class="q" id="q2"><div class="q-h">考点五·考向1 变式1 · 直线边界 · 质子与 α 粒子</div><div class="q-t">在水平虚线上方空间存在着垂直于纸面向外的匀强磁场。质子（<math><msubsup><mrow></mrow><mrow><mn>1</mn></mrow><mrow><mn>1</mn></mrow></msubsup><mtext>H</mtext></math>）从 <math><mi>O</mi></math> 点以速率 <math><msub><mrow><mi>v</mi></mrow><mrow><mn>1</mn></mrow></msub></math> 水平向右射入磁场，沿轨迹 <math><mi mathvariant="normal">OA</mi></math> 从下边界飞出磁场，飞出时相对入射方向的偏转角为 <math><msup><mrow><mn>90</mn></mrow><mrow><mo>°</mo></mrow></msup></math>；<math><mi>α</mi></math> 粒子（<math><msubsup><mrow></mrow><mrow><mn>2</mn></mrow><mrow><mn>4</mn></mrow></msubsup><mtext>He</mtext></math>）从 <math><mi>O</mi></math> 点以速率 <math><msub><mrow><mi>v</mi></mrow><mrow><mn>2</mn></mrow></msub></math> 水平向右射入磁场，沿轨迹 <math><mi mathvariant="normal">OB</mi></math> 从下边界飞出磁场，飞出时相对入射方向的偏转角为 <math><msup><mrow><mn>60</mn></mrow><mrow><mo>°</mo></mrow></msup></math>。不计重力，则质子和 <math><mi>α</mi></math> 粒子在磁场中运动的</div><div class="q-img"><img src="data:image/jpeg;base64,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" alt="考点五·考向1 变式1 题图"></div><div class="opts"><div>A．轨迹半径之比为 <math><mn>2</mn><mo>:</mo><mn>1</mn></math></div><div>B．速率之比为 <math><mn>2</mn><mo>:</mo><mn>1</mn></math></div><div>C．周期之比为 <math><mn>1</mn><mo>:</mo><mn>2</mn></math></div><div>D．时间之比为 <math><mn>2</mn><mo>:</mo><mn>1</mn></math></div></div><details class="wb-det"><summary>显示答案与解析</summary><div class="ansline">答案：C</div><div class="viz"><div class="viz-h">▶ 运动过程可视化 · 直线边界 · 质子与 α 粒子</div>长度以质子半径 <math><msub><mrow><mi>r</mi></mrow><mrow><mi>p</mi></mrow></msub></math> 为单位。题眼是<b>两粒子从同一点 <math><mi>O</mi></math> 出发、打到同一条下边界</b>，所以 <math><mi>O</mi></math> 到下边界的深度 <math><mi>h</mi></math> 是同一个数，由几何直接给出 <math><mi>h</mi><mo>=</mo><mi>r</mi><mo>(</mo><mn>1</mn><mo>−</mo><mi mathvariant="normal">cos</mi><mi>φ</mi><mo>)</mo></math>。点「播放」：紫色的质子偏转 <math><msup><mrow><mn>90</mn></mrow><mrow><mo>°</mo></mrow></msup></math>、橙色的 <math><mi>α</mi></math> 粒子只偏转 <math><msup><mrow><mn>60</mn></mrow><mrow><mo>°</mo></mrow></msup></math> 就分别出场在 <math><mi>A</mi></math>、<math><mi>B</mi></math>。滑块按共同时间推进，以 α 粒子出场时刻为 1。质子和 α 粒子速率相同，角速度之比为 2∶1，出场时间之比为 3∶4。质子先出场，出场后标记留在边界。下面那张速度分量图给出 <math><msub><mrow><mi>v</mi></mrow><mrow><mi>x</mi></mrow></msub><mo>=</mo><mi>v</mi><mi mathvariant="normal">cos</mi><mi>φ</mi></math>、<math><msub><mrow><mi>v</mi></mrow><mrow><mi>y</mi></mrow></msub><mo>=</mo><mo>−</mo><mi>v</mi><mi mathvariant="normal">sin</mi><mi>φ</mi></math> 的同步演变。<div class="rw"><button id="q2b0">播放</button><button id="q2b1">重来</button></div><div class="rw"><label for="q2s">时间（以 α 粒子的在场时间为单位）</label><input type="range" id="q2s" min="0" max="1" step="0.005" value="0" data-unit="tα" data-dig="3"><span class="num" id="q2sV">—</span></div><div class="figure"><div id="q2G"></div></div><div class="figure"><div id="q2V"></div></div><div class="grid"><div class="cell"><b>已转角（质子 / α）</b><span id="q2ct">—</span></div><div class="cell"><b>质子轨迹半径 r_p</b><span id="q2rp">—</span></div><div class="cell"><b>α 粒子轨迹半径 r_α</b><span id="q2ra">—</span></div><div class="cell"><b>质子对应深度 h</b><span id="q2dp">—</span></div><div class="cell"><b>α 粒子对应深度 h</b><span id="q2da">—</span></div><div class="cell"><b>速率关系</b><span id="q2vo">—</span></div><div class="cell"><b>半径之比 r_p : r_α</b><span id="q2tp">—</span></div><div class="cell"><b>周期与时间</b><span id="q2tt">—</span></div><div class="cell"><b>状态</b><span id="q2st">—</span></div></div></div><div class="ex">两者都从<b>同一点 <math><mi>O</mi></math></b> 沿水平方向射入、都从<b>同一条下边界</b>飞出，
+所以 <math><mi>O</mi></math> 到下边界的竖直距离 <math><mi>h</mi></math> 对两者是<b>同一个数</b>——这是本题的题眼。<br>
+设轨迹半径为 <math><mi>r</mi></math>。圆心必在过 <math><mi>O</mi></math> 且垂直于入射速度的直线上（即竖直方向）；
+粒子向下偏转 ⇒ 圆心在 <math><mi>O</mi></math> 的正下方，<math><mi>C</mi><mo>=</mo><mo>(</mo><mn>0</mn><mo>,</mo><mspace width="0.167em"/><mi>h</mi><mo>−</mo><mi>r</mi><mo>)</mo></math>。
+转过圆心角 <math><mi>φ</mi></math>（圆心角就等于偏转角）后到达边界，出射点纵坐标为
+<math display="block"><mi>y</mi><mo>=</mo><mo>(</mo><mi>h</mi><mo>−</mo><mi>r</mi><mo>)</mo><mo>+</mo><mi>r</mi><mi mathvariant="normal">cos</mi><mi>φ</mi><mo>.</mo></math>
+出射点在下边界（<math><mi>y</mi><mo>=</mo><mn>0</mn></math>）上，于是
+<math display="block"><mi>h</mi><mo>=</mo><mi>r</mi><mo>(</mo><mn>1</mn><mo>−</mo><mi mathvariant="normal">cos</mi><mi>φ</mi><mo>)</mo><mo>.</mo></math><br>
+<b>A 错：</b>质子 <math><mi>φ</mi><mo>=</mo><msup><mrow><mn>90</mn></mrow><mrow><mo>°</mo></mrow></msup></math> ⇒ <math><mi>h</mi><mo>=</mo><msub><mrow><mi>r</mi></mrow><mrow><mi>p</mi></mrow></msub><mo>(</mo><mn>1</mn><mo>−</mo><mi mathvariant="normal">cos</mi><msup><mrow><mn>90</mn></mrow><mrow><mo>°</mo></mrow></msup><mo>)</mo><mo>=</mo><msub><mrow><mi>r</mi></mrow><mrow><mi>p</mi></mrow></msub></math>；
+<math><mi>α</mi></math> 粒子 <math><mi>φ</mi><mo>=</mo><msup><mrow><mn>60</mn></mrow><mrow><mo>°</mo></mrow></msup></math> ⇒ <math><mi>h</mi><mo>=</mo><msub><mrow><mi>r</mi></mrow><mrow><mi>α</mi></mrow></msub><mo>(</mo><mn>1</mn><mo>−</mo><mi mathvariant="normal">cos</mi><msup><mrow><mn>60</mn></mrow><mrow><mo>°</mo></mrow></msup><mo>)</mo><mo>=</mo><mfrac><mrow><msub><mrow><mi>r</mi></mrow><mrow><mi>α</mi></mrow></msub></mrow><mrow><mn>2</mn></mrow></mfrac></math>。
+两者 <math><mi>h</mi></math> 相同 ⇒ <math><msub><mrow><mi>r</mi></mrow><mrow><mi>p</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mrow><mi>r</mi></mrow><mrow><mi>α</mi></mrow></msub></mrow><mrow><mn>2</mn></mrow></mfrac></math>，即 <math><msub><mrow><mi>r</mi></mrow><mrow><mi>p</mi></mrow></msub><mo>:</mo><msub><mrow><mi>r</mi></mrow><mrow><mi>α</mi></mrow></msub><mo>=</mo><mn>1</mn><mo>:</mo><mn>2</mn></math>（不是 <math><mn>2</mn><mo>:</mo><mn>1</mn></math>）。<br>
+<b>B 错：</b><math><mi>α</mi></math> 粒子（<math><mn>4</mn><mi>u</mi></math>、<math><mn>2</mn><mi>e</mi></math>）的 <math><mfrac><mrow><mi>m</mi></mrow><mrow><mi>q</mi></mrow></mfrac></math> 是质子的 2 倍。由 <math><mi>r</mi><mo>=</mo><mfrac><mrow><mi>m</mi><mi>v</mi></mrow><mrow><mi>q</mi><mi>B</mi></mrow></mfrac></math>，
+<math display="block"><mfrac><mrow><msub><mrow><mi>r</mi></mrow><mrow><mi>p</mi></mrow></msub></mrow><mrow><msub><mrow><mi>r</mi></mrow><mrow><mi>α</mi></mrow></msub></mrow></mfrac><mo>=</mo><mfrac><mrow><mo>(</mo><mi>m</mi><mo>/</mo><mi>q</mi><msub><mrow><mo>)</mo></mrow><mrow><mi>p</mi></mrow></msub><mspace width="0.167em"/><msub><mrow><mi>v</mi></mrow><mrow><mn>1</mn></mrow></msub></mrow><mrow><mo>(</mo><mi>m</mi><mo>/</mo><mi>q</mi><msub><mrow><mo>)</mo></mrow><mrow><mi>α</mi></mrow></msub><msub><mrow><mi>v</mi></mrow><mrow><mn>2</mn></mrow></msub></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>·</mo><mfrac><mrow><msub><mrow><mi>v</mi></mrow><mrow><mn>1</mn></mrow></msub></mrow><mrow><msub><mrow><mi>v</mi></mrow><mrow><mn>2</mn></mrow></msub></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mspace width="0.333em"/><mi mathvariant="normal">Longrightarrow</mi><mspace width="0.333em"/><msub><mrow><mi>v</mi></mrow><mrow><mn>1</mn></mrow></msub><mo>=</mo><msub><mrow><mi>v</mi></mrow><mrow><mn>2</mn></mrow></msub><mo>,</mo></math>
+速率之比为 <math><mn>1</mn><mo>:</mo><mn>1</mn></math>（不是 <math><mn>2</mn><mo>:</mo><mn>1</mn></math>）。<br>
+<b>C 对：</b><math><mi>T</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi><mi>m</mi></mrow><mrow><mi>q</mi><mi>B</mi></mrow></mfrac><mo>∝</mo><mfrac><mrow><mi>m</mi></mrow><mrow><mi>q</mi></mrow></mfrac></math> ⇒ <math><msub><mrow><mi>T</mi></mrow><mrow><mi>p</mi></mrow></msub><mo>:</mo><msub><mrow><mi>T</mi></mrow><mrow><mi>α</mi></mrow></msub><mo>=</mo><mn>1</mn><mo>:</mo><mn>2</mn></math>。<br>
+<b>D 错：</b><math><mi>t</mi><mo>=</mo><mfrac><mrow><mi>φ</mi></mrow><mrow><msup><mrow><mn>360</mn></mrow><mrow><mo>°</mo></mrow></msup></mrow></mfrac><mi>T</mi></math>：
+<math><msub><mrow><mi>t</mi></mrow><mrow><mi>p</mi></mrow></msub><mo>=</mo><mfrac><mrow><msup><mrow><mn>90</mn></mrow><mrow><mo>°</mo></mrow></msup></mrow><mrow><msup><mrow><mn>360</mn></mrow><mrow><mo>°</mo></mrow></msup></mrow></mfrac><msub><mrow><mi>T</mi></mrow><mrow><mi>p</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mrow><mi>T</mi></mrow><mrow><mi>p</mi></mrow></msub></mrow><mrow><mn>4</mn></mrow></mfrac></math>，
+<math><msub><mrow><mi>t</mi></mrow><mrow><mi>α</mi></mrow></msub><mo>=</mo><mfrac><mrow><msup><mrow><mn>60</mn></mrow><mrow><mo>°</mo></mrow></msup></mrow><mrow><msup><mrow><mn>360</mn></mrow><mrow><mo>°</mo></mrow></msup></mrow></mfrac><msub><mrow><mi>T</mi></mrow><mrow><mi>α</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mrow><mi>T</mi></mrow><mrow><mi>α</mi></mrow></msub></mrow><mrow><mn>6</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><msub><mrow><mi>T</mi></mrow><mrow><mi>p</mi></mrow></msub></mrow><mrow><mn>3</mn></mrow></mfrac></math>，
+故 <math><msub><mrow><mi>t</mi></mrow><mrow><mi>p</mi></mrow></msub><mo>:</mo><msub><mrow><mi>t</mi></mrow><mrow><mi>α</mi></mrow></msub><mo>=</mo><mn>3</mn><mo>:</mo><mn>4</mn></math>（不是 <math><mn>2</mn><mo>:</mo><mn>1</mn></math>）。</div></details></div>
+<div class="q" id="q3"><div class="q-h">考点五·考向3 例3 · 圆形边界磁场 · 两粒子对比</div><div class="q-t">圆形区域内存在着垂直于纸面向外的匀强磁场，<math><mi mathvariant="normal">AB</mi></math> 为直径（<math><mi>A</mi></math>、<math><mi>B</mi></math> 在圆上）。两带电粒子（不计重力）沿直线 <math><mi mathvariant="normal">AB</mi></math> 方向从 <math><mi>A</mi></math> 点射入磁场中，分别从圆弧上的 <math><mi>P</mi></math>、<math><mi>Q</mi></math> 两点射出。图中 <math><mi mathvariant="normal">OP</mi></math> 与 <math><mi mathvariant="normal">AB</mi></math> 的夹角为 <math><msup><mrow><mn>60</mn></mrow><mrow><mo>°</mo></mrow></msup></math>（<math><mi>P</mi></math> 靠近 <math><mi>B</mi></math> 一侧）、<math><mi mathvariant="normal">OQ</mi></math> 与 <math><mi mathvariant="normal">AB</mi></math> 的夹角也为 <math><msup><mrow><mn>60</mn></mrow><mrow><mo>°</mo></mrow></msup></math>（<math><mi>Q</mi></math> 靠近 <math><mi>A</mi></math> 一侧），则下列说法正确的是</div><div class="q-img"><img src="data:image/jpeg;base64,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v0EwUDM4BYer+JzYWj+qMCDAaf8AD//aAAwDAQACAAMAAAAQ88888888848cc0088888888888888go880o8sM8888888888884s8888888888IQ888888888sU8Y8s08Uoc8gY08888888Q88888888888888o0888888c8A8k8o08848888Yc88888Q8888888888888888Y8888840ww8M8o0EUsc888Ao0888cc8c88888AM888888888o8s8sMMMIEQMPpMMEMMMMIwA888Y88gwMMb358c404888c8888Ac888s4N88q/8888s888888888088h/8APPKdPPPMBPPPPPPOPHPDnrPLPLUvPPCPPPPPPPCNMOb/ADzzjTzrTzwzzzzzzzzywS6zzzyxyzy7dTzzzzzzzzzDdHO8k8v9+cdzTzzzzzzzzwBSxhTjTzShjyhTzzzzzzzzyzzzzzwxzzzzzxzzzzzz/8QAKREBAAEDAwIGAQUAAAAAAAAAAREAITFBUWFxoSAwQIGx0cEQUHCR8P/aAAgBAwEBPxD+WTK5Ii8cvB81CuUKKBPFtTpi+/pUgoTUfFPbQ2nWKRsNDEw70wkLCY9ISFQSGz/mJ6/rAZQRDRt7aUFSRueiSIAbrTa9nPY6lABB4M9SRwQ/m7++voSRkpAfL0C9cl5VyrlfCgxNGskgIujV6jn2dfPknBQpN1sGA0Py8+NGbQ/fDrxQmFIZBmGMedKuguUyxsOOenklVlgGNjWNUO1qAAw+ZIlSdTJ0pgYQzlPe1PtGz7TR7xs+00ws84wjveglKuHR7TejlrOzaJpIgjLq9ptRQjQvlLvm1KELZd3mvjT7TShkZVv8HH7r/8QAKREBAAECAwcEAwEAAAAAAAAAAREAITFRYTBAQXGBocEgseHwEFDRcP/aAAgBAgEBPxD/AFllPBHXSpcYCyZa8ndQlhrKl3161imHEzKATyp3RQkSwuZp/fy0lIXF4P3GkBQm5BoXS396e9LN30YYLe58e24oEYAv4OtfRAel2YlSxxC3Dg/cNu7BLSICwY5v3D1jUycalaOGptrAri+g668dNikEQ4c8tBpEYdpDQmM6KN3r8UObnT4pcXOnxTQs9fikBhON8e1YnDlPmKAa25T5iiLdyvh2o7JXOfFe+U+KFEEQftf/xAAqEAEBAAEEAQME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" alt="考点五·考向3 例3 题图"></div><div class="opts"><div>A．若两粒子比荷相同，则从 <math><mi>A</mi></math> 分别到 <math><mi>P</mi></math>、<math><mi>Q</mi></math> 经历时间之比为 <math><mn>1</mn><mo>:</mo><mn>2</mn></math></div><div>B．若两粒子比荷相同，则从 <math><mi>A</mi></math> 分别到 <math><mi>P</mi></math>、<math><mi>Q</mi></math> 经历时间之比为 <math><mn>2</mn><mo>:</mo><mn>1</mn></math></div><div>C．若两粒子比荷相同，则两粒子在磁场中速率之比为 <math><mn>2</mn><mo>:</mo><mn>1</mn></math></div><div>D．若两粒子速率相同，则两粒子的比荷之比（按 Q、P 顺序，课堂补明）为 <math><mn>3</mn><mo>:</mo><mn>1</mn></math></div></div><details class="wb-det"><summary>显示答案与解析</summary><div class="ansline">答案：AD</div><div class="viz"><div class="viz-h">▶ 运动过程可视化 · 圆形边界 · 两粒子对比</div>长度以磁场圆半径 <math><mi>R</mi></math> 为单位、时间以 <math><msub><mrow><mi>t</mi></mrow><mrow><mi>P</mi></mrow></msub></math>（<math><mi>P</mi></math> 粒子出场时刻）为单位。两粒子都从 <math><mi>A</mi></math> 沿直径 <math><mi mathvariant="normal">AB</mi></math> 射入，所以两条轨迹圆<b>都与 <math><mi mathvariant="normal">AB</mi></math> 相切于 <math><mi>A</mi></math></b>，圆心都落在 <math><mi>x</mi><mo>=</mo><mo>−</mo><mi>R</mi></math> 这条竖直线上。点「播放」看它们绕行：紫色 <math><mi>P</mi></math> 半径 <math><msqrt><mrow><mn>3</mn></mrow></msqrt><mi>R</mi></math>（速率较大、曲率较小），只转 <math><msup><mrow><mn>60</mn></mrow><mrow><mo>°</mo></mrow></msup></math> 就从 <math><mi>P</mi></math> 点出场；橙色 <math><mi>Q</mi></math> 半径 <math><mi>R</mi><mo>/</mo><msqrt><mrow><mn>3</mn></mrow></msqrt></math>（速率较小、曲率较大），要转 <math><msup><mrow><mn>120</mn></mrow><mrow><mo>°</mo></mrow></msup></math> 才从 <math><mi>Q</mi></math> 点出场——<b>注意 <math><mi>P</mi></math> 先出场</b>。本动画取两粒子比荷相同，二者同时入射，角速度相同。<b>弦切角 = 圆心角的一半</b>——<math><msup><mrow><mn>60</mn></mrow><mrow><mo>°</mo></mrow></msup></math> 与 <math><msup><mrow><mn>120</mn></mrow><mrow><mo>°</mo></mrow></msup></math> 这两个数字不用算三角函数，直接从 <math><mo>△</mo><mi mathvariant="normal">AOP</mi></math>、<math><mo>△</mo><mi mathvariant="normal">AOQ</mi></math> 的等腰关系就能读出来。下面那张 <math><mi>φ</mi></math>–<math><mi>t</mi></math> 图是 <b>A 选项</b>的关键：比荷相同 <math><mo>⟹</mo><mi>ω</mi></math> 相同 <math><mo>⟹</mo></math> 两条直线斜率一样，<math><mi>t</mi><mo>∝</mo><mi>φ</mi></math>，所以 <math><msub><mrow><mi>t</mi></mrow><mrow><mi>P</mi></mrow></msub><mo>:</mo><msub><mrow><mi>t</mi></mrow><mrow><mi>Q</mi></mrow></msub><mo>=</mo><msup><mrow><mn>60</mn></mrow><mrow><mo>°</mo></mrow></msup><mo>:</mo><msup><mrow><mn>120</mn></mrow><mrow><mo>°</mo></mrow></msup><mo>=</mo><mn>1</mn><mo>:</mo><mn>2</mn></math>。<div class="rw"><button id="q3b0">播放</button><button id="q3b1">重来</button></div><div class="rw"><label for="q3s">时间（以 P 粒子的在场时间为单位）</label><input type="range" id="q3s" min="0" max="2" step="0.005" value="0" data-unit="t_P" data-dig="3"><span class="num" id="q3sV">—</span></div><div class="figure"><div id="q3G"></div></div><div class="figure"><div id="q3T"></div></div><div class="grid"><div class="cell"><b>当前时刻 t</b><span id="q3ct">—</span></div><div class="cell"><b>P 粒子轨迹半径 r_P</b><span id="q3rp">—</span></div><div class="cell"><b>Q 粒子轨迹半径 r_Q</b><span id="q3rq">—</span></div><div class="cell"><b>P 已转过圆心角 φ_P</b><span id="q3pp">—</span></div><div class="cell"><b>Q 已转过圆心角 φ_Q</b><span id="q3pq">—</span></div><div class="cell"><b>出射方位角</b><span id="q3ang">—</span></div><div class="cell"><b>比荷相同时 t_P</b><span id="q3tp">—</span></div><div class="cell"><b>比荷相同时 t_Q</b><span id="q3tq">—</span></div><div class="cell"><b>状态</b><span id="q3st">—</span></div></div></div><div class="ex">以磁场圆心 O 为原点，A=(−R,0)，P=(R/2,−√3R/2)，Q=(−R/2,−√3R/2)。粒子轨迹圆心在 (−R,−r)，将出射点代入 (x+R)²+(y+r)²=r²，得到 r<sub>P</sub>=√3R，r<sub>Q</sub>=R/√3。<br>弦 AP、AQ 与入射方向分别夹 30°、60°，轨迹圆心角分别为 60°、120°。比荷相同时，角速度相同，t<sub>P</sub>∶t<sub>Q</sub>=1∶2，而速率之比为 3∶1。故 A 对，B、C 错。<br>若速率相同，比荷大小与轨迹半径成反比。按 Q∶P 排列为 3∶1，反过来 P∶Q 是 1∶3。按题中注明的顺序选 D。</div></details></div>
+</section>
+<section class="sec" id="m5">
+<header class="sec-head">
+<div class="sec-tag">05 · Sources & Notes</div>
+<h2>⑤ 说明</h2>
+<p class="sec-lead">题干、题图、答案的来源，保留的 3 道例题清单，以及几何量归一化与参数口径。</p>
+</header>
+<div class="card">
+<table class="tbl">
+<tr><th>项目</th><th>来源 / 取值</th></tr>
+<tr><td>题干、题图</td><td>《第18讲 带电粒子在磁场中的运动》学生版（原题图未作任何改动）</td></tr>
+<tr><td>答案与解析</td><td>同讲教师版，逐题复核（含量纲与数值验算）</td></tr>
+<tr><td>保留的 3 道例题</td><td>考点五·考向1 例1（2025·广东广州·二模 · 正方体边界）；
+考点五·考向1 变式1（直线边界 · 质子与 α 粒子）；考点五·考向3 例3（圆形边界磁场 · 两粒子对比）</td></tr>
+<tr><td>运动过程可视化</td><td>每题两图联动（几何轨迹图 + 角度/时间对比图），长度与时间的归一化单位写在各题开头；
+所有几何量由公式算出，不由手绘比例决定</td></tr>
+<tr><td>模块参数</td><td>质子比荷 <math><mi>q</mi><mo>/</mo><mi>m</mi><mo>=</mo><mn>9.5788</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mn>7</mn></mrow></msup><mspace width="0.167em"/><mtext>C/kg</mtext></math>、质量 <math><mi>m</mi><mo>=</mo><mn>1.6726</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mo>−</mo><mn>27</mn></mrow></msup><mspace width="0.167em"/><mtext>kg</mtext></math>；
+模块②中 <math><mi>B</mi></math> 在 0.05 至 0.50 T 之间可调，参考线取 <math><mn>0.05</mn><mo>/</mo><mn>0.10</mn><mo>/</mo><mn>0.20</mn><mo>/</mo><mn>0.50</mn><mspace width="0.167em"/><mtext>T</mtext></math></td></tr>
+<tr><td>公式排版</td><td>全部使用原生 MathML 标准的数学写法（零外链）</td></tr>
+</table></div>
+<div class="concl"><span class="lab">一句话结论</span><p><b>所有几何量由公式算出，不由手绘比例决定</b>；每题长度与时间的归一化单位写在题首，参数口径以本节表格为准。</p></div>
+</section>
+<section class="sec" id="sum">
+  <header class="sec-head">
+    <div class="sec-tag">Summary · 带走一页</div>
+    <h2>磁场题，先找圆心再算角</h2>
+    <p class="sec-lead">只受匀强磁场作用且速度垂直磁场时，粒子做匀速圆周运动。若有平行分速度，则该分量保持不变。别一上来列能量——先把圆心、半径、圆心角画在图上，时间自然就出来了。</p>
+  </header>
+  <div class="sum-wrap">
+    <div class="path">
+      <div class="path-step">
+        <h4>① 圆心在哪？</h4>
+        <p>过入射点作速度的垂线，圆心必在这条线上，且落在洛伦兹力指向的那一侧；两条这样的垂线交点就是圆心。</p>
+        <span class="fx">圆心 ∈ 过入射点且 ⟂ v 的直线</span>
+      </div>
+      <div class="path-step">
+        <h4>② 垂直入射时半径与周期的关系</h4>
+        <p>r = mv/qB 与速率成正比，T = 2πm/qB 与速率、半径都无关。固定比荷，增大 B 会同时减小半径和周期。只增大速率则半径增大，周期不变。</p>
+        <span class="fx">r = mv/qB，T = 2πm/qB</span>
+      </div>
+      <div class="path-step">
+        <h4>③ 边界决定圆心角</h4>
+        <p>垂直边界射入且到达对边时用 φ = arcsin(d/r)；圆形边界用「沿半径射入必沿半径射出」的对称性。把弦画出来，角就是两条半径的夹角。</p>
+        <span class="fx">φ = arcsin(d/r) · 径向射入 ⇒ 径向射出</span>
+      </div>
+      <div class="path-step">
+        <h4>④ 同周期时比较圆心角</h4>
+        <p>周期与速率无关，所以在场时间 t = (φ/2π)·T。若比荷和磁感应强度均相同，圆心角为 60°、120° 时，时间比为 1∶2。</p>
+        <span class="fx">t = (φ/2π)·T</span>
+      </div>
+      <div class="path-step">
+        <h4>⑤ 初速度水平时取水平截面</h4>
+        <p>B 竖直时洛伦兹力恒在水平面内，正方体边界题把三维压成二维正方形，再看粒子从哪条棱出去。</p>
+        <span class="fx">初速水平，B 竖直，忽略其他力 ⇒ 在水平面内运动</span>
+      </div>
+    </div>
+    <div class="take">
+      <div class="take-item"><b>01</b><p><b>先画圆心，别先列公式。</b>圆心是几何题的锚，半径和圆心角都由它量出来。</p></div>
+      <div class="take-item"><b>02</b><p><b>T 与 v 无关。</b>速率变只会把圆放大，转一圈的时间不变；周期不同时须分别用 t = Tφ/(2π)。</p></div>
+      <div class="take-item"><b>03</b><p><b>相切是临界情形之一。</b>轨迹圆与边界相切时，圆心到边界的距离恰好等于 r。</p></div>
+      <div class="take-item"><b>04</b><p><b>答案默认折叠。</b>先自己把圆心与弦画一遍，再点开「显示答案与解析」核对。</p></div>
+    </div>
+  </div>
+</section>
+<footer class="foot">
+  <div>第 18 讲 · 带电粒子在磁场中的运动 · 单文件离线课件</div>
+  <div><a href="index.html">⌂ 返回课件目录</a> · 答案默认折叠，打印前点「全部显示」即教师版</div>
+</footer>
+<script>
+
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+var NS = 'http://www.w3.org/2000/svg';
+
+/* ---------- 数值格式 ---------- */
+function fx(v, n){ if (n === undefined) n = 2;
+  if (!isFinite(v)) return '—';
+  var s = Math.abs(v) < 5e-7 ? 0 : v;
+  return s.toFixed(n).replace('-', '\u2212');
+}
+function fix(v, n){ return fx(v, n === undefined ? 2 : n); }
+/* 几何坐标专用格式化：负号必须是 ASCII '-'。
+   ⚠ 历史坑（2026-09-29 修）：以前几何图元也用 fx()，而 fx() 会把 '-' 换成 U+2212（排版负号），
+   于是负坐标被写成 x="−50.7" —— SVG 无法解析，整条 path 直接不画（第18讲 Q3 的轨迹圆
+   左半截就是这样被"吃掉"的，而且越界扫描器也因为正则不匹配而漏检）。
+   显示用的文字/读数继续用 fx()，几何坐标一律用 num()。 */
+function num(v, n){ if (n === undefined) n = 2;
+  if (!isFinite(v)) return '0';
+  var s = Math.abs(v) < 5e-7 ? 0 : v;
+  return s.toFixed(n);
+}
+
+/* ---------- 绘图基座：数据坐标 -> 像素 ---------- */
+function plot(id, xmin, xmax, ymin, ymax, opt){
+  opt = opt || {};
+  var W = opt.W || 680, H = opt.H || 300;
+  var L = opt.L === undefined ? 48 : opt.L, R = opt.R === undefined ? 14 : opt.R;
+  var T = opt.T === undefined ? 26 : opt.T, B = opt.B === undefined ? 30 : opt.B;
+  var o = { id:id, W:W, H:H, L:L, R:R, T:T, B:B, xmin:xmin, xmax:xmax, ymin:ymin, ymax:ymax,
+            x0:L, x1:W-R, y0:H-B, y1:T, buf:[] };
+  o.X = function(x){ return o.x0 + (x - o.xmin) / (o.xmax - o.xmin) * (o.x1 - o.x0); };
+  o.Y = function(y){ return o.y0 + (y - o.ymin) / (o.ymax - o.ymin) * (o.y1 - o.y0); };
+  o.dx = function(px){ return o.xmin + (px - o.x0) / (o.x1 - o.x0) * (o.xmax - o.xmin); };
+  return o;
+}
+/* 等比例绘图基座：x、y 用同一像素比例，保证圆是圆。
+   自动居中；o.px(v) 把数据长度换算成像素长度。 */
+function plotEq(id, xmin, xmax, ymin, ymax, opt){
+  var o = plot(id, xmin, xmax, ymin, ymax, opt);
+  var pw = Math.abs(o.x1 - o.x0), ph = Math.abs(o.y1 - o.y0);
+  var s = Math.min(pw / (xmax - xmin), ph / (ymax - ymin));
+  var cx = (xmin + xmax) / 2, cy = (ymin + ymax) / 2;
+  var ox = (o.x0 + o.x1) / 2, oy = (o.y0 + o.y1) / 2;
+  o.s = s;
+  o.X = function(x){ return ox + (x - cx) * s; };
+  o.Y = function(y){ return oy - (y - cy) * s; };
+  o.px = function(v){ return v * s; };
+  return o;
+}
+function push(o, s){ o.buf.push(s); }
+function flush(o, bg){
+  $(o.id).innerHTML = '<svg viewBox="0 0 ' + o.W + ' ' + o.H + '" xmlns="' + NS + '">' +
+    '<rect x="0" y="0" width="' + o.W + '" height="' + o.H + '" fill="' + (bg || 'none') + '"/>' +
+    o.buf.join('') + '</svg>';
+  o.buf = [];
+}
+function line(o, x1, y1, x2, y2, col, w, dash){
+  push(o, '<line x1="' + num(x1,1) + '" y1="' + num(y1,1) + '" x2="' + num(x2,1) + '" y2="' + num(y2,1) +
+    '" stroke="' + (col || '#888') + '" stroke-width="' + (w || 1) + '"' +
+    (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>');
+}
+/* 数据线段 */
+function seg(o, x1, y1, x2, y2, col, w, dash){
+  line(o, o.X(x1), o.Y(y1), o.X(x2), o.Y(y2), col, w, dash);
+}
+function rect(o, x, y, w, h, fill, stroke, rx){
+  push(o, '<rect x="' + num(x,1) + '" y="' + num(y,1) + '" width="' + num(w,1) + '" height="' + num(h,1) +
+    '" fill="' + (fill || 'none') + '"' + (stroke ? ' stroke="' + stroke + '"' : '') +
+    (rx ? ' rx="' + rx + '"' : '') + '/>');
+}
+function circ(o, x, y, r, fill, stroke, sw){
+  push(o, '<circle cx="' + num(x,1) + '" cy="' + num(y,1) + '" r="' + num(r,1) + '" fill="' + (fill || 'none') + '"' +
+    (stroke ? ' stroke="' + stroke + '" stroke-width="' + (sw||1.2) + '"' : '') + '/>');
+}
+function sdot(o, x, y, r, col){ circ(o, o.X(x), o.Y(y), r || 4, col || '#534AB7'); }
+function txt(o, x, y, s, opt){
+  opt = opt || {};
+  push(o, '<text x="' + num(x,1) + '" y="' + num(y,1) + '" font-size="' + (opt.fs || 12.4) + '"' +
+    ' fill="' + (opt.col || '#5F5E5A') + '"' + (opt.anchor ? ' text-anchor="' + opt.anchor + '"' : '') +
+    (opt.weight ? ' font-weight="' + opt.weight + '"' : '') +
+    (opt.paint ? ' paint-order="stroke" stroke="var(--viz-bg)" stroke-width="2.6"' : '') +
+    (opt.rot ? ' transform="rotate(' + opt.rot + ' ' + num(x,1) + ' ' + num(y,1) + ')"' : '') + '>' + s + '</text>');
+}
+/* 安全文字：自动把像素坐标夹回画布内，避免出框 */
+function tlab(o, px, py, s, opt){
+  opt = opt || {};
+  var fz = opt.fs || 12.4, w = 0, i, c;
+  for (i = 0; i < s.length; i++){
+    c = s.charCodeAt(i);
+    w += (c > 0x2000 ? fz : fz * 0.56);
+  }
+  var an = opt.anchor || 'start';
+  if (an === 'middle') px = Math.min(Math.max(px, w / 2 + 4), o.W - w / 2 - 4);
+  else if (an === 'end') px = Math.max(px, w + 4);
+  else px = Math.min(px, o.W - w - 4);
+  py = Math.min(Math.max(py, fz + 2), o.H - 3);
+  txt(o, px, py, s, opt);
+}
+function arrow(o, x1, y1, x2, y2, col, w){
+  col = col || '#5F5E5A'; w = w || 1.4;
+  var a = Math.atan2(y2 - y1, x2 - x1), hl = 6;
+  line(o, x1, y1, x2, y2, col, w);
+  push(o, '<path d="M' + num(x2,1) + ' ' + num(y2,1) + 'L' + num(x2 - hl*Math.cos(a - .42),1) + ' ' +
+    num(y2 - hl*Math.sin(a - .42),1) + 'M' + num(x2,1) + ' ' + num(y2,1) + 'L' +
+    num(x2 - hl*Math.cos(a + .42),1) + ' ' + num(y2 - hl*Math.sin(a + .42),1) +
+    '" stroke="' + col + '" stroke-width="' + w + '" fill="none" stroke-linecap="round"/>');
+}
+/* 折线：pts = [[x,y],...] 数据坐标 */
+function poly(o, pts, col, w, fill, dash){
+  if (!pts.length) return;
+  var d = '';
+  for (var i = 0; i < pts.length; i++) d += (i ? 'L' : 'M') + num(o.X(pts[i][0]),2) + ' ' + num(o.Y(pts[i][1]),2);
+  push(o, '<path d="' + d + '" fill="' + (fill || 'none') + '" stroke="' + (col || '#534AB7') +
+    '" stroke-width="' + (w || 1.8) + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') +
+    ' stroke-linejoin="round"/>');
+}
+/* 坐标轴（含刻度） */
+function axes(o, opt){
+  opt = opt || {};
+  var xl = opt.xlabel || '', yl = opt.ylab || opt.ylabel || '';
+  if (opt.zero !== false){
+    seg(o, o.xmin, 0, o.xmax, 0, '#B4B2A9', 1);
+    seg(o, 0, o.ymin, 0, o.ymax, '#B4B2A9', 1);
+  }
+  var nx = opt.nx || 6, ny = opt.ny || 4, i, v;
+  if (opt.xticks !== false){
+    for (i = 0; i <= nx; i++){
+      v = o.xmin + (o.xmax - o.xmin) * i / nx;
+      line(o, o.X(v), o.y0, o.X(v), o.y0 + 4, '#B4B2A9', 1);
+      txt(o, o.X(v), o.y0 + 15, (opt.xfmt ? opt.xfmt(v) : fx(v, opt.xn === undefined ? 1 : opt.xn)),
+          { anchor:'middle', fs:10.5 });
+    }
+  }
+  if (opt.yticks !== false){
+    for (i = 0; i <= ny; i++){
+      v = o.ymin + (o.ymax - o.ymin) * i / ny;
+      line(o, o.x0 - 4, o.Y(v), o.x0, o.Y(v), '#B4B2A9', 1);
+      txt(o, o.x0 - 6, o.Y(v) + 4, (opt.yfmt ? opt.yfmt(v) : fx(v, opt.yn === undefined ? 1 : opt.yn)),
+          { anchor:'end', fs:10.5 });
+    }
+  }
+  if (xl) txt(o, (o.x0 + o.x1) / 2, o.H - 4, xl, { anchor:'middle', fs:11.5, col:'#2C2C2A' });
+  if (yl) txt(o, 10, o.y1 - 6, yl, { fs:11.5, col:'#2C2C2A' });
+  if (opt.gx !== false){
+    for (i = 0; i <= nx; i++){
+      v = o.xmin + (o.xmax - o.xmin) * i / nx;
+      line(o, o.X(v), o.y0, o.X(v), o.y1, 'rgba(0,0,0,.05)', 1);
+    }
+  }
+}
+/* 函数曲线采样 */
+function curve(o, fn, n, col, w, x0, x1){
+  var a = (x0 === undefined ? o.xmin : x0), b = (x1 === undefined ? o.xmax : x1);
+  var pts = [], i, x, y;
+  for (i = 0; i <= n; i++){ x = a + (b - a) * i / n; y = fn(x); if (isFinite(y)) pts.push([x, y]); }
+  poly(o, pts, col, w);
+  return pts;
+}
+
+/* ---------- 交互绑定 ---------- */
+var BIND = {};
+function on(id, ev, fn){
+  var el = $(id);
+  if (!el) return;
+  if (!BIND[id]) BIND[id] = [];
+  BIND[id].push(fn);
+  el.addEventListener(ev, fn);
+  if (ev === 'input' && el.value !== undefined && el.value !== '') fn();
+}
+function val(id){ var el = $(id); return el && el.value !== '' ? +el.value : 0; }
+function setText(id, s){ var el = $(id); if (el) el.textContent = s; }
+function setHTML(id, s){ var el = $(id); if (el) el.innerHTML = s; }
+
+/* ---------- 滑块读数自动刷新（2026-09-28 补） ----------
+   slider() 只生成 <span id="sXXV">初值</span>，以前没人去更新它，
+   拖动时数字永远不动，看起来像"滑块坏了"。这里统一给所有 range 绑上。 */
+function bindSliders(ids){
+  var list = ids || [], i;
+  if (!list.length && document.querySelectorAll){        /* 没传 id 时自行扫描 */
+    var q = document.querySelectorAll('input[type=range]');
+    for (i = 0; i < q.length; i++) list.push(q[i].id);
+  }
+  for (i = 0; i < list.length; i++){
+    (function(id){
+      var el = $(id), sp = $(id + 'V');
+      if (!el || !sp) return;
+      var unit = el.getAttribute ? (el.getAttribute('data-unit') || '') : '';
+      var dig  = el.getAttribute ? +(el.getAttribute('data-dig') || 1) : 1;
+      var f = function(){
+        var v = parseFloat(el.value);
+        sp.textContent = (isFinite(v) ? fx(v, dig) : el.value) + (unit ? ' ' + unit : '');
+      };
+      if (el.addEventListener){ el.addEventListener('input', f); el.addEventListener('change', f); }
+      f();
+    })(list[i]);
+  }
+}
+
+/* ================= 第18讲 交互模块 =================
+   模块1  条形（平行边界）有界磁场：找圆心 / 定半径 / 算圆心角
+   模块2  r ∝ v 而 T 与 v 无关
+   模块3  圆形边界磁场：沿半径射入必沿半径射出
+   记号：质子比荷 QM_P = 9.5788331e7 C/kg，质量 MP_P
+   ================================================== */
+"use strict";
+var QM_P = 9.5788331e7;      /* 质子比荷 q/m，C/kg */
+var MP_P = 1.67262192e-27;   /* 质子质量，kg */
+
+/* 从 (x,y) 沿单位方向 (ux,uy) 到视图边界的最短距离（数据单位） */
+function edgeFit(x, y, ux, uy, x0, x1, y0, y1, mgn){
+  var t = 1e9;
+  if (ux > 1e-12) t = Math.min(t, (x1 - mgn - x) / ux);
+  if (ux < -1e-12) t = Math.min(t, (x0 + mgn - x) / ux);
+  if (uy > 1e-12) t = Math.min(t, (y1 - mgn - y) / uy);
+  if (uy < -1e-12) t = Math.min(t, (y0 + mgn - y) / uy);
+  return Math.max(0, t);
+}
+
+/* ---------- 模块1 ---------- */
+function m18r(){ return (val('sV1') * 1e6) / (QM_P * val('sB1')); }
+function m18T(){ return 2 * Math.PI / (QM_P * val('sB1')); }
+
+function m18sim(){
+  var r = m18r(), th = val('sTh1') * Math.PI / 180, d = val('sD1') / 100;
+  var Cx = -r * Math.sin(th), Cy = r * Math.cos(th);
+  var p0 = Math.atan2(-Cy, -Cx);
+  var pass = (Cx + r > d + 1e-12), tgt = pass ? d : 0;
+  var c = (tgt - Cx) / r, pe = null;
+  if (Math.abs(c) <= 1){
+    var b = Math.acos(Math.max(-1, Math.min(1, c)));
+    [b, -b, b + 2 * Math.PI, -b + 2 * Math.PI, b + 4 * Math.PI].forEach(function(p){
+      if (p > p0 + 1e-6 && (pe === null || p < pe)) pe = p;
+    });
+  }
+  if (pe === null) pe = p0 + Math.PI;
+  return { r: r, d: d, Cx: Cx, Cy: Cy, p0: p0, pe: pe, dev: pe - p0, pass: pass,
+           qx: Cx + r * Math.cos(pe), qy: Cy + r * Math.sin(pe) };
+}
+
+function m18draw(){
+  var s = m18sim(), T = m18T(), R = s.r;
+  /* 视图同时容纳整条轨迹圆与磁场条带 */
+  var x0 = Math.min(s.Cx - R, 0), x1 = Math.max(s.Cx + R, s.d);
+  var y0 = Math.min(s.Cy - R, 0), y1 = Math.max(s.Cy + R, 0);
+  var wx = x1 - x0, wy = y1 - y0, cy, cx;
+  if (wy < 0.62 * wx){ cy = (y0 + y1) / 2; y0 = cy - 0.31 * wx; y1 = cy + 0.31 * wx; wy = 0.62 * wx; }
+  if (wx < 0.62 * wy){ cx = (x0 + x1) / 2; x0 = cx - 0.31 * wy; x1 = cx + 0.31 * wy; wx = 0.62 * wy; }
+  var pad = 0.075 * Math.max(wx, wy);
+  x0 -= pad; x1 += pad; y0 -= pad; y1 += pad;
+  wx = x1 - x0; wy = y1 - y0;
+
+  var o = plotEq('svgMag', x0, x1, y0, y1, { W: 680, H: 340, L: 24, R: 24, T: 22, B: 22 });
+  o.buf.push('<rect x="0" y="0" width="680" height="340" fill="#fff"/>');
+
+  /* 磁场条带（含 × 阵列） */
+  rect(o, o.X(0), o.Y(y1), o.X(s.d) - o.X(0), o.Y(y0) - o.Y(y1), '#F4F3EF', 'rgba(0,0,0,.10)');
+  var i, j, gx = 6, gy = 5;
+  for (i = 1; i <= gx; i++){
+    for (j = 1; j <= gy; j++){
+      var xx = s.d * i / (gx + 1), yy = y0 + wy * j / (gy + 1), hh = 0.016 * Math.min(wx, wy);
+      push(o, '<path d="M' + fx(o.X(xx - hh), 1) + ' ' + fx(o.Y(yy - hh), 1) + 'L' +
+        fx(o.X(xx + hh), 1) + ' ' + fx(o.Y(yy + hh), 1) + 'M' + fx(o.X(xx + hh), 1) + ' ' +
+        fx(o.Y(yy - hh), 1) + 'L' + fx(o.X(xx - hh), 1) + ' ' + fx(o.Y(yy + hh), 1) +
+        '" stroke="rgba(24,95,165,.42)" stroke-width="1.1"/>');
+    }
+  }
+  tlab(o, o.X(s.d / 2), o.Y(y1) + 15, 'B（垂直纸面向里）', { anchor: 'middle', fs: 11, col: '#185FA5' });
+  /* 边界 */
+  seg(o, 0, y0, 0, y1, '#5F5E5A', 1.5);
+  seg(o, s.d, y0, s.d, y1, '#5F5E5A', 1.5);
+  tlab(o, o.X(0) + 4, o.Y(y0) - 5, 'x=0（左边界）', { fs: 10.5 });
+  tlab(o, o.X(s.d) - 4, o.Y(y0) - 5, 'x=d（右边界）', { anchor: 'end', fs: 10.5 });
+  /* 整条轨迹圆（虚线） */
+  var cpts = [], k, n = 200;
+  for (k = 0; k <= n; k++){
+    var aa = 2 * Math.PI * k / n;
+    cpts.push([s.Cx + R * Math.cos(aa), s.Cy + R * Math.sin(aa)]);
+  }
+  poly(o, cpts, 'rgba(83,74,183,.30)', 1, 'none', '4 4');
+  /* 实际轨迹弧 */
+  var apts = [], m = 180;
+  for (k = 0; k <= m; k++){
+    var ph = s.p0 + s.dev * k / m;
+    apts.push([s.Cx + R * Math.cos(ph), s.Cy + R * Math.sin(ph)]);
+  }
+  poly(o, apts, '#534AB7', 2.4);
+  /* 圆心与半径 */
+  circ(o, o.X(s.Cx), o.Y(s.Cy), 3.5, '#A32D2D');
+  txt(o, o.X(s.Cx) + 7, o.Y(s.Cy) - 7, "O\u2032", { fs: 11.5, col: '#A32D2D', weight: '600', paint: true });
+  seg(o, s.Cx, s.Cy, 0, 0, 'rgba(163,45,45,.55)', 1, '4 3');
+  /* 入射点 */
+  circ(o, o.X(0), o.Y(0), 4, '#0F6E56');
+  var th = val('sTh1') * Math.PI / 180;
+  var ux = Math.cos(th), uy = Math.sin(th);
+  var Le = Math.min(0.30 * R, 0.92 * edgeFit(0, 0, ux, uy, x0, x1, y0, y1, 0.02 * wx));
+  arrow(o, o.X(0), o.Y(0), o.X(ux * Le), o.Y(uy * Le), '#0F6E56', 1.6);
+  txt(o, o.X(ux * Le) + (ux > 0 ? 6 : -6), o.Y(uy * Le) - 6, 'v\u2080',
+      { anchor: ux > 0 ? 'start' : 'end', fs: 12, col: '#0F6E56', weight: '600', paint: true });
+  txt(o, o.X(0) - 6, o.Y(0) - 8, 'P', { anchor: 'end', fs: 11.5, col: '#0F6E56', paint: true });
+  /* 出射点 */
+  circ(o, o.X(s.qx), o.Y(s.qy), 4, '#185FA5');
+  var ex = -Math.sin(s.pe), ey = Math.cos(s.pe);
+  var Lo = Math.min(0.30 * R, 0.92 * edgeFit(s.qx, s.qy, ex, ey, x0, x1, y0, y1, 0.02 * wx));
+  arrow(o, o.X(s.qx), o.Y(s.qy), o.X(s.qx + ex * Lo), o.Y(s.qy + ey * Lo), '#185FA5', 1.6);
+  txt(o, o.X(s.qx + ex * Lo) + 6, o.Y(s.qy + ey * Lo) + 12, 'v',
+      { fs: 12, col: '#185FA5', weight: '600', paint: true });
+  /* 圆心角 */
+  var mid = s.p0 + s.dev / 2;
+  var mx = s.Cx + 0.40 * R * Math.cos(mid), my = s.Cy + 0.40 * R * Math.sin(mid);
+  var p1 = [s.Cx + 0.30 * R * Math.cos(s.p0), s.Cy + 0.30 * R * Math.sin(s.p0)];
+  var p2 = [s.Cx + 0.30 * R * Math.cos(s.pe), s.Cy + 0.30 * R * Math.sin(s.pe)];
+  poly(o, [p1, [s.Cx, s.Cy], p2], 'rgba(83,74,183,.55)', 1, 'none', '3 3');
+  txt(o, o.X(mx), o.Y(my), 'φ=' + fx(s.dev * 180 / Math.PI, 1) + '\u00b0',
+      { anchor: 'middle', fs: 11.5, col: '#534AB7', weight: '600', paint: true });
+  /* 入射点 / 出射点标注 */
+  txt(o, o.X(s.qx) + 6, o.Y(s.qy) - 6, 'Q（出射）', { fs: 11, col: '#185FA5', paint: true });
+  flush(o);
+
+  setText('rR', fx(R * 100, 2) + ' cm');
+  setText('rT', fx(T * 1e9, 1) + ' ns');
+  setText('rDev', fx(s.dev * 180 / Math.PI, 1) + ' \u00b0');
+  setText('rChord', fx(2 * R * Math.sin(s.dev / 2) * 100, 2) + ' cm');
+  setText('rTrav', fx(s.dev / (2 * Math.PI) * T * 1e9, 1) + ' ns');
+  setText('rPass', s.pass ? '能穿出右边界（d < r(1−sin θ)）' : '不能，从左边界返回');
+}
+
+/* ---------- 模块2 ---------- */
+function m18draw2(){
+  var B = val('sB2'), BS = [0.05, 0.1, 0.2, 0.5], CL = ['#B4B2A9', '#185FA5', '#0F6E56', '#D97706'];
+  var vmax = 8, rmax = 180, v0 = 6;
+  var o = plot('svgR', 0, vmax, 0, rmax, { W: 680, H: 280, L: 62, R: 18, T: 22, B: 34 });
+  axes(o, { xlabel: 'v /(10\u2076 m\u00b7s\u207b\u00b9)', ylab: 'r / cm', nx: 8, ny: 5, xn: 0, yn: 0,
+            xfmt: function(v){ return fx(v, 0); }, yfmt: function(v){ return fx(v, 0); } });
+  BS.forEach(function(bb, i){
+    var vlim = Math.min(vmax, rmax / 100 * QM_P * bb / 1e6);
+    curve(o, function(v){ return v * 1e6 / (QM_P * bb) * 100; }, 40,
+          CL[i], Math.abs(bb - B) < 1e-9 ? 2.6 : 1.2, 0, vlim);
+    tlab(o, o.X(vlim) - 4, o.Y(vlim * 1e6 / (QM_P * bb) * 100) - 6, 'B=' + bb + ' T',
+        { anchor: 'end', fs: 10.5, col: CL[i], paint: true });
+  });
+  var rr = v0 * 1e6 / (QM_P * B) * 100;
+  if (rr <= rmax){
+    if(!BS.some(bb=>Math.abs(bb-B)<1e-9))seg(o,0,0,vmax,vmax*1e8/(QM_P*B),'#A32D2D',1.8,'5 3');
+    sdot(o, v0, rr, 5, '#A32D2D');
+    txt(o, o.X(v0) + 8, o.Y(rr) - 7, 'v=6\u00d710\u2076 m/s', { fs: 10.5, col: '#A32D2D', paint: true });
+  }
+  flush(o);
+
+  /* T–v：一条水平线 */
+  var T = 2 * Math.PI / (QM_P * B), Tn = T * 1e9;
+  var Tmax = 2 * Math.PI / (QM_P * 0.05) * 1e9;
+  var o2 = plot('svgT', 0, vmax, 0, Tmax, { W: 680, H: 230, L: 62, R: 18, T: 20, B: 34 });
+  axes(o2, { xlabel: 'v /(10\u2076 m\u00b7s\u207b\u00b9)', ylab: 'T / ns', nx: 8, ny: 4, xn: 0, yn: 0,
+             xfmt: function(v){ return fx(v, 0); }, yfmt: function(v){ return fx(v, 0); } });
+  line(o2, o2.x0, o2.Y(Tmax / 2), o2.x1, o2.Y(Tmax / 2), 'rgba(180,178,169,.9)', 1.2, '5 4');
+  tlab(o2, o2.X(0.3), o2.Y(Tmax / 2) - 6, 'B=0.10 T 的参考周期', { fs: 10.5, col: '#888780' });
+  line(o2, o2.x0, o2.Y(Tn), o2.x1, o2.Y(Tn), '#A32D2D', 2.4);
+  tlab(o2, o2.X(vmax) - 4, o2.Y(Tn) - 7, 'B=' + fx(B, 2) + ' T：T=' + fx(Tn, 0) + ' ns（水平）',
+      { anchor: 'end', fs: 11, col: '#A32D2D', weight: '600', paint: true });
+  flush(o2);
+
+  setText('rR2', fx(rr, 2) + ' cm');
+  setText('rT2', fx(Tn, 1) + ' ns');
+  setText('rF2', fx(QM_P * B / (2 * Math.PI) / 1e6, 2) + ' MHz');
+  setText('rM2', fx(MP_P * 1e27, 4) + ' \u00d710\u207b\u00b2\u2077 kg');
+  setText('rQm2', fx(QM_P / 1e7, 4) + ' \u00d710\u2077 C/kg');
+}
+
+/* ---------- 模块3：圆形边界 ---------- */
+function m18dis(ax, ay, bx, by){ return Math.sqrt((ax - bx) * (ax - bx) + (ay - by) * (ay - by)); }
+
+function m18sim3(){
+  var th = val('sTh3') * Math.PI / 180, rr = val('sRR3'), R = 1, r = rr * R;
+  var A = [-R, 0];
+  var vx = Math.cos(th), vy = -Math.sin(th);         /* 射向圆内，θ>0 偏向下方 */
+  var nx = vy, ny = -vx;                             /* 圆心在速度右侧 → 顺时针 */
+  var Cx = A[0] + r * nx, Cy = A[1] + r * ny;
+  var dd = Math.sqrt(Cx * Cx + Cy * Cy);
+  var cc = (R * R + dd * dd - r * r) / (2 * dd);
+  var hh = Math.sqrt(Math.max(0, R * R - cc * cc));
+  var ux = Cx / dd, uy = Cy / dd;
+  var P1 = [cc * ux - hh * uy, cc * uy + hh * ux];
+  var P2 = [cc * ux + hh * uy, cc * uy - hh * ux];
+  var P = m18dis(P1[0], P1[1], A[0], A[1]) > m18dis(P2[0], P2[1], A[0], A[1]) ? P1 : P2;
+  var pA = Math.atan2(A[1] - Cy, A[0] - Cx), pP = Math.atan2(P[1] - Cy, P[0] - Cx);
+  var dev = pA - pP;
+  while (dev <= 1e-9) dev += 2 * Math.PI;
+  /* 出射速度方向（顺时针）：(sin φ, −cos φ) */
+  var ox = Math.sin(pP), oy = -Math.cos(pP);
+  var cosang = (ox * P[0] + oy * P[1]) / Math.sqrt(P[0] * P[0] + P[1] * P[1]);
+  var ang = Math.acos(Math.max(-1, Math.min(1, cosang)));
+  return { R: R, r: r, rr: rr, th: val('sTh3'), A: A, C: [Cx, Cy], P: P,
+           pA: pA, pP: pP, dev: dev, vx: vx, vy: vy, ox: ox, oy: oy, ang: ang * 180 / Math.PI };
+}
+
+function m18draw3(){
+  var s = m18sim3(), R = s.R;
+  var X0 = -1.62 * R, X1 = 1.62 * R, Y0 = -1.62 * R, Y1 = 1.62 * R;
+  var o = plotEq('svgCirc', X0, X1, Y0, Y1, { W: 680, H: 400, L: 16, R: 16, T: 16, B: 16 });
+  o.buf.push('<rect x="0" y="0" width="680" height="400" fill="#fff"/>');
+  /* 磁场圆 */
+  var pts = [], k, n = 220;
+  for (k = 0; k <= n; k++){
+    var aa = 2 * Math.PI * k / n;
+    pts.push([R * Math.cos(aa), R * Math.sin(aa)]);
+  }
+  poly(o, pts, '#2C2C2A', 1.6);
+  /* ⊙ 阵列 */
+  var gx, gy;
+  for (gx = -3; gx <= 3; gx++){
+    for (gy = -3; gy <= 3; gy++){
+      var xx = gx * 0.26 * R, yy = gy * 0.26 * R;
+      if (xx * xx + yy * yy > 0.80 * R * R) continue;
+      circ(o, o.X(xx), o.Y(yy), 2.2, '#5F5E5A');
+      circ(o, o.X(xx), o.Y(yy), 0.9, '#fff');
+    }
+  }
+  txt(o, o.X(-0.72 * R), o.Y(0.78 * R), 'B 垂直纸面向外', { fs: 11, col: '#5F5E5A' });
+  txt(o, o.X(0) + 7, o.Y(0) + 14, 'O', { fs: 11.5, col: '#5F5E5A', weight: '600', paint: true });
+  /* 轨迹弧（顺时针：φ 由 pA 减到 pP） */
+  var apts = [], m = 200;
+  for (k = 0; k <= m; k++){
+    var ph = s.pA - s.dev * k / m;
+    apts.push([s.C[0] + s.r * Math.cos(ph), s.C[1] + s.r * Math.sin(ph)]);
+  }
+  poly(o, apts, '#534AB7', 2.6);
+  /* 弦 AP */
+  seg(o, s.A[0], s.A[1], s.P[0], s.P[1], 'rgba(95,94,90,.75)', 1.2, '5 4');
+  /* 半径虚线（只画一小段，避免超出画框） */
+  var Lr = Math.min(0.34 * s.r, 0.55);
+  seg(o, s.A[0], s.A[1], s.A[0] + (s.C[0] - s.A[0]) / s.r * Lr, s.A[1] + (s.C[1] - s.A[1]) / s.r * Lr,
+      'rgba(163,45,45,.6)', 1, '3 3');
+  seg(o, s.P[0], s.P[1], s.P[0] + (s.C[0] - s.P[0]) / s.r * Lr, s.P[1] + (s.C[1] - s.P[1]) / s.r * Lr,
+      'rgba(163,45,45,.6)', 1, '3 3');
+  /* 圆心 */
+  if (s.C[0] > X0 && s.C[0] < X1 && s.C[1] > Y0 && s.C[1] < Y1){
+    circ(o, o.X(s.C[0]), o.Y(s.C[1]), 3.4, '#A32D2D');
+    txt(o, o.X(s.C[0]) + 7, o.Y(s.C[1]) + 14, "O\u2032", { fs: 11.5, col: '#A32D2D', weight: '600', paint: true });
+  }
+  /* 圆心角标注：圆心在画框内时才连到圆心，否则只标在弧上 */
+  var mid = s.pA - s.dev / 2;
+  var cin = (s.C[0] > X0 && s.C[0] < X1 && s.C[1] > Y0 && s.C[1] < Y1);
+  var mpx = s.C[0] + s.r * Math.cos(mid), mpy = s.C[1] + s.r * Math.sin(mid);
+  if (cin){
+    poly(o, [[s.C[0] + 0.34 * s.r * Math.cos(s.pA), s.C[1] + 0.34 * s.r * Math.sin(s.pA)], s.C,
+             [s.C[0] + 0.34 * s.r * Math.cos(s.pP), s.C[1] + 0.34 * s.r * Math.sin(s.pP)]],
+         'rgba(83,74,183,.5)', 1, 'none', '3 3');
+  } else {
+    var ap = [s.C[0] + 0.90 * s.r * Math.cos(s.pA), s.C[1] + 0.90 * s.r * Math.sin(s.pA)];
+    var bp = [s.C[0] + 0.90 * s.r * Math.cos(s.pP), s.C[1] + 0.90 * s.r * Math.sin(s.pP)];
+    poly(o, [ap, [mpx, mpy], bp], 'rgba(83,74,183,.5)', 1, 'none', '3 3');
+  }
+  txt(o, o.X(mpx * 0.86), o.Y(mpy * 0.86), 'φ=' + fx(s.dev * 180 / Math.PI, 1) + '\u00b0',
+      { anchor: 'middle', fs: 11.5, col: '#534AB7', weight: '600', paint: true });
+  /* 入射速度 */
+  var Le = Math.min(0.46 * R, 0.92 * edgeFit(s.A[0], s.A[1], s.vx, s.vy, X0, X1, Y0, Y1, 0.03 * R));
+  arrow(o, o.X(s.A[0]), o.Y(s.A[1]), o.X(s.A[0] + s.vx * Le), o.Y(s.A[1] + s.vy * Le), '#0F6E56', 1.8);
+  txt(o, o.X(s.A[0] + s.vx * Le) + 6, o.Y(s.A[1] + s.vy * Le) - 6, 'v\u2080',
+      { fs: 12, col: '#0F6E56', weight: '600', paint: true });
+  /* 出射速度 */
+  var Lo = Math.min(0.46 * R, 0.92 * edgeFit(s.P[0], s.P[1], s.ox, s.oy, X0, X1, Y0, Y1, 0.03 * R));
+  arrow(o, o.X(s.P[0]), o.Y(s.P[1]), o.X(s.P[0] + s.ox * Lo), o.Y(s.P[1] + s.oy * Lo), '#185FA5', 1.8);
+  txt(o, o.X(s.P[0] + s.ox * Lo) + 6, o.Y(s.P[1] + s.oy * Lo) + 13, 'v',
+      { fs: 12, col: '#185FA5', weight: '600', paint: true });
+  /* 点 */
+  circ(o, o.X(s.A[0]), o.Y(s.A[1]), 4.2, '#0F6E56');
+  circ(o, o.X(s.P[0]), o.Y(s.P[1]), 4.2, '#185FA5');
+  txt(o, o.X(s.A[0]) - 8, o.Y(s.A[1]) - 8, 'A（入射）', { anchor: 'end', fs: 11, col: '#0F6E56', paint: true });
+  txt(o, o.X(s.P[0]) + 8, o.Y(s.P[1]) - 8, 'P（出射）', { fs: 11, col: '#185FA5', paint: true });
+  flush(o);
+
+  setText('rRad3', fx(s.rr, 3) + ' R');
+  setText('rPhi3', fx(s.dev * 180 / Math.PI, 1) + ' \u00b0');
+  setText('rT3', fx(s.dev / (2 * Math.PI), 3) + ' 个 T（' +
+          fx(s.dev / (2 * Math.PI) * 100, 1) + '% 周期）');
+  setText('rAng3', fx(s.ang, 1) + ' \u00b0（入射角 ' + fx(Math.abs(s.th), 0) + '\u00b0）');
+}
+
+/* 预设：同步滑块数值与读数 */
+function m18set3(rr, th){
+  $('sRR3').value = rr; $('sTh3').value = th;
+  setText('sRR3V', fx(rr, 3) + ' ');
+  setText('sTh3V', fx(th, 0) + ' \u00b0');
+  m18draw3();
+}
+
+function m18init(){
+  ['sB1', 'sV1', 'sTh1', 'sD1'].forEach(function(id){ on(id, 'input', m18draw); });
+  on('sB2', 'input', m18draw2);
+  on('sTh3', 'input', m18draw3);
+  on('sRR3', 'input', m18draw3);
+  on('b3_0', 'click', function(){ m18set3(Math.sqrt(3), 0); });
+  on('b3_1', 'click', function(){ m18set3(1/Math.sqrt(3), 0); });
+  on('b3_2', 'click', function(){ m18set3(1, 0); });
+  on('b3_3', 'click', function(){ m18set3(1.2, 30); });
+  m18draw();
+  m18draw2();
+  m18draw3();
+}
+
+/* ==========================================================
+   ④ 例题「运动过程可视化」播放器基础设施（第18讲专用）
+   与 js17q.js 同一套实现，但独立一份，避免两讲的 Q1/A1/q1state 等命名打架。
+   单一 rAF 循环统一驱动全部播放器：不播放时不占 CPU。
+   ========================================================== */
+
+/* ---------- 小工具 ---------- */
+function l18frac(x){ return x - Math.floor(x); }
+function l18clamp(v, a, b){ return v < a ? a : (v > b ? b : v); }
+function l18estW(s, fs){
+  var w = 0, i, c;
+  for (i = 0; i < s.length; i++){ c = s.charCodeAt(i); w += (c > 0x2000 ? fs : fs * 0.56); }
+  return w;
+}
+
+/* ---------- 播放器：单一 rAF 循环 ---------- */
+var ANIMS = [];
+function animStep(ts){
+  var i, a, dt;
+  for (i = 0; i < ANIMS.length; i++){
+    a = ANIMS[i];
+    dt = (a.last > 0) ? (ts - a.last) / 1000 : 0;
+    if (!isFinite(dt) || dt < 0) dt = 0;
+    if (dt > 0.05) dt = 0.05;
+    a.last = ts;
+    if (!a.playing) continue;
+    a.t += dt * a.spd;
+    if (a.t >= a.dur){ a.t = a.dur; a.playing = false; if (a.onStop) a.onStop(); }
+    a.draw();
+  }
+  requestAnimationFrame(animStep);
+}
+requestAnimationFrame(animStep);
+
+function mkAnim(dur, spd, draw){
+  var A = { t:0, dur:dur, spd:spd, playing:false, last:0, draw:draw, onStop:null, syncSlider:function(){} };
+  ANIMS.push(A);
+  return A;
+}
+/* 绑定「播放 / 暂停」「重来」按钮与时间滑块 */
+function wireAnim(A, btnPlay, btnReset, slId){
+  // 滑块单位、小数位只取自 HTML 的 data-unit 和 data-dig，初次绘制、拖动和播放共用。
+  const slider = $(slId);
+  const unit = slider.dataset.unit, dig = +slider.dataset.dig;
+  function paintBtn(){
+    var b = $(btnPlay);
+    if (b) b.textContent = A.playing ? '暂停' : '播放';
+  }
+  A.paintBtn = paintBtn;
+  on(btnPlay, 'click', function(){
+    if (A.t >= A.dur - 1e-9) A.t = 0;
+    A.playing = !A.playing;
+    paintBtn(); A.draw();
+  });
+  if (btnReset) on(btnReset, 'click', function(){
+    A.t = 0; A.playing = false; paintBtn(); A.draw();
+  });
+  if (slId) on(slId, 'input', function(){
+    A.playing = false; paintBtn();
+    A.t = l18clamp(val(slId), 0, A.dur);
+    A.draw();
+  });
+  A.onStop = function(){ paintBtn(); };
+  A.syncSlider = function(){
+    if (!slId) return;
+    var s = $(slId);
+    if (s) s.value = A.t;
+    var sp = $(slId + 'V');
+    if (sp) sp.textContent = fx(A.t, dig) + (unit ? ' ' + unit : '');
+  };
+  paintBtn();
+  return A;
+}
+
+/* ==========================================================
+   ④ 例题「运动过程可视化」（第18讲）
+   单一 rAF 循环（ANIMS / mkAnim / wireAnim）由 js17q.js 提供
+   三题的核心几何：
+     Q1 正方体边界 —— 三维"仰视"压成平面：磁场竖直 ⇒ 圆周在水平面内
+     Q2 直线边界    —— 两粒子位移相同 ⇒ 半径之比 1:2、速率相同、圆心角 90°/60°
+     Q3 圆形边界    —— 弦切角 = 圆心角的一半 ⇒ φ 为 60°/120°，半径之比 3:1
+   归一化：长度一律以题给特征长度为单位（Q1 用棱长 L，Q2/Q3 用磁场圆半径 R）
+   ========================================================== */
+
+/* ==========================================================
+   Q1 · 2025·广东广州·二模 · 正方体边界
+   真实三维坐标（单位取棱长 L）：
+     x 沿入射方向（P → 后表面），y 沿正面 abcd 向右（P → bc 那一侧）
+     正方体：x∈[0,1]、y∈[−1/2, 1/2]、z∈[−1/2, 1/2]
+     P = (0, 0)（前表面正中央）；bc 棱 = {(0, 1/2, z)}；b'c' 棱 = {(1, 1/2, z)}
+   B 竖直 ⇒ 洛伦兹力始终水平 ⇒ 粒子在**水平面内**做圆周运动，z 恒为 0。
+   ⇒ 于是可以整体"仰视"压成平面二维问题（这就是本题最关键的化简）。
+   粒子从 P 垂直于正面射入 ⇒ 轨迹圆与 x 轴相切于 P ⇒ 圆心 C = (0, r)
+   （圆心只能落在过 P 且垂直于入射方向的直线上，即 y 轴）。
+   轨迹圆：x² + (y − r)² = r²，即 x² + y² − 2ry = 0。
+   ----------------------------------------------------------
+   ① 打到 bc 棱（y = 1/2，x = 0 平面内）：x² = r − 1/4
+      弦长 PM = √(x² + y²) = √(r − 1/4 + 1/4) = **√r**
+   ② 打到 b'c' 棱：需要 x = 1 ⇒ r 必须 ≥ 1；命中点 (1, y₁)，y₁ = r − √(r²−1)
+   ----------------------------------------------------------
+   题给答案 5 : 1 对应的两组半径（都能与棱自洽命中）：
+     M：PM = L/2 恰为直径 ⇒ 2r_M = L/2 ⇒ r_M = L/4 = 0.25 L，圆心角 180°
+     N：打到 b'c' 棱 ⇒ 由 |Cb'|² = L² + (r − L/2)² = r² ⇒ r_N = 5L/4 = 1.25 L
+        （此点为 b′c′ 棱中点的仰视投影），圆心角 53.13°
+   速率相同 ⇒ 时间 t = 弧长/v = r·φ/v ⇒ t_M : t_N = (0.25·π) : (1.25·0.9286)
+   （本题不考时间，但动画里两个粒子会先后停住，读数里给出这个比值。）
+   ========================================================== */
+var Q1RM = 1 / 4;                     /* M：r = L/4   */
+var Q1RN = 5 / 4;                     /* N：r = 5L/4  */
+
+function q1geo(r){
+  return { r: r, Cx: 0, Cy: r };
+}
+/* 返回粒子最终打在哪个棱上：位置 (px,py)、圆心角 dev（rad）、圆心角起止角 */
+function q1stop(r){
+  var a0 = -Math.PI / 2;                          /* P 关于 C 的角度 */
+  /* ② 优先判 b'c'（题目里 N 就是打在这条棱上）：需要圆够得到 x = 1 */
+  if (r >= 1){
+    var y1 = r - Math.sqrt(Math.max(0, r * r - 1));   /* 靠下那支，|y|≤1/2 */
+    if (Math.abs(y1) <= 0.5 + 1e-9){
+      var a1 = Math.atan2(y1 - r, 1);
+      return { px: 1, py: y1, dev: a1 - a0, at: "b\u2032c\u2032 棱", vert: true };
+    }
+  }
+  /* ① bc 棱（y = 1/2）：x = √(r − 1/4)，要求 r ≥ 1/4 */
+  var v = r - 1 / 4;
+  var xb = v >= 0 ? Math.sqrt(Math.max(0, v)) : 0;
+  var a1 = Math.atan2(0.5 - r, xb);
+  return { px: xb, py: 0.5, dev: a1 - a0, at: 'bc 棱', vert: false };
+}
+function q1chord(r){ var s = q1stop(r); return Math.hypot(s.px, s.py); }
+function q1state(r, tau){
+  /* 速率归一为 1（单位 v）⇒ 圆心角 = τ / r */
+  var g = q1geo(r), s = q1stop(r);
+  var dev = Math.min(tau / r, s.dev);
+  var a = -Math.PI / 2 + dev;                     /* 逆时针角增大（朝 bc 侧弯） */
+  return { x: g.Cx + r * Math.cos(a), y: g.Cy + r * Math.sin(a),
+           dev: dev, done: dev >= s.dev - 1e-12, stop: s, a: a };
+}
+var Q1SPAN = 0;
+function q1span(){
+  var a = q1stop(Q1RM).dev * Q1RM, b = q1stop(Q1RN).dev * Q1RN;
+  return Math.max(a, b);
+}
+var A1 = mkAnim(1, 0.34, q1draw);
+
+function q1draw(){
+  var tau = A1.t, i, k, r;
+  A1.syncSlider();
+  var sm = q1state(Q1RM, tau), sn = q1state(Q1RN, tau);
+
+  /* ---------------- 图1：仰视平面图（三维压成二维） ----------------
+     视图 x∈[−0.45, 1.70]、y∈[−0.72, 1.40]；N 的圆太大，只画经过的那一段
+     （整圆会一直撑到 y = 2.5L，画不下也没必要）                      */
+  var X0 = -0.45, X1 = 1.70, Y0 = -0.72, Y1 = 1.40;
+  var o = plotEq('q1P', X0, X1, Y0, Y1, { W: 680, H: 470, L: 14, R: 14, T: 14, B: 14 });
+  o.buf.push('<rect x="0" y="0" width="680" height="470" fill="#fff"/>');
+
+  /* 正方体的水平截面 = 正方形：x∈[0,1]、y∈[−1/2, 1/2] */
+  rect(o, o.X(0), o.Y(0.5), o.X(1) - o.X(0), o.Y(-0.5) - o.Y(0.5),
+       '#F7F6F1', 'rgba(0,0,0,.16)', 2);
+  /* 从下向上看，⊗ 表示竖直向上的磁场 */
+  var gx, gy;
+  for (gx = 1; gx <= 5; gx++){
+    for (gy = 1; gy <= 3; gy++){
+      var xx = gx / 6, yy = 0.5 - gy / 4;
+      circ(o, o.X(xx), o.Y(yy), 3.6, 'none', '#185FA5', 1.1);
+      for(const d of [-1,1])o.buf.push('<path d="M '+(o.X(xx)-2.4)+' '+(o.Y(yy)-2.4*d)+' l 4.8 '+(4.8*d)+'" stroke="#185FA5" stroke-width="1"/>');
+    }
+  }
+  tlab(o, o.X(0.5), o.Y(0.5) - 36, '⊗ 从下向上看，B 垂直截面向里',
+       { anchor: 'middle', fs: 10.5, col: '#185FA5', paint: true });
+  tlab(o, o.X(X0) + 6, o.Y(Y1) + 6, 'x：入射方向    y：由 P 指向 bc 棱',
+       { fs: 10, col: '#5F5E5A', paint: true });
+
+  /* 四条棱的仰视投影 */
+  seg(o, 0, -0.5, 0, 0.5, '#2C2C2A', 2.4);
+  seg(o, 1, -0.5, 1, 0.5, '#2C2C2A', 2.4);
+  seg(o, 0, 0.5, 1, 0.5, '#2C2C2A', 2.4);
+  seg(o, 0, -0.5, 1, -0.5, '#2C2C2A', 2.4);
+  circ(o, o.X(0), o.Y(0.5), 4.4, 'none', '#A32D2D', 2);
+  circ(o, o.X(1), o.Y(0.5), 4.4, 'none', '#A32D2D', 2);
+  tlab(o,o.X(0)-9,o.Y(.5)-9,'bc 棱中点',{anchor:'end',fs:10.5,col:'#A32D2D',paint:true});
+  tlab(o,o.X(1)+9,o.Y(.5)-28,'b′c′ 棱中点',{fs:10.5,col:'#A32D2D',paint:true});
+  tlab(o,o.X(0),o.Y(-.5)+17,'ad 棱投影',{anchor:'middle',fs:10.5,col:'#5F5E5A',paint:true});
+  tlab(o,o.X(1),o.Y(-.5)+17,'a′d′ 棱投影',{anchor:'middle',fs:10.5,col:'#5F5E5A',paint:true});
+  /* 入射方向参考线 */
+  seg(o, 0, 0, 1.30, 0, 'rgba(0,0,0,.18)', 1, '5 4');
+
+  /* 两条轨迹：虚线圆（N 只取经过的一段）+ 实线弧 + 圆心 + 粒子 */
+  var CL = ['#534AB7', '#D97706'], RS = [Q1RM, Q1RN], SS = [sm, sn];
+  for (i = 0; i < 2; i++){
+    r = RS[i];
+    var g = q1geo(r), pts = [], n = 200, aa;
+    if (i === 0){                                   /* M：圆很小，画整圆 */
+      for (k = 0; k <= n; k++){
+        aa = 2 * Math.PI * k / n;
+        pts.push([g.Cx + r * Math.cos(aa), g.Cy + r * Math.sin(aa)]);
+      }
+    } else {                                        /* N：只画经过的一段（略延长） */
+      var a0 = -95 * Math.PI / 180, a1 = 6 * Math.PI / 180;
+      for (k = 0; k <= n; k++){
+        aa = a0 + (a1 - a0) * k / n;
+        pts.push([g.Cx + r * Math.cos(aa), g.Cy + r * Math.sin(aa)]);
+      }
+    }
+    poly(o, pts, 'rgba(0,0,0,.13)', 1, 'none', '4 4');
+    /* 走过的弧（从 −90° 逆时针增大） */
+    var ap = [], m = 200;
+    for (k = 0; k <= m; k++){
+      var ph = -Math.PI / 2 + SS[i].dev * k / m;
+      ap.push([g.Cx + r * Math.cos(ph), g.Cy + r * Math.sin(ph)]);
+    }
+    poly(o, ap, CL[i], 2.6);
+    /* 圆心与两条半径 */
+    circ(o, o.X(g.Cx), o.Y(g.Cy), 3.4, CL[i]);
+    if (i === 0){
+      txt(o, o.X(g.Cx) + 9, o.Y(g.Cy) + 15, "C_(M)", { fs: 10.5, col: CL[i], weight: '600', paint: true });
+    } else {
+      txt(o, o.X(g.Cx) - 9, o.Y(g.Cy) - 8, "C_(N)", { anchor: 'end', fs: 10.5, col: CL[i], weight: '600', paint: true });
+    }
+    seg(o, 0, 0, g.Cx, g.Cy, CL[i], 1.1, '3 4');
+    seg(o, SS[i].x, SS[i].y, g.Cx, g.Cy, 'rgba(0,0,0,.32)', 1.1, '3 4');
+    /* 粒子 */
+    circ(o, o.X(SS[i].x), o.Y(SS[i].y), 5.2, CL[i]);
+    tlab(o, o.X(SS[i].x) + 10, o.Y(SS[i].y) + 5, i ? 'N' : 'M',
+         { fs: 12.5, col: CL[i], weight: '600', paint: true });
+    if (SS[i].done){
+      circ(o, o.X(SS[i].x), o.Y(SS[i].y), 9.5, 'none', CL[i], 1.8);
+      tlab(o, o.X(SS[i].x) + 10, o.Y(SS[i].y) - 11,
+           (i ? 'N 打中 b\u2032c\u2032' : 'M 打中 bc'), { fs: 10.5, col: CL[i], paint: true });
+    }
+  }
+  /* P 点与入射速度 */
+  circ(o, o.X(0), o.Y(0), 4.6, '#0F6E56');
+  tlab(o, o.X(0) - 9, o.Y(0) - 11, 'P（入射）', { anchor: 'end', fs: 11.5, col: '#0F6E56', paint: true });
+  arrow(o, o.X(0), o.Y(0), o.X(0.22), o.Y(0), '#0F6E56', 1.9);
+  tlab(o, o.X(0.24), o.Y(0) - 11, 'v', { fs: 12.5, col: '#0F6E56', weight: '600', paint: true });
+
+  /* 位移线段 + r_N 的直角三角形 */
+  var sM = q1stop(Q1RM), sN = q1stop(Q1RN);
+  seg(o, 0, 0, sM.px, sM.py, 'rgba(83,74,183,.55)', 1.3, '5 4');
+  seg(o, 0, 0, sN.px, sN.py, 'rgba(217,119,6,.55)', 1.3, '5 4');
+  tlab(o, o.X(0.09), o.Y(0.30), 'PM = L/2 = 2r_M', { fs: 10.5, col: '#534AB7', paint: true });
+  tlab(o, o.X(0.64), o.Y(0.78), 'PN = \u221a5L/2', { fs: 10.5, col: '#D97706', paint: true });
+  seg(o, 1, 0.5, 1, 1.25, 'rgba(163,45,45,.55)', 1.2, '4 3');
+  seg(o, 0, 1.25, 1, 1.25, 'rgba(163,45,45,.55)', 1.2, '4 3');
+  seg(o, 0, 0.5, 0, 1.25, 'rgba(163,45,45,.35)', 1.2, '4 3');
+  tlab(o, o.X(0.12), o.Y(1.25) + 17, 'r_N\u00b2 = L\u00b2 + (r_N \u2212 L/2)\u00b2  \u21d2  r_N = 5L/4',
+       { fs: 10.5, col: '#A32D2D', paint: true });
+  flush(o);
+
+  /* ---------------- 图2：圆心角随时间 ---------------- */
+  var o2 = plot('q1D', 0, 1.3, 0, 200, { W: 680, H: 236, L: 62, R: 24, T: 34, B: 48 });
+  axes(o2, { xlabel: '时间 t（以 L/v 为单位）', ylab: '已转过圆心角 \u03c6 / \u00b0',
+             nx: 4, ny: 4, xn: 1, yn: 0, xfmt: function(v){ return fx(v, 1); },
+             yfmt: function(v){ return fx(v, 0); } });
+  var TM = sM.dev * Q1RM, TN = sN.dev * Q1RN;
+  var wM = 1 / Q1RM, wN = 1 / Q1RN;              /* \u03c9 = v/r（v 归一为 1） */
+  curve(o2, function(t){ return Math.min(wM * t, sM.dev) * 180 / Math.PI; }, 120, '#534AB7', 2.6, 0, 1.3);
+  curve(o2, function(t){ return Math.min(wN * t, sN.dev) * 180 / Math.PI; }, 120, '#D97706', 2.6, 0, 1.3);
+  line(o2, o2.X(0), o2.Y(180), o2.X(TM), o2.Y(180), 'rgba(83,74,183,.35)', 1.1, '5 4');
+  line(o2, o2.X(0), o2.Y(53.13), o2.X(TN), o2.Y(53.13), 'rgba(217,119,6,.35)', 1.1, '5 4');
+  tlab(o2, o2.X(TM) + 6, o2.Y(180) - 6, 'M：走满半圆 180\u00b0（PM 为直径）', { fs: 10.5, col: '#534AB7' });
+  tlab(o2, o2.X(TN) + 6, o2.Y(53.13) - 6, 'N：只走 53.13\u00b0', { fs: 10.5, col: '#D97706' });
+  line(o2, o2.X(Math.min(tau, 1.3)), o2.Y(0), o2.X(Math.min(tau, 1.3)), o2.Y(200), 'rgba(0,0,0,.26)', 1, '4 4');
+  sdot(o2, Math.min(tau, TM), Math.min(wM * tau, sM.dev) * 180 / Math.PI, 5, '#534AB7');
+  sdot(o2, Math.min(tau, TN), Math.min(wN * tau, sN.dev) * 180 / Math.PI, 5, '#D97706');
+  tlab(o2, o2.X(0.02), o2.Y(196), 'M 半径小 \u21d2 \u03c9 大，先转完；N 半径大 \u21d2 \u03c9 小（两者速率相同）',
+       { fs: 10.5, col: '#0F6E56' });
+  flush(o2);
+
+  setText('q1ct', fx(tau, 3) + ' L/v');
+  setText('q1m', fx(q1chord(Q1RM), 3) + ' L（M 恰走满半圆）');
+  setText('q1n', fx(q1chord(Q1RN), 3) + ' L（N 命中 b′c′ 棱中点）');
+  setText('q1rm', fx(Q1RM, 3) + ' L');
+  setText('q1rn', fx(Q1RN, 3) + ' L');
+  setText('q1ra', '5 : 1');
+  setText('q1st', (sm.done ? 'M 已打中 bc' : 'M 在运动') + ' / ' + (sn.done ? 'N 已打中 b\u2032c\u2032' : 'N 在运动'));
+}
+/* ==========================================================
+   Q2 · 直线边界 · 质子与 α 粒子
+   磁场充满"水平虚线上方的半平面"（B 垂直纸面向外）。
+   两粒子都从磁场区内的 O 点沿水平方向射入，最后都穿过同一条下边界出场。
+   ----------------------------------------------------------
+   设 O 到下边界的深度为 h。圆心必在"过 O 且垂直于入射速度"的直线上，
+   即 O 正下方（向下偏转）：C = (0, h − r)。
+   轨迹圆：(x)² + (y − (h−r))² = r²，O 处角度 +90°。
+   顺时针转过 φ（φ 就是偏转角 = 圆心角）后到场：
+       出射 y = (h − r) + r·cos φ
+   出射点在下边界 y = 0 ⇒  h = r(1 − cos φ)
+   ----------------------------------------------------------
+   两粒子从同一点 O 出发、去同一条边界 ⇒ 深度 h 相同：
+     质子 φ = 90° ⇒ h = r_p(1 − cos 90°) = r_p
+     α 粒子 φ = 60° ⇒ h = r_α(1 − cos 60°) = r_α/2
+     ⇒ r_p = r_α/2 ⇒ r_p : r_α = 1 : 2
+   再由 r = mv/(qB)，α 粒子的 m/q 是质子的 2 倍 ⇒ v₁ = v₂（速率相同）
+   最后 T ∝ m/q ⇒ T_p : T_α = 1 : 2，而 t = (φ/360°)T ⇒ t_p : t_α = 3 : 4
+   ========================================================== */
+var Q2 = { RP: 1, RA: 2, THP: 90, THA: 60 };
+var Q2H = 1;                                  /* 共同的深度 h = r_p */
+/* which: 0 质子、1 α 粒子；tau 以 r_p/v 为单位的"圆心角"（因为 τ = φ，v 与 r 同比例）*/
+function q2st(which, phi){
+  var r = which ? Q2.RA : Q2.RP;
+  var tot = (which ? Q2.THA : Q2.THP) * Math.PI / 180;
+  var dev = Math.min(phi, tot);
+  var Cy = Q2H - r;
+  var a = Math.PI / 2 - dev;                  /* 从 +90° 顺时针减小 */
+  return { r: r, Cy: Cy, Cx: 0, dev: dev, tot: tot,
+           x: r * Math.cos(a), y: Cy + r * Math.sin(a),
+           vx: Math.cos(-dev), vy: -Math.sin(dev),
+           done: dev >= tot - 1e-12 };
+}
+var A2 = mkAnim(1, 0.42, q2draw);
+function q2draw(){
+  var phi = A2.t * (2*Math.PI / 3), sp = q2st(0, phi), sa = q2st(1, phi/2), i, k;
+  A2.syncSlider();
+  /* 视图：x∈[−1.35, 2.25]、y∈[−1.25, 1.30]
+     质子圆（r=1、圆心恰在边界上）画整圆；α 的圆 r=2 太大，只画经过的一段 */
+  var X0 = -1.35, X1 = 2.25, Y0 = -1.25, Y1 = 1.30;
+  var o = plotEq('q2G', X0, X1, Y0, Y1, { W: 680, H: 460, L: 14, R: 14, T: 14, B: 14 });
+  o.buf.push('<rect x="0" y="0" width="680" height="460" fill="#fff"/>');
+
+  /* 磁场区：下边界以上（⊙ 表示 B 垂直纸面向外） */
+  rect(o, o.X(X0), o.Y(Y1), o.X(X1) - o.X(X0), o.Y(0) - o.Y(Y1), '#F1F6FC', 'none');
+  var gx, gy;
+  for (gx = 0; gx <= 7; gx++){
+    for (gy = 0; gy <= 2; gy++){
+      var px = -1.10 + gx * 0.45, py = 0.26 + gy * 0.38;
+      circ(o, o.X(px), o.Y(py), 3.2, 'none', '#185FA5', 1.1);
+      circ(o, o.X(px), o.Y(py), 1.1, '#185FA5');
+    }
+  }
+  seg(o, X0, 0, X1, 0, '#185FA5', 1.8, '7 5');
+  tlab(o, o.X(X1) - 4, o.Y(0) + 16, '下边界（以上为磁场区，\u2299 B 垂直纸面向外）',
+       { anchor: 'end', fs: 10.5, col: '#185FA5', paint: true });
+
+  var CL = ['#534AB7', '#D97706'], SS = [sp, sa], NM = ['\u8d28\u5b50', '\u03b1 \u7c92\u5b50'];
+  for (i = 0; i < 2; i++){
+    var r = SS[i].r, Cy = SS[i].Cy;
+    var pts = [], n = 200, aa;
+    if (i === 0){
+      for (k = 0; k <= n; k++){
+        aa = 2 * Math.PI * k / n;
+        pts.push([r * Math.cos(aa), Cy + r * Math.sin(aa)]);
+      }
+    } else {
+      var b0 = 96 * Math.PI / 180, b1 = -4 * Math.PI / 180;
+      for (k = 0; k <= n; k++){
+        aa = b0 + (b1 - b0) * k / n;
+        pts.push([r * Math.cos(aa), Cy + r * Math.sin(aa)]);
+      }
+    }
+    poly(o, pts, 'rgba(0,0,0,.12)', 1, 'none', '4 4');
+    /* 走过的弧 */
+    var ap = [], m = 200;
+    for (k = 0; k <= m; k++){
+      var d = SS[i].dev * k / m, ang = Math.PI / 2 - d;
+      ap.push([r * Math.cos(ang), Cy + r * Math.sin(ang)]);
+    }
+    poly(o, ap, CL[i], 2.6);
+    /* 半径：O\u2192C、出射点\u2192C */
+    seg(o, 0, Q2H, 0, Cy, CL[i], 1.1, '3 4');
+    seg(o, SS[i].x, SS[i].y, 0, Cy, 'rgba(0,0,0,.32)', 1.1, '3 4');
+    circ(o, o.X(0), o.Y(Cy), 3.2, CL[i]);
+    txt(o, o.X(0) - 8, o.Y(Cy) + (i ? -10 : 16), i ? 'C_\u03b1' : 'C_p',
+        { anchor: 'end', fs: 10.5, col: CL[i], weight: '600', paint: true });
+    /* 圆心角扇形（扇形底色跟随粒子颜色，别让 α 也顶着质子的紫底） */
+    poly(o, [[r * Math.cos(Math.PI / 2 - 0.20), Cy + r * Math.sin(Math.PI / 2 - 0.20)], [0, Cy],
+             [r * Math.cos(Math.PI / 2 - SS[i].tot), Cy + r * Math.sin(Math.PI / 2 - SS[i].tot)]],
+         i ? 'rgba(217,119,6,.26)' : 'rgba(83,74,183,.30)', 1, 'none', '3 3');
+    var mid = Math.PI / 2 - SS[i].tot / 2;
+    tlab(o, o.X(0.52 * r * Math.cos(mid)), o.Y(Cy + 0.52 * r * Math.sin(mid)),
+         '\u03c6=' + fx(SS[i].tot * 180 / Math.PI, 0) + '\u00b0',
+         { anchor: 'middle', fs: 11, col: CL[i], weight: '600', paint: true });
+    /* 粒子与速度方向 */
+    circ(o, o.X(SS[i].x), o.Y(SS[i].y), 5.2, CL[i]);
+    var vl = 0.32;
+    arrow(o, o.X(SS[i].x), o.Y(SS[i].y), o.X(SS[i].x + SS[i].vx * vl), o.Y(SS[i].y + SS[i].vy * vl),
+          CL[i], 1.7);
+    tlab(o, o.X(SS[i].x) + 9, o.Y(SS[i].y) - 24, NM[i],
+         { fs: 11.5, col: CL[i], weight: '600', paint: true });
+    /* 出射点 */
+    var pe = q2st(i, 1e9);
+    circ(o, o.X(pe.x), o.Y(pe.y), 4.4, CL[i]);
+    tlab(o, o.X(pe.x) + (i ? 9 : -9), o.Y(pe.y) - 10, (i ? 'B' : 'A'),
+         { anchor: i ? 'start' : 'end', fs: 12.5, col: CL[i], weight: '600', paint: true });
+  }
+  /* 共同深度 h */
+  seg(o, -1.15, 0, -1.15, Q2H, 'rgba(163,45,45,.8)', 1.4);
+  seg(o, -1.22, 0, -1.08, 0, 'rgba(163,45,45,.8)', 1.2);
+  seg(o, -1.22, Q2H, -1.08, Q2H, 'rgba(163,45,45,.8)', 1.2);
+  tlab(o, o.X(-1.05), o.Y(Q2H / 2) + 4, 'h（共同深度）', { fs: 10.5, col: '#A32D2D', paint: true });
+  /* O 点与入射速度 */
+  circ(o, o.X(0), o.Y(Q2H), 4.6, '#0F6E56');
+  tlab(o, o.X(0) - 9, o.Y(Q2H) - 9, 'O（入射）', { anchor: 'end', fs: 11.5, col: '#0F6E56', paint: true });
+  arrow(o, o.X(0), o.Y(Q2H), o.X(0.28), o.Y(Q2H), '#0F6E56', 1.9);
+  tlab(o, o.X(0.30), o.Y(Q2H) - 9, 'v 水平向右', { fs: 11, col: '#0F6E56', weight: '600', paint: true });
+  /* 底部两行题眼 */
+  tlab(o, o.X(-1.25), o.Y(-0.98), 'h = r(1 \u2212 cos\u03c6)：\u8d28\u5b50 \u03c6=90\u00b0 \u21d2 h = r_p',
+       { fs: 10.5, col: '#534AB7', paint: true });
+  tlab(o, o.X(-1.25), o.Y(-1.15), '\u03b1 \u7c92\u5b50 \u03c6=60\u00b0 \u21d2 h = r_\u03b1/2 \u21d2 r_\u03b1 = 2r_p',
+       { fs: 10.5, col: '#D97706', paint: true });
+  flush(o);
+
+  /* 图2：速度分量随圆心角演变 */
+  var TMAX = Math.PI / 2;
+  var o2 = plot('q2V', 0, TMAX, -1.08, 1.08, { W: 680, H: 224, L: 66, R: 22, T: 30, B: 46 });
+  axes(o2, { xlabel: '\u8f6c\u8fc7\u7684\u5706\u5fc3\u89d2 \u03c6 / rad', ylab: '\u901f\u5ea6\u5206\u91cf\uff08\u4ee5 v \u8ba1\uff09',
+             nx: 4, ny: 4, yn: 2, xfmt: function(v){ return fx(v, 2); },
+             yfmt: function(v){ return fx(v, 2); } });
+  /* v_x = v cos φ 本身就是一条下降曲线（以前画成 y=1 的水平线，等于把 cosφ 说成常数，错的） */
+  curve(o2, function(f){ return Math.cos(f); }, 90, '#0F6E56', 2.6, 0, TMAX);
+  tlab(o2, o2.X(TMAX) - 6, o2.Y(Math.cos(TMAX)) - 8, 'v_x = v cos \u03c6',
+       { anchor: 'end', fs: 10.5, col: '#0F6E56', weight: '600' });
+  sdot(o2, Math.min(phi, TMAX), Math.cos(Math.min(phi, TMAX)), 4.4, '#0F6E56');
+  curve(o2, function(f){ return -Math.sin(f); }, 90, '#534AB7', 2.6, 0, Math.min(phi, TMAX));
+  curve(o2, function(f){ return -Math.sin(f); }, 90, '#D97706', 2.6, 0, sa.dev);
+  line(o2, o2.X(0), o2.Y(-1), o2.X(TMAX), o2.Y(-1), 'rgba(95,94,90,.30)', 1.1, '5 4');
+  tlab(o2, o2.X(0.06), o2.Y(-1) + 15, 'v_y = \u2212v sin \u03c6', { fs: 10.5, col: '#5F5E5A' });
+  line(o2, o2.X(Math.PI / 3), o2.Y(-1.08), o2.X(Math.PI / 3), o2.Y(1.08), 'rgba(217,119,6,.55)', 1, '4 4');
+  line(o2, o2.X(Math.PI / 2), o2.Y(-1.08), o2.X(Math.PI / 2), o2.Y(1.08), 'rgba(83,74,183,.55)', 1, '4 4');
+  tlab(o2, o2.X(Math.PI / 3) + 4, o2.Y(0.96), '\u03b1 \u51fa\u573a\uff08\u03c6=60\u00b0\uff09', { fs: 10.5, col: '#D97706' });
+  tlab(o2, o2.X(Math.PI / 2) - 4, o2.Y(0.96), '\u8d28\u5b50\u51fa\u573a\uff08\u03c6=90\u00b0\uff09', { anchor: 'end', fs: 10.5, col: '#534AB7' });
+  sdot(o2, Math.min(phi, TMAX), -Math.sin(Math.min(phi, TMAX)), 5, '#534AB7');
+  sdot(o2, sa.dev, -Math.sin(sa.dev), 5, '#D97706');
+  flush(o2);
+
+  setText('q2ct', fx(sp.dev*180/Math.PI,1)+'° / '+fx(sa.dev*180/Math.PI,1) + ' \u00b0');
+  setText('q2rp', '1.000 r_p');
+  setText('q2ra', '2.000 r_p');
+  setText('q2dp', fx(Q2.RP * (1 - Math.cos(Math.PI / 2)), 3) + ' r_p');
+  setText('q2da', fx(Q2.RA * (1 - Math.cos(Math.PI / 3)), 3) + ' r_p');
+  setText('q2vo', '\u901f\u7387\u76f8\u540c\uff08v\u2081 = v\u2082\uff09\uff1a\u7531\u6df1\u5ea6\u76f8\u540c r_p = r_\u03b1/2 \u4e0e m/q \u4e4b\u6bd4 2 \u53cd\u63a8');
+  setText('q2tp', 'r_p : r_\u03b1 = 1 : 2');
+  setText('q2tt', 'T_p : T_\u03b1 = 1 : 2 \u2192 t_p : t_\u03b1 = 3 : 4');
+  setText('q2st', (sp.done ? '\u8d28\u5b50\u5df2\u51fa\u573a' : '\u8d28\u5b50\u5728\u78c1\u573a\u4e2d') + ' / '
+                  + (sa.done ? '\u03b1 \u5df2\u51fa\u573a' : '\u03b1 \u5728\u78c1\u573a\u4e2d'));
+}
+/* ==========================================================
+   Q3 · 圆形边界磁场 · 两粒子对比
+   磁场圆（半径 R、圆心 O）内 B 垂直纸面向外；AB 是直径；两粒子从 A 沿 AB 射入。
+   圆心必在"过 A 且垂直于 AB"的直线上（即 x = −R 这条竖直线），
+   又由题图两粒子都从下半圆射出 ⇒ 圆心在 A 的正下方：C = (−R, −r)。
+   轨迹圆：(x+R)² + (y+r)² = r²。与磁场圆 x²+y² = R² 联立：
+       (x+R)² + (y+r)² = r²  ⇒  x² + y² + 2Rx + R² + 2ry = 0
+       代入 x²+y² = R²  ⇒  2R² + 2Rx + 2ry = 0  ⇒  x + (r/R)·y + R = 0
+   与 x²+y²=R² 联立（归一 R=1）：x = −1 − r·y，y [ 2r + (1+r²)y ] = 0
+       y = 0（就是 A 点）或 y = −2r/(1+r²)
+   ⇒ 出射点 (x, y) = (−1 − r·y, −2r/(1+r²))，归一 R=1 时：
+        r = √3  → 出射点 (0.5, −0.866) 方位 −60°（即 P，靠 B 侧），r_P = √3R
+        r = 1/√3 → 出射点 (−0.5, −0.866) 方位 −120°（即 Q，靠 A 侧），r_Q = R/√3
+   圆心角（= 偏转角）由"弦切角 = 圆心角的一半"：
+        弦 AP 与 AB 成 30° ⇒ φ_P = 60°；弦 AQ 与 AB 成 60° ⇒ φ_Q = 120°
+   ⇒ r_P : r_Q = 3 : 1；比荷相同时 t ∝ φ ⇒ t_P : t_Q = 1 : 2
+   ========================================================== */
+var Q3 = { RP: Math.sqrt(3), RQ: 1 / Math.sqrt(3) };
+
+function q3geo(r){
+  var y = -2 * r / (r * r + 1);
+  var x = -1 - r * y;
+  var C = [-1, -r];
+  var pA = Math.PI / 2;                        /* A 关于 C 的角度：C→A 是 (0, +r) ⇒ +90° */
+  var pP = Math.atan2(y - C[1], x - C[0]);
+  var dev = pA - pP;                           /* 顺时针（角度减小）取正 */
+  while (dev < 1e-9) dev += 2 * Math.PI;
+  return { r: r, P: [x, y], C: C, pA: pA, pP: pP, dev: dev,
+           ang: Math.atan2(y, x), phiDeg: dev * 180 / Math.PI };
+}
+/* 出射速度方向：入射沿 AB（0°），顺时针转 dev ⇒ 方向角 −dev */
+function q3vout(g){
+  return [Math.cos(-g.dev), Math.sin(-g.dev)];
+}
+/* 粒子在轨迹圆上的位置（frac ∈ [0,1] 表示走完 dev 的比例） */
+function q3pos(g, frac){
+  var ph = g.pA - g.dev * frac;
+  return [g.C[0] + g.r * Math.cos(ph), g.C[1] + g.r * Math.sin(ph)];
+}
+
+var A3 = mkAnim(1, 0.40, q3draw);
+function q3draw(){
+  /* A3.t = 归一化时间 τ = t / t_P（t_P 是 P 粒子出场的时刻），取值 [0, 2]。
+     ⚠ A 选项的前提是「两粒子比荷相同」⇒ ω = qB/m 相同 ⇒ **角速度一样**，
+     于是 φ = ωt 对两者是同一条直线，区别只在出场时刻：P 转满 60° 就走（τ=1），
+     Q 要转满 120° 才走（τ=2）⇒ t_P : t_Q = 1 : 2。
+     所以动画必须按真实时间推进，绝不能让两粒子同时出场（那样会把 A 选项讲反）。
+     各粒子在自己轨迹上的完成度：P = min(τ,1)、Q = min(τ/2,1)。 */
+  var tau = A3.t, i, k;
+  A3.syncSlider();
+  var CL = ['#534AB7', '#D97706'], NM = ['P 粒子（r = √3R）', 'Q 粒子（r = R/√3）'];
+  var RS = [Q3.RP, Q3.RQ], GS = [q3geo(Q3.RP), q3geo(Q3.RQ)];
+  var FF = [Math.min(tau, 1), Math.min(tau / 2, 1)];
+
+  /* ---------------- 图1：圆形边界与两条轨迹 ---------------- */
+  var o = plotEq('q3G', -1.78, 1.78, -1.86, 1.30, { W: 680, H: 476, L: 12, R: 12, T: 12, B: 12 });
+  o.buf.push('<rect x="0" y="0" width="680" height="476" fill="#fff"/>');
+  /* 磁场圆 */
+  var pts = [], n = 260;
+  for (k = 0; k <= n; k++){
+    var aa = 2 * Math.PI * k / n;
+    pts.push([Math.cos(aa), Math.sin(aa)]);
+  }
+  poly(o, pts, '#2C2C2A', 1.9);
+  /* ⊙ 阵列（B 垂直纸面向外） */
+  var gx, gy;
+  for (gx = -3; gx <= 3; gx++){
+    for (gy = -3; gy <= 3; gy++){
+      var xx = gx * 0.28, yy = gy * 0.28;
+      if (xx * xx + yy * yy > 0.78) continue;
+      circ(o, o.X(xx), o.Y(yy), 2.5, 'none', '#5F5E5A', 1.1);
+      circ(o, o.X(xx), o.Y(yy), 0.9, '#5F5E5A');
+    }
+  }
+  tlab(o, o.X(-0.70), o.Y(0.92), 'B 垂直纸面向外（⊙）', { fs: 11, col: '#5F5E5A' });
+  /* 直径 AB 与 O */
+  seg(o, -1, 0, 1, 0, '#5F5E5A', 2);
+  circ(o, o.X(-1), o.Y(0), 4.6, '#0F6E56');
+  tlab(o, o.X(-1) - 9, o.Y(0) - 9, 'A（入射）', { anchor: 'end', fs: 11.5, col: '#0F6E56', paint: true });
+  tlab(o, o.X(1) + 9, o.Y(0) - 9, 'B', { fs: 11.5, weight: '600', paint: true });
+  circ(o, o.X(0), o.Y(0), 3.2, '#5F5E5A');
+  txt(o, o.X(0) + 7, o.Y(0) - 7, 'O', { fs: 11.5, col: '#5F5E5A', weight: '600', paint: true });
+  /* 入射速度 */
+  arrow(o, o.X(-1), o.Y(0), o.X(-0.62), o.Y(0), '#0F6E56', 2);
+  tlab(o, o.X(-0.60), o.Y(0) - 9, 'v₀ 沿 AB', { fs: 11.5, col: '#0F6E56', weight: '600', paint: true });
+
+  for (i = 0; i < 2; i++){
+    var g = GS[i], r = RS[i];
+    /* 轨迹圆（虚线）：只画经过的那一段（整圆会远远超出画布） */
+    var cpts = [], m = 200;
+    var q0 = g.pA + 5 * Math.PI / 180, q1 = g.pP - 10 * Math.PI / 180;
+    for (k = 0; k <= m; k++){
+      var q = q0 + (q1 - q0) * k / m;
+      cpts.push([g.C[0] + r * Math.cos(q), g.C[1] + r * Math.sin(q)]);
+    }
+    poly(o, cpts, 'rgba(0,0,0,.11)', 1, 'none', '4 4');
+    /* 走过的弧（各粒子按自己的完成度推进） */
+    var ap = [], m2 = 220, ff = FF[i];
+    for (k = 0; k <= m2; k++) ap.push(q3pos(g, ff * k / m2));
+    poly(o, ap, CL[i], 2.8);
+    /* 半径：A→C、出射点→C */
+    seg(o, -1, 0, g.C[0], g.C[1], CL[i], 1.2, '3 4');
+    seg(o, g.P[0], g.P[1], g.C[0], g.C[1], 'rgba(0,0,0,.32)', 1.2, '3 4');
+    circ(o, o.X(g.C[0]), o.Y(g.C[1]), 3.6, CL[i]);
+    txt(o, o.X(g.C[0]) - 9, o.Y(g.C[1]) + (i ? -10 : 17), i ? "O\u2032_Q" : "O\u2032_P",
+        { anchor: 'end', fs: 11, col: CL[i], weight: '600', paint: true });
+    /* 圆心角扇形 */
+    poly(o, [[g.C[0] + 0.34 * r * Math.cos(g.pA), g.C[1] + 0.34 * r * Math.sin(g.pA)], g.C,
+             [g.C[0] + 0.34 * r * Math.cos(g.pP), g.C[1] + 0.34 * r * Math.sin(g.pP)]],
+         i ? 'rgba(217,119,6,.26)' : 'rgba(83,74,183,.30)', 1, 'none', '3 3');
+    var mid = (g.pA + g.pP) / 2;
+    tlab(o, o.X(g.C[0] + 0.62 * r * Math.cos(mid)), o.Y(g.C[1] + 0.62 * r * Math.sin(mid)),
+         'φ=' + fx(g.phiDeg, 0) + '\u00b0', { anchor: 'middle', fs: 11, col: CL[i], weight: '600', paint: true });
+    /* 弦 A→出射点（弦切角 = 圆心角的一半） */
+    seg(o, -1, 0, g.P[0], g.P[1], CL[i], 1.5, '6 4');
+    /* 粒子 */
+    var pp2 = q3pos(g, ff);
+    circ(o, o.X(pp2[0]), o.Y(pp2[1]), 5.4, CL[i]);
+    /* 出射点 */
+    circ(o, o.X(g.P[0]), o.Y(g.P[1]), 4.4, CL[i]);
+    tlab(o, o.X(g.P[0]) + (i ? -10 : 10), o.Y(g.P[1]) - 11, i ? 'Q' : 'P',
+         { anchor: i ? 'end' : 'start', fs: 12.5, col: CL[i], weight: '600', paint: true });
+    if (ff >= 1 - 1e-9){
+      var vo = q3vout(g);
+      arrow(o, o.X(g.P[0]), o.Y(g.P[1]), o.X(g.P[0] + vo[0] * 0.30), o.Y(g.P[1] + vo[1] * 0.30), CL[i], 1.9);
+      tlab(o, o.X(g.P[0] + vo[0] * 0.30), o.Y(g.P[1] + vo[1] * 0.30) - 8, 'v（偏转 ' + fx(g.phiDeg, 0) + '\u00b0）',
+           { fs: 10.5, col: CL[i], paint: true });
+    }
+    /* OP / OQ 半径（方位角） */
+    line(o, o.X(0), o.Y(0), o.X(g.P[0]), o.Y(g.P[1]), 'rgba(163,45,45,.35)', 1.1, '3 4');
+  }
+  /* 关键数值标注 */
+  tlab(o, o.X(0.10), o.Y(-1.00), 'OP 与 AB 成 60°', { fs: 10.5, col: '#534AB7', paint: true });
+  tlab(o, o.X(-1.08), o.Y(-0.92), 'OQ 与 AB 成 60°（另一侧）', { fs: 10.5, col: '#D97706', paint: true });
+  tlab(o, o.X(0.46), o.Y(0.14), '弦切角 30° ⇒ φ_P = 60°', { fs: 10.5, col: '#534AB7', paint: true });
+  tlab(o, o.X(-1.62), o.Y(0.30), '弦切角 60° ⇒ φ_Q = 120°', { fs: 10.5, col: '#D97706', paint: true });
+  tlab(o, o.X(0.5), o.Y(1.22), '两粒子都从 A 沿 AB 射入 ⇒ 两轨迹圆都与 AB 相切于 A', { anchor: 'middle', fs: 10.5, col: '#5F5E5A' });
+  tlab(o, o.X(0.5), o.Y(-1.74), 'P、Q 恰关于竖直直径对称：都落在下半圆、方位角同为 60°', { anchor: 'middle', fs: 10.5, col: '#5F5E5A' });
+  flush(o);
+
+  /* ---------------- 图2：圆心角随时间演变（比荷相同 ⇒ ω 相同） ---------------- */
+  var o2 = plot('q3T', 0, 2, 0, 140, { W: 680, H: 232, L: 62, R: 24, T: 38, B: 50 });
+  axes(o2, { xlabel: '时间 t（以 t_P 为单位，t_P = P 粒子出场时刻）', ylab: '已转过圆心角 φ / °',
+             nx: 4, ny: 7, yn: 0, xfmt: function(v){ return fx(v, 1); },
+             yfmt: function(v){ return fx(v, 0); } });
+  /* 比荷相同 ⇒ ω = qB/m 相同 ⇒ φ = ωt 对两粒子是同一条直线：
+     P 走 60° 就出场（τ=1），Q 要走满 120°（τ=2）⇒ t_P : t_Q = 1 : 2。
+     ⚠ 两条线在 τ∈[0,1] 上**完全重合**，若都画成同样粗细，P 会被 Q 整条盖住、
+     看上去只剩一条橙线。所以 P 用「宽外晕 + 粗实线」、Q 用细实线压在上面，
+     重合段呈现"橙芯 + 紫晕"，τ>1 之后 P 单独水平延伸，一眼看出是 P 先停。 */
+  curve(o2, function(t){ return Math.min(t, 1) * GS[0].phiDeg; }, 130, 'rgba(83,74,183,.18)', 12, 0, 2);
+  curve(o2, function(t){ return Math.min(t, 1) * GS[0].phiDeg; }, 130, '#534AB7', 6.4, 0, 2);
+  curve(o2, function(t){ return Math.min(t / 2, 1) * GS[1].phiDeg; }, 130, '#D97706', 3, 0, 2);
+  line(o2, o2.X(0), o2.Y(60), o2.X(2), o2.Y(60), 'rgba(83,74,183,.32)', 1.1, '5 4');
+  line(o2, o2.X(0), o2.Y(120), o2.X(2), o2.Y(120), 'rgba(217,119,6,.32)', 1.1, '5 4');
+  tlab(o2, o2.X(0.02), o2.Y(66), 'P：转满 60° 即出场（t = t_P）', { fs: 10.5, col: '#534AB7', weight: '600' });
+  tlab(o2, o2.X(0.02), o2.Y(126), 'Q：转满 120° 才出场（t = 2 t_P）', { fs: 10.5, col: '#D97706', weight: '600' });
+  tlab(o2, o2.X(0.02), o2.Y(24), '比荷相同 ⇒ ω 相同 ⇒ 两条线斜率一样、T 一样；t ∝ φ ⇒ t_P : t_Q = 60° : 120° = 1 : 2（A 对、B 错）',
+       { fs: 10.5, col: '#0F6E56', weight: '600', paint: true });
+  tlab(o2, o2.X(0.30), o2.Y(44), 'τ<1 这一段两条线完全重合（橙芯 + 紫边），正是「ω 相同」的体现',
+       { fs: 10, col: '#5F5E5A', paint: true });
+  line(o2, o2.X(1), o2.Y(0), o2.X(1), o2.Y(140), 'rgba(83,74,183,.5)', 1, '4 4');
+  line(o2, o2.X(2), o2.Y(0), o2.X(2), o2.Y(140), 'rgba(217,119,6,.5)', 1, '4 4');
+  line(o2, o2.X(tau), o2.Y(0), o2.X(tau), o2.Y(140), 'rgba(0,0,0,.30)', 1.2, '3 3');
+  sdot(o2, Math.min(tau, 1), Math.min(tau, 1) * GS[0].phiDeg, 5, '#534AB7');
+  sdot(o2, Math.min(tau, 2), Math.min(tau / 2, 1) * GS[1].phiDeg, 5, '#D97706');
+  flush(o2);
+
+  setText('q3ct', fx(tau, 3) + ' t_P');
+  setText('q3rp', fx(Q3.RP, 3) + ' R');
+  setText('q3rq', fx(Q3.RQ, 3) + ' R');
+  setText('q3pp', fx(GS[0].phiDeg * FF[0], 1) + ' \u00b0');
+  setText('q3pq', fx(GS[1].phiDeg * FF[1], 1) + ' \u00b0');
+  setText('q3ang', 'P 出射方位 60°、Q 出射方位 120°（弦切角 = 圆心角的一半）');
+  setText('q3tp', '1（P 转 60° 即出场）');
+  setText('q3tq', '2（Q 转 120° 才出场，t_P : t_Q = 1 : 2）');
+  setText('q3st', (tau >= 2 ? '两粒子都已出场'
+                  : (tau >= 1 ? 'P 已出场，Q 仍在磁场中'
+                  : '两粒子都在磁场中（ω 相同，φ 同步增大）')));
+}
+
+/* ---------------- 初始化 ---------------- */
+function q1init(){
+  Q1SPAN = q1span();
+  A1.dur = Q1SPAN;                      /* 时间轴上限 = 较慢那个粒子走完的时刻 */
+  A1.spd = Q1SPAN / 2.2;                /* 约 2.2 秒播完 */
+  A1.t = 0;
+  $('q1s').max = Q1SPAN;
+  wireAnim(A1, 'q1b0', 'q1b1', 'q1s');
+  A1.draw();
+}
+function q2init(){
+  A2.t = 0;
+  wireAnim(A2, 'q2b0', 'q2b1', 'q2s');
+  A2.draw();
+}
+function q3init(){
+  A3.t = 0;
+  A3.dur = 2;                           /* τ = t / t_P，Q 在 τ=2 时出场 */
+  A3.spd = 2 / 2.4;                     /* 约 2.4 秒播完 */
+  wireAnim(A3, 'q3b0', 'q3b1', 'q3s');
+  A3.draw();
+}
+
+m18init();
+q1init(); q2init(); q3init();
+
+/* 统一刷新所有滑块的数值显示（slider 只生成 HTML，不自带刷新） */
+bindSliders(["sB1", "sV1", "sTh1", "sD1", "sB2", "sRR3", "sTh3", "q1s", "q2s", "q3s"]);
+
+</script>
+
+<script id="wb-ans-js">
+(function () {
+  if (window.__wbAnsInit) { return; }
+  window.__wbAnsInit = 1;
+  var blocks = [], bar = null;
+
+  function isInDetails(el) {
+    var p = el.parentNode;
+    while (p && p.nodeType === 1) {
+      if (p.tagName === 'DETAILS') { return true; }
+      p = p.parentNode;
+    }
+    return false;
+  }
+  function mkBtn(t) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'wb-ansbtn';
+    b.appendChild(document.createTextNode(t));
+    b.setAttribute('aria-expanded', 'false');
+    return b;
+  }
+  function setOpen(it, on) {
+    it.open = !!on;
+    if (it.kind === 'det') { it.node.open = it.open; return; }
+    if (it.open) { it.node.classList.add('wb-show'); } else { it.node.classList.remove('wb-show'); }
+    it.btn.textContent = it.open ? '收起答案' : '显示答案';
+    it.btn.setAttribute('aria-expanded', it.open ? 'true' : 'false');
+  }
+  function sync() {
+    if (!bar) { return; }
+    var n = 0, i;
+    for (i = 0; i < blocks.length; i++) { if (blocks[i].open) { n++; } }
+    var c = document.getElementById('wbAnsCnt');
+    var a = document.getElementById('wbAnsAll');
+    if (c) { c.textContent = '答案 ' + n + ' / ' + blocks.length; }
+    if (a) { a.textContent = (blocks.length && n === blocks.length) ? '全部收起' : '全部显示'; }
+  }
+  function wrap(el) {
+    if (!el.parentNode || el.getAttribute('data-wb-ans')) { return; }
+    el.setAttribute('data-wb-ans', 'wrap');
+    var btn = mkBtn('显示答案');
+    el.parentNode.insertBefore(btn, el);
+    el.classList.add('wb-ansbody');
+    var it = { kind: 'wrap', node: el, btn: btn, open: false };
+    btn.addEventListener('click', function () { setOpen(it, !it.open); sync(); });
+    blocks.push(it);
+  }
+  function prepDet(d) {
+    if (d.getAttribute('data-wb-ans')) { return; }
+    // 已带自定义 class 的 details（如第20讲的 .more「选读」块）不是答案，保持原样
+    var cn = d.className || '';
+    if (cn && cn.indexOf('wb-det') < 0) { return; }
+    d.setAttribute('data-wb-ans', 'det');
+    d.classList.add('wb-det');
+    var it = { kind: 'det', node: d, btn: null, open: !!d.open };
+    d.addEventListener('toggle', function () { it.open = d.open; sync(); });
+    blocks.push(it);
+  }
+  function scan() {
+    var i, n, t;
+    n = document.querySelectorAll('div.sol, section.sol, div.ex, div.why, div.ansline');
+    for (i = 0; i < n.length; i++) { if (!isInDetails(n[i])) { wrap(n[i]); } }
+    /* div.key 在多数课件里是「口诀 / 小结」框，不该折；
+       只有整块就是答案的（文本以「答案：」开头）才收进来。 */
+    n = document.querySelectorAll('div.key');
+    for (i = 0; i < n.length; i++) {
+      t = (n[i].textContent || '').replace(/^[\s\u3000]+/, '');
+      if (/^\u7b54\u6848\s*[\uff1a:]/.test(t) && !isInDetails(n[i])) { wrap(n[i]); }
+    }
+    n = document.querySelectorAll('details');
+    for (i = 0; i < n.length; i++) { prepDet(n[i]); }
+    if (!bar && blocks.length) {
+      bar = document.createElement('div');
+      bar.id = 'wbAnsBar';
+      var c = document.createElement('span'); c.id = 'wbAnsCnt';
+      var a = document.createElement('button'); a.id = 'wbAnsAll'; a.type = 'button';
+      bar.appendChild(c); bar.appendChild(a);
+      document.body.appendChild(bar);
+      a.addEventListener('click', function () {
+        var i, on = 0;
+        for (i = 0; i < blocks.length; i++) { if (blocks[i].open) { on++; } }
+        var target = !(blocks.length && on === blocks.length);
+        for (i = 0; i < blocks.length; i++) { setOpen(blocks[i], target); }
+        sync();
+      });
+      bar.classList.add('wb-on');
+    }
+    sync();
+  }
+  window.wbAnsScan = scan;
+  function boot() { scan(); }
+  /* 本脚本就放在 body 结束标签之前，此时 body 已可访问 —— 直接先跑一次，
+     再挂 DOMContentLoaded 兜底（scan 幂等，跑两次无副作用）。
+     ※ 注释里刻意不写 body 结束标签的字面量：将来若有脚本按该字面量定位插入点，
+       会误插到这行注释里，导致注入的代码被注释吞掉（2026-10-02 踩过）。 */
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+    if (document.body) { boot(); }
+  } else { boot(); }
+})();
+</script>
+</body>
+</html>
+
+<script>
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  var btn = document.getElementById('themeBtn');
+  var KEY = 'wb-courseware-theme';
+  function setTheme(t) {
+    var dark = (t === 'dark');
+    root.setAttribute('data-theme', dark ? 'dark' : 'light');
+    if (btn) btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+    try { localStorage.setItem(KEY, dark ? 'dark' : 'light'); } catch (e) {}
+  }
+  if (btn) btn.addEventListener('click', function () {
+    setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+  var prog = document.getElementById('navProg');
+  function onScroll() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var y = window.pageYOffset || h.scrollTop || 0;
+    if (prog) prog.style.width = (max > 0 ? (y / max * 100) : 0).toFixed(2) + '%';
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+  var links = [].slice.call(document.querySelectorAll('.nav-links a'));
+  var map = {};
+  links.forEach(function (a) {
+    var id = (a.getAttribute('href') || '').replace('#', '');
+    var el = id && document.getElementById(id);
+    if (el) map[id] = a;
+  });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (a) { a.classList.remove('active'); });
+        if (map[e.target.id]) map[e.target.id].classList.add('active');
+      });
+    }, { rootMargin: '-44% 0px -50% 0px' });
+    Object.keys(map).forEach(function (id) { io.observe(document.getElementById(id)); });
+  }
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce && 'IntersectionObserver' in window) {
+    var ro = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
+    [].slice.call(document.querySelectorAll('.card, .q, .sec-head, .concl, .take-item, .path-step')).forEach(function (el) {
+      el.classList.add('reveal'); ro.observe(el);
+    });
+  }
+  var hero = document.getElementById('heroSvg');
+  var paths = hero ? [].slice.call(hero.querySelectorAll('path[data-orbit]')) : [];
+  var dots = hero ? [].slice.call(hero.querySelectorAll('circle[data-dot]')) : [];
+  if (hero && !reduce && paths.length && paths.length === dots.length) {
+    var lens = paths.map(function (p) { return p.getTotalLength(); });
+    var t0 = null, DUR = 5600;
+    var frame = function (now) {
+      if (t0 === null) t0 = now;
+      var t = ((now - t0) % DUR) / DUR;
+      var e = t < 0.10 ? 0 : (t > 0.90 ? 1 : (t - 0.10) / 0.80);
+      e = e < 0 ? 0 : (e > 1 ? 1 : e);
+      var fade = (e <= 0.001 || e >= 0.999) ? 0.3 : 1;
+      for (var i = 0; i < paths.length; i++) {
+        var pt = paths[i].getPointAtLength(lens[i] * e);
+        var d = dots[i];
+        if (!d) continue;
+        d.setAttribute('cx', pt.x.toFixed(1));
+        d.setAttribute('cy', pt.y.toFixed(1));
+        d.setAttribute('opacity', fade);
+      }
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  }
+})();
+</script>
+
+</body>
+</html>

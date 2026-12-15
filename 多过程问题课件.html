@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>匀变速直线运动 · 多过程问题 · 可视化课件 · Lemin Huang</title>
+<style>
+  body {
+    margin: 0; padding: 24px 16px 48px;
+    background: #FAFAF8; color: #2C2C2A;
+    font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; line-height: 1.7;
+  }
+  .wrap { max-width: 900px; margin: 0 auto; }
+  h1 { font-size: 22px; color: #534AB7; margin: 0 0 6px; }
+  .lead { font-size: 14px; color: #55534E; margin: 0 0 22px; }
+  .card { background: #fff; border: 1px solid #E4E2DC; border-radius: 12px; padding: 18px 20px 22px; margin-bottom: 26px; }
+  h2 { font-size: 17px; color: #534AB7; margin: 0 0 4px; }
+  .src { font-size: 13px; color: #7A7872; margin: 0 0 12px; }
+  .q { font-size: 14px; background: #F4F3EF; border-left: 4px solid #534AB7; padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 0 0 14px; }
+  .steps { font-size: 13px; background: #F7F9F4; border: 1px solid #DDE7D4; border-radius: 8px; padding: 8px 14px; margin: 0 0 14px; color: #2F4A22; }
+  .ctrls { display: flex; flex-wrap: wrap; gap: 14px 26px; margin-bottom: 14px; }
+  .ctl { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+  .ctl label { color: #55534E; white-space: nowrap; }
+  .ctl input[type=range] { width: 132px; }
+  .ctl .val { font-weight: 500; color: #534AB7; min-width: 66px; }
+  .btns { margin: 10px 0 14px; }
+  button { font-family: inherit; font-size: 13px; padding: 6px 16px; margin-right: 10px; border: 1px solid #534AB7; background: #fff; color: #534AB7; border-radius: 8px; cursor: pointer; }
+  button:hover { background: #534AB7; color: #fff; }
+  .rows { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .kpi { flex: 1 1 150px; border: 1px solid #E4E2DC; border-radius: 10px; padding: 8px 12px; background: #FDFDFC; }
+  .kpi .k { font-size: 12px; color: #7A7872; display: block; }
+  .kpi .v { font-size: 15px; font-weight: 500; }
+  .kpi.ok .v { color: #0F6E56; }
+  .kpi.warn .v { color: #D97706; }
+  .kpi.bad .v { color: #A32D2D; }
+  .note { font-size: 13px; color: #55534E; margin: 14px 0 0; }
+  svg { display: block; margin: 0 auto; }
+</style>
+<!-- local-offline-topic -->
+<meta name="author" content="Lemin Huang">
+<style>
+.course-credit {
+  display:inline-block; white-space:nowrap; vertical-align:baseline;
+  font:italic 500 15px/1.15 Georgia, "Times New Roman", serif;
+  letter-spacing:.018em; color:inherit; border-inline-start:1px solid currentColor;
+  padding-inline-start:10px; margin-inline-start:12px;
+}
+.hero .hero-eyebrow {flex-wrap:wrap}
+.hero-eyebrow .course-credit {margin-inline-start:0; font-size:14px}
+</style>
+</head>
+<body>
+<a href="index.html" style="position:fixed;top:12px;right:12px;z-index:999;background:#534AB7;color:#fff;padding:7px 14px;border-radius:999px;font-size:13px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.18);">⌂ 返回目录</a>
+
+<div class="wrap">
+  <h1>匀变速直线运动 · 多过程问题<span class="course-credit" aria-label="课件制作 Lemin Huang">Lemin Huang</span></h1>
+  <p class="lead">三步法：① 画分段示意 → ② 标出共用速度（前段末速＝后段初速）→ ③ 逐段套公式</p>
+
+  <section class="card">
+    <h2>模块一 · 跳伞：自由落体 + 匀减速落地</h2>
+    <p class="src">题源：东莞中学松山湖学校 2025—2026 学年高一第一次段考 Q16</p>
+    <p class="q">直升机悬停在离地面 224 m 处，运动员离开飞机做自由落体运动，运动 5 s 后打开降落伞，展伞后匀减速下降，落地速度 5 m/s。求展伞时离地高度、减速过程的加速度、空中运动的总时间。</p>
+    <div class="steps">连接点：<b>展伞瞬间的速度 v₁ = g·t₁</b>——它既是自由落体段的末速度，也是减速段的初速度，两段共用这一个速度。</div>
+    <div class="ctrls">
+      <div class="ctl"><label>离地高度 H</label><input type="range" id="s1H" min="150" max="320" step="1" value="224" data-dig="0"><span class="val" id="s1HV">224 m</span></div>
+      <div class="ctl"><label>自由落体时间 t₁</label><input type="range" id="s1T" min="2" max="6.5" step="0.1" value="5" data-dig="1"><span class="val" id="s1TV">5.0 s</span></div>
+      <div class="ctl"><label>落地速度 v</label><input type="range" id="s1V" min="1" max="15" step="0.5" value="5" data-dig="1"><span class="val" id="s1VV">5.0 m/s</span></div>
+    </div>
+    <div class="btns"><button id="btn1Play">播放</button><button id="btn1Reset">重播</button></div>
+    <svg id="svg1" viewBox="0 0 680 440" width="100%" role="img" aria-label="跳伞过程的竖直分段示意与速度时间图"></svg>
+    <div class="rows">
+      <div class="kpi"><span class="k">展伞速度 / 已落高度</span><span class="v" id="k1a">—</span></div>
+      <div class="kpi" id="k1bBox"><span class="k">展伞时离地高度</span><span class="v" id="k1b">—</span></div>
+      <div class="kpi"><span class="k">减速加速度</span><span class="v" id="k1c">—</span></div>
+      <div class="kpi"><span class="k">减速用时 / 总时间</span><span class="v" id="k1d">—</span></div>
+    </div>
+    <p class="note">把 <b>t₁ 调大</b>：展伞前落得更多，剩余高度变小，减速段必须用更大加速度才停得下来；<b>t₁ 调到 h₁ ≥ H</b> 时自由落体段本身就超标了，读数会直接给出提示。</p>
+  </section>
+
+  <section class="card">
+    <h2>模块二 · 跳水：空中自由落体 + 入水匀减速到最低点</h2>
+    <p class="src">题源：东莞市东华高级中学 2024—2025 学年高一 10 月月考 Q13</p>
+    <p class="q">运动员从最高点到入水为自由落体，最高点至水面高 11.25 m；入水后匀减速下降 4.5 m 到达最低点。求入水瞬间速度、入水后的加速度、全过程总时间。</p>
+    <div class="steps">连接点：<b>入水瞬间的速度</b>由自由落体段给出（v = √(2gh₁)），它同时是入水减速段的初速度，末速度为 0。</div>
+    <div class="ctrls">
+      <div class="ctl"><label>最高点到水面 h₁</label><input type="range" id="s2A" min="4" max="20" step="0.25" value="11.25" data-dig="2"><span class="val" id="s2AV">11.25 m</span></div>
+      <div class="ctl"><label>入水深度 h₂</label><input type="range" id="s2B" min="2" max="10" step="0.25" value="4.5" data-dig="2"><span class="val" id="s2BV">4.50 m</span></div>
+    </div>
+    <div class="btns"><button id="btn2Play">播放</button><button id="btn2Reset">重播</button></div>
+    <svg id="svg2" viewBox="0 0 680 440" width="100%" role="img" aria-label="跳水过程的竖直分段示意与速度时间图"></svg>
+    <div class="rows">
+      <div class="kpi"><span class="k">入水瞬间速度</span><span class="v" id="k2a">—</span></div>
+      <div class="kpi"><span class="k">入水后加速度</span><span class="v" id="k2b">—</span></div>
+      <div class="kpi"><span class="k">下落 / 入水用时</span><span class="v" id="k2c">—</span></div>
+      <div class="kpi"><span class="k">全过程总时间</span><span class="v" id="k2d">—</span></div>
+    </div>
+    <p class="note">两段的<b>速率变化方向相反</b>：v–t 图先是一条上升的直线（自由落体），接着一条下降直线（入水减速），先上后下，最后回到零。</p>
+  </section>
+
+  <section class="card">
+    <h2>模块三 · 卡车：减速至 v₁ 再加速回原速</h2>
+    <p class="src">题源：广东东莞高级中学 2025—2026 学年高一第一次教学质量检查 Q19</p>
+    <p class="q">卡车以 v₀ 匀速行驶，遇红灯开始匀减速，减速到 v₁ 时信号变绿，随即加速，只用了减速过程一半的时间就加速回原速，全过程共 12 s。求两段加速度大小、指定时刻的速度、全过程位移，并画出 v–t 与 a–t 图像。</p>
+    <div class="steps">先解时间关系：<b>t₁ + t₂ = 12 s 且 t₂ = t₁ / 2</b>，得 t₁ = 8 s、t₂ = 4 s，两段加速度才算得出来。</div>
+    <div class="ctrls">
+      <div class="ctl"><label>初速度 v₀</label><input type="range" id="s3V0" min="6" max="20" step="0.5" value="10" data-dig="1"><span class="val" id="s3V0V">10.0 m/s</span></div>
+      <div class="ctl"><label>减速末速度 v₁（小于 v₀）</label><input type="range" id="s3V1" min="0" max="8" step="0.5" value="2" data-dig="1"><span class="val" id="s3V1V">2.0 m/s</span></div>
+      <div class="ctl"><label>全过程时间 t</label><input type="range" id="s3T" min="6" max="20" step="0.5" value="12" data-dig="1"><span class="val" id="s3TV">12.0 s</span></div>
+    </div>
+    <div class="btns"><button id="btn3Play">播放</button><button id="btn3Reset">重播</button></div>
+    <svg id="svg3" viewBox="0 0 680 650" width="100%" role="img" aria-label="卡车的速度时间图与加速度时间图"></svg>
+    <div class="rows">
+      <div class="kpi"><span class="k">减速 / 加速加速度</span><span class="v" id="k3a">—</span></div>
+      <div class="kpi"><span class="k">两段用时</span><span class="v" id="k3b">—</span></div>
+      <div class="kpi"><span class="k">总时间的 1/6 与 5/6 时刻的速度</span><span class="v" id="k3c">—</span></div>
+      <div class="kpi"><span class="k">两段位移 / 总位移</span><span class="v" id="k3d">—</span></div>
+    </div>
+    <p class="note">v–t 图的<b>面积就是位移</b>：减速段是向下倾斜的梯形、加速段是向上倾斜的梯形，两块面积之和＝全过程位移，下面的位移条按比例实时填充。a–t 图则是两条反向的水平线段。</p>
+  </section>
+</div>
+
+<script>
+"use strict";
+function $(id) { return document.getElementById(id); }
+function f(x, d) { return (+x).toFixed(d); }
+
+function bindSliders(pairs) {
+  pairs.forEach(function (p) {
+    var el = $(p.id), out = $(p.id + 'V');
+    function upd() { out.textContent = f(el.value, p.dig) + p.unit; }
+    el.addEventListener('input', upd);
+    upd();
+  });
+}
+
+/* ============================================================
+   通用：v–t 图（分段着色 + 当前时刻的面积累积 + 游标）
+   ============================================================ */
+function vtChart(cfg) {
+  var g = '';
+  var px0 = cfg.x0, px1 = cfg.x1, py0 = cfg.y0, py1 = cfg.y1;
+  var TX = function (t) { return px0 + (t / cfg.T) * (px1 - px0); };
+  var VY = function (v) { return py0 - (v / cfg.vTop) * (py0 - py1); };
+  var i;
+  for (i = 0; i <= 4; i++) {
+    var v = cfg.vTop * i / 4;
+    if (i) {
+      g += '<line x1="' + px0 + '" y1="' + VY(v) + '" x2="' + px1 + '" y2="' + VY(v) + '" stroke="#EFEEE9" stroke-width="0.5"/>';
+      g += '<text x="' + (px0 - 6) + '" y="' + (VY(v) + 4) + '" font-size="11" fill="#8A8882" text-anchor="end">' + f(v, 0) + '</text>';
+    }
+  }
+  var tStep = cfg.T <= 6 ? 1 : (cfg.T <= 14 ? 2 : 4);
+  for (i = 0; i <= cfg.T + 1e-9; i += tStep) {
+    g += '<line x1="' + TX(i) + '" y1="' + py0 + '" x2="' + TX(i) + '" y2="' + (py0 + 4) + '" stroke="#D8D6D0" stroke-width="0.5"/>';
+    g += '<text x="' + TX(i) + '" y="' + (py0 + 17) + '" font-size="11" fill="#8A8882" text-anchor="middle">' + f(i, 0) + '</text>';
+  }
+  /* 面积（位移）填充 */
+  var tCut = cfg.tElapsed || 0;
+  cfg.segs.forEach(function (sg) {
+    var a = sg.t0, b = Math.min(sg.t1, tCut);
+    if (b <= a) return;
+    var k = (sg.v1 - sg.v0) / (sg.t1 - sg.t0);
+    var poly = [TX(a) + ' ' + py0];
+    var n = 24;
+    for (var j = 0; j <= n; j++) {
+      var tt = a + (b - a) * j / n;
+      poly.push(f(TX(tt), 1) + ' ' + f(VY(sg.v0 + k * (tt - sg.t0)), 1));
+    }
+    poly.push(TX(b) + ' ' + py0);
+    g += '<polygon points="' + poly.join(' ') + '" fill="' + sg.fill + '" stroke="none"/>';
+  });
+  /* 坐标轴（画在面积之上，保证清晰） */
+  g += '<line x1="' + px0 + '" y1="' + py0 + '" x2="' + px1 + '" y2="' + py0 + '" stroke="#D8D6D0" stroke-width="1"/>';
+  g += '<line x1="' + px0 + '" y1="' + py0 + '" x2="' + px0 + '" y2="' + (py1 - 14) + '" stroke="#D8D6D0" stroke-width="1"/>';
+  /* 折线 */
+  cfg.segs.forEach(function (sg) {
+    g += '<line x1="' + TX(sg.t0) + '" y1="' + VY(sg.v0) + '" x2="' + TX(sg.t1) + '" y2="' + VY(sg.v1) + '" stroke="' + sg.color + '" stroke-width="2"/>';
+  });
+  if (cfg.divideT !== undefined && cfg.divideT > 0 && cfg.divideT < cfg.T) {
+    g += '<line x1="' + TX(cfg.divideT) + '" y1="' + py1 + '" x2="' + TX(cfg.divideT) + '" y2="' + py0 + '" stroke="#B4B2A9" stroke-width="1" stroke-dasharray="4 3"/>';
+    g += '<text x="' + (TX(cfg.divideT) + 4) + '" y="' + (py1 + 12) + '" font-size="11" fill="#7A7872">分段点 t=' + f(cfg.divideT, cfg.dig) + ' s</text>';
+  }
+  if (cfg.marks) cfg.marks.forEach(function (m) {
+    g += '<circle cx="' + TX(m.t) + '" cy="' + VY(m.v) + '" r="4" fill="' + m.color + '"/>';
+    g += '<text x="' + (TX(m.t) + 6) + '" y="' + (VY(m.v) + (m.dy || -9)) + '" font-size="11" fill="' + m.color + '" paint-order="stroke" stroke="#FAFAF8" stroke-width="3">' + m.text + '</text>';
+  });
+  var vv = 0;
+  if (tCut > 0) {
+    cfg.segs.forEach(function (sg) {
+      if (tCut >= sg.t0 && tCut <= sg.t1) vv = sg.v0 + (sg.v1 - sg.v0) * (tCut - sg.t0) / (sg.t1 - sg.t0);
+    });
+    g += '<line x1="' + TX(tCut) + '" y1="' + py0 + '" x2="' + TX(tCut) + '" y2="' + VY(vv) + '" stroke="#534AB7" stroke-width="0.5" stroke-dasharray="3 3"/>';
+    g += '<circle cx="' + TX(tCut) + '" cy="' + VY(vv) + '" r="4.5" fill="#534AB7"/>';
+    g += '<text x="' + px0 + '" y="' + (py0 + 35) + '" font-size="12" fill="#534AB7">t = ' + f(tCut, cfg.dig) + ' s　v = ' + f(vv, 1) + ' m/s</text>';
+  }
+  g += '<text x="' + px1 + '" y="' + (py0 + 35) + '" font-size="13" fill="#55534E" text-anchor="end">时间 t / s</text>';
+  g += '<text x="' + (px0 - 44) + '" y="' + (py1 - 38) + '" font-size="13" fill="#55534E">v / (m·s⁻¹)</text>';
+  return g;
+}
+
+/* 位移累积条 */
+function dispBar(x, y, w, h, items, total) {
+  var g = '', acc = 0;
+  g += '<text x="' + x + '" y="' + (y - 6) + '" font-size="12" fill="#55534E">位移累积（每段面积＝该段位移）</text>';
+  var sum = 0;
+  items.forEach(function (it) { sum += Math.max(0, it.v); });
+  var base = total > 0 ? sum : 0;
+  items.forEach(function (it) {
+    var wid = base > 0 ? (Math.max(0, it.v) / base) * w : 0;
+    if (acc + wid > w) wid = Math.max(0, w - acc);
+    g += '<rect x="' + (x + acc) + '" y="' + y + '" width="' + wid + '" height="' + h + '" fill="' + it.fill + '" stroke="' + it.color + '" stroke-width="0.5"/>';
+    if (wid > 50) g += '<text x="' + (x + acc + wid / 2) + '" y="' + (y + h / 2 + 4) + '" font-size="11" fill="' + it.color + '" text-anchor="middle">' + it.label + '</text>';
+    acc += wid;
+  });
+  g += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="none" stroke="#D8D6D0" stroke-width="0.5"/>';
+  g += '<text x="' + (x + w) + '" y="' + (y + h + 16) + '" font-size="12" fill="#534AB7" text-anchor="end">合计 ' + f(total, 1) + ' m</text>';
+  return g;
+}
+
+/* ============================================================
+   模块一：跳伞
+   ============================================================ */
+var P1 = { H: 224, t1: 5, vl: 5, g: 10, t: 0, playing: false };
+
+function p1Read() { P1.H = +$('s1H').value; P1.t1 = +$('s1T').value; P1.vl = +$('s1V').value; }
+function p1Calc() {
+  var v1 = P1.g * P1.t1;
+  var h1 = 0.5 * P1.g * P1.t1 * P1.t1;
+  var h2 = P1.H - h1;
+  var ok = (h2 > 1e-9) && (v1 > P1.vl);
+  var a2 = ok ? (v1 * v1 - P1.vl * P1.vl) / (2 * h2) : 0;
+  var t2 = ok ? (v1 - P1.vl) / a2 : 0;
+  return { v1: v1, h1: h1, h2: h2, a2: a2, t2: t2, T: P1.t1 + t2, ok: ok };
+}
+
+function p1Draw() {
+  var c = p1Calc(), s = '';
+  var H = Math.max(P1.H, c.h1 + 1), yTop = 62, yBot = 322;
+  s += '<text x="40" y="30" font-size="13" fill="#55534E">竖直分段示意（高度等比，横虚线每 50 m）</text>';
+  for (var hm = 50; hm <= H; hm += 50) {
+    var yy = yBot - (hm / H) * (yBot - yTop);
+    s += '<line x1="60" y1="' + yy + '" x2="296" y2="' + yy + '" stroke="#F1EFE8" stroke-width="0.5"/>';
+  }
+  s += '<line x1="120" y1="' + yTop + '" x2="120" y2="' + yBot + '" stroke="#D8D6D0" stroke-width="1.5"/>';
+  s += '<line x1="64" y1="' + yBot + '" x2="200" y2="' + yBot + '" stroke="#5F5E5A" stroke-width="2"/>';
+  s += '<text x="204" y="' + (yBot + 4) + '" font-size="12" fill="#5F5E5A">地面</text>';
+  var yOpen = yBot - (Math.min(H, c.h2) / H) * (yBot - yTop);
+  s += '<line x1="120" y1="' + yTop + '" x2="120" y2="' + yOpen + '" stroke="#A32D2D" stroke-width="2.5"/>';
+  s += '<line x1="120" y1="' + yOpen + '" x2="120" y2="' + yBot + '" stroke="#0F6E56" stroke-width="2.5"/>';
+  s += '<line x1="112" y1="' + yOpen + '" x2="140" y2="' + yOpen + '" stroke="#534AB7" stroke-width="1.5"/>';
+  s += '<text x="146" y="' + (yOpen + 4) + '" font-size="11" fill="#534AB7">展伞点</text>';
+  s += '<circle cx="120" cy="' + yTop + '" r="6" fill="#D3D1C7" stroke="#5F5E5A" stroke-width="1"/>';
+  s += '<text x="92" y="' + (yTop - 8) + '" font-size="12" fill="#5F5E5A" text-anchor="middle">起跳</text>';
+  var yDot = c.ok
+    ? (P1.t <= P1.t1 ? yTop + (P1.t / P1.t1)**2 * (yOpen - yTop)
+      : yOpen + ((c.v1*(P1.t-P1.t1)-0.5*c.a2*(P1.t-P1.t1)**2)/c.h2) * (yBot - yOpen))
+    : yBot;
+  s += '<circle cx="120" cy="' + Math.max(yTop, Math.min(yBot, yDot)) + '" r="7" fill="#B5D4F4" stroke="#185FA5" stroke-width="1"/>';
+  s += '<text x="60" y="' + (yTop + 16) + '" font-size="11" fill="#A32D2D">H = ' + f(P1.H, 0) + ' m</text>';
+  s += '<text x="60" y="' + (yOpen + 4) + '" font-size="11" fill="#0F6E56" text-anchor="end">剩余 ' + f(c.h2, 0) + ' m</text>';
+
+  var x0 = 372, px0 = 424, px1 = 640, py0 = 300, py1 = 96;
+  s += '<text x="' + x0 + '" y="30" font-size="13" fill="#55534E">速度—时间图</text>';
+  var vTop = Math.max(10, Math.ceil(c.v1 / 10) * 10);
+  s += vtChart({
+    x0: px0, x1: px1, y0: py0, y1: py1, T: Math.max(4, Math.ceil(c.T + 1)),
+    vTop: vTop, tElapsed: c.ok ? P1.t : 0, dig: 1, divideT: P1.t1,
+    segs: [
+      { t0: 0, v0: 0, t1: P1.t1, v1: c.v1, color: '#A32D2D', fill: 'rgba(163,45,45,.14)' },
+      { t0: P1.t1, v0: c.v1, t1: c.T, v1: c.ok ? P1.vl : 0, color: '#0F6E56', fill: 'rgba(15,110,86,.16)' }
+    ],
+    marks: [{ t: P1.t1, v: c.v1, color: '#534AB7', text: '共用速度 ' + f(c.v1, 1), dy: -10 }]
+  });
+  s += dispBar(px0, 370, px1 - px0, 22, [
+    { v: c.h1, fill: 'rgba(163,45,45,.16)', color: '#A32D2D', label: 'h₁=' + f(c.h1, 1) + ' m' },
+    { v: c.h2, fill: 'rgba(15,110,86,.18)', color: '#0F6E56', label: 'h₂=' + f(c.h2, 1) + ' m' }
+  ], c.h1 + c.h2);
+  s += '<text x="40" y="424" font-size="12" fill="#8A8882">两段位移之比＝v–t 图两块面积之比</text>';
+
+  $('btn1Play').disabled=$('btn1Reset').disabled=!c.ok;
+if(!c.ok){P1.t=0;P1.playing=false;$('btn1Play').textContent='播放';}
+$('svg1').innerHTML = c.ok?s:'<text x="40" y="110" font-size="17">此时已到达地面，无展伞减速区间。请缩短自由落体时间。</text>';
+
+  $('k1a').textContent = !c.ok?'—':f(c.v1, 2) + ' m/s ｜ ' + f(c.h1, 2) + ' m';
+  $('k1b').textContent = c.ok ? f(c.h2, 2) + ' m'
+    : (c.h2 <= 1e-9 ? '自由落体已落 ' + f(c.h1, 1) + ' m ≥ H，需减小 t₁' : '落地速度给得过高，需减小落地速度或增大 t₁');
+  $('k1bBox').className = 'kpi' + (c.ok ? '' : ' bad');
+  $('k1c').textContent = c.ok ? f(c.a2, 2) + ' m/s²（竖直向上）' : '—';
+  $('k1d').textContent = c.ok ? f(c.t2, 2) + ' s ｜ ' + f(c.T, 2) + ' s' : '—';
+}
+
+/* ============================================================
+   模块二：跳水
+   ============================================================ */
+var P2 = { h1: 11.25, h2: 4.5, g: 10, t: 0, playing: false };
+
+function p2Read() { P2.h1 = +$('s2A').value; P2.h2 = +$('s2B').value; }
+function p2Calc() {
+  var v = Math.sqrt(2 * P2.g * P2.h1);
+  var t1 = Math.sqrt(2 * P2.h1 / P2.g);
+  var a = v * v / (2 * P2.h2);
+  var t2 = v / a;
+  return { v: v, t1: t1, a: a, t2: t2, T: t1 + t2 };
+}
+
+function p2Draw() {
+  var c = p2Calc(), s = '';
+  var yTop = 62, ySurf = yTop + 260*P2.h1/(P2.h1+P2.h2), yBot = 322;
+  s += '<text x="40" y="30" font-size="13" fill="#55534E">竖直分段示意（以水面为分界）</text>';
+  s += '<rect x="60" y="' + ySurf + '" width="236" height="' + (yBot - ySurf) + '" fill="rgba(24,95,165,.08)"/>';
+  s += '<line x1="60" y1="' + ySurf + '" x2="296" y2="' + ySurf + '" stroke="#185FA5" stroke-width="1.5"/>';
+  s += '<text x="60" y="' + (ySurf - 6) + '" font-size="12" fill="#185FA5">水面</text>';
+  s += '<line x1="120" y1="' + yTop + '" x2="120" y2="' + ySurf + '" stroke="#A32D2D" stroke-width="2.5"/>';
+  s += '<line x1="120" y1="' + ySurf + '" x2="120" y2="' + yBot + '" stroke="#0F6E56" stroke-width="2.5"/>';
+  s += '<circle cx="120" cy="' + yTop + '" r="6" fill="#D3D1C7" stroke="#5F5E5A" stroke-width="1"/>';
+  s += '<text x="92" y="' + (yTop - 8) + '" font-size="12" fill="#5F5E5A" text-anchor="middle">最高点</text>';
+  s += '<text x="132" y="' + (yTop + 18) + '" font-size="11" fill="#A32D2D">自由落体 h₁ = ' + f(P2.h1, 2) + ' m</text>';
+  s += '<text x="132" y="' + (ySurf + 20) + '" font-size="11" fill="#0F6E56">匀减速 h₂ = ' + f(P2.h2, 2) + ' m</text>';
+  s += '<text x="132" y="' + (yBot - 4) + '" font-size="11" fill="#0F6E56">最低点（v = 0）</text>';
+  var yDot = P2.t <= c.t1
+    ? yTop + (P2.t / c.t1)**2 * (ySurf - yTop)
+    : ySurf + (1-((c.T-P2.t)/c.t2)**2) * (yBot - ySurf);
+  s += '<circle cx="120" cy="' + Math.max(yTop, Math.min(yBot, yDot)) + '" r="7" fill="#B5D4F4" stroke="#185FA5" stroke-width="1"/>';
+
+  var x0 = 372, px0 = 424, px1 = 640, py0 = 300, py1 = 96;
+  s += '<text x="' + x0 + '" y="30" font-size="13" fill="#55534E">速度—时间图</text>';
+  s += vtChart({
+    x0: px0, x1: px1, y0: py0, y1: py1, T: Math.max(3, Math.ceil(c.T + 1)),
+    vTop: Math.max(5, Math.ceil(c.v / 5) * 5), tElapsed: P2.t, dig: 1, divideT: c.t1,
+    segs: [
+      { t0: 0, v0: 0, t1: c.t1, v1: c.v, color: '#A32D2D', fill: 'rgba(163,45,45,.14)' },
+      { t0: c.t1, v0: c.v, t1: c.T, v1: 0, color: '#0F6E56', fill: 'rgba(15,110,86,.16)' }
+    ],
+    marks: [{ t: c.t1, v: c.v, color: '#534AB7', text: '入水 ' + f(c.v, 2), dy: -10 }]
+  });
+  s += dispBar(px0, 370, px1 - px0, 22, [
+    { v: P2.h1, fill: 'rgba(163,45,45,.16)', color: '#A32D2D', label: 'h₁=' + f(P2.h1, 2) + ' m' },
+    { v: P2.h2, fill: 'rgba(15,110,86,.18)', color: '#0F6E56', label: 'h₂=' + f(P2.h2, 2) + ' m' }
+  ], P2.h1 + P2.h2);
+  s += '<text x="40" y="424" font-size="12" fill="#8A8882">入水段斜率绝对值 '+(P2.h1>P2.h2?'大于':P2.h1<P2.h2?'小于':'等于')+' g</text>';
+
+  $('svg2').innerHTML = s;
+
+  $('k2a').textContent = f(c.v, 2) + ' m/s';
+  $('k2b').textContent = f(c.a, 2) + ' m/s²（竖直向上）';
+  $('k2c').textContent = f(c.t1, 2) + ' s ｜ ' + f(c.t2, 2) + ' s';
+  $('k2d').textContent = f(c.T, 2) + ' s';
+}
+
+/* ============================================================
+   模块三：卡车
+   ============================================================ */
+var P3 = { v0: 10, v1: 2, T: 12, t: 0, playing: false };
+
+function p3Read() { P3.v0 = +$('s3V0').value; $('s3V1').max=Math.min(8,P3.v0-0.5);P3.v1=+$('s3V1').value;$('s3V1V').textContent=f(P3.v1,1)+' m/s'; P3.T = +$('s3T').value; }
+function p3Calc() {
+  var v0 = P3.v0, v1 = Math.min(P3.v1, v0 - 0.5), T = P3.T;
+  var t1 = 2 * T / 3, t2 = T / 3;
+  var a1 = (v0 - v1) / t1, a2 = (v0 - v1) / t2;
+  var x1 = (v0 + v1) / 2 * t1, x2 = (v0 + v1) / 2 * t2;
+  function vAt(tt) { return tt <= t1 ? v0 - a1 * tt : v1 + a2 * (tt - t1); }
+  return { v0: v0, v1: v1, t1: t1, t2: t2, a1: a1, a2: a2, x1: x1, x2: x2, X: x1 + x2, vAt: vAt };
+}
+
+function p3Draw() {
+  var c = p3Calc(), s = '';
+  var px0 = 128, px1 = 620, py0 = 240, py1 = 86;
+  s += '<text x="40" y="30" font-size="13" fill="#55534E">① 速度—时间图</text>';
+  s += vtChart({
+    x0: px0, x1: px1, y0: py0, y1: py1, T: P3.T,
+    vTop: Math.max(5, Math.ceil(c.v0 / 5) * 5), tElapsed: P3.t, dig: 0, divideT: c.t1,
+    segs: [
+      { t0: 0, v0: c.v0, t1: c.t1, v1: c.v1, color: '#D97706', fill: 'rgba(217,119,6,.16)' },
+      { t0: c.t1, v0: c.v1, t1: P3.T, v1: c.v0, color: '#0F6E56', fill: 'rgba(15,110,86,.16)' }
+    ],
+    marks: [
+      { t: 0, v: c.v0, color: '#D97706', text: 'v₀=' + f(c.v0, 1), dy: -9 },
+      { t: c.t1, v: c.v1, color: '#534AB7', text: '共用速度 ' + f(c.v1, 1), dy: 18 },
+      { t: P3.T, v: c.v0, color: '#0F6E56', text: '回到 ' + f(c.v0, 1), dy: -9 }
+    ]
+  });
+  s += dispBar(px0, 300, px1 - px0, 22, [
+    { v: c.x1, fill: 'rgba(217,119,6,.18)', color: '#D97706', label: '减速段 x₁=' + f(c.x1, 1) + ' m' },
+    { v: c.x2, fill: 'rgba(15,110,86,.18)', color: '#0F6E56', label: '加速段 x₂=' + f(c.x2, 1) + ' m' }
+  ], c.X);
+
+  /* ② a–t 图 */
+  var qx0 = 128, qx1 = 620, qy0 = 560, qy1 = 400, qmid = 480;
+  s += '<text x="40" y="382" font-size="13" fill="#55534E">② 加速度—时间图（题目第(2)问要求作图）</text>';
+  var aTop = Math.max(1, Math.ceil(Math.max(c.a1, c.a2)));
+  var AY = function (a) { return qmid - (a / aTop) * (qmid - qy1); };
+  var BY = function (a) { return qmid + (Math.abs(a) / aTop) * (qy0 - qmid); };
+  var TXX = function (t) { return qx0 + (t / P3.T) * (qx1 - qx0); };
+  for (var i = 1; i <= 4; i++) {
+    var av = aTop * i / 4;
+    s += '<line x1="' + qx0 + '" y1="' + AY(av) + '" x2="' + qx1 + '" y2="' + AY(av) + '" stroke="#EFEEE9" stroke-width="0.5"/>';
+    s += '<text x="' + (qx0 - 6) + '" y="' + (AY(av) + 4) + '" font-size="11" fill="#8A8882" text-anchor="end">' + f(av, 1) + '</text>';
+    s += '<line x1="' + qx0 + '" y1="' + BY(av) + '" x2="' + qx1 + '" y2="' + BY(av) + '" stroke="#EFEEE9" stroke-width="0.5"/>';
+    s += '<text x="' + (qx0 - 6) + '" y="' + (BY(av) + 4) + '" font-size="11" fill="#8A8882" text-anchor="end">−' + f(av, 1) + '</text>';
+  }
+  s += '<line x1="' + qx0 + '" y1="' + qy0 + '" x2="' + qx1 + '" y2="' + qy0 + '" stroke="#D8D6D0" stroke-width="1"/>';
+  s += '<line x1="' + qx0 + '" y1="' + qy1 + '" x2="' + qx0 + '" y2="' + qy0 + '" stroke="#D8D6D0" stroke-width="1"/>';
+  s += '<line x1="' + qx0 + '" y1="' + qmid + '" x2="' + qx1 + '" y2="' + qmid + '" stroke="#B4B2A9" stroke-width="1" stroke-dasharray="4 3"/>';
+  s += '<text x="' + (qx0 - 6) + '" y="' + (qmid + 4) + '" font-size="11" fill="#8A8882" text-anchor="end">0</text>';
+  s += '<rect x="' + TXX(0) + '" y="' + AY(c.a1) + '" width="' + (TXX(c.t1) - TXX(0)) + '" height="' + (qmid - AY(c.a1)) + '" fill="rgba(217,119,6,.35)"/>';
+  s += '<rect x="' + TXX(c.t1) + '" y="' + qmid + '" width="' + (TXX(P3.T) - TXX(c.t1)) + '" height="' + (BY(c.a2) - qmid) + '" fill="rgba(15,110,86,.35)"/>';
+  s += '<text x="' + ((TXX(0) + TXX(c.t1)) / 2) + '" y="' + (AY(c.a1) - 8) + '" font-size="11" fill="#D97706" text-anchor="middle">+a₁ = ' + f(c.a1, 2) + ' m/s²</text>';
+  s += '<text x="' + ((TXX(c.t1) + TXX(P3.T)) / 2) + '" y="' + (BY(c.a2) - 8) + '" font-size="11" fill="#0F6E56" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">−a₂ = ' + f(c.a2, 2) + ' m/s²</text>';
+  s += '<line x1="' + TXX(c.t1) + '" y1="' + qy1 + '" x2="' + TXX(c.t1) + '" y2="' + qy0 + '" stroke="#B4B2A9" stroke-width="1" stroke-dasharray="4 3"/>';
+  var tStep = P3.T <= 8 ? 1 : 2;
+  for (var t = 0; t <= P3.T + 1e-9; t += tStep) {
+    s += '<line x1="' + TXX(t) + '" y1="' + qy0 + '" x2="' + TXX(t) + '" y2="' + (qy0 + 4) + '" stroke="#D8D6D0" stroke-width="0.5"/>';
+    s += '<text x="' + TXX(t) + '" y="' + (qy0 + 17) + '" font-size="11" fill="#8A8882" text-anchor="middle">' + f(t, 0) + '</text>';
+  }
+  s += '<text x="' + qx1 + '" y="' + (qy0 + 35) + '" font-size="13" fill="#55534E" text-anchor="end">时间 t / s</text>';
+  s += '<text x="' + (qx0 - 44) + '" y="' + (qy1 - 38) + '" font-size="13" fill="#55534E">a / (m·s⁻²)</text>';
+  s += '<text x="' + qx0 + '" y="' + (qy0 + 60) + '" font-size="12" fill="#8A8882">减速段 a 为负（与速度反向），加速段为正</text>';
+
+  $('svg3').innerHTML = s;
+
+  $('k3a').textContent = 'a₁ = ' + f(c.a1, 2) + ' ／ a₂ = ' + f(c.a2, 2) + ' m/s²';
+  $('k3b').textContent = 't₁ = ' + f(c.t1, 2) + ' s ｜ t₂ = ' + f(c.t2, 2) + ' s';
+  $('k3c').textContent = 't=' + f(c.t1 / 4, 2) + ' s → ' + f(c.vAt(c.t1 / 4), 2) + '；t=' + f(c.t1 + c.t2 / 2, 2) + ' s → ' + f(c.vAt(c.t1 + c.t2 / 2), 2) + ' m/s';
+  $('k3d').textContent = f(c.x1, 1) + ' ／ ' + f(c.x2, 1) + ' ／ ' + f(c.X, 1) + ' m';
+}
+
+/* ============================================================
+   动画
+   ============================================================ */
+var last = 0;
+function tick(now) {
+  var dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
+  last = now;
+  if (P1.playing) {
+    P1.t += dt * 3;
+    var e1 = p1Calc().T;
+    if (P1.t >= e1) { P1.t = e1; P1.playing = false; $('btn1Play').textContent = '重播'; }
+    p1Draw();
+  }
+  if (P2.playing) {
+    P2.t += dt * 2.4;
+    var e2 = p2Calc().T;
+    if (P2.t >= e2) { P2.t = e2; P2.playing = false; $('btn2Play').textContent = '重播'; }
+    p2Draw();
+  }
+  if (P3.playing) {
+    P3.t += dt * 6;
+    if (P3.t >= P3.T) { P3.t = P3.T; P3.playing = false; $('btn3Play').textContent = '重播'; }
+    p3Draw();
+  }
+  requestAnimationFrame(tick);
+}
+function toggle(P, endT, btnId, draw) {
+  if (P.t >= endT) { P.t = 0; P.playing = true; }
+  else P.playing = !P.playing;
+  $(btnId).textContent = P.playing ? '暂停' : '继续';
+  draw();
+}
+
+function boot() {
+  bindSliders([
+    { id: 's1H', dig: 0, unit: ' m' }, { id: 's1T', dig: 1, unit: ' s' }, { id: 's1V', dig: 1, unit: ' m/s' },
+    { id: 's2A', dig: 2, unit: ' m' }, { id: 's2B', dig: 2, unit: ' m' },
+    { id: 's3V0', dig: 1, unit: ' m/s' }, { id: 's3V1', dig: 1, unit: ' m/s' }, { id: 's3T', dig: 1, unit: ' s' }
+  ]);
+  ['s1H', 's1T', 's1V'].forEach(function (id) { $(id).addEventListener('input', function () { P1.t=0;p1Read(); p1Draw(); }); });
+  ['s2A', 's2B'].forEach(function (id) { $(id).addEventListener('input', function () { P2.t=0;p2Read(); p2Draw(); }); });
+  ['s3V0', 's3V1', 's3T'].forEach(function (id) { $(id).addEventListener('input', function () { P3.t=0;p3Read(); p3Draw(); }); });
+  $('btn1Play').addEventListener('click', function () { toggle(P1, p1Calc().T, 'btn1Play', p1Draw); });
+  $('btn1Reset').addEventListener('click', function () { P1.t = 0; P1.playing = true; $('btn1Play').textContent = '暂停'; p1Draw(); });
+  $('btn2Play').addEventListener('click', function () { toggle(P2, p2Calc().T, 'btn2Play', p2Draw); });
+  $('btn2Reset').addEventListener('click', function () { P2.t = 0; P2.playing = true; $('btn2Play').textContent = '暂停'; p2Draw(); });
+  $('btn3Play').addEventListener('click', function () { toggle(P3, P3.T, 'btn3Play', p3Draw); });
+  $('btn3Reset').addEventListener('click', function () { P3.t = 0; P3.playing = true; $('btn3Play').textContent = '暂停'; p3Draw(); });
+  p1Read(); p2Read(); p3Read();
+  p1Draw(); p2Draw(); p3Draw();
+  requestAnimationFrame(tick);
+}
+boot();
+</script>
+</body>
+</html>

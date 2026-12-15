@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>运动的描述 · 可视化课件 · Lemin Huang</title>
+<style>
+  body { margin: 0; padding: 24px 16px 48px; background: #FAFAF8; color: #2C2C2A;
+    font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; line-height: 1.7; }
+  .wrap { max-width: 900px; margin: 0 auto; }
+  h1 { font-size: 22px; color: #534AB7; margin: 0 0 6px; }
+  .lead { font-size: 14px; color: #55534E; margin: 0 0 22px; }
+  .card { background: #fff; border: 1px solid #E4E2DC; border-radius: 12px; padding: 18px 20px 22px; margin-bottom: 26px; }
+  h2 { font-size: 17px; color: #534AB7; margin: 0 0 4px; }
+  .src { font-size: 13px; color: #7A7872; margin: 0 0 12px; }
+  .q { font-size: 14px; background: #F4F3EF; border-left: 4px solid #534AB7; padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 0 0 14px; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 0 0 12px; font-size: 13px; }
+  .cnt { color: #534AB7; font-weight: 500; }
+  button { font-family: inherit; font-size: 13px; padding: 5px 14px; border: 1px solid #534AB7;
+    background: #fff; color: #534AB7; border-radius: 8px; cursor: pointer; }
+  button:hover { background: #534AB7; color: #fff; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { border: 1px solid #E4E2DC; padding: 8px 10px; font-size: 13.5px; vertical-align: top; text-align: left; }
+  th { background: #F4F3EF; color: #55534E; font-weight: 500; }
+  tr.grp td { background: #F0EBFA; color: #4a2f8f; font-weight: 500; font-size: 14px; }
+  th.c-st, td.c-st { width: 52%; }
+  th.c-ans, td.c-ans { width: 34%; color: #55534E; }
+  th.c-act, td.c-act { width: 14%; text-align: center; }
+  td.c-act button { padding: 3px 10px; font-size: 12px; }
+  tr.done td.c-ans { background: #F7F9F4; }
+  .yes { color: #0F6E56; font-weight: 500; }
+  .no { color: #A32D2D; font-weight: 500; }
+  .sw { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 12px; font-size: 13px; }
+  .sw button.on { background: #534AB7; color: #fff; }
+  .rows { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .kpi { flex: 1 1 158px; border: 1px solid #E4E2DC; border-radius: 10px; padding: 8px 12px; background: #FDFDFC; }
+  .kpi .k { font-size: 12px; color: #7A7872; display: block; }
+  .kpi .v { font-size: 15px; font-weight: 500; }
+  .kpi.hot .v { color: #A32D2D; }
+  .kpi.cool .v { color: #185FA5; }
+  .note { font-size: 13px; color: #55534E; margin: 14px 0 0; }
+  .note b { color: #A32D2D; }
+  ol.steps { font-size: 13.5px; margin: 12px 0 0; padding-left: 22px; color: #3A3833; }
+  ol.steps li { margin-bottom: 6px; }
+  svg { display: block; margin: 0 auto; }
+</style>
+<!-- local-offline-topic -->
+<meta name="author" content="Lemin Huang">
+<style>
+.course-credit {
+  display:inline-block; white-space:nowrap; vertical-align:baseline;
+  font:italic 500 15px/1.15 Georgia, "Times New Roman", serif;
+  letter-spacing:.018em; color:inherit; border-inline-start:1px solid currentColor;
+  padding-inline-start:10px; margin-inline-start:12px;
+}
+.hero .hero-eyebrow {flex-wrap:wrap}
+.hero-eyebrow .course-credit {margin-inline-start:0; font-size:14px}
+</style>
+</head>
+<body>
+<a href="index.html" style="position:fixed;top:12px;right:12px;z-index:999;background:#534AB7;color:#fff;padding:7px 14px;border-radius:999px;font-size:13px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.18);">⌂ 返回目录</a>
+
+<div class="wrap">
+  <h1>运动的描述 · 可视化课件<span class="course-credit" aria-label="课件制作 Lemin Huang">Lemin Huang</span></h1>
+  <p class="lead">先判一张表，再看一道题：平均值为什么有两个、正方向怎么影响符号</p>
+
+  <section class="card">
+    <h2>一、概念判断表（26 条）</h2>
+    <p class="src">覆盖三份东莞高一月考真题的概念考点：质点与参考系 · 时间与时刻 · 位移与路程 · 速度与速率 · 加速度与速度的关系 · 矢量与物理方法</p>
+    <div class="bar">
+      <button id="btnAll">全部揭示</button>
+      <button id="btnNone">全部收起</button>
+      <span class="cnt" id="tblCount">已判 0 / 26</span>
+    </div>
+    <table>
+      <tr><th class="c-st">陈述</th><th class="c-ans">判断与理由</th><th class="c-act">操作</th></tr>
+
+      <tr class="grp"><td colspan="3">一、质点与参考系</td></tr>
+      <tr><td class="c-st">1. 只有体积很小的物体才能看作质点。</td><td class="c-ans" id="a0">—</td><td class="c-act"><button id="b0">看答案</button></td></tr>
+      <tr><td class="c-st">2. 研究地球公转时，地球可以看作质点。</td><td class="c-ans" id="a1">—</td><td class="c-act"><button id="b1">看答案</button></td></tr>
+      <tr><td class="c-st">3. 参考系必须选择静止不动的物体。</td><td class="c-ans" id="a2">—</td><td class="c-act"><button id="b2">看答案</button></td></tr>
+      <tr><td class="c-st">4. 飞船与空间站对接完成后，以飞船为参考系，空间站是静止的。</td><td class="c-ans" id="a3">—</td><td class="c-act"><button id="b3">看答案</button></td></tr>
+
+      <tr class="grp"><td colspan="3">二、时刻与时间间隔</td></tr>
+      <tr><td class="c-st">5. “12 时”“16 时 36 分”指的都是时刻。</td><td class="c-ans" id="a4">—</td><td class="c-act"><button id="b4">看答案</button></td></tr>
+      <tr><td class="c-st">6. 潘展乐 100 米自由泳的成绩“46 秒 40”表示的是时刻。</td><td class="c-ans" id="a5">—</td><td class="c-act"><button id="b5">看答案</button></td></tr>
+      <tr><td class="c-st">7. 第 2 s 末与第 3 s 初是同一时刻。</td><td class="c-ans" id="a6">—</td><td class="c-act"><button id="b6">看答案</button></td></tr>
+      <tr><td class="c-st">8. “第 3 s 内”指的是 3 s 长的一段时间。</td><td class="c-ans" id="a7">—</td><td class="c-act"><button id="b7">看答案</button></td></tr>
+
+      <tr class="grp"><td colspan="3">三、位移与路程</td></tr>
+      <tr><td class="c-st">9. 路程一定大于位移的大小。</td><td class="c-ans" id="a8">—</td><td class="c-act"><button id="b8">看答案</button></td></tr>
+      <tr><td class="c-st">10. 在 50 m 长的泳池里游一个来回，成绩记作 100 米，这里的“100 米”是位移大小。</td><td class="c-ans" id="a9">—</td><td class="c-act"><button id="b9">看答案</button></td></tr>
+      <tr><td class="c-st">11. 物体往返一次回到出发点，位移大小一定为零。</td><td class="c-ans" id="a10">—</td><td class="c-act"><button id="b10">看答案</button></td></tr>
+      <tr><td class="c-st">12. 长方体表面上的蚂蚁从顶点 A 爬到对角顶点 B，无论走哪条路径，位移大小都相同。</td><td class="c-ans" id="a11">—</td><td class="c-act"><button id="b11">看答案</button></td></tr>
+
+      <tr class="grp"><td colspan="3">四、速度与平均速率</td></tr>
+      <tr><td class="c-st">13. 平均速率等于平均速度的大小。</td><td class="c-ans" id="a12">—</td><td class="c-act"><button id="b12">看答案</button></td></tr>
+      <tr><td class="c-st">14. 瞬时速率就是瞬时速度的大小。</td><td class="c-ans" id="a13">—</td><td class="c-act"><button id="b13">看答案</button></td></tr>
+      <tr><td class="c-st">15. 位移非零时，平均速度的方向与这段位移的方向相同。</td><td class="c-ans" id="a14">—</td><td class="c-act"><button id="b14">看答案</button></td></tr>
+      <tr><td class="c-st">16. 平均速率越大，平均速度一定越大。</td><td class="c-ans" id="a15">—</td><td class="c-act"><button id="b15">看答案</button></td></tr>
+      <tr><td class="c-st">17. 求平均速度必须用位移除以时间，不能用路程除以时间。</td><td class="c-ans" id="a16">—</td><td class="c-act"><button id="b16">看答案</button></td></tr>
+
+      <tr class="grp"><td colspan="3">五、加速度与速度的关系</td></tr>
+      <tr><td class="c-st">18. 速度大的物体，加速度一定大。</td><td class="c-ans" id="a17">—</td><td class="c-act"><button id="b17">看答案</button></td></tr>
+      <tr><td class="c-st">19. 速度为零时，加速度一定为零。</td><td class="c-ans" id="a18">—</td><td class="c-act"><button id="b18">看答案</button></td></tr>
+      <tr><td class="c-st">20. 一段时间内加速度与速度始终同向，则速率不断增大。</td><td class="c-ans" id="a19">—</td><td class="c-act"><button id="b19">看答案</button></td></tr>
+      <tr><td class="c-st">21. 加速度越大，速度的变化量一定越大。</td><td class="c-ans" id="a20">—</td><td class="c-act"><button id="b20">看答案</button></td></tr>
+      <tr><td class="c-st">22. 加速度逐渐减小，速度也一定逐渐减小。</td><td class="c-ans" id="a21">—</td><td class="c-act"><button id="b21">看答案</button></td></tr>
+      <tr><td class="c-st">23. 非零速度变化量 Δv 的方向与同一时段平均加速度的方向相同。</td><td class="c-ans" id="a22">—</td><td class="c-act"><button id="b22">看答案</button></td></tr>
+
+      <tr class="grp"><td colspan="3">六、矢量、标量与研究方法</td></tr>
+      <tr><td class="c-st">24. 位移、速度、速度变化量、加速度都是矢量。</td><td class="c-ans" id="a23">—</td><td class="c-act"><button id="b23">看答案</button></td></tr>
+      <tr><td class="c-st">25. 路程、时间、平均速率都是标量。</td><td class="c-ans" id="a24">—</td><td class="c-act"><button id="b24">看答案</button></td></tr>
+      <tr><td class="c-st">26. 用质点代替物体的方法叫假设法。</td><td class="c-ans" id="a25">—</td><td class="c-act"><button id="b25">看答案</button></td></tr>
+    </table>
+    <p class="note">上课建议：先让学生自己判一遍再逐条揭示，<b>只讲判错的那几条</b>。这 26 条基本覆盖了三份卷子里第一章的全部概念题。</p>
+  </section>
+
+  <section class="card">
+    <h2>二、平均速率 vs 平均速度：一道题里两个“平均”</h2>
+    <p class="src">题源：广东东莞高级中学 2025—2026 学年高一第一次教学质量检查 Q18</p>
+    <p class="q">把弹性小球以 10 m/s 的速度从距地面 2 m 的 A 点竖直向下抛出，小球落地后竖直向上反弹，经过距地面 1.6 m 高的 B 点时速率 6 m/s，从 A 到 B 共用时 0.4 s。求：① 平均速率　② 平均速度　③ 速度变化量　④ 平均加速度。</p>
+    <div class="sw">
+      <span>规定正方向：</span>
+      <button id="dirDown" class="on">向下为正</button>
+      <button id="dirUp">向上为正</button>
+      <span class="cnt" id="dirTip">当前：向下为正</span>
+    </div>
+    <div class="bar"><button id="btnRun">播放</button><button id="btnReset">重播</button></div>
+    <p class="note">动画仅示意经过的位置和方向。题目给出总用时，未给出接触过程，不能从播放进度读取瞬时速度或碰撞时间。</p><svg id="svgBall" viewBox="0 0 680 400" width="100%" role="img" aria-label="弹性小球竖直往返过程与两个平均值的对照"></svg>
+    <div class="rows">
+      <div class="kpi"><span class="k">路程（与正方向无关）</span><span class="v" id="kPath">—</span></div>
+      <div class="kpi"><span class="k">位移</span><span class="v" id="kDisp">—</span></div>
+      <div class="kpi cool"><span class="k">平均速率 = 路程 / t</span><span class="v" id="kRate">—</span></div>
+      <div class="kpi cool"><span class="k">平均速度 = 位移 / t</span><span class="v" id="kVel">—</span></div>
+      <div class="kpi hot"><span class="k">速度变化量 Δv</span><span class="v" id="kDv">—</span></div>
+      <div class="kpi hot"><span class="k">平均加速度 a = Δv / t</span><span class="v" id="kAcc">—</span></div>
+    </div>
+    <ol class="steps" id="steps"></ol>
+    <p class="note">点一下右上角的正方向切换：<b>符号会变、物理结论不变</b>——Δv 与平均加速度永远指向竖直向上，因为它们描述的是“速度从向下 10 变成向上 6”这个事实，与你怎么规定正方向无关。</p>
+  </section>
+</div>
+
+<script>
+"use strict";
+function $(id) { return document.getElementById(id); }
+function f(x, d) { return (+x).toFixed(d); }
+
+/* ============================================================
+   判断表
+   ============================================================ */
+var JT = [
+  { ok: false, why: '能否看作质点取决于研究的问题，要看物体大小与形状的影响能否忽略。研究地球公转时，地球虽大也能看作质点。' },
+  { ok: true,  why: '公转时地球的大小和形状对研究结果没有影响，可以看作质点。' },
+  { ok: false, why: '参考系可以任意选取，选运动的物体也行，只是选地面更习惯。' },
+  { ok: true,  why: '两者速度相同、相对静止，以飞船为参考系空间站位置不变。' },
+  { ok: true,  why: '时刻是时间轴上的一个点，两处都表示瞬间。' },
+  { ok: false, why: '成绩指的是完成比赛所用的时间间隔，不是时刻。' },
+  { ok: true,  why: '第 2 s 末就是第 3 s 初，是同一瞬间。' },
+  { ok: false, why: '“第 3 s 内”是第 3 s 这一秒，长 1 s；3 s 长的是“最初 3 s 内”。' },
+  { ok: false, why: '只有单向直线运动时路程才等于位移的大小，其余情况路程大于位移的大小。' },
+  { ok: false, why: '游一个来回起点与终点重合，位移为零；100 米是路程。' },
+  { ok: true,  why: '回到出发点位移为零，与走了多长路径无关。' },
+  { ok: true,  why: '位移只由初、末位置决定，与路径无关。' },
+  { ok: false, why: '平均速率是路程与时间的比值，平均速度是位移与时间的比值，往返运动时两者差别很大。' },
+  { ok: true,  why: '瞬时速率的定义就是瞬时速度的大小，二者始终相等。' },
+  { ok: true,  why: '平均速度是矢量，方向由位移方向决定。' },
+  { ok: false, why: '两者没有必然的大小关系。往返运动平均速率很大而平均速度可能为零。' },
+  { ok: true,  why: '平均速度的定义式是 v = 位移 / 时间；若用路程除以时间，得到的是平均速率。' },
+  { ok: false, why: '速度大表示运动快，加速度表示速度变化快，两者没有必然联系；匀速行驶时速度很大而加速度为零。' },
+  { ok: false, why: '竖直上抛运动到达最高点时速度为零，但加速度仍是 g。' },
+  { ok: true,  why: '加速度与速度同向时，速度一定增大。' },
+  { ok: false, why: 'Δv = a·Δt，还要看时间；只有时间相同时“加速度越大，Δv 才越大”。' },
+  { ok: false, why: '只要加速度与速度同向，速度仍在增大，只是增加得越来越慢。' },
+  { ok: true,  why: '由平均加速度 a = Δv / Δt 可知 Δv = a·Δt，Δv 与 a 方向相同。' },
+  { ok: true,  why: '这四个量既有大小又有方向，都是矢量。' },
+  { ok: true,  why: '路程、时间只有大小没有方向，平均速率是路程与时间的比值，也是标量。' },
+  { ok: false, why: '这是理想模型法（理想化方法）。假设法常用于判断弹力是否存在。' },
+];
+var revealed = [];
+
+function reveal(i) {
+  if (revealed[i]) return;
+  var a = $('a' + i), b = $('b' + i);
+  if (!a) return;
+  var cls = JT[i].ok ? 'yes' : 'no';
+  a.innerHTML = '<span class="' + cls + '">' + (JT[i].ok ? '✔ 正确' : '✘ 错误') + '</span>　' + JT[i].why;
+  if (a.parentNode) a.parentNode.className = 'done';
+  if (b) b.textContent = '已揭示';
+  revealed[i] = true;
+  updCount();
+}
+function hideAll() {
+  for (var i = 0; i < JT.length; i++) {
+    revealed[i] = false;
+    var a = $('a' + i), b = $('b' + i);
+    if (a) { a.innerHTML = '—'; if (a.parentNode) a.parentNode.className = ''; }
+    if (b) b.textContent = '看答案';
+  }
+  updCount();
+}
+function updCount() {
+  var n = 0;
+  for (var i = 0; i < JT.length; i++) if (revealed[i]) n++;
+  $('tblCount').textContent = '已判 ' + n + ' / ' + JT.length;
+}
+
+/* ============================================================
+   弹性小球：平均速率 vs 平均速度
+   ============================================================ */
+var PB = {
+  v1: 10, v2: 6, h1: 2.0, h2: 1.6, t: 0.4, g: 10,
+  sign: 1,           /* +1 向下为正，-1 向上为正 */
+  tA: 0, playing: false
+};
+function bCalc() {
+  var path = PB.h1 + PB.h2;                 /* 路程 = A→地 + 地→B */
+  var dispMag = PB.h1 - PB.h2;              /* 位移大小（方向竖直向下） */
+  var rate = path / PB.t;                   /* 平均速率 */
+  var vel = dispMag / PB.t;                 /* 平均速度大小 */
+  var dv = PB.v2 + PB.v1;                   /* Δv 大小（初向下、末向上，反号相加） */
+  var acc = dv / PB.t;                      /* 平均加速度大小 */
+  return {
+    path: path, dispMag: dispMag, rate: rate, vel: vel, dv: dv, acc: acc,
+    dispSigned: PB.sign * dispMag,          /* 位移的带符号值 */
+    velSigned: PB.sign * vel,
+    dvSigned: -PB.sign * dv,                /* Δv 方向竖直向上 */
+    accSigned: -PB.sign * acc
+  };
+}
+
+function bDraw() {
+  var c = bCalc(), s = '';
+  var yTop = 70, yBot = 330;
+  var H = 2.4;                                  /* 画布容纳的最大高度（m） */
+  var Y = function (h) { return yBot - (h / H) * (yBot - yTop); };
+  /* 地面与刻度 */
+  s += '<text x="40" y="30" font-size="13" fill="#55534E">竖直过程示意（高度按比例，虚线每 0.4 m）</text>';
+  for (var hm = 0; hm <= H + 1e-9; hm += 0.4) {
+    var yy = Y(hm);
+    s += '<line x1="60" y1="' + yy + '" x2="300" y2="' + yy + '" stroke="#F1EFE8" stroke-width="0.5"/>';
+    s += '<text x="56" y="' + (yy + 4) + '" font-size="11" fill="#8A8882" text-anchor="end">' + f(hm, 1) + '</text>';
+  }
+  s += '<line x1="60" y1="' + Y(0) + '" x2="300" y2="' + Y(0) + '" stroke="#5F5E5A" stroke-width="2"/>';
+  s += '<text x="304" y="' + (Y(0) + 4) + '" font-size="12" fill="#5F5E5A">地面</text>';
+  /* A 点、B 点 */
+  s += '<line x1="150" y1="' + Y(PB.h1) + '" x2="164" y2="' + Y(PB.h1) + '" stroke="#534AB7" stroke-width="1.5"/>';
+  s += '<text x="168" y="' + (Y(PB.h1) + 4) + '" font-size="12" fill="#534AB7">A 点（' + f(PB.h1, 1) + ' m，v = ' + f(PB.v1, 1) + ' m/s 向下）</text>';
+  s += '<line x1="150" y1="' + Y(PB.h2) + '" x2="164" y2="' + Y(PB.h2) + '" stroke="#0F6E56" stroke-width="1.5"/>';
+  s += '<text x="168" y="' + (Y(PB.h2) + 4) + '" font-size="12" fill="#0F6E56">B 点（' + f(PB.h2, 1) + ' m，v = ' + f(PB.v2, 1) + ' m/s 向上）</text>';
+  /* 位移矢量（A → B，竖直向下 0.4 m） */
+  var yA = Y(PB.h1), yB = Y(PB.h2);
+  s += '<line x1="120" y1="' + yA + '" x2="120" y2="' + yB + '" stroke="#185FA5" stroke-width="3"/>';
+  s += '<path d="M114 ' + (yB - 7) + ' L120 ' + yB + ' L126 ' + (yB - 7) + '" fill="none" stroke="#185FA5" stroke-width="2"/>';
+  s += '<text x="108" y="' + ((yA + yB) / 2) + '" font-size="11" fill="#185FA5" text-anchor="end">位移 ' + f(c.dispMag, 2) + ' m 向下</text>';
+  /* 路程两条腿 */
+  s += '<line x1="150" y1="' + yA + '" x2="150" y2="' + Y(0) + '" stroke="#A32D2D" stroke-width="1.5" stroke-dasharray="4 3"/>';
+  s += '<line x1="150" y1="' + Y(0) + '" x2="150" y2="' + yB + '" stroke="#D97706" stroke-width="1.5" stroke-dasharray="4 3"/>';
+  s += '<text x="152" y="' + (Y(0) - 6) + '" font-size="11" fill="#A32D2D">下落 ' + f(PB.h1, 1) + ' m</text>';
+  s += '<text x="152" y="' + (Y(0) + 16) + '" font-size="11" fill="#D97706">反弹 ' + f(PB.h2, 1) + ' m</text>';
+  /* 小球当前位置：0 → 0.45 下落，0.45 → 1 上升 */
+  var frac = Math.max(0, Math.min(1, PB.tA / PB.t));
+  var hNow = frac <= 0.45
+    ? PB.h1 * (1 - frac / 0.45)
+    : PB.h2 * ((frac - 0.45) / 0.55);
+  s += '<circle cx="150" cy="' + Y(hNow) + '" r="9" fill="#F7C1C1" stroke="#A32D2D" stroke-width="1"/>';
+  s += '<text x="150" y="' + (Y(hNow) - 16) + '" font-size="11" fill="#A32D2D" text-anchor="middle" paint-order="stroke" stroke="#FAFAF8" stroke-width="3">h = ' + f(hNow, 2) + ' m</text>';
+
+  /* 右侧：两个平均值的对照条 */
+  var bx = 400, bw = 240, by0 = 150;
+  s += '<text x="' + bx + '" y="30" font-size="13" fill="#55534E">两个“平均”对照（同一段时间 0.4 s）</text>';
+  s += '<text x="' + bx + '" y="' + (by0 - 34) + '" font-size="12" fill="#185FA5">平均速率＝路程 / t</text>';
+  var rateW = Math.min(bw, (c.rate / 12) * bw);
+  s += '<rect x="' + bx + '" y="' + (by0 - 24) + '" width="' + rateW + '" height="20" fill="rgba(24,95,165,.18)" stroke="#185FA5" stroke-width="0.5"/>';
+  s += '<text x="' + (bx + rateW + 8) + '" y="' + (by0 - 9) + '" font-size="12" fill="#185FA5">' + f(c.rate, 2) + ' m/s</text>';
+  s += '<text x="' + bx + '" y="' + (by0 + 34) + '" font-size="12" fill="#0F6E56">平均速度＝位移 / t</text>';
+  var velW = Math.min(bw, (c.vel / 12) * bw);
+  s += '<rect x="' + bx + '" y="' + (by0 + 44) + '" width="' + Math.max(2, velW) + '" height="20" fill="rgba(15,110,86,.18)" stroke="#0F6E56" stroke-width="0.5"/>';
+  s += '<text x="' + (bx + Math.max(2, velW) + 8) + '" y="' + (by0 + 59) + '" font-size="12" fill="#0F6E56">' + f(c.vel, 2) + ' m/s</text>';
+  s += '<line x1="' + bx + '" y1="' + (by0 - 4) + '" x2="' + (bx + bw) + '" y2="' + (by0 - 4) + '" stroke="#E4E2DC" stroke-width="0.5"/>';
+  s += '<text x="' + bx + '" y="' + (by0 + 110) + '" font-size="12" fill="#534AB7">路程 ' + f(c.path, 2) + ' m（两条腿相加）</text>';
+  s += '<text x="' + bx + '" y="' + (by0 + 132) + '" font-size="12" fill="#534AB7">位移 ' + f(c.dispMag, 2) + ' m（只看首末位置）</text>';
+  s += '<text x="' + bx + '" y="' + (by0 + 162) + '" font-size="12" fill="#534AB7">时间相同，差别只来自路程与位移</text>';
+  s += '<text x="' + bx + '" y="' + (by0 + 192) + '" font-size="12" fill="#A32D2D">Δv = ' + f(c.dv, 1) + ' m/s，方向竖直向上</text>';
+  s += '<text x="' + bx + '" y="' + (by0 + 214) + '" font-size="12" fill="#A32D2D">a = Δv / t = ' + f(c.acc, 1) + ' m/s²，竖直向上</text>';
+
+  $('svgBall').innerHTML = s;
+
+  var dirTxt = PB.sign > 0 ? '（取向下为正，代入 −）' : '（取向上为正，代入 +）';
+  $('kPath').textContent = f(c.path, 2) + ' m';
+  $('kDisp').textContent = f(c.dispMag, 2) + ' m 竖直向下　带符号 ' + (c.dispSigned > 0 ? '+' : '−') + f(Math.abs(c.dispSigned), 2) + ' m';
+  $('kRate').textContent = f(c.rate, 2) + ' m/s（标量，无方向）';
+  $('kVel').textContent = f(c.vel, 2) + ' m/s 竖直向下　带符号 ' + (c.velSigned > 0 ? '+' : '−') + f(Math.abs(c.velSigned), 2) + ' m/s';
+  $('kDv').textContent = f(c.dv, 2) + ' m/s 竖直向上　带符号 ' + (c.dvSigned > 0 ? '+' : '−') + f(Math.abs(c.dvSigned), 2) + ' m/s';
+  $('kAcc').textContent = f(c.acc, 2) + ' m/s² 竖直向上　带符号 ' + (c.accSigned > 0 ? '+' : '−') + f(Math.abs(c.accSigned), 2) + ' m/s²';
+  $('dirTip').textContent = '当前：' + (PB.sign > 0 ? '向下为正' : '向上为正');
+  $('dirDown').className = PB.sign > 0 ? 'on' : '';
+  $('dirUp').className = PB.sign < 0 ? 'on' : '';
+
+  var li = '';
+  li += '<li>① 路程 = ' + f(PB.h1, 1) + ' + ' + f(PB.h2, 1) + ' = ' + f(c.path, 2) + ' m，平均速率 = ' + f(c.path, 2) + ' ÷ ' + f(PB.t, 1) + ' = <b>' + f(c.rate, 2) + ' m/s</b>。</li>';
+  li += '<li>② 位移只看首末位置：从 ' + f(PB.h1, 1) + ' m 处到 ' + f(PB.h2, 1) + ' m 处，位移 ' + f(c.dispMag, 2) + ' m、方向竖直向下，平均速度 = <b>' + f(c.vel, 2) + ' m/s，方向竖直向下</b>。</li>';
+  li += '<li>③ 取'+(PB.sign>0?'向下':'向上')+'为正：Δv = （'+(PB.sign>0?'−':'+')+ f(PB.v2, 1) + '）−（'+(PB.sign>0?'+':'−') + f(PB.v1, 1) + '）= <b>' + (c.dvSigned > 0 ? '+' : '−') + f(c.dv, 2) + ' m/s</b>，即 ' + f(c.dv, 2) + ' m/s、方向竖直向上。</li>';
+  li += '<li>④ 平均加速度 = Δv / t = <b>' + (c.accSigned > 0 ? '+' : '−') + f(c.acc, 2) + ' m/s²</b>，即 ' + f(c.acc, 2) + ' m/s²、方向竖直向上。</li>';
+  li += '<li>换一个正方向再点一次：<b>带符号的值全部反号，但“大小 + 方向”的结论一个字都不变。</b></li>';
+  $('steps').innerHTML = li;
+}
+
+var last = 0;
+function tick(now) {
+  var dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
+  last = now;
+  if (PB.playing) {
+    PB.tA += dt * 0.7;
+    if (PB.tA >= PB.t) { PB.tA = PB.t; PB.playing = false; $('btnRun').textContent = '重播'; }
+    bDraw();
+  }
+  requestAnimationFrame(tick);
+}
+
+function boot() {
+  for (var i = 0; i < JT.length; i++) {
+    (function (k) {
+      var b = $('b' + k);
+      if (b) b.addEventListener('click', function () { reveal(k); });
+    })(i);
+  }
+  $('btnAll').addEventListener('click', function () { for (var i = 0; i < JT.length; i++) reveal(i); });
+  $('btnNone').addEventListener('click', hideAll);
+  $('dirDown').addEventListener('click', function () { PB.sign = 1; bDraw(); });
+  $('dirUp').addEventListener('click', function () { PB.sign = -1; bDraw(); });
+  $('btnRun').addEventListener('click', function () {
+    if (PB.tA >= PB.t) { PB.tA = 0; PB.playing = true; }
+    else PB.playing = !PB.playing;
+    $('btnRun').textContent = PB.playing ? '暂停' : '继续';
+    bDraw();
+  });
+  $('btnReset').addEventListener('click', function () { PB.tA = 0; PB.playing = true; $('btnRun').textContent = '暂停'; bDraw(); });
+  updCount();
+  bDraw();
+  requestAnimationFrame(tick);
+}
+boot();
+</script>
+</body>
+</html>

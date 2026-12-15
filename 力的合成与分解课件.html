@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>力的合成与分解 · 可视化课件 · Lemin Huang</title>
+<!-- local-offline-topic -->
+<script>
+// 单文件专题用的同一套坐标轴。改变窗口大小仅重画，保留滑块取值。
+function drawTopicCurve(svg, options) {
+  const {maxX, maxY, xLabel, yLabel, value, color, limits, at, stops = []} = options;
+  const width = Math.floor(svg.parentElement.getBoundingClientRect().width) || 560;
+  const height = svg.parentElement.clientHeight || 240;
+  const left = 45, right = width - 17, top = 33, bottom = height - 48;
+  const X = x => left + x / maxX * (right - left);
+  const Y = y => bottom - y / maxY * (bottom - top);
+  const display = value => Number(value.toFixed(2));
+  svg.setAttribute('viewBox', [0, 0, width, height].join(' '));
+  svg.replaceChildren();
+  function add(tag, attrs, text) {
+    const node = document.createElementNS(svg.namespaceURI, tag);
+    for (const [key, val] of Object.entries(attrs)) node.setAttribute(key, val);
+    if (text !== undefined) node.textContent = text;
+    svg.append(node);
+    return node;
+  }
+  function label(x, y, text, anchor) {
+    return add('text', {x, y, 'text-anchor':anchor, 'font-size':13, fill:'#394354'}, text);
+  }
+  label(4, 17, yLabel, 'start');
+  label((left + right) / 2, height - 4, xLabel, 'middle');
+  for (let i = 0; i <= 4; i++) {
+    const y = maxY * i / 4;
+    add('line', {x1:left, x2:right, y1:Y(y), y2:Y(y), stroke:i ? '#e0e4eb' : '#667487'});
+    label(left - 7, Y(y) + 4, display(y), 'end');
+    const x = maxX * i / 4;
+    label(X(x), bottom + 19, display(x), 'middle');
+  }
+  add('line', {x1:left, x2:left, y1:top, y2:bottom, stroke:'#667487'});
+  if (limits) {
+    for (const [i, y] of limits.entries()) {
+      add('line', {x1:left, x2:right, y1:Y(y), y2:Y(y), stroke:i ? '#d54a49' : '#888780', 'stroke-dasharray':'5 4'});
+    }
+  }
+  const xs = Array.from({length:181}, (_, i) => maxX * i / 180);
+  xs.push(...stops);
+  const points = xs.sort((a,b) => a-b).map(x => X(x) + ',' + Y(value(x)));
+  add('polyline', {points:points.join(' '), fill:'none', stroke:color, 'stroke-width':2.4});
+  const rule = add('line', {y1:top, y2:bottom, stroke:'#657283', 'stroke-dasharray':'4 4'});
+  const dot = add('circle', {r:4, fill:color});
+  const readout = label(right, 17, '', 'end');
+  function show(x) {
+    const y = value(x);
+    dot.setAttribute('cx', X(x));
+    dot.setAttribute('cy', Y(y));
+    rule.setAttribute('x1', X(x));
+    rule.setAttribute('x2', X(x));
+    readout.textContent = display(x) + ' ' + options.xUnit + ' → ' + display(y) + ' ' + options.yUnit;
+  }
+  svg.onpointermove = event => {
+    const local = new DOMPoint(event.clientX, event.clientY).matrixTransform(svg.getScreenCTM().inverse());
+    show(maxX * Math.min(1, Math.max(0, (local.x - left) / (right - left))));
+  };
+  svg.onpointerleave = () => show(at);
+  show(at);
+}
+
+</script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 2rem 1rem 4rem; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: #FAFAF8; color: #2C2C2A; font-size: 14px; line-height: 1.6; }
+  .wrap { max-width: 780px; margin: 0 auto; }
+  h1 { font-size: 22px; font-weight: 500; margin: 0 0 6px; }
+  .sub { color: #5F5E5A; font-size: 13px; margin-bottom: 2.5rem; }
+  h2 { font-size: 17px; font-weight: 500; margin: 3rem 0 0.4rem; padding-left: 12px; border-left: 4px solid #993C1D; }
+  .intro { color: #5F5E5A; font-size: 13px; margin: 0 0 1rem; }
+  .card { background: #fff; border: 0.5px solid rgba(0,0,0,.15); border-radius: 12px; padding: 1.25rem 1.4rem; margin-top: 1rem; }
+  .grid { display: grid; gap: 12px; }
+  .metrics { grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); margin: 14px 0 12px; }
+  .metric { background: #F1EFE8; border-radius: 8px; padding: 0.8rem; }
+  .metric .lab { font-size: 12px; color: #5F5E5A; margin-bottom: 4px; }
+  .metric .val { font-size: 19px; font-weight: 500; }
+  .ok { color: #0F6E56; } .bad { color: #A32D2D; } .info { color: #185FA5; }
+  label.ctl { display: flex; flex-direction: column; gap: 5px; font-size: 13px; }
+  .ctls { display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 6px; }
+  input[type=range] { width: 165px; accent-color: #993C1D; }
+  svg text { font-family: inherit; }
+  .step { display: flex; gap: 10px; margin: 10px 0; align-items: flex-start; }
+  .step .no { flex: none; width: 24px; height: 24px; border-radius: 50%; background: #FAECE7; color: #712B13; font-size: 13px; font-weight: 500; display: flex; align-items: center; justify-content: center; margin-top: 2px; }
+  .pit { border-left: 4px solid #D85A30; background: #FAECE7; border-radius: 0 8px 8px 0; padding: 0.6rem 1rem; font-size: 13px; margin: 8px 0; }
+  .key { border-left: 4px solid #0F6E56; background: #E1F5EE; border-radius: 0 8px 8px 0; padding: 0.6rem 1rem; font-size: 13px; margin: 8px 0; }
+  .foot { margin-top: 3.5rem; color: #888780; font-size: 12px; text-align: center; }
+  .cwrap { position: relative; height: 260px; }
+
+  .diagram-key { display:flex; flex-wrap:wrap; justify-content:center; gap:5px 18px;
+                 font: 14px/1.6 "Times New Roman", "Microsoft YaHei", serif; }
+  .summary { grid-template-columns:repeat(auto-fit, minmax(min(250px, 100%), 1fr)); }
+  .summary section:last-child { grid-column:1/-1; }
+  .summary b { display:inline-block; margin-bottom:5px; color:#164971; }
+  @media (max-width:540px) {
+    .seg6 { grid-template-columns:repeat(3, minmax(0,1fr)); }
+    .charts { grid-template-columns:minmax(0,1fr); }
+  }
+</style>
+<meta name="author" content="Lemin Huang">
+<style>
+.course-credit {
+  display:inline-block; white-space:nowrap; vertical-align:baseline;
+  font:italic 500 15px/1.15 Georgia, "Times New Roman", serif;
+  letter-spacing:.018em; color:inherit; border-inline-start:1px solid currentColor;
+  padding-inline-start:10px; margin-inline-start:12px;
+}
+.hero .hero-eyebrow {flex-wrap:wrap}
+.hero-eyebrow .course-credit {margin-inline-start:0; font-size:14px}
+</style>
+</head>
+<body>
+<a href="index.html" style="display:table;margin:0 auto 16px;background:#534AB7;color:#fff;padding:7px 14px;border-radius:999px;font-size:13px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.18);">⌂ 返回目录</a>
+<div class="wrap">
+  <h1>力的合成与分解<span class="course-credit" aria-label="课件制作 Lemin Huang">Lemin Huang</span></h1>
+  <p class="sub">平行四边形定则 ｜ 合力范围 ｜ 正交分解 ｜ 斜面模型与受力分析步骤</p>
+
+  <h2>一、平行四边形定则：合力不是"加起来"</h2>
+  <p class="intro">力是矢量，合成遵循平行四边形定则。拖动 F₁、F₂ 和夹角 θ，看合力（绿色）怎么变——同向变大、反向变小。</p>
+  <div class="card">
+    <div class="ctls">
+      <label class="ctl">F₁ = <b id="bF1">6</b> N<input type="range" id="sF1" min="1" max="12" step="1" value="6"></label>
+      <label class="ctl">F₂ = <b id="bF2">4</b> N<input type="range" id="sF2" min="1" max="12" step="1" value="4"></label>
+      <label class="ctl">夹角 θ = <b id="bTh">60</b>°<input type="range" id="sTh" min="0" max="180" step="5" value="60"></label>
+    </div>
+    <svg id="svg1" viewBox="0 0 680 340" width="100%" role="img" aria-label="平行四边形定则演示"></svg>
+    <div class="diagram-key" id="svg1Key"><span class="info">蓝色 F₁</span><span class="bad">棕色 F₂</span><span class="ok" id="sumKey">绿色合力 F</span><span>虚线补成平行四边形</span></div>
+    <div class="grid metrics">
+      <div class="metric"><div class="lab">合力 F = √(F₁²+F₂²+2F₁F₂cosθ)</div><div class="val ok" id="mF">8.72 N</div></div>
+      <div class="metric"><div class="lab">θ = 90° 时 F = √(F₁²+F₂²)</div><div class="val info" id="mF90">7.21 N</div></div>
+      <div class="metric"><div class="lab">合力范围 |F₁−F₂| ≤ F ≤ F₁+F₂</div><div class="val" id="mRg">2 ~ 10 N</div></div>
+    </div>
+    <div class="key">口诀：θ 越小合力越大。θ = 0° 取最大 F₁+F₂；θ = 180° 取最小 |F₁−F₂|；θ = 90° 用勾股。三力共点平衡时，任一力是其余两力合力的平衡力（大小相等、方向相反）。</div>
+  </div>
+
+  <h2>二、合力随夹角怎么变？</h2>
+  <p class="intro">把上一模块"扫"一遍：横轴是夹角 θ，纵轴是合力 F。两条虚线是理论边界 F₁+F₂ 与 |F₁−F₂|，曲线永远被夹在中间。</p>
+  <div class="card">
+    <div class="ctls">
+      <label class="ctl">F₁ = <b id="bC1">6</b> N<input type="range" id="sC1" min="1" max="12" step="1" value="6"></label>
+      <label class="ctl">F₂ = <b id="bC2">4</b> N<input type="range" id="sC2" min="1" max="12" step="1" value="4"></label>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:#5F5E5A;margin-bottom:6px;">
+      <span style="display:flex;align-items:center;gap:4px;"><span style="width:10px;height:10px;border-radius:2px;background:#185FA5;"></span>合力 F(θ)</span>
+      <span style="display:flex;align-items:center;gap:4px;"><span style="width:10px;height:2px;background:#888780;"></span>最大 F₁+F₂</span>
+      <span style="display:flex;align-items:center;gap:4px;"><span style="width:10px;height:2px;background:#E24B4A;"></span>最小 |F₁−F₂|</span>
+    </div>
+    <div class="cwrap"><svg id="cRg" role="img" aria-label="合力随夹角变化曲线" width="100%" height="100%" style="font-family:Times New Roman,Microsoft YaHei,serif"></svg></div>
+  </div>
+
+  <h2>三、正交分解：把斜的力"拆直"</h2>
+  <p class="intro">分解是合成的逆操作，且<b>不唯一</b>——但按 x、y 互相垂直的两个方向分解（正交分解）最能简化计算。拖动 F 和方向角 θ 看两个分量。</p>
+  <div class="card">
+    <div class="ctls">
+      <label class="ctl">F = <b id="bD1">50</b> N<input type="range" id="sD1" min="10" max="100" step="5" value="50"></label>
+      <label class="ctl">θ = <b id="bD2">37</b>°<input type="range" id="sD2" min="0" max="90" step="1" value="37"></label>
+    </div>
+    <svg id="svg3" viewBox="0 0 680 300" width="100%" role="img" aria-label="力的正交分解"></svg>
+    <div class="diagram-key" id="svg3Key"><span class="bad">棕色原力 F</span><span class="info">水平分量 F<sub>x</sub></span><span class="ok">竖直分量 F<sub>y</sub></span><span id="componentKey"></span></div>
+    <div class="grid metrics">
+      <div class="metric"><div class="lab">水平分量 Fx = F cosθ</div><div class="val info" id="mFx">39.9 N</div></div>
+      <div class="metric"><div class="lab">竖直分量 Fy = F sinθ</div><div class="val ok" id="mFy">30.1 N</div></div>
+      <div class="metric"><div class="lab">回头验算 √(Fx²+Fy²)</div><div class="val" id="mChk">50.0 N</div></div>
+    </div>
+    <div class="key">记两组三角函数值：37° → sin≈0.6、cos≈0.8；53° → sin≈0.8、cos≈0.6。高考物理的"黄金角"。</div>
+  </div>
+
+  <h2>四、斜面模型：受力分析的"标准战役"</h2>
+  <p class="intro">物体放在倾角 θ 的斜面上匀速下滑（勾选框仅控制箭头显示，匀速条件始终要求 μ = tanθ）。看重力怎么按"沿斜面 / 垂直斜面"两个效果分解。</p>
+  <div class="card">
+    <div class="ctls">
+      <label class="ctl">斜面倾角 θ = <b id="bE1">30</b>°<input type="range" id="sE1" min="10" max="45" step="1" value="30"></label>
+      <label style="font-size:13px;display:flex;align-items:center;gap:6px;"><input type="checkbox" id="ckF" checked> 显示匀速下滑时的摩擦力 f</label>
+    </div>
+    <svg id="svg4" viewBox="50 30 430 385" width="100%" role="img" aria-label="斜面受力分析"></svg>
+    <div class="diagram-key" id="svg4Key"><span class="bad">重力 mg ↓</span><span class="info">支持力 N ↖</span><span class="ok" id="frictionKey">摩擦力 f ↗</span><span>虚线为重力分量，沿斜面向下和垂直压向斜面</span></div>
+    <div class="grid metrics">
+      <div class="metric"><div class="lab">下滑分力 mg sinθ</div><div class="val bad" id="mS1">5.0 N</div></div>
+      <div class="metric"><div class="lab">压紧分力 mg cosθ</div><div class="val" id="mS2">8.7 N</div></div>
+      <div class="metric"><div class="lab">支持力 N = mg cosθ</div><div class="val info" id="mS3">8.7 N</div></div>
+      <div class="metric"><div class="lab">匀速时 f = mg sinθ，μ = tanθ</div><div class="val ok" id="mS4">μ = 0.58</div></div>
+    </div>
+  </div>
+
+  <h2>五、受力分析四步法</h2>
+  <div class="card">
+    <div class="step"><div class="no">1</div><div><b>先画重力</b>——作用点在重心，方向竖直向下，永远第一个画。</div></div>
+    <div class="step"><div class="no">2</div><div><b>再画弹力</b>——绕物体找一圈接触点：支撑面给支持力（垂直于面），绳子给拉力（沿绳指向收缩方向）。</div></div>
+    <div class="step"><div class="no">3</div><div><b>然后画摩擦力</b>——有弹力、有粗糙面、有相对运动（或趋势）三者缺一不可；方向沿接触面，与相对运动（趋势）方向相反。</div></div>
+    <div class="step"><div class="no">4</div><div><b>最后画其他已知外力</b>，再检查：每个力必须能找到施力物体——找不到施力物体的力就是你编出来的。</div></div>
+    <div class="pit">易错点：沿斜面下滑的重力分量已包含在重力中。向心力由实际受力的径向合力提供。画实际受力时，两者都不能再额外算一次。</div>
+    <div class="pit">易错点：摩擦力方向不一定与运动方向相反——它反对的是"相对运动"。传送带问题里摩擦力完全可能与运动方向相同（那就是动力）。</div>
+  </div>
+
+  <p class="foot">力的合成与分解课件 · 单文件离线版</p>
+</div>
+
+<script>
+/* ===== 一、平行四边形定则 ===== */
+(function(){
+const g=i=>document.getElementById(i);
+function upd(){
+const F1=+g('sF1').value,F2=+g('sF2').value,th=+g('sTh').value;
+g('bF1').textContent=F1;g('bF2').textContent=F2;g('bTh').textContent=th;
+const rad=th*Math.PI/180,s=Math.min(20, 145 / Math.max(F1, F2)),ox=110,oy=170;
+const fx=F1*Math.cos(rad/2),fy=F1*Math.sin(rad/2),gx=F2*Math.cos(-rad/2),gy=F2*Math.sin(-rad/2);
+const X=v=>ox+v*s,Y=v=>oy-v*s;
+const F=Math.sqrt(F1*F1+F2*F2+2*F1*F2*Math.cos(rad));
+g('mF').textContent=F.toFixed(2)+' N';
+g('mF90').textContent=Math.sqrt(F1*F1+F2*F2).toFixed(2)+' N';
+g('mRg').textContent=Math.abs(F1-F2)+' ~ '+(F1+F2)+' N';
+let d='<defs>';
+[['mB','#185FA5'],['mC','#993C1D'],['mG','#0F6E56'],['mY','#888780']].forEach(m=>{
+d+='<marker id="'+m[0]+'" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="'+m[1]+'" stroke-width="1.5" stroke-linecap="round"/></marker>';});
+d+='</defs>';
+d+='<line x1="40" y1="'+oy+'" x2="650" y2="'+oy+'" stroke="#D3D1C7" stroke-width="0.5"/>';
+d+='<line x1="'+ox+'" y1="'+oy+'" x2="'+X(fx)+'" y2="'+Y(fy)+'" stroke="#185FA5" stroke-width="2.5" marker-end="url(#mB)"/>';
+d+='<line x1="'+ox+'" y1="'+oy+'" x2="'+X(gx)+'" y2="'+Y(gy)+'" stroke="#993C1D" stroke-width="2.5" marker-end="url(#mC)"/>';
+d+='<line x1="'+X(fx)+'" y1="'+Y(fy)+'" x2="'+X(fx+gx)+'" y2="'+Y(fy+gy)+'" stroke="#888780" stroke-width="1" stroke-dasharray="5 4" fill="none"/>';
+d+='<line x1="'+X(gx)+'" y1="'+Y(gy)+'" x2="'+X(fx+gx)+'" y2="'+Y(fy+gy)+'" stroke="#888780" stroke-width="1" stroke-dasharray="5 4" fill="none"/>';
+d+='<line x1="'+ox+'" y1="'+oy+'" x2="'+X(fx+gx)+'" y2="'+Y(fy+gy)+'" stroke="#0F6E56" stroke-width="3" marker-end="url(#mG)"/>';
+
+
+
+
+g('svg1').innerHTML=d;
+if (F < 1e-8) g('svg1').querySelector('line[marker-end="url(#mG)"]').remove();
+g('sumKey').textContent = F < 1e-8 ? '合力为零，方向未定义' : '绿色合力 F';
+}
+['sF1','sF2','sTh'].forEach(i=>g(i).addEventListener('input',upd));upd();
+})();
+
+/* ===== 二、合力-夹角曲线 ===== */
+(function(){
+const g=i=>document.getElementById(i);
+
+function upd(){
+const F1=+g('sC1').value,F2=+g('sC2').value;
+g('bC1').textContent=F1;g('bC2').textContent=F2;
+const upper = F1 + F2, lower = Math.abs(F1 - F2);
+drawTopicCurve(g('cRg'), {
+  xLabel:'夹角 θ / °', yLabel:'F / N', xUnit:'°', yUnit:'N',
+  maxX:180, maxY:upper, at:90, color:'#185FA5', limits:[upper, lower],
+  value:angle => Math.hypot(F1 + F2 * Math.cos(angle * Math.PI / 180), F2 * Math.sin(angle * Math.PI / 180))
+});
+}
+window.addEventListener('resize', upd);
+['sC1','sC2'].forEach(i=>g(i).addEventListener('input',upd));upd();
+})();
+
+/* ===== 三、正交分解 ===== */
+(function(){
+const g=i=>document.getElementById(i);
+function upd(){
+const F=+g('sD1').value,th=+g('sD2').value;
+g('bD1').textContent=F;g('bD2').textContent=th;
+const rad=th*Math.PI/180,s=Math.min(3.4, 171 / F),ox=90,oy=240;
+const fx=F*Math.cos(rad),fy=F*Math.sin(rad);
+const X=v=>ox+v*s,Y=v=>oy-v*s;
+let d='<defs><marker id="ar3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round"/></marker><marker id="arB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#185FA5" stroke-width="1.5" stroke-linecap="round"/></marker><marker id="arG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#0F6E56" stroke-width="1.5" stroke-linecap="round"/></marker></defs>';
+d+='<line x1="'+ox+'" y1="'+oy+'" x2="630" y2="'+oy+'" stroke="#5F5E5A" stroke-width="1" marker-end="url(#ar3)"/>';
+d+='<line x1="'+ox+'" y1="'+oy+'" x2="'+ox+'" y2="50" stroke="#5F5E5A" stroke-width="1" marker-end="url(#ar3)"/>';
+
+
+d+='<line x1="'+X(fx)+'" y1="'+Y(fy)+'" x2="'+X(fx)+'" y2="'+oy+'" stroke="#888780" stroke-width="1" stroke-dasharray="5 4" fill="none"/>';
+d+='<line x1="'+X(fx)+'" y1="'+Y(fy)+'" x2="'+ox+'" y2="'+Y(fy)+'" stroke="#888780" stroke-width="1" stroke-dasharray="5 4" fill="none"/>';
+d+='<line x1="'+ox+'" y1="'+oy+'" x2="'+X(fx)+'" y2="'+oy+'" stroke="#185FA5" stroke-width="2.5" marker-end="url(#arB)"/>';
+d+='<line x1="'+ox+'" y1="'+oy+'" x2="'+ox+'" y2="'+Y(fy)+'" stroke="#0F6E56" stroke-width="2.5" marker-end="url(#arG)"/>';
+d+='<line x1="'+ox+'" y1="'+oy+'" x2="'+X(fx)+'" y2="'+Y(fy)+'" stroke="#993C1D" stroke-width="3" marker-end="url(#ar3)"/>';
+d+='<rect x="'+(X(fx)-8)+'" y="'+(oy-8)+'" width="8" height="8" fill="none" stroke="#888780" stroke-width="0.5"/>';
+
+
+
+g('svg3').innerHTML=d;
+if (fx < 1e-8) g('svg3').querySelector('line[marker-end="url(#arB)"]').remove();
+if (fy < 1e-8) g('svg3').querySelector('line[marker-end="url(#arG)"]').remove();
+g('componentKey').textContent = fx < 1e-8 ? '水平分量为零，竖直分量与 F 重合' :
+  (fy < 1e-8 ? '竖直分量为零，水平分量与 F 重合' : '');
+g('mFx').textContent=fx.toFixed(1)+' N';g('mFy').textContent=fy.toFixed(1)+' N';
+g('mChk').textContent=Math.sqrt(fx*fx+fy*fy).toFixed(1)+' N';
+}
+['sD1','sD2'].forEach(i=>g(i).addEventListener('input',upd));upd();
+})();
+
+/* ===== 四、斜面受力分析 ===== */
+(function(){
+const g=i=>document.getElementById(i);
+function upd(){
+const th=+g('sE1').value,showF=g('ckF').checked;
+g('bE1').textContent=th;
+const rad=th*Math.PI/180,m=1,g0=10,sc=6;
+const mg=m*g0,N=mg*Math.cos(rad),fs=mg*Math.sin(rad);
+g('mS1').textContent=fs.toFixed(1)+' N';g('mS2').textContent=N.toFixed(1)+' N';
+g('mS3').textContent=N.toFixed(1)+' N';g('mS4').textContent='μ = '+Math.tan(rad).toFixed(2);
+const gx=100,gy=380,L=320,h=L*Math.tan(rad),ax=gx+L,ay=gy-h;
+const bx=(gx+ax)/2,by=(gy+ay)/2;
+let d='<defs>';
+[['mA','#5F5E5A'],['mR','#A32D2D'],['slope_mB','#185FA5'],['slope_mG','#0F6E56'],['slope_mY','#854F0B']].forEach(mk=>{
+d+='<marker id="'+mk[0]+'" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="'+mk[1]+'" stroke-width="1.5" stroke-linecap="round"/></marker>';});
+d+='</defs>';
+d+='<polygon points="'+gx+','+gy+' '+ax+','+ay+' '+ax+','+gy+'" fill="#F1EFE8" stroke="#888780" stroke-width="1"/>';
+d+='<rect x="'+(bx-9)+'" y="'+(by-9)+'" width="18" height="18" fill="#CECBF6" stroke="#534AB7" stroke-width="1"/>';
+d+='<line x1="'+bx+'" y1="'+by+'" x2="'+bx+'" y2="'+(by+mg*sc)+'" stroke="#A32D2D" stroke-width="2.5" marker-end="url(#mR)"/>';
+
+d+='<line x1="'+bx+'" y1="'+by+'" x2="'+(bx-Math.sin(rad)*N*sc)+'" y2="'+(by-Math.cos(rad)*N*sc)+'" stroke="#185FA5" stroke-width="2.5" marker-end="url(#slope_mB)"/>';
+
+d+='<line x1="'+bx+'" y1="'+by+'" x2="'+(bx-Math.cos(rad)*fs*sc)+'" y2="'+(by+Math.sin(rad)*fs*sc)+'" stroke="#854F0B" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#slope_mY)"/>';
+
+d+='<line x1="'+bx+'" y1="'+by+'" x2="'+(bx+Math.sin(rad)*N*sc)+'" y2="'+(by+Math.cos(rad)*N*sc)+'" stroke="#854F0B" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#slope_mY)"/>';
+
+if(showF){
+d+='<line x1="'+bx+'" y1="'+by+'" x2="'+(bx+Math.cos(rad)*fs*sc)+'" y2="'+(by-Math.sin(rad)*fs*sc)+'" stroke="#0F6E56" stroke-width="2.5" marker-end="url(#slope_mG)"/>';
+
+}
+g('svg4').innerHTML=d; g('frictionKey').hidden = !showF;
+}
+['sE1','ckF'].forEach(i=>g(i).addEventListener('input',upd));upd();
+})();
+</script>
+</body>
+</html>

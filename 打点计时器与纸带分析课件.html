@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>打点计时器与纸带分析 · 可视化课件 · Lemin Huang</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 2rem 1rem 4rem; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: #FAFAF8; color: #2C2C2A; font-size: 14px; line-height: 1.6; }
+  .wrap { max-width: 780px; margin: 0 auto; }
+  h1 { font-size: 22px; font-weight: 500; margin: 0 0 6px; }
+  .sub { color: #5F5E5A; font-size: 13px; margin-bottom: 2.5rem; }
+  h2 { font-size: 17px; font-weight: 500; margin: 3rem 0 0.4rem; padding-left: 12px; border-left: 4px solid #0F6E56; }
+  .intro { color: #5F5E5A; font-size: 13px; margin: 0 0 1rem; }
+  .card { background: #fff; border: 0.5px solid rgba(0,0,0,.15); border-radius: 12px; padding: 1.25rem 1.4rem; margin-top: 1rem; }
+  .grid { display: grid; gap: 12px; }
+  .metrics { grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); margin: 14px 0 12px; }
+  .metric { background: #F1EFE8; border-radius: 8px; padding: 0.8rem; }
+  .metric .lab { font-size: 12px; color: #5F5E5A; margin-bottom: 4px; }
+  .metric .val { font-size: 19px; font-weight: 500; }
+  .ok { color: #0F6E56; } .bad { color: #A32D2D; } .info { color: #185FA5; }
+  label.ctl { display: flex; flex-direction: column; gap: 5px; font-size: 13px; }
+  .ctls { display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 6px; }
+  input[type=range] { width: 165px; accent-color: #0F6E56; }
+  svg text { font-family: inherit; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 0.5px solid rgba(0,0,0,.1); }
+  th { color: #5F5E5A; font-weight: 500; background: #F1EFE8; }
+  .step { display: flex; gap: 10px; margin: 10px 0; align-items: flex-start; }
+  .step .no { flex: none; width: 24px; height: 24px; border-radius: 50%; background: #E1F5EE; color: #085041; font-size: 13px; font-weight: 500; display: flex; align-items: center; justify-content: center; margin-top: 2px; }
+  .pit { border-left: 4px solid #D85A30; background: #FAECE7; border-radius: 0 8px 8px 0; padding: 0.6rem 1rem; font-size: 13px; margin: 8px 0; }
+  .foot { margin-top: 3.5rem; color: #888780; font-size: 12px; text-align: center; }
+</style>
+<!-- local-offline-topic -->
+<meta name="author" content="Lemin Huang">
+<style>
+.course-credit {
+  display:inline-block; white-space:nowrap; vertical-align:baseline;
+  font:italic 500 15px/1.15 Georgia, "Times New Roman", serif;
+  letter-spacing:.018em; color:inherit; border-inline-start:1px solid currentColor;
+  padding-inline-start:10px; margin-inline-start:12px;
+}
+.hero .hero-eyebrow {flex-wrap:wrap}
+.hero-eyebrow .course-credit {margin-inline-start:0; font-size:14px}
+</style>
+</head>
+<body>
+<a href="index.html" style="position:fixed;top:12px;right:12px;z-index:999;background:#534AB7;color:#fff;padding:7px 14px;border-radius:999px;font-size:13px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.18);">⌂ 返回目录</a>
+<div class="wrap">
+  <h1>打点计时器与纸带分析<span class="course-credit" aria-label="课件制作 Lemin Huang">Lemin Huang</span></h1>
+  <p class="sub">仪器认识 ｜ 打点过程模拟 ｜ 纸带求速度与加速度 ｜ 实验操作纪律</p>
+
+  <h2>一、两种打点计时器</h2>
+  <p class="intro">核心相同点：都使用交流电源，打点周期由电网频率决定——50 Hz 交流电，每隔 0.02 s 打一个点。</p>
+  <div class="card">
+    <table>
+      <tr><th></th><th>电磁打点计时器</th><th>电火花计时器</th></tr>
+      <tr><td>电源</td><td>4~6 V 低压交流</td><td>220 V 交流</td></tr>
+      <tr><td>打点方式</td><td>振针 + 复写纸</td><td>火花放电 + 墨粉纸盘</td></tr>
+      <tr><td>打点间隔</td><td>0.02 s（50 Hz）</td><td>0.02 s（50 Hz）</td></tr>
+      <tr><td>阻力</td><td>较大（振针摩擦）</td><td>很小（无接触）</td></tr>
+      <tr><td>误差</td><td>偏大</td><td>更小，优先选用</td></tr>
+    </table>
+    <div class="pit">易错点：电磁打点计时器接直流电不打点！它靠交流电方向的周期性变化带动振针振动——考试常考"为什么必须用交流电"。</div>
+  </div>
+
+  <h2>二、打点过程模拟</h2>
+  <p class="intro">拖动滑块改变小车的 v₀ 和 a，看纸带上点距怎么变：匀速 → 点距均匀；加速 → 点距越来越大。默认每 5 个间隔取一个<b>计数点</b>，即 T = 0.1 s。调节时每格为 0.02 s。</p>
+  <div class="card">
+    <div class="ctls">
+      <label class="ctl">v₀ = <b id="b10">0.40</b> m/s<input type="range" id="s10" min="0" max="1.2" step="0.05" value="0.4" style="width:150px"></label>
+      <label class="ctl">a = <b id="b11">1.2</b> m/s²<input type="range" id="s11" min="0" max="3" step="0.1" value="1.2" style="width:150px"></label>
+      <label class="ctl">计数间隔 T = <b id="b12">0.10</b> s<input type="range" id="s12" min="0.06" max="0.12" step="0.02" value="0.10" style="width:150px"></label>
+    </div>
+    <svg id="svg1" viewBox="0 0 680 200" width="100%" role="img" aria-label="打点纸带模拟"></svg>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr));" id="vCards"></div>
+  </div>
+
+  <h2>三、纸带怎么算：两点核心公式</h2>
+  <p class="intro">上面的卡片里其实藏了纸带分析的两个标准动作——它们的正确性可以实时验证：</p>
+  <div class="card">
+    <div class="metrics grid">
+      <div class="metric"><div class="lab">计数点 2 的瞬时速度（x₁ 为第 0 到第 1 点的位移）<br>vₙ = (xₙ + xₙ₊₁) / 2T</div><div class="val ok" id="mVn">—</div></div>
+      <div class="metric"><div class="lab">该点真实速度 v₀ + 2aT</div><div class="val info" id="mVt">—</div></div>
+      <div class="metric"><div class="lab">求加速度：逐差法<br>a = (x₄+x₅+x₆−x₁−x₂−x₃)/9T²</div><div class="val bad" id="mAf">—</div></div>
+      <div class="metric"><div class="lab">设定的真实 a</div><div class="val" id="mAt">—</div></div>
+    </div>
+    <p style="font-size:13px;color:#5F5E5A;margin:6px 0 0;">为什么"平均速度 = 中间时刻瞬时速度"？因为匀变速的 v–t 图是直线，梯形中位线正好在 t/2 处——平均速度被中间时刻"原价买断"。一般变速运动中，用邻近两段的平均速度估计瞬时速度通常只是近似。</p>
+  </div>
+
+  <h2>四、实验操作纪律（步骤 + 易错）</h2>
+  <div class="card">
+    <div class="step"><div class="no">1</div><div><b>先接通电源，再释放纸带</b>——等打点稳定后再放手；先放纸带会开头缺失数据。</div></div>
+    <div class="step"><div class="no">2</div><div>小车应<b>靠近打点计时器</b>释放，充分利用纸带长度。</div></div>
+    <div class="step"><div class="no">3</div><div>纸带穿过限位孔时保持<b>与限位孔平行</b>，减小摩擦阻力带来的系统误差。</div></div>
+    <div class="step"><div class="no">4</div><div>实验结束<b>先断开电源</b>再取纸带。</div></div>
+    <div class="step"><div class="no">5</div><div>数据处理：舍去开头过密的点，选取清晰的点作为计数点（每 5 个间隔取一个 → T = 0.1 s）。</div></div>
+    <div class="pit">易错点：把"打点周期 0.02 s"和"计数点间隔 0.1 s"混用。题目若说"每两个计数点间还有 4 个点"，间隔是 5×0.02 = 0.1 s，不是 0.08 s。</div>
+    <div class="pit">易错点：等时间隔内，点距小表示该段平均速率小（不折返）。只有已知一直加速时，才可由密到疏推断先后。</div>
+  </div>
+
+  <p class="foot">打点计时器课件 · 配合《匀变速直线运动重难点课件》逐差法模块使用</p>
+</div>
+
+<script>
+(function(){
+const g=i=>document.getElementById(i);
+function upd(){
+const v0=+g('s10').value,a=+g('s11').value,T=+g('s12').value;
+g('b10').textContent=v0.toFixed(2);g('b11').textContent=a.toFixed(1);g('b12').textContent=T.toFixed(2);
+const xs=[],ss=[0];let cum=0;
+for(let i=1;i<=6;i++){const x=v0*T+0.5*a*T*T*(2*i-1);xs.push(x);cum+=x;ss.push(cum);}
+if(cum<0.02){cum=0.02;}
+const scale=Math.min(540/cum,540/(6*v0*T+1e-6)),S=Math.min(540/cum, 540/Math.max(cum,6*v0*T*0.4));
+const sc=540/Math.max(cum,0.02);
+const ox=70,ty=70,bh=30;
+let s='<rect x="'+ox+'" y="'+(ty-bh/2)+'" width="540" height="'+bh+'" rx="4" fill="#F1EFE8" stroke="#B4B2A9" stroke-width="0.5"/>';
+for(let i=0;i<6;i++){if(i%2===0){s+='<rect x="'+(ox+ss[i]*sc)+'" y="'+(ty-bh/2)+'" width="'+(xs[i]*sc)+'" height="'+bh+'" fill="#E1F5EE"/>';}}
+for(let i=0;i<7;i++){s+='<circle cx="'+(ox+ss[i]*sc)+'" cy="'+ty+'" r="3.5" fill="#085041"/>';
+s+='<text x="'+(ox+ss[i]*sc)+'" y="'+(ty-bh/2-8)+'" font-size="12" fill="#5F5E5A" text-anchor="middle">'+i+'</text>';}
+for(let i=0;i<6;i++){const x1=ox+ss[i]*sc,x2=ox+ss[i+1]*sc;
+s+='<line x1="'+x1+'" y1="102" x2="'+x2+'" y2="102" stroke="#0F6E56" stroke-width="1.5"/>';
+s+='<line x1="'+x1+'" y1="97" x2="'+x1+'" y2="107" stroke="#0F6E56" stroke-width="1"/>';
+s+='<line x1="'+x2+'" y1="97" x2="'+x2+'" y2="107" stroke="#0F6E56" stroke-width="1"/>';
+s+='<text x="'+((x1+x2)/2)+'" y="124" font-size="12" fill="#085041" text-anchor="middle">x'+(i+1)+'</text>';}
+s+='<text x="'+(ox+270)+'" y="150" font-size="12" fill="#5F5E5A" text-anchor="middle">计数点 0–6（每 '+Math.round(T*50)+' 个打点间隔取一个计数点，T 为计数间隔）</text>';
+g('svg1').innerHTML=ss[6]===0?'<circle cx="70" cy="70" r="4"/><text x="90" y="75">静止，计数点 0–6 全部重合</text>':s;
+let sc2='';
+for(let n=1;n<=5;n++){
+const vn=(xs[n-1]+xs[n])/(2*T);
+const vt=v0+a*T*n;
+sc2+='<div class="metric" style="background:#F1EFE8;border-radius:8px;padding:0.55rem 0.4rem;text-align:center;"><div style="font-size:12px;color:#5F5E5A;">计数点 '+n+'</div><div style="font-size:14px;font-weight:500;color:#0F6E56;">中间时刻法 '+vn.toFixed(3)+'</div><div style="font-size:12px;color:#185FA5;">真实 '+vt.toFixed(3)+' m/s</div></div>';
+}
+g('vCards').innerHTML=sc2;
+const L=xs[0]+xs[1]+xs[2],R=xs[3]+xs[4]+xs[5],D=R-L;
+g('mVn').textContent=((xs[1]+xs[2])/(2*T)).toFixed(3)+' m/s';
+g('mVt').textContent=(v0+a*T*2).toFixed(3)+' m/s';
+g('mAf').textContent=(D/(9*T*T)).toFixed(2)+' m/s²';
+g('mAt').textContent=a.toFixed(2)+' m/s²';
+}
+['s10','s11','s12'].forEach(i=>g(i).addEventListener('input',upd));upd();
+})();
+</script>
+</body>
+</html>
