@@ -1,0 +1,2770 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第16讲 电场中的功能关系及图像 · 可视化课件 · Lemin Huang</title>
+<meta name="description" content="高三一轮复习第16讲：φ–x / E–x / 电势能–位置图像 / v–t 四图同源，v–t 图的由来，电场力做功与路径无关 W = qU，例题闯关。单文件离线可用。">
+<script>try{if(localStorage.getItem('wb-courseware-theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}</script>
+<style>
+
+/* ==== 源件内联样式（补 style.css 未定义类；style.css 在后覆盖同名规则） ==== */
+
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 0 1rem 4rem; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+         background: #FAFAF8; color: #2C2C2A; font-size: 14px; line-height: 1.7; }
+  h1 { font-size: 21px; font-weight: 500; margin: 2rem 0 4px; }
+  .sub { color: #5F5E5A; font-size: 13px; margin: 0 0 1.4rem; }
+  h2 { font-size: 16px; font-weight: 500; margin: 2.2rem 0 .5rem; padding-left: 10px; border-left: 4px solid #534AB7; }
+  .card { background: #fff; border: .5px solid rgba(0,0,0,.15); border-radius: 12px; padding: 1rem 1.1rem; margin: .8rem 0; }
+  .note { background: #F1EFE8; border-radius: 8px; padding: .6rem .8rem; font-size: 13px; color: #44403C; margin: .6rem 0 0; }
+  .tbl { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: .4rem; }
+  .tbl th, .tbl td { border-bottom: .5px solid rgba(0,0,0,.12); padding: 5px 6px; text-align: left; }
+  .tbl th { color: #5F5E5A; font-weight: 500; }
+  .rw { display: flex; align-items: center; gap: 10px; margin: .55rem 0; flex-wrap: wrap; }
+  .rw label { min-width: 118px; color: #5F5E5A; font-size: 13px; }
+  input[type=range] { flex: 1 1 190px; min-width: 150px; accent-color: #534AB7; }
+  .num { font-variant-numeric: tabular-nums; color: #534AB7; min-width: 92px; font-size: 13px; }
+  button { font: inherit; font-size: 13px; border-radius: 8px; border: .5px solid rgba(0,0,0,.22);
+           background: #fff; color: #2C2C2A; padding: 5px 14px; cursor: pointer; }
+  button:hover { border-color: #534AB7; color: #534AB7; }
+  button.on { background: #534AB7; color: #fff; border-color: #534AB7; }
+  .pill { display: inline-block; border-radius: 6px; padding: 1px 9px; font-size: 12px; margin-right: 6px; }
+  .k { color: #534AB7; } .e { color: #0F6E56; } .p { color: #D97706; } .f { color: #185FA5; } .r { color: #A32D2D; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(158px, 1fr)); gap: 6px 10px; margin-top: .4rem; }
+  .cell { background: #FAFAF8; border-radius: 8px; padding: 6px 9px; font-size: 12.5px; }
+  .cell b { display: block; color: #888780; font-weight: 400; font-size: 11.5px; }
+  .cell span { font-variant-numeric: tabular-nums; font-size: 14px; }
+  svg { display: block; width: 100%; height: auto; }
+  /* 例题 */
+  .q { border: .5px solid rgba(0,0,0,.15); border-radius: 10px; background: #fff; padding: .8rem .95rem; margin: .6rem 0; }
+  .q-h { font-size: 12px; color: #888780; margin-bottom: 2px; }
+  .q-t { font-size: 13.5px; }
+  .opt { display: block; width: 100%; text-align: left; margin: 5px 0; padding: 6px 10px; border-radius: 8px;
+         border: .5px solid rgba(0,0,0,.2); background: #fff; cursor: pointer; line-height: 1.55; }
+  .opt.sel { border-color: #534AB7; background: #EEEAF7; }
+  .opt.ok { border-color: #0F6E56; background: #E1F0EA; }
+  .opt.no { border-color: #A32D2D; background: #F7E4E4; }
+  .ex { display: none; margin-top: .5rem; font-size: 12.8px; color: #44403C; background: #F7F6F2;
+        border-radius: 8px; padding: .6rem .8rem; line-height: 1.75; }
+  .ex.show { display: block; }
+  .verdict { font-size: 13px; margin-top: .4rem; }
+  .vok { color: #0F6E56; } .vno { color: #A32D2D; }
+  .foot { margin-top: 2.5rem; color: #888780; font-size: 12px; text-align: center; line-height: 1.9; }
+  code { background: #F1EFE8; border-radius: 4px; padding: 0 4px; font-size: 12.5px; }
+
+/* ==========================================================================
+   第20讲 · 可视化课件 设计系统 v4
+   参考「波的干涉与衍射」互动课件的信息层级：粘性导航 / 大字首屏 / 章节骨架 /
+   舞台化演示区 / 数据条。全部为本地内联样式，零外链，可离线打开。
+   ========================================================================== */
+
+/* ---------- 1. 设计令牌 ---------- */
+:root{
+  --bg:#F4F3EE; --bg-2:#FBFAF6;
+  --surface:#FFFFFF; --surface-2:#F4F2EC; --surface-3:#EDEAE2;
+  --ink:#1B1A17; --ink-2:#3B3934; --muted:#6B6860; --faint:#8D8A82;
+  --line:rgba(24,22,18,.16); --line-soft:rgba(24,22,18,.085);
+  --primary:#4B42AE; --primary-2:#6A61D6; --primary-soft:#EDEAFB; --primary-ink:#3E36A0;
+  --ok:#0F6E56; --warn:#A9550A; --danger:#A32D2D; --blue:#185FA5;
+  --viz-bg:#FFFFFF; --grid:rgba(75,66,174,.085);
+  --c-curve:#534AB7; --c-ok:#0F6E56; --c-red:#A32D2D; --c-warn:#B45309;
+  --c-blue:#185FA5; --c-axis:#888780; --c-text:#5F5E5A;
+  --nav-bg:rgba(244,243,238,.86);
+  --shadow:0 1px 2px rgba(24,22,18,.05), 0 12px 32px -16px rgba(24,22,18,.22);
+  --shadow-lg:0 30px 70px -34px rgba(24,22,18,.34);
+  --r:16px; --r-md:12px; --r-sm:9px;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --maxw:1160px;
+}
+html[data-theme="dark"]{
+  --bg:#070B14; --bg-2:#0A101C;
+  --surface:#0F1726; --surface-2:#141D2E; --surface-3:#1A2438;
+  --ink:#E9EEF9; --ink-2:#C6D2E5; --muted:#8C9BB5; --faint:#6F7D95;
+  --line:rgba(255,255,255,.16); --line-soft:rgba(255,255,255,.075);
+  --primary:#8E86F2; --primary-2:#A79FF7; --primary-soft:rgba(124,116,232,.16); --primary-ink:#B7B0FB;
+  --ok:#4ADE80; --warn:#F5B544; --danger:#FF8585; --blue:#6CB6F0;
+  --viz-bg:#0B1220; --grid:rgba(142,134,242,.12);
+  --c-curve:#A79FF7; --c-ok:#4ADE80; --c-red:#FF8F8F; --c-warn:#F5B544;
+  --c-blue:#74BCF2; --c-axis:#7C8AA3; --c-text:#AEBACE;
+  --nav-bg:rgba(7,11,20,.84);
+  --shadow:0 1px 0 rgba(255,255,255,.04), 0 20px 44px -22px rgba(0,0,0,.85);
+  --shadow-lg:0 40px 90px -40px rgba(0,0,0,.95);
+}
+
+/* ---------- 2. 基础 ---------- */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--sans); font-size:16px; line-height:1.85;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  background-image:
+    radial-gradient(1100px 520px at 18% -8%, rgba(75,66,174,.055), transparent 62%),
+    radial-gradient(900px 460px at 92% 2%, rgba(24,95,165,.04), transparent 60%);
+  background-repeat:no-repeat;
+}
+html[data-theme="dark"] body{
+  background-image:
+    radial-gradient(1100px 560px at 16% -6%, rgba(124,116,232,.16), transparent 64%),
+    radial-gradient(900px 480px at 94% 0%, rgba(64,140,220,.10), transparent 62%);
+}
+img{max-width:100%}
+a{color:var(--primary);text-decoration:none}
+code,kbd{font-family:var(--mono);font-size:.92em}
+
+.doc{max-width:var(--maxw);margin:0 auto;padding:0 26px 80px}
+
+/* 章节骨架 */
+.sec{padding:72px 0 26px;border-top:1px solid var(--line-soft);scroll-margin-top:88px}
+.sec:first-of-type{border-top:0}
+.sec-head{max-width:860px;margin:0 0 26px}
+.sec-tag{
+  display:flex;align-items:center;gap:10px;
+  font:600 11.5px/1 var(--mono);letter-spacing:.2em;color:var(--primary);
+  text-transform:uppercase;
+}
+.sec-tag::before{content:"";width:28px;height:1px;background:currentColor;opacity:.55}
+.sec h2{
+  font-size:clamp(24px,2.9vw,33px);font-weight:780;line-height:1.28;
+  letter-spacing:-.018em;margin:14px 0 0;color:var(--ink);
+}
+.sec-lead{margin:12px 0 0;color:var(--muted);font-size:16.5px;line-height:1.95;max-width:74ch}
+
+/* ---------- 3. 顶部导航 ---------- */
+.nav{
+  position:sticky;top:0;z-index:120;
+  background:var(--nav-bg);
+  -webkit-backdrop-filter:saturate(160%) blur(14px);backdrop-filter:saturate(160%) blur(14px);
+  border-bottom:1px solid var(--line-soft);
+}
+.nav-inner{
+  max-width:var(--maxw);margin:0 auto;padding:0 26px;height:58px;
+  display:flex;align-items:center;gap:22px;
+}
+.nav-brand{display:flex;align-items:center;gap:10px;color:var(--ink);flex:0 0 auto}
+.nav-idx{
+  width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+  background:var(--primary);color:#fff;font:700 12.5px/1 var(--mono);
+  box-shadow:0 4px 14px -6px rgba(75,66,174,.75);
+}
+html[data-theme="dark"] .nav-idx{color:#080D17}
+.nav-tt{font-size:14px;font-weight:650;letter-spacing:-.01em;white-space:nowrap}
+.nav-tt small{display:block;font:500 10.5px/1.4 var(--mono);color:var(--faint);letter-spacing:.06em}
+.nav-links{display:flex;align-items:center;gap:2px;margin-left:auto;flex-wrap:nowrap;overflow:hidden}
+.nav-links a{
+  font-size:13px;color:var(--muted);padding:8px 11px;border-radius:8px;white-space:nowrap;
+  transition:color .16s,background .16s;
+}
+.nav-links a:hover{color:var(--ink);background:var(--surface-2)}
+.nav-links a.active{color:var(--primary);background:var(--primary-soft)}
+.nav-act{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.icon-btn{
+  width:34px;height:34px;padding:0;border-radius:10px;display:grid;place-items:center;
+  border:1px solid var(--line-soft);background:var(--surface);color:var(--muted);
+}
+.icon-btn:hover{color:var(--primary);border-color:var(--primary)}
+.icon-btn svg{width:17px;height:17px;display:block}
+.nav-back{
+  font-size:12.5px;font-weight:600;padding:7px 13px;border-radius:999px;
+  background:var(--surface);border:1px solid var(--line-soft);color:var(--ink-2);
+}
+.nav-back:hover{border-color:var(--primary);color:var(--primary)}
+.nav-prog{height:2px;background:transparent}
+.nav-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--primary),var(--primary-2))}
+
+/* ---------- 4. 首屏 ---------- */
+.hero{
+  display:grid;grid-template-columns:1.06fr .94fr;gap:56px;align-items:center;
+  padding:64px 0 40px;
+}
+.hero-eyebrow{
+  font:600 12px/1 var(--mono);letter-spacing:.22em;color:var(--primary);
+  display:flex;align-items:center;gap:9px;
+}
+.hero-eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;
+  box-shadow:0 0 0 4px var(--primary-soft)}
+.hero h1{
+  font-size:clamp(34px,4.5vw,54px);font-weight:820;line-height:1.14;
+  letter-spacing:-.035em;margin:18px 0 0;color:var(--ink);
+}
+.hero h1 em{
+  font-style:normal;color:var(--primary);
+  background:linear-gradient(transparent 66%, var(--primary-soft) 66%, var(--primary-soft) 94%, transparent 94%);
+  padding:0 2px;
+}
+.hero-lead{margin:20px 0 0;font-size:16.5px;line-height:1.95;color:var(--muted);max-width:52ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0}
+.chip{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:12.5px;color:var(--ink-2);
+  background:var(--surface);border:1px solid var(--line-soft);
+  padding:7px 12px;border-radius:999px;box-shadow:var(--shadow);
+}
+.chip b{font-family:var(--mono);font-size:12px;color:var(--primary);font-weight:700}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0 0}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:11px 20px;border-radius:11px;font-size:14px;font-weight:650;
+  background:var(--primary);color:#fff;border:1px solid var(--primary);
+  box-shadow:0 10px 24px -14px rgba(75,66,174,.9);
+  transition:transform .16s,box-shadow .16s,background .16s;
+}
+html[data-theme="dark"] .btn{color:#080D17}
+.btn:hover{transform:translateY(-1px);box-shadow:0 16px 30px -14px rgba(75,66,174,.95);color:#fff}
+.btn.ghost{background:var(--surface);color:var(--ink-2);border-color:var(--line);box-shadow:var(--shadow)}
+.btn.ghost:hover{color:var(--primary);border-color:var(--primary)}
+.btn::after{content:"→";font-family:var(--mono);opacity:.7}
+.btn.ghost::after{content:"↓"}
+
+.hero-fig{
+  margin:0;background:var(--surface);border:1px solid var(--line-soft);border-radius:20px;
+  box-shadow:var(--shadow-lg);overflow:hidden;
+}
+.hero-fig-top{
+  display:flex;align-items:center;gap:8px;padding:13px 16px;
+  border-bottom:1px solid var(--line-soft);
+  font:600 11.5px/1 var(--mono);letter-spacing:.08em;color:var(--faint);
+}
+.hero-fig-top .dot{width:7px;height:7px;border-radius:50%;background:var(--ok);
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 18%,transparent)}
+#heroSvg{padding:10px 8px 4px}
+.hero-fig figcaption{
+  padding:10px 16px 14px;font-size:12.5px;color:var(--faint);line-height:1.7;
+}
+.hero-fig figcaption b{color:var(--primary);font-family:var(--mono);font-weight:600}
+
+/* ---------- 5. 卡片 ---------- */
+.card{
+  background:var(--surface);border:1px solid var(--line-soft);border-radius:var(--r);
+  padding:24px 26px;margin:18px 0;box-shadow:var(--shadow);
+}
+.card-lab{padding-bottom:18px}
+.q-t{margin:0;font-size:15.5px;line-height:1.95;color:var(--ink-2)}
+.q-t b{color:var(--ink);font-weight:650}
+.card + .card{margin-top:14px}
+.hr{height:1px;background:var(--line-soft);margin:26px 0}
+
+/* 本讲主线 */
+.thesis{position:relative;overflow:hidden}
+.thesis::before{
+  content:"";position:absolute;inset:0 auto 0 0;width:4px;
+  background:linear-gradient(180deg,var(--primary),var(--primary-2));
+}
+.thesis .q-t{font-size:16px}
+.thesis .lead-line{font-size:17px;color:var(--ink);font-weight:600;margin:0 0 10px;letter-spacing:-.01em}
+
+/* ---------- 6. 控件 ---------- */
+.rw{
+  display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+  margin:16px 0 10px;padding:12px 15px;
+  background:var(--surface-2);border:1px solid var(--line-soft);border-radius:var(--r-md);
+}
+.rw label{min-width:0;flex:0 1 auto;font-size:13.5px;color:var(--muted);line-height:1.5}
+.rw label b,.rw label strong{color:var(--ink-2)}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;flex:1 1 220px;min-width:160px;height:22px;
+  background:transparent;cursor:pointer;accent-color:var(--primary);
+}
+input[type=range]::-webkit-slider-runnable-track{
+  height:4px;border-radius:999px;background:var(--surface-3);
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:17px;height:17px;border-radius:50%;margin-top:-6.5px;
+  background:var(--surface);border:2.5px solid var(--primary);
+  box-shadow:0 2px 6px rgba(24,22,18,.22);transition:transform .12s;
+}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.12)}
+input[type=range]::-moz-range-track{height:4px;border-radius:999px;background:var(--surface-3)}
+input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;
+  background:var(--surface);border:2.5px solid var(--primary)}
+.num{
+  min-width:92px;text-align:right;flex:0 0 auto;
+  font:700 13.5px/1.4 var(--mono);font-variant-numeric:tabular-nums;
+  color:var(--primary-ink);background:var(--primary-soft);
+  padding:5px 10px;border-radius:8px;
+}
+button{
+  font:inherit;font-size:13.5px;font-weight:600;
+  border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);
+  padding:8px 16px;cursor:pointer;transition:all .16s;
+}
+button:hover{border-color:var(--primary);color:var(--primary)}
+button.on{background:var(--primary);border-color:var(--primary);color:#fff}
+html[data-theme="dark"] button.on{color:#080D17}
+.rw button{margin:0}
+
+/* ---------- 7. 数据条 ---------- */
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));
+  gap:9px;margin:16px 0 4px;
+}
+.cell{
+  background:var(--surface-2);border:1px solid var(--line-soft);
+  border-radius:var(--r-sm);padding:10px 13px 11px;
+}
+.cell b{
+  display:block;font-size:11.5px;font-weight:500;letter-spacing:.02em;
+  color:var(--faint);margin-bottom:3px;line-height:1.5;
+}
+.cell span{
+  font:700 16.5px/1.4 var(--mono);font-variant-numeric:tabular-nums;color:var(--ink);
+}
+.cell span.k{color:var(--primary-ink)}
+.cell span.e{color:var(--ok)}
+.cell span.p{color:var(--warn)}
+.cell span.f{color:var(--blue)}
+.cell span.r{color:var(--danger)}
+.k{color:var(--primary-ink)}
+.e{color:var(--ok)}
+.p{color:var(--warn)}
+.f{color:var(--blue)}
+.r{color:var(--danger)}
+
+/* ---------- 8. 解析 / 提示 ---------- */
+.note{
+  background:var(--primary-soft);border-left:3px solid var(--primary);
+  border-radius:0 var(--r-md) var(--r-md) 0;
+  padding:15px 19px;margin:16px 0 2px;
+  font-size:14.5px;line-height:1.95;color:var(--ink-2);
+}
+.note b{color:var(--ink)}
+.pill{
+  display:inline-block;border-radius:999px;padding:2px 10px;font-size:11.5px;
+  background:var(--surface-2);color:var(--muted);margin-right:6px;
+  font-family:var(--mono);letter-spacing:.03em;
+}
+.tag{font-size:11.5px;color:var(--faint);font-family:var(--mono)}
+
+/* 橙色「这是考点」框 */
+.why{
+  background:color-mix(in srgb,var(--warn) 8%,var(--surface));
+  border-left:4px solid var(--warn);border-radius:var(--r-md);
+  padding:16px 20px;font-size:14px;line-height:1.95;color:var(--ink-2);
+}
+.why .hd{color:var(--warn);font-weight:650}
+.why b{color:var(--ink)}
+
+/* 选读折叠 */
+details{margin-top:12px}
+summary{cursor:pointer;font-size:13px;color:var(--primary);font-weight:600}
+details.more{
+  margin:16px 0 4px;background:var(--surface-2);
+  border:1px solid var(--line-soft);border-radius:var(--r-md);padding:12px 16px;
+}
+details.more > summary{font-size:12.5px;color:var(--primary-ink);list-style:none}
+details.more > summary::-webkit-details-marker{display:none}
+details.more[open] > summary{padding-bottom:9px;border-bottom:1px solid var(--line-soft);margin-bottom:10px}
+details.more .more-body{font-size:13px;line-height:1.95;color:var(--ink-2)}
+details.more .more-body b{color:var(--ink)}
+details.more .more-body .warn{color:var(--danger)}
+
+/* 解析正文 */
+.ex{
+  display:none;margin-top:12px;font-size:13.8px;line-height:1.95;color:var(--ink-2);
+  border-top:1px dashed var(--line);padding-top:12px;
+}
+.ex.show{display:block}
+details[open] > .ex, details[open] .ex{display:block}
+
+/* 答案折叠：默认收起，答案与解析一起藏在面板里 */
+details.wb-det{margin:12px 0 6px}
+details.wb-det > summary{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:0;                     /* 文本节点隐藏，文案交给 ::after，便于展开时换字 */
+  font-weight:600;color:var(--primary);
+  background:var(--primary-soft);
+  border:1px solid color-mix(in srgb,var(--primary) 24%,transparent);
+  border-radius:999px;padding:5px 15px 5px 12px;
+  cursor:pointer;list-style:none;user-select:none;transition:all .16s;
+}
+details.wb-det > summary::-webkit-details-marker{display:none}
+details.wb-det > summary::marker{content:""}
+details.wb-det > summary::before{
+  content:"▸";font-size:10.5px;line-height:1;transition:transform .16s;
+}
+details.wb-det > summary::after{content:"显示答案与解析";font-size:13px}
+details.wb-det[open] > summary::before{transform:rotate(90deg)}
+details.wb-det[open] > summary::after{content:"收起答案与解析"}
+details.wb-det > summary:hover{
+  background:color-mix(in srgb,var(--primary) 15%,var(--surface));
+  border-color:var(--primary);
+}
+details.wb-det .ansline{display:block;width:fit-content;margin:12px 0 8px}
+details.wb-det .ex{margin-top:0;border-top:0;padding-top:0}
+
+/* ---------- 9. 演示舞台 ---------- */
+.figure{
+  margin:14px 0 4px;padding:10px;
+  background:var(--viz-bg);
+  border:1px solid var(--line-soft);border-radius:var(--r-md);
+  background-image:radial-gradient(var(--grid) 1px, transparent 1px);
+  background-size:19px 19px;background-position:0 0;
+  overflow:hidden;
+}
+.figure svg{display:block;width:100%;height:auto}
+.figcap{
+  display:flex;gap:8px;align-items:baseline;
+  font-size:12.5px;line-height:1.7;color:var(--faint);margin:8px 3px 16px;
+}
+.figcap b{font:700 11px/1.6 var(--mono);letter-spacing:.08em;color:var(--primary);flex:0 0 auto}
+
+/* 例题里的可视化块 */
+.viz{
+  margin:16px 0 10px;padding:14px 15px 8px;
+  border:1px solid color-mix(in srgb,var(--primary) 24%,transparent);
+  border-radius:var(--r-md);
+  background:color-mix(in srgb,var(--primary) 3.5%,var(--surface));
+}
+.viz-h{font-size:12.5px;font-weight:650;color:var(--primary-ink);margin-bottom:8px;letter-spacing:.01em}
+.viz .rw{background:transparent;border:0;padding:6px 0;margin:8px 0 4px}
+.viz .rw label{font-size:12.5px}
+.viz button{
+  font-size:12.5px;padding:5px 13px;border-radius:7px;
+  border:1px solid color-mix(in srgb,var(--primary) 45%,transparent);
+  color:var(--primary);background:var(--surface);
+}
+.viz button.on{background:var(--primary);color:#fff}
+html[data-theme="dark"] .viz button.on{color:#080D17}
+.viz .figure{margin:6px 0 4px;background:var(--viz-bg)}
+
+/* 积累进度条 + 阶段条 */
+.pbar-wrap{margin:18px 0 12px}
+.pbar-lab{display:flex;justify-content:space-between;align-items:baseline;gap:14px;
+  font-size:12.5px;color:var(--muted);margin-bottom:7px}
+.pbar-lab b{font-weight:600;color:var(--ink-2)}
+.pbar-lab .pv{font:700 13px var(--mono);color:var(--primary-ink);font-variant-numeric:tabular-nums}
+.pbar{height:9px;border-radius:999px;background:var(--surface-3);overflow:hidden}
+.pbar i{display:block;height:100%;width:0;border-radius:999px;
+  background:linear-gradient(90deg,var(--primary-2),var(--ok));transition:width .12s linear}
+.stage{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 6px}
+.stage span{
+  font-size:12px;line-height:1.6;color:var(--faint);
+  padding:9px 11px;border-radius:9px;background:var(--surface-2);
+  border:1px solid transparent;
+}
+.stage span.on{
+  color:var(--ink);background:var(--primary-soft);
+  border-color:color-mix(in srgb,var(--primary) 35%,transparent);
+}
+
+/* ---------- 10. 例题 ---------- */
+.q{
+  background:var(--surface);border:1px solid var(--line-soft);border-radius:var(--r);
+  padding:24px 26px 22px;margin:22px 0;box-shadow:var(--shadow);
+  scroll-margin-top:88px;
+}
+.q-h{
+  font:600 11.5px/1.6 var(--mono);letter-spacing:.05em;color:var(--primary);
+  margin:0 0 10px;padding-bottom:10px;border-bottom:1px solid var(--line-soft);
+}
+.q-t{font-size:15.5px;line-height:1.95}
+.q-img{background:#fff;border-radius:10px;padding:8px;margin:12px 0;text-align:center;
+  border:1px solid var(--line-soft)}
+.q-img img{max-width:100%;height:auto;border-radius:4px}
+.opts{font-size:13.8px;color:var(--ink-2);margin:10px 0 6px}
+.opts div{padding:3px 0}
+.opt{
+  display:block;width:100%;text-align:left;margin:6px 0;padding:9px 13px;
+  border-radius:9px;border:1px solid var(--line-soft);background:var(--surface);
+  font-size:13.8px;line-height:1.7;color:var(--ink-2);
+}
+.opt:hover{border-color:var(--primary);background:var(--primary-soft)}
+.opt.sel{border-color:var(--primary);background:var(--primary-soft)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--surface));color:var(--ok)}
+.opt.no{border-color:var(--danger);background:color-mix(in srgb,var(--danger) 9%,var(--surface));color:var(--danger)}
+.ansline{
+  display:inline-block;font:700 13.5px var(--mono);color:var(--ok);
+  background:color-mix(in srgb,var(--ok) 10%,var(--surface));
+  border:1px solid color-mix(in srgb,var(--ok) 28%,transparent);
+  padding:3px 11px;border-radius:999px;margin:8px 0 6px;
+}
+.ogrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 6px}
+.ogrid figure{margin:0}
+.ogrid img{width:100%;border:1px solid var(--line);border-radius:8px;background:#fff}
+.ogrid figcaption{font-size:11.5px;color:var(--faint);text-align:center;padding-top:5px}
+.ogrid figcaption.no{color:var(--danger);font-weight:600}
+
+/* 表格 */
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px;margin-top:8px;
+  border:1px solid var(--line-soft);border-radius:var(--r-md);overflow:hidden}
+.tbl th,.tbl td{padding:10px 13px;text-align:left;vertical-align:top;
+  border-bottom:1px solid var(--line-soft);line-height:1.8}
+.tbl tr:last-child td{border-bottom:0}
+.tbl th{background:var(--surface-2);color:var(--muted);font-weight:600;font-size:12.5px}
+.tbl td:first-child{color:var(--muted);white-space:nowrap}
+
+/* ---------- 11. 公式 ---------- */
+math{
+  font-size:1.04em;
+  font-family:"Times New Roman","Cambria Math","Latin Modern Math","STIX Two Math",serif;
+  color:inherit;
+}
+math[display="block"]{display:block math;margin:10px 0;text-align:center}
+.fx{background:var(--surface-2);border-radius:6px;padding:2px 7px;display:inline-block}
+
+/* ---------- 12. 总结页 ---------- */
+.sum-wrap{display:grid;grid-template-columns:1.12fr .88fr;gap:26px;align-items:start}
+.sum-fig{margin:0;padding:14px;background:var(--surface);border:1px solid var(--line-soft);
+  border-radius:var(--r);box-shadow:var(--shadow)}
+.sum-fig svg{display:block;width:100%;height:auto}
+.take{display:flex;flex-direction:column;gap:10px}
+.take-item{
+  display:flex;gap:13px;padding:15px 17px;background:var(--surface);
+  border:1px solid var(--line-soft);border-radius:var(--r-md);box-shadow:var(--shadow);
+}
+.take-item i{
+  flex:0 0 auto;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;
+  background:var(--primary-soft);color:var(--primary-ink);font:700 11.5px/1 var(--mono);font-style:normal;
+}
+.take-item p{margin:0;font-size:13.8px;line-height:1.85;color:var(--ink-2)}
+.take-item p b{color:var(--ink)}
+
+/* ---------- 13. 页脚 ---------- */
+.foot{
+  margin-top:64px;padding:26px 0 0;border-top:1px solid var(--line-soft);
+  display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
+  font-size:12.5px;color:var(--faint);
+}
+.foot a{color:var(--muted);border-bottom:1px dotted var(--line)}
+.foot a:hover{color:var(--primary)}
+
+/* ---------- 14. 答案折叠（覆盖注入样式，深色适配） ---------- */
+html[data-theme="dark"] .wb-ansbtn,
+html[data-theme="dark"] details.wb-det > summary{
+  background:var(--primary-soft);border-color:color-mix(in srgb,var(--primary) 45%,transparent);
+  color:var(--primary-ink);
+}
+html[data-theme="dark"] .wb-ansbtn:hover,
+html[data-theme="dark"] details.wb-det > summary:hover{
+  background:color-mix(in srgb,var(--primary) 26%,transparent);
+}
+html[data-theme="dark"] #wbAnsBar{
+  background:rgba(15,23,38,.94);border-color:var(--line);box-shadow:var(--shadow);
+}
+html[data-theme="dark"] #wbAnsCnt{color:var(--muted)}
+html[data-theme="dark"] #wbAnsAll{
+  background:var(--primary);border-color:var(--primary);color:#080D17;
+}
+
+/* ---------- 15. 响应式 ---------- */
+@media (max-width:1080px){
+  .nav-links{display:none}
+}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;gap:32px;padding-top:44px}
+  .hero-lead{max-width:none}
+  .sum-wrap{grid-template-columns:1fr}
+  .doc{padding:0 20px 60px}
+  .nav-inner{padding:0 20px}
+  .sec{padding:52px 0 20px}
+  .card,.q{padding:20px}
+  .ogrid{grid-template-columns:repeat(2,1fr)}
+  .stage{grid-template-columns:1fr}
+}
+@media screen and (max-width:900px){
+  .mtbl{max-width:100%;overflow-x:auto}
+  table.cmp{display:block;max-width:100%;overflow-x:auto}
+  .mtbl math, table.cmp math{max-inline-size:none;overflow:visible}
+}
+@media (max-width:560px){
+  body{font-size:15.5px}
+  .nav-tt{display:none}
+  .hero h1{font-size:31px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .cell span{font-size:15px}
+}
+
+/* ---------- 16. 动效 ---------- */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .55s cubic-bezier(.22,.61,.36,1),transform .55s cubic-bezier(.22,.61,.36,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .btn{transition:none}
+}
+
+/* ---------- 17. 打印 ---------- */
+@media print{
+  html[data-theme]{--bg:#fff;--surface:#fff;--surface-2:#fff;--surface-3:#eee;
+    --ink:#000;--ink-2:#222;--muted:#444;--faint:#666;--line:rgba(0,0,0,.3);
+    --line-soft:rgba(0,0,0,.14);--viz-bg:#fff;--primary:#3B3390;--primary-ink:#3B3390;
+    --primary-soft:#F3F1FB;--ok:#0B5A46;--warn:#8A4400;--danger:#8A2020}
+  body{background:#fff;font-size:11.5pt}
+  .nav,.hero-fig,.hero-cta,.chips,#wbAnsBar{display:none!important}
+  .hero{padding:0 0 12pt;display:block}
+  .hero h1{font-size:22pt}
+  .doc{max-width:none;padding:0}
+  .card,.q,.sum-fig,.take-item{box-shadow:none;break-inside:avoid;page-break-inside:avoid}
+  .sec{padding:14pt 0 6pt}
+  .figure,.viz{background:#fff}
+  a{color:#000;text-decoration:none}
+}
+
+/* ---------- 18. 结论卡 / 总结路径 ---------- */
+.concl{
+  display:flex;gap:15px;align-items:flex-start;
+  margin:22px 0 6px;padding:18px 21px;
+  background:var(--primary-soft);
+  border:1px solid color-mix(in srgb,var(--primary) 26%,transparent);
+  border-radius:var(--r-md);
+}
+.concl .lab{
+  flex:0 0 auto;margin-top:3px;padding:5px 10px;border-radius:999px;
+  border:1px solid color-mix(in srgb,var(--primary) 50%,transparent);
+  font:700 10.5px/1 var(--mono);letter-spacing:.12em;color:var(--primary-ink);
+  background:var(--surface);white-space:nowrap;
+}
+.concl p{margin:0;font-size:14.5px;line-height:1.9;color:var(--ink-2)}
+.concl p b{color:var(--ink);font-weight:650}
+
+.q-index{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.q-index a{
+  font-size:12.5px;padding:6px 12px;border-radius:999px;
+  background:var(--surface);border:1px solid var(--line-soft);color:var(--muted);
+  box-shadow:var(--shadow);
+}
+.q-index a:hover{border-color:var(--primary);color:var(--primary)}
+.q-index a b{font-family:var(--mono);color:var(--primary);font-weight:700;margin-right:5px}
+
+.path{display:flex;flex-direction:column}
+.path-step{position:relative;padding:0 0 22px 30px;border-left:1px dashed var(--line)}
+.path-step:last-child{border-left-color:transparent;padding-bottom:0}
+.path-step::before{
+  content:"";position:absolute;left:-5.5px;top:7px;width:11px;height:11px;
+  border-radius:50%;background:var(--primary);box-shadow:0 0 0 4px var(--primary-soft);
+}
+.path-step h4{margin:0 0 5px;font-size:14.5px;font-weight:650;color:var(--ink);letter-spacing:-.01em}
+.path-step p{margin:0;font-size:13.5px;line-height:1.9;color:var(--muted)}
+.path-step .fx{margin-top:8px;font-family:var(--mono);font-size:12.5px;color:var(--primary-ink);
+  background:var(--primary-soft);padding:3px 9px;border-radius:6px;display:inline-block}
+
+@media print{
+  html[data-theme]{--c-curve:#3B3390;--c-ok:#0B5A46;--c-red:#8A2020;--c-warn:#8A4400;
+    --c-blue:#12467A;--c-axis:#6B6B6B;--c-text:#333}
+}
+
+/* ---------- 19. U1 打印态 reveal 展开（t10 用户授权；唯一允许的公共样式改动）。
+   干净冷打印时 IntersectionObserver 不触发、.reveal{opacity:0} 会把卡片印成空白页。
+   此独立 @media print 块只在打印态强制展开，不影响浅色/深色非打印态任何规则。 */
+@media print{
+  .reveal{opacity:1!important;transform:none!important;transition:none!important}
+}
+
+/* ---------- 20. D15：文末 ⑥说明折叠（标题与内容均在 details，默认收起） ---------- */
+details.sec.note-fold{margin-top:12px}
+details.sec.note-fold > summary{
+  display:block;list-style:none;cursor:pointer;
+  font-size:inherit;font-weight:inherit;color:inherit;
+}
+details.sec.note-fold > summary::-webkit-details-marker{display:none}
+details.sec.note-fold > summary::marker{content:""}
+details.sec.note-fold > summary .sec-head{margin-bottom:0}
+details.sec.note-fold[open] > summary .sec-head{margin-bottom:18px}
+details.sec.note-fold .note-body{padding-top:4px}
+details.sec.note-fold .note-fold-lead{margin:0 0 10px;color:var(--muted);font-size:13px}
+
+
+/* ---- v2 整屏外壳归一：源件讲稿型全局规则让位（不作为对 style.css 的修改） ---- */
+body { padding: 0; }
+h2 { border-left: 0; padding-left: 0; }
+
+/* ==== t8 深色态浅底白字修复：仅 html[data-theme="dark"] 生效；浅色/打印态不变。
+   颜色一律 v2 深色令牌，不动正文/题图/绘图/折叠机制。源件 <style> 硬编码浅底/深字，
+   style.css 对这些源件专属类 0 定义。==== */
+html[data-theme="dark"] .mini,
+html[data-theme="dark"] .metric,
+html[data-theme="dark"] .phase,
+html[data-theme="dark"] .phase.run,
+html[data-theme="dark"] .sol,
+html[data-theme="dark"] .key,
+html[data-theme="dark"] .pit,
+html[data-theme="dark"] .law .item,
+html[data-theme="dark"] .item,
+html[data-theme="dark"] table.cmp th,
+html[data-theme="dark"] table.cmp td,
+html[data-theme="dark"] th,
+html[data-theme="dark"] td,
+html[data-theme="dark"] .q .hint,
+html[data-theme="dark"] .vscale,
+html[data-theme="dark"] .satbar,
+html[data-theme="dark"] .tag,
+html[data-theme="dark"] .note,
+html[data-theme="dark"] .ex,
+html[data-theme="dark"] .ex.show,
+html[data-theme="dark"] .eqbox,
+html[data-theme="dark"] .eq,
+html[data-theme="dark"] .fx,
+html[data-theme="dark"] .step .no,
+html[data-theme="dark"] code,
+html[data-theme="dark"] .cell,
+html[data-theme="dark"] .wb-ansbtn,
+html[data-theme="dark"] .wb-ansbtn:hover,
+html[data-theme="dark"] details.wb-det > summary,
+html[data-theme="dark"] details.wb-det > summary:hover,
+html[data-theme="dark"] #wbAnsBar,
+html[data-theme="dark"] #wbAnsCnt,
+html[data-theme="dark"] #wbAnsAll {
+  background: var(--surface-2); border-color: var(--line);
+}
+
+html[data-theme="dark"] .intro,
+html[data-theme="dark"] .sub,
+html[data-theme="dark"] .foot,
+html[data-theme="dark"] .mini .cap,
+html[data-theme="dark"] .mini .cap b,
+html[data-theme="dark"] .metric .lab,
+html[data-theme="dark"] .metric .val,
+html[data-theme="dark"] .pllab,
+html[data-theme="dark"] .q-h,
+html[data-theme="dark"] .cell b,
+html[data-theme="dark"] .rw label,
+html[data-theme="dark"] label.ctl,
+html[data-theme="dark"] .law .item b,
+html[data-theme="dark"] table.cmp td.hl,
+html[data-theme="dark"] .vscale .vttl,
+html[data-theme="dark"] .vrow .vl,
+html[data-theme="dark"] .vrow .vn,
+html[data-theme="dark"] .satbar span,
+html[data-theme="dark"] .eq,
+html[data-theme="dark"] .eq *,
+html[data-theme="dark"] .eq .no,
+html[data-theme="dark"] .eqbox .cap,
+html[data-theme="dark"] .step .no,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] h4,
+html[data-theme="dark"] .q .tag,
+html[data-theme="dark"] .q .hint,
+html[data-theme="dark"] th,
+html[data-theme="dark"] .tbl th,
+html[data-theme="dark"] code,
+html[data-theme="dark"] .note,
+html[data-theme="dark"] .ex,
+html[data-theme="dark"] .ex.show,
+html[data-theme="dark"] .wb-ansbtn,
+html[data-theme="dark"] details.wb-det > summary,
+html[data-theme="dark"] #wbAnsCnt,
+html[data-theme="dark"] #wbAnsAll,
+html[data-theme="dark"] .sol,
+html[data-theme="dark"] .sol b,
+html[data-theme="dark"] .fx {
+  color: var(--ink-2);
+}
+
+html[data-theme="dark"] .ok,
+html[data-theme="dark"] .e,
+html[data-theme="dark"] .vok,
+html[data-theme="dark"] .ansline,
+html[data-theme="dark"] .vscale .vttl b,
+html[data-theme="dark"] .vrow.cur .vl,
+html[data-theme="dark"] .vrow.cur .vn,
+html[data-theme="dark"] .step .no {
+  color: var(--c-ok);
+}
+
+html[data-theme="dark"] .bad,
+html[data-theme="dark"] .r,
+html[data-theme="dark"] .vno {
+  color: var(--c-red);
+}
+
+html[data-theme="dark"] .info,
+html[data-theme="dark"] .f,
+html[data-theme="dark"] .law .item b,
+html[data-theme="dark"] table.cmp td.hl {
+  color: var(--c-blue);
+}
+
+html[data-theme="dark"] .vio,
+html[data-theme="dark"] .k,
+html[data-theme="dark"] .num,
+html[data-theme="dark"] .tag,
+html[data-theme="dark"] .satbar,
+html[data-theme="dark"] .pllab {
+  color: var(--c-curve);
+}
+
+html[data-theme="dark"] .amber,
+html[data-theme="dark"] .p,
+html[data-theme="dark"] .warm {
+  color: var(--c-warn);
+}
+
+
+</style>
+<!-- other2:formula-ui -->
+<style id="other-formula-ui">
+/* other2: 公式盒与 MathML 对齐、换行与打印；不改公共层。 */
+.eq > math, .fx > math { font-style: normal; }
+.eq > math { vertical-align: middle; }
+.eqbox { overflow-x: auto; }
+.eq, .eqbox, .fx { break-inside: avoid; page-break-inside: avoid; }
+details.other-note{padding:38px 0 20px;border-top:1px solid var(--line-soft);scroll-margin-top:88px}
+details.other-note>summary{cursor:pointer;list-style-position:inside}
+details.other-note>summary .sec-head{margin:0 0 8px}
+details.other-note .card{margin:0}
+@media print { .eq, .eqbox { overflow: visible; } .eq > math, .fx > math { font-size: 10.5pt; } }
+</style>
+<style id="other-structure-style">
+section.structure-theme > .structure-theme-head{margin-bottom:8px}
+section.subsec{margin-top:26px;padding-top:20px;border-top:1px dashed var(--line-soft);scroll-margin-top:88px}
+section.subsec:first-of-type,div.subsec:first-of-type{margin-top:10px;padding-top:0;border-top:0}
+section.subsec > .sec-head,div.subsec > .sec-head{margin-bottom:16px;max-width:860px}
+section.subsec > .sec-head .sec-tag,div.subsec > .sec-head .sec-tag{font-size:11.5px;letter-spacing:.16em;opacity:.92}
+section.subsec > .sec-head h3,div.subsec > .sec-head h3{font-size:clamp(21px,2.35vw,26px);font-weight:730;line-height:1.32;margin:8px 0 0;color:var(--ink)}
+section.subsec > .sec-head h4,div.subsec > .sec-head h4{font-size:clamp(17px,1.8vw,20px);font-weight:680;line-height:1.38;margin:14px 0 6px;color:var(--ink)}
+section.subsec h4{font-size:1.08rem;font-weight:650;line-height:1.45;margin:1.15rem 0 .35rem;color:var(--ink)}
+.structure-guide{margin:14px 0 18px;border-left:4px solid var(--primary);background:var(--primary-soft);border-radius:0 10px 10px 0;padding:12px 16px;color:var(--ink-2);font-size:14.5px;line-height:1.85}
+.structure-guide b{color:var(--primary-ink)}
+.structure-guide p{margin:5px 0 0}
+.structure-selftest{margin-top:22px;padding-top:18px;border-top:1px dashed var(--line-soft);scroll-margin-top:88px}
+.structure-selftest h3{font-size:clamp(19px,2vw,23px);font-weight:720;margin:0 0 8px;color:var(--ink)}
+.structure-selftest .note{font-size:13.5px;color:var(--muted);margin:0 0 10px}
+.structure-selftest ol{margin:8px 0 0;padding-left:22px}
+.structure-selftest li{margin:0 0 10px;line-height:1.8}
+details.structure-answer{margin:8px 0 0;border:1px solid var(--line-soft);border-radius:9px;background:var(--surface-2);padding:0 12px}
+details.structure-answer>summary{cursor:pointer;padding:9px 2px;font-size:14px;font-weight:650;color:var(--primary-ink)}
+details.structure-answer .answer-body{padding:2px 2px 11px;font-size:14px;line-height:1.8;color:var(--ink-2)}
+.structure-synthesis .card{margin-top:12px}
+@media print{
+ section.subsec,div.subsec{break-inside:avoid;page-break-inside:avoid}
+ .structure-guide{border-left:3px solid #555;background:#f6f6f4}
+ details.structure-answer{border-color:#bbb;background:#fff}
+ details.structure-answer>summary{display:none!important}
+ details.structure-answer .answer-body{display:block!important}
+}
+</style>
+<!-- WBKIT:START v1.0.0 · 构建时内联 WBKit UI 与 MathML 排版；零外链 -->
+<meta name="wbk-version" content="1.0.0">
+<style id="wbk-tokens">
+/* WorkBuddy Courseware UI Kit · tokens v1.0
+   只新增 wbk- 前缀令牌并映射到既有变量；不请求字体、图片或任何网络资源。 */
+:root{
+  --wbk-font-sans:"Times New Roman",var(--sans,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",serif);
+  --wbk-font-math:"Times New Roman","Cambria Math","Latin Modern Math","STIX Two Math",serif;
+  --wbk-font-mono:var(--mono,ui-monospace,SFMono-Regular,Consolas,monospace);
+  --wbk-fs-body:16px; --wbk-fs-small:12.5px; --wbk-fs-formula:1.06em;
+  --wbk-lh-body:1.85; --wbk-lh-formula:1.7;
+  --wbk-space-1:4px; --wbk-space-2:8px; --wbk-space-3:12px; --wbk-space-4:16px;
+  --wbk-space-5:24px; --wbk-space-6:32px; --wbk-space-7:48px; --wbk-space-8:64px;
+  --wbk-radius-sm:9px; --wbk-radius-md:12px; --wbk-radius-lg:16px;
+  --wbk-control-h:38px; --wbk-touch-h:44px; --wbk-nav-h:58px; --wbk-content-w:1160px;
+  --wbk-focus:#185FA5; --wbk-formula-bg:rgba(75,66,174,.045); --wbk-formula-line:rgba(75,66,174,.18);
+  --wbk-ease:cubic-bezier(.22,.61,.36,1); --wbk-duration:160ms;
+}
+html[data-theme="dark"]{
+  --wbk-focus:#A79FF7; --wbk-formula-bg:rgba(142,134,242,.075); --wbk-formula-line:rgba(167,159,247,.24);
+}
+html[data-wbk-font="large"]{--wbk-fs-body:17.5px}
+html[data-wbk-font="xlarge"]{--wbk-fs-body:19px}
+@media print{:root{--wbk-fs-body:11.5pt;--wbk-formula-bg:transparent;--wbk-formula-line:rgba(0,0,0,.18)}}
+</style>
+<style id="wbk-skin">
+/* WorkBuddy Courseware UI Kit · skin v1.0。所有新增类均以 wbk- 隔离。 */
+/* 专题页没有讲次外壳的 --surface 等变量；仅在 html.wbk-topic 上补齐套件所需映射。 */
+html.wbk-topic{
+  --bg:#FAFAF8; --surface:#FFFFFF; --surface-2:#F1EFE8; --surface-3:#E4E2DC;
+  --ink:#2C2C2A; --ink-2:#3B3934; --muted:#5F5E5A; --faint:#888780;
+  --line:rgba(0,0,0,.22); --line-soft:rgba(0,0,0,.12);
+  --primary:#534AB7; --primary-2:#6A61D6; --primary-ink:#453CA0; --primary-soft:#EEEDFB;
+  --ok:#0F6E56; --warn:#854F0B; --danger:#A32D2D; --blue:#185FA5;
+  --shadow:0 1px 2px rgba(0,0,0,.05),0 8px 20px -12px rgba(0,0,0,.18);
+  --shadow-lg:0 18px 40px -24px rgba(0,0,0,.28);
+  --sans:"Microsoft YaHei","PingFang SC",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+}
+html{scroll-padding-top:calc(var(--wbk-nav-h) + 22px)}
+body{font-family:var(--wbk-font-sans);font-size:var(--wbk-fs-body);line-height:var(--wbk-lh-body)}
+::selection{background:color-mix(in srgb,var(--primary) 22%,transparent)}
+a,button,summary,input{ -webkit-tap-highlight-color:transparent }
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,[tabindex]:focus-visible{
+  outline:3px solid var(--wbk-focus);outline-offset:3px
+}
+.wbk-skip{position:fixed;left:16px;top:8px;z-index:1000;padding:9px 14px;border-radius:9px;
+  background:var(--surface);color:var(--primary-ink);border:2px solid var(--primary);transform:translateY(-160%)}
+.wbk-skip:focus{transform:none}
+.nav{box-shadow:0 1px 0 color-mix(in srgb,var(--primary) 5%,transparent)}
+.nav-inner{gap:10px}.nav-links{gap:0}.nav-links a{padding:8px 7px;font-size:12.5px;min-height:36px;display:inline-flex;align-items:center}
+.nav-links a.active{font-weight:650;box-shadow:inset 0 -2px var(--primary)}
+.icon-btn,.wbk-nav-btn{height:var(--wbk-control-h);min-width:var(--wbk-control-h);border:1px solid var(--line-soft);
+  border-radius:10px;background:var(--surface);color:var(--muted);display:inline-grid;place-items:center;
+  padding:0 10px;font:650 12.5px/1 var(--wbk-font-sans);cursor:pointer;transition:all var(--wbk-duration) var(--wbk-ease)}
+.icon-btn:hover,.wbk-nav-btn:hover,.wbk-nav-btn[aria-expanded="true"]{color:var(--primary-ink);border-color:var(--primary);background:var(--primary-soft)}
+.wbk-menu-wrap{position:relative;display:none}
+.wbk-toc{position:absolute;right:0;top:calc(100% + 12px);width:min(320px,calc(100vw - 32px));padding:10px;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--wbk-radius-md);box-shadow:var(--shadow-lg)}
+.wbk-toc[hidden]{display:none}.wbk-toc a{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 10px;
+  border-radius:8px;color:var(--ink-2);font-size:14px}.wbk-toc a::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--line)}
+.wbk-toc a:hover,.wbk-toc a.active{background:var(--primary-soft);color:var(--primary-ink)}.wbk-toc a.active::before{background:var(--primary)}
+.wbk-top{position:fixed;right:24px;bottom:88px;z-index:110;min-width:48px;height:48px;padding:0 13px;border:1px solid var(--line);
+  border-radius:999px;background:var(--surface);color:var(--primary-ink);box-shadow:var(--shadow-lg);cursor:pointer;
+  font:700 16px/1 var(--wbk-font-sans);display:flex;align-items:center;justify-content:center;gap:5px}
+.wbk-top[hidden]{display:none}.wbk-top span{font-size:12px}.wbk-top:hover{transform:translateY(-2px);border-color:var(--primary)}
+.wbk-float-tools{position:fixed;left:18px;bottom:18px;z-index:110;display:flex;gap:8px}
+.wbk-toast{position:fixed;left:50%;bottom:28px;z-index:200;transform:translate(-50%,12px);padding:8px 14px;
+  border-radius:999px;background:var(--ink);color:var(--bg);box-shadow:var(--shadow);font-size:12.5px;opacity:0;pointer-events:none;
+  transition:opacity var(--wbk-duration),transform var(--wbk-duration)}
+.wbk-toast.wbk-show{opacity:1;transform:translate(-50%,0)}
+.hero h1{text-wrap:balance}.sec-head{position:relative}.sec h2{text-wrap:balance;max-width:30ch}
+.btn.ghost{color:var(--ink);background:color-mix(in srgb,var(--surface) 76%,transparent)}
+.btn.ghost:hover{color:var(--primary-ink);border-color:var(--primary)}
+html[data-theme="dark"] .btn.ghost{color:var(--ink-2)}
+html[data-theme="dark"] .btn.ghost:hover{color:var(--primary)}
+.card,.q{border-color:color-mix(in srgb,var(--primary) 8%,var(--line-soft))}
+.q-h{font-family:var(--wbk-font-sans);font-weight:650;letter-spacing:.025em}
+.figcap,.foot{color:var(--muted)}
+.grid .cell span{font-variant-numeric:tabular-nums}.num,.ansline{font-variant-numeric:tabular-nums}
+details.wb-det>summary,.wb-ansbtn,#wbAnsAll{min-height:38px;box-sizing:border-box}
+#wbAnsBar{border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow-lg);backdrop-filter:blur(14px)}
+#wbAnsAll{cursor:pointer}.wb-ansbody{overflow-wrap:anywhere}
+/* MathML 与纯文本公式共用同一条基线、颜色和间距令牌。 */
+math{font-family:var(--wbk-font-math);font-size:var(--wbk-fs-formula);line-height:var(--wbk-lh-formula);color:inherit}
+math:not([display="block"]){max-width:none;vertical-align:baseline;padding:0 .02em}
+.wbk-formula{display:block;max-width:100%;margin:14px 0;padding:12px 14px;overflow-x:auto;overflow-y:hidden;
+  border:1px solid var(--wbk-formula-line);border-radius:var(--wbk-radius-sm);background:var(--wbk-formula-bg);
+  box-decoration-break:clone;-webkit-box-decoration-break:clone;scrollbar-width:thin;scrollbar-color:var(--primary) transparent}
+.wbk-formula math[display="block"]{display:block math;margin:0 auto;text-align:center;line-height:1.8}
+.wbk-formula:focus-visible{outline-offset:2px}
+.fx,.wbk-fx{font-family:var(--wbk-font-math);font-size:1em;line-height:1.8;border:1px solid var(--wbk-formula-line);
+  background:var(--wbk-formula-bg);border-radius:7px;padding:3px 9px;display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
+.path-step .fx{margin-top:9px;background:var(--wbk-formula-bg);font-family:var(--wbk-font-math);font-size:1em}
+.q-t,.note,.concl p,.tbl td{overflow-wrap:anywhere}
+@media (max-width:1080px){.wbk-menu-wrap{display:block}.nav-links{display:none}}
+@media (max-width:900px){.wbk-top{right:18px;bottom:86px}.sec h2{max-width:none}}
+@media (max-width:560px){
+  :root{--wbk-control-h:42px}.nav-inner{gap:8px}.nav-act{gap:6px}.wbk-nav-btn{padding:0 9px}
+  .wbk-top{width:46px;min-width:46px;height:46px;padding:0;right:14px}.wbk-top span{display:none}
+  .wbk-formula{margin:12px 0;padding:10px 11px}.doc{overflow:visible}
+  details.wb-det>summary,.wb-ansbtn,#wbAnsAll{min-height:44px}.ogrid{gap:8px}
+}
+@media (prefers-reduced-motion:reduce){.wbk-top,.wbk-toast,.wbk-nav-btn{transition:none}.wbk-top:hover{transform:none}}
+@media print{
+  .wbk-skip,.wbk-top,.wbk-toast,.wbk-menu-wrap,.wbk-nav-btn,.wbk-float-tools{display:none!important}
+  body{font-size:var(--wbk-fs-body)}.wbk-formula{overflow:visible;break-inside:avoid;page-break-inside:avoid;padding:7pt 8pt;margin:7pt 0}
+  .wbk-formula math[display="block"]{font-size:10.5pt}
+  .fx,.wbk-fx{overflow:visible;break-inside:avoid}
+  .q,.card,.concl,.path-step{break-inside:avoid;page-break-inside:avoid}
+  details.wb-det>summary{display:none!important}.wb-ansbtn{display:none!important}
+}
+</style>
+<style id="wbk-font-scale">
+@media screen {
+html[data-wbk-font="large"] main.doc .tbl th,
+  html[data-wbk-font="large"] .wrap div.note,
+  html[data-wbk-font="large"] main:not(.doc) div.note{font-size:13.67188px}
+html[data-wbk-font="large"] main.doc table{font-size:14px}
+html[data-wbk-font="large"] main.doc table.cmp,
+  html[data-wbk-font="large"] main.doc .q p,
+  html[data-wbk-font="large"] main.doc .hint,
+  html[data-wbk-font="large"] main.doc .q-origin,
+  html[data-wbk-font="large"] main.doc .intro,
+  html[data-wbk-font="large"] main.doc .sub,
+  html[data-wbk-font="large"] main.doc .key,
+  html[data-wbk-font="large"] main.doc .sol,
+  html[data-wbk-font="large"] main.doc .pit,
+  html[data-wbk-font="large"] main.doc .note-fold-lead,
+  html[data-wbk-font="large"] main.doc .law .item,
+  html[data-wbk-font="large"] main.doc details.more .more-body,
+  html[data-wbk-font="large"] .sub,
+  html[data-wbk-font="large"] .wrap .sub,
+  html[data-wbk-font="large"] main:not(.doc) .sub,
+  html[data-wbk-font="large"] .wrap .intro,
+  html[data-wbk-font="large"] main:not(.doc) .intro,
+  html[data-wbk-font="large"] .wrap .phase,
+  html[data-wbk-font="large"] main:not(.doc) .phase,
+  html[data-wbk-font="large"] .wrap .sol,
+  html[data-wbk-font="large"] main:not(.doc) .sol,
+  html[data-wbk-font="large"] .wrap .key,
+  html[data-wbk-font="large"] main:not(.doc) .key,
+  html[data-wbk-font="large"] .wrap .pit,
+  html[data-wbk-font="large"] main:not(.doc) .pit,
+  html[data-wbk-font="large"] .wrap .verdict,
+  html[data-wbk-font="large"] main:not(.doc) .verdict,
+  html[data-wbk-font="large"] .wrap .warn,
+  html[data-wbk-font="large"] main:not(.doc) .warn,
+  html[data-wbk-font="large"] .wrap .src,
+  html[data-wbk-font="large"] main:not(.doc) .src,
+  html[data-wbk-font="large"] .wrap .steps,
+  html[data-wbk-font="large"] main:not(.doc) .steps,
+  html[data-wbk-font="large"] .wrap p.note,
+  html[data-wbk-font="large"] main:not(.doc) p.note,
+  html[data-wbk-font="large"] .wrap table:not(:has(tr.grp)),
+  html[data-wbk-font="large"] main:not(.doc) table:not(:has(tr.grp)){font-size:14.21875px}
+html[data-wbk-font="large"] main.doc .ansline,
+  html[data-wbk-font="large"] main.doc .tbl,
+  html[data-wbk-font="large"] main.doc .dstep,
+  html[data-wbk-font="large"] main.doc .path-step p,
+  html[data-wbk-font="large"] main.doc .structure-selftest .note,
+  html[data-wbk-font="large"] .wrap .opt,
+  html[data-wbk-font="large"] main:not(.doc) .opt,
+  html[data-wbk-font="large"] .wrap div.q p,
+  html[data-wbk-font="large"] main:not(.doc) div.q p,
+  html[data-wbk-font="large"] .wrap table:has(tr.grp) th,
+  html[data-wbk-font="large"] main:not(.doc) table:has(tr.grp) th,
+  html[data-wbk-font="large"] .wrap table:has(tr.grp) td,
+  html[data-wbk-font="large"] main:not(.doc) table:has(tr.grp) td,
+  html[data-wbk-font="large"] .wrap ol.steps,
+  html[data-wbk-font="large"] main:not(.doc) ol.steps,
+  html[data-wbk-font="large"] .wrap .why,
+  html[data-wbk-font="large"] main:not(.doc) .why{font-size:14.76562px}
+html[data-wbk-font="large"] main.doc .ex,
+  html[data-wbk-font="large"] main.doc .opts,
+  html[data-wbk-font="large"] main.doc .opt,
+  html[data-wbk-font="large"] main.doc .take-item p{font-size:15.09375px}
+html[data-wbk-font="large"] main.doc .why,
+  html[data-wbk-font="large"] main.doc .deriv-lead,
+  html[data-wbk-font="large"] main.doc .tipbox,
+  html[data-wbk-font="large"] main.doc details.structure-answer .answer-body,
+  html[data-wbk-font="large"] .wrap details.structure-answer .answer-body,
+  html[data-wbk-font="large"] main:not(.doc) details.structure-answer .answer-body,
+  html[data-wbk-font="large"] main:not(.doc) .opt,
+  html[data-wbk-font="large"] .wrap .lead,
+  html[data-wbk-font="large"] main:not(.doc) .lead,
+  html[data-wbk-font="large"] .wrap p.q,
+  html[data-wbk-font="large"] main:not(.doc) p.q,
+  html[data-wbk-font="large"] .wrap .stem,
+  html[data-wbk-font="large"] main:not(.doc) .stem,
+  html[data-wbk-font="large"] .wrap table:has(tr.grp) tr.grp td,
+  html[data-wbk-font="large"] main:not(.doc) table:has(tr.grp) tr.grp td,
+  html[data-wbk-font="large"] .wrap tr.grp td,
+  html[data-wbk-font="large"] main:not(.doc) tr.grp td{font-size:15.3125px}
+html[data-wbk-font="large"] main.doc .note,
+  html[data-wbk-font="large"] main.doc .structure-guide,
+  html[data-wbk-font="large"] main.doc .concl p,
+  html[data-wbk-font="large"] main.doc .q-full,
+  html[data-wbk-font="large"] main.doc .q-full p,
+  html[data-wbk-font="large"] main.doc .path-step h4{font-size:15.85938px}
+html[data-wbk-font="large"] main.doc .q-t{font-size:16.95312px}
+html[data-wbk-font="large"] main.doc .thesis .q-t{font-size:17.5px}
+html[data-wbk-font="large"] main.doc .sec-lead,
+  html[data-wbk-font="large"] main.doc .hero-lead{font-size:18.04688px}
+html[data-wbk-font="large"] main.doc .thesis .lead-line{font-size:18.59375px}
+html[data-wbk-font="large"] .wrap p[style*="font-size:13px"],
+  html[data-wbk-font="large"] main:not(.doc) p[style*="font-size:13px"]{font-size:14.21875px !important}
+html[data-wbk-font="xlarge"] main.doc .tbl th,
+  html[data-wbk-font="xlarge"] .wrap div.note,
+  html[data-wbk-font="xlarge"] main:not(.doc) div.note{font-size:14.84375px}
+html[data-wbk-font="xlarge"] main.doc table{font-size:15.2px}
+html[data-wbk-font="xlarge"] main.doc table.cmp,
+  html[data-wbk-font="xlarge"] main.doc .q p,
+  html[data-wbk-font="xlarge"] main.doc .hint,
+  html[data-wbk-font="xlarge"] main.doc .q-origin,
+  html[data-wbk-font="xlarge"] main.doc .intro,
+  html[data-wbk-font="xlarge"] main.doc .sub,
+  html[data-wbk-font="xlarge"] main.doc .key,
+  html[data-wbk-font="xlarge"] main.doc .sol,
+  html[data-wbk-font="xlarge"] main.doc .pit,
+  html[data-wbk-font="xlarge"] main.doc .note-fold-lead,
+  html[data-wbk-font="xlarge"] main.doc .law .item,
+  html[data-wbk-font="xlarge"] main.doc details.more .more-body,
+  html[data-wbk-font="xlarge"] .sub,
+  html[data-wbk-font="xlarge"] .wrap .sub,
+  html[data-wbk-font="xlarge"] main:not(.doc) .sub,
+  html[data-wbk-font="xlarge"] .wrap .intro,
+  html[data-wbk-font="xlarge"] main:not(.doc) .intro,
+  html[data-wbk-font="xlarge"] .wrap .phase,
+  html[data-wbk-font="xlarge"] main:not(.doc) .phase,
+  html[data-wbk-font="xlarge"] .wrap .sol,
+  html[data-wbk-font="xlarge"] main:not(.doc) .sol,
+  html[data-wbk-font="xlarge"] .wrap .key,
+  html[data-wbk-font="xlarge"] main:not(.doc) .key,
+  html[data-wbk-font="xlarge"] .wrap .pit,
+  html[data-wbk-font="xlarge"] main:not(.doc) .pit,
+  html[data-wbk-font="xlarge"] .wrap .verdict,
+  html[data-wbk-font="xlarge"] main:not(.doc) .verdict,
+  html[data-wbk-font="xlarge"] .wrap .warn,
+  html[data-wbk-font="xlarge"] main:not(.doc) .warn,
+  html[data-wbk-font="xlarge"] .wrap .src,
+  html[data-wbk-font="xlarge"] main:not(.doc) .src,
+  html[data-wbk-font="xlarge"] .wrap .steps,
+  html[data-wbk-font="xlarge"] main:not(.doc) .steps,
+  html[data-wbk-font="xlarge"] .wrap p.note,
+  html[data-wbk-font="xlarge"] main:not(.doc) p.note,
+  html[data-wbk-font="xlarge"] .wrap table:not(:has(tr.grp)),
+  html[data-wbk-font="xlarge"] main:not(.doc) table:not(:has(tr.grp)){font-size:15.4375px}
+html[data-wbk-font="xlarge"] main.doc .ansline,
+  html[data-wbk-font="xlarge"] main.doc .tbl,
+  html[data-wbk-font="xlarge"] main.doc .dstep,
+  html[data-wbk-font="xlarge"] main.doc .path-step p,
+  html[data-wbk-font="xlarge"] main.doc .structure-selftest .note,
+  html[data-wbk-font="xlarge"] .wrap .opt,
+  html[data-wbk-font="xlarge"] main:not(.doc) .opt,
+  html[data-wbk-font="xlarge"] .wrap div.q p,
+  html[data-wbk-font="xlarge"] main:not(.doc) div.q p,
+  html[data-wbk-font="xlarge"] .wrap table:has(tr.grp) th,
+  html[data-wbk-font="xlarge"] main:not(.doc) table:has(tr.grp) th,
+  html[data-wbk-font="xlarge"] .wrap table:has(tr.grp) td,
+  html[data-wbk-font="xlarge"] main:not(.doc) table:has(tr.grp) td,
+  html[data-wbk-font="xlarge"] .wrap ol.steps,
+  html[data-wbk-font="xlarge"] main:not(.doc) ol.steps,
+  html[data-wbk-font="xlarge"] .wrap .why,
+  html[data-wbk-font="xlarge"] main:not(.doc) .why{font-size:16.03125px}
+html[data-wbk-font="xlarge"] main.doc .ex,
+  html[data-wbk-font="xlarge"] main.doc .opts,
+  html[data-wbk-font="xlarge"] main.doc .opt,
+  html[data-wbk-font="xlarge"] main.doc .take-item p{font-size:16.3875px}
+html[data-wbk-font="xlarge"] main.doc .why,
+  html[data-wbk-font="xlarge"] main.doc .deriv-lead,
+  html[data-wbk-font="xlarge"] main.doc .tipbox,
+  html[data-wbk-font="xlarge"] main.doc details.structure-answer .answer-body,
+  html[data-wbk-font="xlarge"] .wrap details.structure-answer .answer-body,
+  html[data-wbk-font="xlarge"] main:not(.doc) details.structure-answer .answer-body,
+  html[data-wbk-font="xlarge"] main:not(.doc) .opt,
+  html[data-wbk-font="xlarge"] .wrap .lead,
+  html[data-wbk-font="xlarge"] main:not(.doc) .lead,
+  html[data-wbk-font="xlarge"] .wrap p.q,
+  html[data-wbk-font="xlarge"] main:not(.doc) p.q,
+  html[data-wbk-font="xlarge"] .wrap .stem,
+  html[data-wbk-font="xlarge"] main:not(.doc) .stem,
+  html[data-wbk-font="xlarge"] .wrap table:has(tr.grp) tr.grp td,
+  html[data-wbk-font="xlarge"] main:not(.doc) table:has(tr.grp) tr.grp td,
+  html[data-wbk-font="xlarge"] .wrap tr.grp td,
+  html[data-wbk-font="xlarge"] main:not(.doc) tr.grp td{font-size:16.625px}
+html[data-wbk-font="xlarge"] main.doc .note,
+  html[data-wbk-font="xlarge"] main.doc .structure-guide,
+  html[data-wbk-font="xlarge"] main.doc .concl p,
+  html[data-wbk-font="xlarge"] main.doc .q-full,
+  html[data-wbk-font="xlarge"] main.doc .q-full p,
+  html[data-wbk-font="xlarge"] main.doc .path-step h4{font-size:17.21875px}
+html[data-wbk-font="xlarge"] main.doc .q-t{font-size:18.40625px}
+html[data-wbk-font="xlarge"] main.doc .thesis .q-t{font-size:19px}
+html[data-wbk-font="xlarge"] main.doc .sec-lead,
+  html[data-wbk-font="xlarge"] main.doc .hero-lead{font-size:19.59375px}
+html[data-wbk-font="xlarge"] main.doc .thesis .lead-line{font-size:20.1875px}
+html[data-wbk-font="xlarge"] .wrap p[style*="font-size:13px"],
+  html[data-wbk-font="xlarge"] main:not(.doc) p[style*="font-size:13px"]{font-size:15.43750px !important}
+}
+</style>
+<style id="wbk-font-scale-print">
+@media print{
+  html[data-wbk-font="large"],html[data-wbk-font="xlarge"]{--wbk-fs-body:11.5pt}
+}
+</style>
+<style id="wbk-h2-width">
+@media screen and (min-width:901px){
+  .sec-head h2{max-width:none}
+}
+</style>
+<style id="wbk-text-contrast">
+@media screen{
+/* 浅色主题：橙/橙红/红与中性灰文字加深到同色系，对白/卡片底 ≥4.5:1 */
+html:not([data-theme="dark"]) svg text[fill="#D97706"],
+html:not([data-theme="dark"]) svg tspan[fill="#D97706"]{fill:#994B00!important}
+html:not([data-theme="dark"]) svg text[fill="#D85A30"],
+html:not([data-theme="dark"]) svg tspan[fill="#D85A30"]{fill:#A33D12!important}
+html:not([data-theme="dark"]) svg text[fill="#E24B4A"],
+html:not([data-theme="dark"]) svg tspan[fill="#E24B4A"]{fill:#B3261F!important}
+html:not([data-theme="dark"]) svg text[fill="#8A8A84"],
+html:not([data-theme="dark"]) svg tspan[fill="#8A8A84"]{fill:#5F5E5A!important}
+html:not([data-theme="dark"]) svg text[fill="#8A8882"],
+html:not([data-theme="dark"]) svg tspan[fill="#8A8882"]{fill:#5F5E5A!important}
+html:not([data-theme="dark"]) svg text[fill="#888780"],
+html:not([data-theme="dark"]) svg tspan[fill="#888780"]{fill:#5F5E5A!important}
+html:not([data-theme="dark"]) svg text[fill="#7A7872"],
+html:not([data-theme="dark"]) svg tspan[fill="#7A7872"]{fill:#5F5E5A!important}
+html:not([data-theme="dark"]) svg text[fill="#9C9A92"],
+html:not([data-theme="dark"]) svg tspan[fill="#9C9A92"]{fill:#5F5E5A!important}
+/* 深色主题：每个 SVG 只做一次背景变量判定，文字按变量取色 */
+html[data-theme="dark"] svg{--wbk-tc-D97706:#F5B544;--wbk-tc-D85A30:#E3A28C;--wbk-tc-E24B4A:#E68A89;--wbk-tc-185FA5:#74BCF2;--wbk-tc-0F6E56:#4ADE80;--wbk-tc-5F5E5A:#C9C6BD;--wbk-tc-854F0B:#F5B544;--wbk-tc-A32D2D:#FF8F8F;--wbk-tc-534AB7:#A79FF7;--wbk-tc-8A8A84:#C9C6BD;--wbk-tc-8A8882:#C9C6BD;--wbk-tc-888780:#C9C6BD;--wbk-tc-7A7872:#C9C6BD;--wbk-tc-9C9A92:#C9C6BD;--wbk-tc-halo:var(--viz-bg,#0B1220)}
+html[data-theme="dark"] svg:has(> rect[x="0"][y="0"][fill="#fff"]),
+html[data-theme="dark"] svg:has(> rect[x="0"][y="0"][fill="#ffffff"]),
+html[data-theme="dark"] svg:has(> rect[x="0"][y="0"][fill="white"]),
+html[data-theme="dark"] svg:has(> rect[x="0"][y="0"][fill="#F5F8FC"]){--wbk-tc-D97706:#994B00;--wbk-tc-D85A30:#A33D12;--wbk-tc-E24B4A:#B3261F;--wbk-tc-185FA5:#185FA5;--wbk-tc-0F6E56:#0F6E56;--wbk-tc-5F5E5A:#5F5E5A;--wbk-tc-854F0B:#854F0B;--wbk-tc-A32D2D:#A32D2D;--wbk-tc-534AB7:#534AB7;--wbk-tc-8A8A84:#5F5E5A;--wbk-tc-8A8882:#5F5E5A;--wbk-tc-888780:#5F5E5A;--wbk-tc-7A7872:#5F5E5A;--wbk-tc-9C9A92:#5F5E5A;--wbk-tc-halo:#FFFFFF}
+html[data-theme="dark"] svg text[fill="#D97706"],
+html[data-theme="dark"] svg tspan[fill="#D97706"]{fill:var(--wbk-tc-D97706,#F5B544)!important}
+html[data-theme="dark"] svg text[fill="#D85A30"],
+html[data-theme="dark"] svg tspan[fill="#D85A30"]{fill:var(--wbk-tc-D85A30,#E3A28C)!important}
+html[data-theme="dark"] svg text[fill="#E24B4A"],
+html[data-theme="dark"] svg tspan[fill="#E24B4A"]{fill:var(--wbk-tc-E24B4A,#E68A89)!important}
+html[data-theme="dark"] svg text[fill="#185FA5"],
+html[data-theme="dark"] svg tspan[fill="#185FA5"]{fill:var(--wbk-tc-185FA5,#74BCF2)!important}
+html[data-theme="dark"] svg text[fill="#0F6E56"],
+html[data-theme="dark"] svg tspan[fill="#0F6E56"]{fill:var(--wbk-tc-0F6E56,#4ADE80)!important}
+html[data-theme="dark"] svg text[fill="#5F5E5A"],
+html[data-theme="dark"] svg tspan[fill="#5F5E5A"]{fill:var(--wbk-tc-5F5E5A,#C9C6BD)!important}
+html[data-theme="dark"] svg text[fill="#854F0B"],
+html[data-theme="dark"] svg tspan[fill="#854F0B"]{fill:var(--wbk-tc-854F0B,#F5B544)!important}
+html[data-theme="dark"] svg text[fill="#A32D2D"],
+html[data-theme="dark"] svg tspan[fill="#A32D2D"]{fill:var(--wbk-tc-A32D2D,#FF8F8F)!important}
+html[data-theme="dark"] svg text[fill="#534AB7"],
+html[data-theme="dark"] svg tspan[fill="#534AB7"]{fill:var(--wbk-tc-534AB7,#A79FF7)!important}
+html[data-theme="dark"] svg text[fill="#8A8A84"],
+html[data-theme="dark"] svg tspan[fill="#8A8A84"]{fill:var(--wbk-tc-8A8A84,#C9C6BD)!important}
+html[data-theme="dark"] svg text[fill="#8A8882"],
+html[data-theme="dark"] svg tspan[fill="#8A8882"]{fill:var(--wbk-tc-8A8882,#C9C6BD)!important}
+html[data-theme="dark"] svg text[fill="#888780"],
+html[data-theme="dark"] svg tspan[fill="#888780"]{fill:var(--wbk-tc-888780,#C9C6BD)!important}
+html[data-theme="dark"] svg text[fill="#7A7872"],
+html[data-theme="dark"] svg tspan[fill="#7A7872"]{fill:var(--wbk-tc-7A7872,#C9C6BD)!important}
+html[data-theme="dark"] svg text[fill="#9C9A92"],
+html[data-theme="dark"] svg tspan[fill="#9C9A92"]{fill:var(--wbk-tc-9C9A92,#C9C6BD)!important}
+html[data-theme="dark"] svg text[paint-order="stroke"],
+html[data-theme="dark"] svg tspan[paint-order="stroke"],
+html[data-theme="dark"] svg text[paint-order="stroke"] tspan{stroke:var(--wbk-tc-halo)!important}
+}
+</style>
+<!-- WBKIT:END -->
+<style id="lesson16">
+@media screen {
+  #doc, #nav {
+    --reading:var(--wbk-fs-body,16px);
+    --caption:calc(var(--reading) - 1px);
+    --datum:calc(var(--reading) + 2px);
+    --tint:color-mix(in srgb,var(--primary) 5%,var(--surface));
+    --tint-line:color-mix(in srgb,var(--primary) 16%,var(--surface));
+  }
+  #nav .nav-links a{font-size:clamp(14px,var(--caption),16px);padding-inline:7px;white-space:nowrap}
+  #nav .nav-links{gap:0}
+  #nav .nav-inner{gap:16px}
+  #nav .nav-brand{flex-shrink:0}
+  #nav .nav-tt{font-size:16px}
+  #nav .nav-tt small{font-size:12px;line-height:1.45}
+  #nav .nav-act a,#nav #wbkFont{font-size:14px}
+  #doc .hero{padding:42px 0 30px;grid-template-columns:1fr 1fr;gap:48px}
+  #doc .hero h1{font-size:clamp(36px,4.4vw,58px);line-height:1.22;letter-spacing:-.025em;margin:16px 0}
+  #doc .hero .hero-eyebrow{font:700 var(--caption)/1.5 var(--sans);letter-spacing:.07em}
+  #doc .hero .hero-lead{color:var(--muted);font-size:var(--datum);max-width:27em;line-height:1.85;margin-top:14px}
+  #doc .hero .chip,#doc .hero .chip b{font-size:var(--caption)}
+  #doc .hero .chips{gap:8px 12px;margin:20px 0 0}
+  #doc .hero .chip{padding:4px 0;box-shadow:none;background:none;border:none;border-radius:0}
+  #doc .hero .chip+.chip{padding-left:12px;border-left:1px solid var(--line)}
+  #doc .hero .hero-cta{margin-top:24px}
+  #doc .hero .btn{font-size:var(--reading);padding:14px 22px}
+  #doc .hero .hero-fig-top{font-size:var(--caption);letter-spacing:.045em;color:var(--muted)}
+  #doc .hero figcaption{font-size:var(--caption);color:var(--muted);padding:0 20px 15px}
+  #heroOrbitSvg text{font-size:16px}
+  #heroOrbitSvg #heroPeriLabel,#heroOrbitSvg #heroAphLabel{font-size:16px;font-weight:600}
+  #doc .sec{padding:44px 0 28px}
+  #doc .sec-head{max-width:none;margin-bottom:20px}
+  #doc .sec-head .sec-tag{font-size:14px;line-height:1.5;letter-spacing:.1em}
+  #doc .sec-head .sec-lead{max-width:60em;margin:9px 0 0;font-size:calc(var(--reading) + 1px);line-height:1.8}
+  #doc .structure-theme-head h2,#doc .structure-practice h2,#doc #sum h2{font-size:calc(var(--reading) + 15px);margin-top:8px;line-height:1.4}
+  #doc .subsec > .sec-head{margin:0 0 8px;max-width:none}
+  #doc .subsec > .sec-head h3{display:flex;align-items:center;gap:12px;margin:0;font-size:calc(var(--reading) + 7px);line-height:1.5}
+  #doc .six-num{flex:none;font-size:var(--caption);font-weight:650;color:var(--primary-ink);background:var(--primary-soft);padding:4px 10px;border-radius:6px}
+  #doc .subsec{scroll-margin-top:82px}
+  #doc .subsec+.subsec{padding-top:32px;margin-top:36px}
+  #doc .subsec .intro{color:var(--ink);font-size:calc(var(--reading) + 1px);line-height:1.85;margin:0 0 16px;max-width:61em}
+  #doc .card{padding:22px 24px;font-size:var(--reading);line-height:1.8}
+  #doc .thesis{font-size:var(--reading)}
+  #doc .card+.card{margin-top:22px}
+  #doc .card .ctls{align-items:center;gap:12px}
+  #doc .card .six-tools{background:var(--tint);border:1px solid var(--tint-line);border-radius:12px;
+    margin:0 0 14px;display:flex;align-items:center;flex-wrap:wrap;gap:16px 26px;padding:14px 20px}
+  #doc .ctls label.six-control{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;
+    flex:1 1 270px;min-width:0;gap:5px 14px;font-size:var(--reading);line-height:1.5;color:var(--ink)}
+  #doc .six-tools .six-control:only-child{grid-template-columns:auto minmax(200px,1fr) auto;align-items:center;gap:24px}
+  #doc .six-label{font-size:var(--reading);font-weight:600;color:var(--ink);white-space:nowrap}
+  #doc .six-label i,#doc .intro i{font-family:"Times New Roman",serif}
+  #doc .six-label sub,#doc .six-label sup{font-size:.8em;line-height:0;display:inline}
+  #doc .six-control span[id]{color:var(--primary-ink);font-size:var(--datum);font-weight:700;line-height:1.45;
+    font-variant-numeric:tabular-nums;white-space:nowrap;justify-self:end;min-width:3em;text-align:right}
+  #doc .six-control input[type=range]{grid-column:1/-1;flex:none;width:100%;min-width:0;height:24px;margin:0;
+    background:transparent;cursor:pointer;align-self:center}
+  #doc .six-control:only-child input[type=range]{grid-column:2;grid-row:1}
+  #doc .six-control:only-child span[id]{grid-column:3;grid-row:1}
+  #doc .six-control input[type=range]::-webkit-slider-runnable-track{height:5px;background:var(--tint-line);border-radius:10px}
+  #doc .six-control input[type=range]::-webkit-slider-thumb{margin-top:-6.5px;width:18px;height:18px;border:2.5px solid var(--primary);background:var(--surface)}
+  #doc .six-control input:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+  #doc .six-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+  #doc .ctls button{font-size:var(--caption);font-weight:600;padding:10px 15px;line-height:1.45;min-height:42px;
+    background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:9px}
+  #doc .ctls button.pri,#doc .ctls button.pl.on{background:var(--primary);border-color:var(--primary);color:var(--surface)}
+  #doc .ctls button.pl{padding:6px 16px;border-radius:99px;min-height:36px}
+  #doc .ctls button:hover{border-color:var(--primary)}
+  #doc .ctls button:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+  #doc .ctls .pllab,#doc .satbar,#doc .satbar b,#doc .satbar span{font-size:var(--caption)}
+  #doc #m3 .ctls:not(.six-tools){margin:0 0 15px}
+  #doc .satbar{padding:10px 15px;line-height:1.6;margin-bottom:14px}
+  #doc .figure{margin:12px 0 6px}
+  #doc .figcap{font-size:var(--caption);line-height:1.65;color:var(--muted);margin:6px 0 15px}
+  #doc .figcap b{font-size:calc(var(--caption) - 1px)}
+  #doc .metrics{gap:14px;margin:14px 0}
+  #doc .metric{padding:14px 16px;min-width:0}
+  #doc .metric .lab{font-size:var(--caption);color:var(--muted);line-height:1.65}
+  #doc .metric .val{font-size:calc(var(--reading) + 4px);line-height:1.5;font-weight:600;font-variant-numeric:tabular-nums}
+  #doc .key,#doc .sol,#doc .law .item,#doc .pit,#doc .vttl,#doc .phase,#doc .q p,#doc .q .hint,
+  #doc .thesis p,#doc .path-step p,#doc .take-item p,#doc .structure-guide p,#doc .concl p{font-size:var(--reading);line-height:1.84}
+  #doc table.cmp,#doc .cmp :is(th,td),#doc .vscale,#doc .foot,#doc .q .tag,#doc .concl .lab,
+  #doc .q .ex,#doc .other-note p,#doc .other-note li{font-size:var(--caption);line-height:1.7}
+  #doc .cmp :is(th,td){padding:9px 11px}
+  #doc .q .wb-det summary::before,#doc .q .wb-det summary::after{font-size:var(--caption)}
+  #doc .path-step h4{font-size:var(--datum)}
+  #doc .q .hint{overflow-wrap:anywhere}
+}
+@media screen and (max-width:1100px){
+  #doc .six-tools .six-control:only-child{grid-template-columns:1fr auto;gap:6px}
+  #doc .six-control:only-child span[id]{grid-column:2}
+  #doc .six-control:only-child input[type=range]{grid-column:1/-1;grid-row:2}
+  #doc .hero{gap:24px}
+  #doc .ctls label.six-control{flex-basis:310px}
+  #doc .six-label{white-space:normal}
+}
+@media screen and (max-width:860px){
+  #doc .hero{grid-template-columns:1fr}
+  #doc .card,#doc .card .six-tools{padding:14px}
+  #doc .metrics{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+}
+@media print{#doc .six-control{display:inline-block}#doc .six-control span[id]{margin-inline:6px}#doc .six-actions{display:none}}
+
+@media screen {
+  #doc .card .six-tools.six-gap{margin-top:14px}
+  #doc .metric{display:flex;flex-direction:column;align-items:flex-start}
+  #doc .metric .val{margin-top:auto;padding-top:4px}
+  #doc .intro,#doc .hero-lead,#doc .sec-lead,#doc .metric .lab{ text-wrap:pretty }
+  #doc #heroOrbitSvg text[fill="var(--faint)"]{fill:var(--muted)}
+  #doc #heroOrbitSvg #heroPeriLabel,#doc #heroOrbitSvg #heroAphLabel{paint-order:stroke;stroke:var(--surface-2);stroke-width:4}
+  html[data-theme="dark"] #doc :is(#svgGrav,#svg3b,#svgSatArt,#svgGh) circle[fill="#E6F1FB" i]{fill:#172c47;stroke:#809bb8}
+  html[data-theme="dark"] #doc .six-control input[type=range]::-webkit-slider-runnable-track{background:#49547b}
+  html[data-theme="dark"] #doc #svgGrav circle[fill="#2C2C2A" i]{fill:#e6efff}
+}
+@media screen and (min-width:1270px) {
+  body #wbAnsBar.wb-on{flex-direction:column;padding:8px;gap:4px;right:12px;border-radius:16px}
+  body #wbkTop{bottom:110px}
+  body #wbAnsBar.wb-on :is(button,span){font-size:14px}
+}
+
+@media screen{
+ #doc .six-unit{white-space:nowrap}
+ #doc .wb-det.hero-hint:not([open])>summary::after{content:'展开解题提示'}
+ #doc .wb-det.hero-hint[open]>summary::after{content:'收起解题提示'}
+ #doc .path .fx{font-style:normal;font-size:var(--reading)}
+ #doc .take-item i{font-size:var(--caption)}
+ #doc .six-tools .six-label sub,#doc .six-tools .six-label sup{font-size:.8em}
+}
+
+@media screen {
+ #doc #m3 .card:has(#bGR.pri) .satbar{display:none}
+ #doc #m3 #boxTr .metric .lab{color:var(--ink)}
+ #doc #m3 .metric .lab{font-weight:500}
+ html[data-theme="dark"] #doc #svgGrav [stroke="#0F6E56" i]{stroke:#40cc9e}
+ html[data-theme="dark"] #doc #svgGrav [fill="#0F6E56" i]{fill:#40cc9e}
+ html[data-theme="dark"] #doc #svgOrb text[fill="#B45309" i]{fill:#ffd084!important}
+ #doc #svgGrav text tspan[baseline-shift="-18%"]{font-size:78%!important}
+ body #wbkToast{top:66px;bottom:auto;left:auto;right:16px;max-width:110px;transform:none}
+}
+
+@media screen {
+ html[data-theme="dark"] #doc #svgGrav text[fill="#A32D2D" i][y="48"],
+ html[data-theme="dark"] #doc #svgGrav text[fill="#A32D2D" i][x="132"]{fill:#ffaaa6!important}
+ html[data-theme="dark"] #doc #svgGrav text[fill="#A32D2D" i]:nth-of-type(2){fill:#ffaaa6!important}
+ #doc .hero-fig figcaption{text-wrap:pretty}
+}
+
+#doc #heroSvg {padding:10px 17px}
+#doc #heroSvg svg,#doc .figure svg[id]{display:block;width:100%;height:auto;background:#f5f8fc;border-radius:12px}
+#doc .figure:has(>svg[id]){background:#f5f8fc;overflow:hidden;padding:0}
+#doc .figure svg[id] text,#doc #heroSvg text{font-family:'Times New Roman','Microsoft YaHei',sans-serif}
+#doc .figure svg[id] tspan,#doc #heroSvg tspan{font-family:inherit}
+#doc .hero-fig-top .dot{background:#137e68}
+#doc .eq16 {display:flex;flex-wrap:wrap;align-items:center;gap:14px 36px;margin-top:14px;padding-top:13px;border-top:1px solid var(--line)}
+#doc .eq16 math {font:1.1em 'Cambria Math','Times New Roman',serif;color:var(--primary-ink);display:inline math}
+#doc .eq16 :is(mfrac,mrow,mi,mo,mn,msub,mtext){display:revert}
+#doc #bQflip:disabled{opacity:.58}
+#doc #m3 .cell:last-child{grid-column:1/-1}
+#doc #m3 .cell:last-child span b{display:inline;font-weight:600;color:inherit}
+#doc .cell span{color:var(--ink)}
+#doc .grid .cell:nth-child(-n+4){border-top:2px solid var(--line)}
+#doc #m1 .cell:nth-child(1){border-color:#5842AF}
+#doc #m1 .cell:nth-child(2){border-color:#B13641}
+#doc #m1 .cell:nth-child(3){border-color:#195CA9}
+#doc #m1 .cell:nth-child(4){border-color:#A55312}
+#doc button:focus-visible,#doc input:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+@media screen{
+ #nav .nav-inner{gap:12px}
+ #doc .hero{grid-template-columns:.9fr 1.1fr;gap:36px;padding:31px 0}
+ #doc .hero h1{font-size:clamp(40px,4.08vw,54px);line-height:1.24}
+ #doc .hero .hero-lead{max-width:25em}
+ #doc .hero-fig figcaption {line-height:1.75;text-wrap:pretty}
+ #doc .hero-fig-top{letter-spacing:.035em}
+ #doc .thesis .lead-line{font-size:var(--datum);margin:0 0 6px}
+ #doc .structure-theme-head{margin-bottom:18px}
+ #doc .sec-head .sec-lead{max-width:61em}
+ #doc .rw:has(input){display:grid;grid-template-columns:8.4em minmax(180px,1fr) 8em;align-items:center;gap:20px;padding:12px 17px;margin:0;background:var(--tint);border:1px solid var(--tint-line);border-radius:10px}
+ #doc .rw:has(input)+.rw{margin-top:9px}
+ #doc .rw label{font-size:var(--reading);font-weight:600;color:var(--ink);white-space:nowrap}
+ #doc .rw input[type=range]{height:24px;width:100%;margin:0;flex:none}
+ #doc .rw .num{font-size:var(--datum);font-weight:650;line-height:1.5;color:var(--primary-ink);text-align:right;min-width:0;white-space:nowrap}
+ #doc .rw:has(button){padding:4px 0;gap:9px!important}
+ #doc .rw button,#doc .q button:not(.opt){background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:9px;font-size:var(--caption);font-weight:600;line-height:1.5;padding:9px 16px;min-height:42px}
+ #doc .rw button:is(:hover,:focus-visible),#doc .q button:hover{border-color:var(--primary)}
+ #doc .rw:not(:has(#bX12)) button:first-child,#doc .rw button[aria-pressed=true],#doc .q button[id^=ck],#doc .rw button.on{background:#4b40b8;color:white;border-color:#4b40b8}
+ #doc .rw #vProg{margin-left:auto}
+ #doc .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+ #doc #m2 .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #doc .cell{padding:12px 15px;line-height:1.6;font-size:var(--reading);min-width:0;border-radius:10px}
+ #doc .cell>b{display:block;color:var(--muted);font-size:var(--caption);font-weight:500}
+ #doc .cell span{font-size:var(--datum);font-weight:650;overflow-wrap:anywhere}
+ #doc #m3 .cell:last-child span{font-size:var(--reading);font-weight:400}
+ #doc .note,#doc .note code,#doc .sec p,#doc .sec li,#doc .q .q-t,#doc button.opt,#doc .q .ex{font-size:var(--reading);line-height:1.8}
+ #doc #m4 .sec-lead{font-size:calc(var(--reading) + 1px)}
+ #doc #quiz .q-h,#doc #quiz .verdict,#doc .tbl :is(th,td),#doc .foot{font-size:var(--caption);line-height:1.75}
+ #doc #quiz .q{padding:20px 24px;margin:14px 0 20px}
+ #doc .structure-practice .structure-guide,#doc .sec .foot{margin:0}
+ #doc .sec .note{padding:15px 18px;margin-top:14px}
+ #doc .sum-wrap .path .fx{font-size:var(--reading)}
+}
+
+
+/* 原题图不改绘图脚本。错开首题纵轴名称与初速，深色主题保留高对比度纸面。 */
+#doc #quiz svg {display:block;width:100%;height:auto;max-width:925px;background:#f6f9fd;border-radius:10px;padding:8px 0;margin:12px auto}
+#doc #quiz svg text {fill:#344b63!important}
+#doc #quiz svg text[fill="#534AB7"] {fill:#5842af!important}
+#doc #quiz svg text[x="52"][y="34"] {transform:translate(11px,-21px);text-anchor:middle;font-style:italic}
+#doc #fig0 svg text[x="46"][y="28"] {transform:translate(7px,5px)}
+#doc #quiz button.opt{line-height:1.65}
+#doc #bPause:disabled {opacity:.6}
+
+/* 电场图的按钮是预设动作，只有坐标与预设吻合时才高亮。 */
+#doc .rw input[type=range]::-webkit-slider-runnable-track {background:#939abc}
+#doc .rw input[type=range]::-moz-range-track {background:#939abc}
+#doc #bScale16{margin-left:auto}
+#doc #bScale16:disabled{opacity:.65}
+#doc #quiz #fig0 svg text[x="52"]{transform:translate(-7px,-21px)}
+#doc #fig0 svg text[x="60"][y="164"]{transform:translate(17px,-136px)}
+#doc #fig0 svg text[x="470"][y="155"]{transform:translate(9px,-20px)}
+#doc #fig0 svg text[x="500"]{transform:translate(14px,0)}
+#doc #fig0 svg text[data-axiszero]{font-size:10px;fill:#43596F!important}
+#doc .take p{line-height:1.7}
+#doc .take .take-item p i {display:inline;position:static;min-width:0;min-height:0;padding:0;margin:0;background:none;color:inherit;font:italic 1em 'Times New Roman',serif}
+#doc .sum-wrap .fx :is(mfrac,msubsup){font-size:1.15em}
+#doc .sum-wrap .fx math{display:inline math}
+#doc .sum-wrap .fx :is(mfrac,msub,msubsup,mrow,mi,mn,mo){display:revert}
+html[data-theme=dark] #doc .hero :is(.hero-lead,figcaption,.chip){color:#c2cddd}
+html[data-theme=dark] #doc :is(.figcap,.cell>b,.note,.sec-lead){color:#b5c5d8}
+html[data-theme=dark] #doc svg:is(#cover16,#svgPath,#svgDev,#svgVT,#svgFour) rect[fill="#FFFFFF"],
+html[data-theme=dark] #doc svg:is(#cover16,#svgPath,#svgDev,#svgVT,#svgFour) rect[fill="#FFF"]{fill:#eff4f9}
+
+</style>
+<style id="derive16-css">
+#doc #derive16{margin:20px 0 15px;border:1px solid var(--tint-line);border-radius:14px;background:var(--surface);color:var(--ink);overflow:hidden}
+#doc #derive16>summary{display:flex;align-items:center;gap:14px;padding:17px 20px;cursor:pointer;list-style:none;color:var(--primary-ink);background:var(--tint);line-height:1.6;font-size:var(--datum)}
+#doc #derive16>summary:focus-visible{outline:2px solid var(--primary);outline-offset:-3px}
+#doc #derive16>summary::after{content:"展开 ＋";font-size:var(--caption);font-weight:600;margin-left:auto;white-space:nowrap}
+#doc #derive16[open]>summary::after{content:"收起 −"}
+#doc #derive16 .d16-tag{font-weight:650;border-radius:7px;background:#4b40b8;color:white;padding:3px 11px;font-size:var(--caption)}
+#doc #derive16 .d16-content{padding:16px 23px 22px}
+#doc #derive16 .d16-content section{border-top:1px solid var(--line);margin-top:13px;padding-top:13px}
+#doc #derive16 :is(h3,p){margin:0;line-height:1.76}
+#doc #derive16 h3{color:var(--primary-ink);font-size:var(--datum);letter-spacing:0;margin-bottom:5px}
+#doc #derive16 p{font-size:var(--reading)}
+#doc #derive16 .d16-row{display:grid;align-items:center;gap:24px;grid-template-columns:1.07fr 1fr;margin:5px 0 10px}
+#doc #derive16 .d16-eq{display:flex;align-items:center;flex-wrap:wrap;gap:13px 25px;color:var(--ink);padding:7px 0 7px 18px;border-left:3px solid var(--tint-line);font-size:calc(var(--reading) + 2px);line-height:1.5}
+#doc #derive16 math{display:inline math;font:1em 'Cambria Math','Times New Roman',serif;max-width:100%;white-space:nowrap}
+#doc #derive16 math :is(mfrac,mrow,mi,msub,mn,mtext,mo){display:revert}
+#doc #derive16 .d16-check{margin-top:14px;background:var(--tint);padding:13px 18px;border-radius:10px}
+#doc #derive16 .d16-check p+p{margin-top:7px}
+
+#doc #derive16 .d16-eq math:has(mfrac){math-style:normal;font-size:1.09em;padding:4px 0}
+#doc #derive16 .d16-eq math mfrac {math-style:normal}
+#doc #derive16 .d16-eq math mfrac>mrow {math-style:compact;math-depth:0}
+#doc #derive16 .d16-eq math mfrac msub>:last-child {font-size:.85em;math-depth:0}
+</style>
+<meta name="author" content="Lemin Huang">
+<style>
+.course-credit {
+  display:inline-block; white-space:nowrap; vertical-align:baseline;
+  font:italic 500 15px/1.15 Georgia, "Times New Roman", serif;
+  letter-spacing:.018em; color:inherit; border-inline-start:1px solid currentColor;
+  padding-inline-start:10px; margin-inline-start:12px;
+}
+.hero .hero-eyebrow {flex-wrap:wrap}
+.hero-eyebrow .course-credit {margin-inline-start:0; font-size:14px}
+</style>
+</head>
+<body>
+<!-- WBKit shell：apply 脚本注入 body 起点；交互按钮由 shell.js 幂等创建。 -->
+<a class="wbk-skip" href="#doc">跳至正文</a>
+<button class="wbk-top" id="wbkTop" type="button" aria-label="返回页首" title="返回页首" hidden>↑<span>顶部</span></button>
+<div class="wbk-toast" id="wbkToast" role="status" aria-live="polite" aria-atomic="true"></div>
+<div class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="#top">
+      <span class="nav-idx">16</span>
+      <span class="nav-tt">电场中的功能关系及图像<small>LECTURE 16 · 电场</small></span>
+    </a>
+    <nav class="nav-links" aria-label="章节导航">
+      <a href="#t1">四图同源</a><a href="#t2">周期运动</a><a href="#t3">路径与功</a>
+      <a href="#t4">读图方法</a><a href="#m4">例题</a><a href="#sum">带走一页</a></nav>
+    <div class="nav-act">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="切换到深色模式" title="切换深色 / 浅色">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/>
+        </svg>
+      </button>
+      <a class="nav-back" href="index.html">⌂ 目录</a>
+    </div>
+  </div>
+  <div class="nav-prog"><i id="navProg"></i></div>
+</div>
+<main class="doc" id="doc" data-structure="1">
+<header class="hero" id="top">
+ <div class="hero-copy">
+  <div class="hero-eyebrow">第16讲　·　高三物理一轮复习<span class="course-credit" aria-label="课件制作 Lemin Huang">Lemin Huang</span></div>
+  <h1>电场中的<br><em>功能关系</em>及图像</h1>
+  <p class="hero-lead">两个正点电荷之间，为什么中点的电场强度为零，电势却不为零？从一条电势曲线，读出电场力、能量变化和带电粒子的运动。</p>
+  <div class="chips"><span class="chip"><b>四图</b> 联动读数</span><span class="chip"><b>三条路径</b> 比较做功</span><span class="chip"><b>5 道</b> 例题</span></div>
+  <div class="hero-cta"><a class="btn" href="#t1">开始学习</a><a class="btn ghost" href="#m4">练习例题</a></div>
+ </div>
+ <figure class="hero-fig">
+  <div class="hero-fig-top"><span class="dot"></span>两个等量正点电荷　·　固定在 x = ±2.0 m 处</div>
+  <div id="heroSvg"><svg id="cover16" viewBox="0 0 516 398" width="100%" role="img" aria-label="对称双正电荷的电势、场强、电势能及正电荷从右端静止释放后的速度"></svg></div>
+  <figcaption>取<b>正电荷</b> q = +2.0 μC，质量 1.0 g，从 x = +1.20 m 处由静止释放。前三图按位置读，速度图按时间读。</figcaption>
+ </figure>
+</header>
+<div class="card thesis"><p class="lead-line">本讲模型</p>
+<p class="q-t">每个场源电荷满足 <i>kQ</i> = 700 V·m，距原点 <i>d</i> = 2.0 m。取无穷远处电势为零，沿连线向右为正。在两电荷之间（−<i>d</i> &lt; <i>x</i> &lt; <i>d</i>），两部分电势相加，电场强度按方向合成。</p>
+<div class="eq16">
+<math><mi>φ</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>k</mi><mi>Q</mi></mrow><mrow><mi>d</mi><mo>+</mo><mi>x</mi></mrow></mfrac><mo>+</mo><mfrac><mrow><mi>k</mi><mi>Q</mi></mrow><mrow><mi>d</mi><mo>−</mo><mi>x</mi></mrow></mfrac></math>
+<math><msub><mi>E</mi><mi>x</mi></msub><mo>=</mo><mo>−</mo><mfrac><mrow><mi mathvariant="normal">d</mi><mi>φ</mi></mrow><mrow><mi mathvariant="normal">d</mi><mi>x</mi></mrow></mfrac></math>
+<math><msub><mi>E</mi><mi>p</mi></msub><mo>=</mo><mi>q</mi><mi>φ</mi></math>
+<math><msub><mi>F</mi><mi>x</mi></msub><mo>=</mo><mi>q</mi><msub><mi>E</mi><mi>x</mi></msub></math>
+</div></div>
+<section class="sec structure-theme" id="t1" data-structure="theme">
+<header class="sec-head structure-theme-head"><div class="sec-tag">THEME 01 · 四图同源</div><h2>① 电势、场强、电势能与电场力</h2><p class="sec-lead">拖动起点和终点，观察四条曲线上的对应位置。改变试探电荷的正负，看看哪些曲线会翻转。</p></header>
+<section class="subsec" id="m1">
+<div class="card">
+    <div class="rw">
+      <label for="sX">起点游标 <i>x</i><sub>1</sub></label>
+      <input type="range" id="sX" min="-1.75" max="1.75" step="0.01" value="-1.20">
+      <span class="num" id="vX">−1.20 m</span>
+    </div>
+    <div class="rw">
+      <label for="sX2">积分终点 <i>x</i><sub>2</sub></label>
+      <input type="range" id="sX2" min="-1.75" max="1.75" step="0.01" value="-0.30">
+      <span class="num" id="vX2">−0.30 m</span>
+    </div>
+    <div class="rw">
+      <label for="sQ">试探电荷 q</label>
+      <input type="range" id="sQ" min="-4" max="4" step="0.1" value="2">
+      <span class="num" id="vQ">+2.0 μC</span>
+    </div>
+    <div class="rw" style="gap:6px">
+      <button id="bX12">x<sub>1</sub>=−1.20 → x<sub>2</sub>=0</button>
+      <button id="bXSym">跨中心的对称区间</button>
+      <button id="bCenter">起点移到中点</button><button id="bQflip">切换 q 的正负</button><button id="bScale16">显示全范围</button>
+    </div>
+
+    <div class="figure"><svg id="svgFour" viewBox="0 0 760 492" width="100%" role="img" aria-label="四图同源"></svg></div>
+<div class="figcap"><b>FIG.01</b><span>紫色实心点表示起点，绿色空心圈表示终点。蓝色切线给出电势斜率，场强图中绿色面积计正，红色面积计负。游标超出 ±1.40 m 时，四图自动切到全范围。</span></div>
+
+    <div class="grid">
+      <div class="cell"><b>φ（电势）</b><span id="rPhi">—</span></div>
+      <div class="cell"><b>E<sub>x</sub>（场强）</b><span id="rE">—</span></div>
+      <div class="cell"><b>F<sub>x</sub> = qE<sub>x</sub></b><span id="rF">—</span></div>
+      <div class="cell"><b>E<sub>p</sub> = qφ</b><span id="rEp">—</span></div>
+      <div class="cell"><b>φ–x 切线斜率</b><span id="rK">—</span></div>
+      <div class="cell"><b>E–x 有向面积 U<sub>12</sub></b><span id="rU">—</span></div>
+      <div class="cell"><b>W<sub>12</sub> = qU<sub>12</sub></b><span id="rW">—</span></div>
+      <div class="cell"><b>ΔE<sub>p</sub> = −W<sub>12</sub></b><span id="rD">—</span></div>
+    </div>
+
+<details id="derive16">
+ <summary><span class="d16-tag">推导</span><strong>四图联动，怎样用斜率求力、用面积求功？</strong></summary>
+ <div class="d16-content">
+  <p class="d16-intro">在静电场中，沿 <i>x</i> 轴从位置 1 移到位置 2，取向右为正。把同一段路上电场力做的功写成两种形式。</p>
+  <section>
+   <h3>① 从功与电势能的关系出发</h3>
+   <div class="d16-row"><p>电场力做正功，电势能就减少。电势差也按<b>起点减终点</b>计算。电荷量 <i>q</i> 要带正负号。</p>
+    <div class="d16-eq">
+     <math><msub><mi>W</mi><mtext>电</mtext></msub><mo>=</mo><mi>q</mi><msub><mi>U</mi><mn>12</mn></msub><mo>=</mo><msub><mi>E</mi><mrow><mi>p</mi><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>E</mi><mrow><mi>p</mi><mn>2</mn></mrow></msub></math>
+     <math><msub><mi>U</mi><mn>12</mn></msub><mo>=</mo><msub><mi>φ</mi><mn>1</mn></msub><mo>−</mo><msub><mi>φ</mi><mn>2</mn></msub></math>
+    </div>
+   </div>
+  </section>
+  <section>
+   <h3>② 先看匀强电场，再把一段路缩短</h3>
+   <div class="d16-row"><p>在匀强电场中，电场力不变。用力沿 <i>x</i> 轴的分量乘带符号的位移，就得到这段功。比较两个式子，约去非零的 <i>q</i>。</p>
+    <div class="d16-eq">
+     <math><msub><mi>W</mi><mtext>电</mtext></msub><mo>=</mo><msub><mi>F</mi><mi>x</mi></msub><mi>Δ</mi><mi>x</mi><mo>=</mo><mi>q</mi><msub><mi>E</mi><mi>x</mi></msub><mi>Δ</mi><mi>x</mi></math>
+     <math><msub><mi>E</mi><mi>x</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>φ</mi><mn>1</mn></msub><mo>−</mo><msub><mi>φ</mi><mn>2</mn></msub></mrow><mrow><msub><mi>x</mi><mn>2</mn></msub><mo>−</mo><msub><mi>x</mi><mn>1</mn></msub></mrow></mfrac><mo>=</mo><mo>−</mo><mfrac><mrow><mi>Δ</mi><mi>φ</mi></mrow><mrow><mi>Δ</mi><mi>x</mi></mrow></mfrac></math>
+    </div>
+   </div>
+   <p>斜率用终点电势减起点电势，所以要加负号。场强随位置变化时，两点连线是割线。让第二点向第一点靠近，割线逐渐贴近切线。<b>这一点的场强分量等于电势图在此处切线斜率的相反数</b>，单位为 V/m。</p>
+  </section>
+  <section>
+   <h3>③ 把每一小段对应的电势差相加</h3>
+   <div class="d16-row"><p>把不均匀的电场分成许多窄段。每段内场强近似不变，场强分量乘该段位移，近似等于这段电势差。分得越细，近似越准确。</p>
+    <div class="d16-eq">
+     <math><msub><mi>E</mi><mi>x</mi></msub><mi>Δ</mi><mi>x</mi><mo>≈</mo><msub><mi>φ</mi><mtext>段首</mtext></msub><mo>−</mo><msub><mi>φ</mi><mtext>段末</mtext></msub></math>
+     <math><mtext>有向面积之和</mtext><mo>=</mo><msub><mi>φ</mi><mn>1</mn></msub><mo>−</mo><msub><mi>φ</mi><mn>2</mn></msub><mo>=</mo><msub><mi>U</mi><mn>12</mn></msub></math>
+    </div>
+   </div>
+   <p>相邻两段共用的电势一加一减，正好抵消。沿 <i>x</i> 正方向读，横轴上方计正、下方计负。交换起终点，每段位移反向，<b>面积的符号也随之反转</b>。单位为 (V/m)·m = V。</p>
+  </section>
+  <section>
+   <h3>④ 从电势和场强，推到电势能和电场力</h3>
+   <div class="d16-row"><p>让同一个试探电荷沿 <i>x</i> 轴移动。电荷量 <i>q</i> 固定且要带符号。在电势图上，每个纵坐标乘 <i>q</i> 就得到电势能。两点的横坐标不变，割线斜率也乘 <i>q</i>。让两点靠近，切线斜率同样乘 <i>q</i>。</p>
+    <div class="d16-eq">
+     <math><mfrac><mrow><mi>Δ</mi><msub><mi>E</mi><mi>p</mi></msub></mrow><mrow><mi>Δ</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mi>q</mi><mfrac><mrow><mi>Δ</mi><mi>φ</mi></mrow><mrow><mi>Δ</mi><mi>x</mi></mrow></mfrac></math>
+     <math><msub><mi>E</mi><mi>p</mi></msub><mtext> 图的切线斜率</mtext><mo>=</mo><mo>−</mo><mi>q</mi><msub><mi>E</mi><mi>x</mi></msub><mo>=</mo><mo>−</mo><msub><mi>F</mi><mi>x</mi></msub></math>
+    </div>
+   </div>
+   <div class="d16-row"><p>在场强图上，每个纵坐标乘 <i>q</i> 就得到电场力分量。每一小条的宽度不变，带符号的面积都乘 <i>q</i>。因此电场力图的有向面积就是电场力做的功。</p>
+    <div class="d16-eq">
+     <math><msub><mi>F</mi><mi>x</mi></msub><mi>Δ</mi><mi>x</mi><mo>=</mo><mi>q</mi><msub><mi>E</mi><mi>x</mi></msub><mi>Δ</mi><mi>x</mi></math>
+     <math><mtext>有向面积之和</mtext><mo>=</mo><mi>q</mi><msub><mi>U</mi><mn>12</mn></msub><mo>=</mo><msub><mi>E</mi><mrow><mi>p</mi><mn>1</mn></mrow></msub><mo>−</mo><msub><mi>E</mi><mrow><mi>p</mi><mn>2</mn></mrow></msub></math>
+    </div>
+   </div>
+   <p>电势能图的斜率单位为 J/m = N，电场力图的面积单位为 N·m = J。把正电荷换成等量负电荷，电势能图和电场力图都关于横轴翻转，斜率和有向面积都变号。原电场的电势图、场强图保持不变。</p>
+  </section>
+  <div class="d16-check">
+   <h3>用上面的游标核对</h3>
+   <p>从 −1.20 m 移到 0，电势差为 1093.75 V − 700 V = 393.75 V。取 +2.0 μC，电场力做功 +787.5 μJ，电势能减少 787.5 μJ。只把电荷改为 −2.0 μC，电势差不变，功变为 −787.5 μJ。只交换起终点，电势差变为 −393.75 V。</p>
+   <p>若改取中点为零电势，起终点的电势都减去 700 V。电势差、场强和电场力做的功都不变。</p>
+  </div>
+ </div>
+</details>
+    <div class="note">
+      <b>逐条对照（每条都能在上面当场验证）</b><br>
+      · 游标停在 <i>x</i> = 0，中点电势最低，为 700&nbsp;V。<b>φ–x 图的切线斜率为零，<i>E</i><sub>x</sub> = 0。</b><br>
+      · 游标停在 <i>x</i> = ±1.20&nbsp;m，电势都是 1093.75&nbsp;V，<i>E</i><sub>x</sub> = ∓1025.39&nbsp;V/m。φ–x 图的切线斜率为 −<i>E</i><sub>x</sub>，两处斜率符号相反。<br>
+      · 取 <i>x</i><sub>1</sub> = −1.20&nbsp;m、<i>x</i><sub>2</sub> = 0&nbsp;m，场强图的有向面积为 393.75&nbsp;V，等于起点电势减终点电势，即 1093.75&nbsp;V − 700&nbsp;V。<br>
+      · 把 q 调成负值：<span class="p">E<sub>p</sub>–x</span> 整条翻到零点以下 —— <b>同一个位置，负电荷的电势能与正电荷反号</b>，这就是「负电荷在高电势处电势能小」的图源。
+    </div>
+  </div>
+
+  <!-- ===================== ② v-t 与周期运动 ===================== -->
+<div class="concl"><span class="lab">一句话结论</span><p>电势图的斜率给出 −E<sub>x</sub>，场强图的有向面积给出电势差。电势能和电场力还要乘上带符号的电荷量 q。</p></div>
+</section>
+</section>
+<section class="sec structure-theme" id="t2" data-structure="theme">
+<header class="sec-head structure-theme-head"><div class="sec-tag">THEME 02 · 周期运动</div><h2>② 正电荷在两点电荷之间怎样运动？</h2><p class="sec-lead">让正电荷从右端 <i>x</i> = +<i>A</i> 处由静止释放，只受电场力。向右为正，观察过中点前后速度和加速度的方向。</p></header>
+<section class="subsec" id="m2">
+<div class="card">
+    
+    <div class="rw">
+      <label for="sA">释放位置 A</label>
+      <input type="range" id="sA" min="0.30" max="1.70" step="0.05" value="1.20">
+      <span class="num" id="vA">1.20 m</span>
+    </div>
+    <div class="rw">
+      <label for="sQ3">电荷量 q</label>
+      <input type="range" id="sQ3" min="0.5" max="4" step="0.1" value="2">
+      <span class="num" id="vQ3">2.0 μC</span>
+    </div>
+    <div class="rw">
+      <label for="sM">质量 m</label>
+      <input type="range" id="sM" min="0.5" max="2.0" step="0.1" value="1.0">
+      <span class="num" id="vM">1.0 g</span>
+    </div>
+    <div class="rw" style="gap:6px">
+      <button id="bPlay">播放</button>
+      <button id="bReset">回到起点</button>
+      <button id="bQuarter">首次过中点</button><button id="bHalf">到达左端</button><button id="bReturn">返回中点</button>
+    </div>
+
+    <div class="figure"><svg id="svgDev" viewBox="0 0 760 227" width="100%" role="img" aria-label="电荷在两个点电荷之间的周期运动"></svg></div>
+<div class="figcap"><b>FIG.02</b><span>虚线标出 −A 与 +A。速度和力的箭头分别按各自的最大值缩放，圆点表示该量为零。</span></div>
+    <div class="figure"><svg id="svgVT" viewBox="0 0 760 281" width="100%" role="img" aria-label="速度时间图像"></svg></div>
+<div class="figcap"><b>FIG.03</b><span>红点对应当前时刻，蓝色切线的斜率就是加速度。图中显示两个完整周期。</span></div>
+
+    <div class="grid">
+      <div class="cell"><b>周期 T（数值积分）</b><span id="rT">—</span></div>
+      <div class="cell"><b>小振幅极限 T<sub>0</sub></b><span id="rT0">—</span></div>
+      <div class="cell"><b>最大速率 v<sub>max</sub></b><span id="rVmax">—</span></div>
+      <div class="cell"><b>端点加速度 |a|</b><span id="rAmax">—</span></div>
+      <div class="cell"><b>当前时刻 t</b><span id="rTt">—</span></div>
+      <div class="cell"><b>当前位置 x</b><span id="rTx">—</span></div>
+      <div class="cell"><b>当前速度 v</b><span id="rTv">—</span></div>
+      <div class="cell"><b>当前加速度 a</b><span id="rTa">—</span></div>
+      <div class="cell"><b>E<sub>k</sub> + E<sub>p</sub>（守恒）</b><span id="rTE">—</span></div>
+    </div>
+
+    <div class="note">
+      <b>振幅增大时，为什么周期会缩短？</b> 离中点越远，单位位移对应的回复力越大。本模型中，固定电荷量与质量时，振幅增大，周期缩短。默认参数下，小振幅极限 T<sub>0</sub> ≈ 7.51 s，振幅为 1.20 m 时 T ≈ 5.42 s。<br>只有电场力做功，动能和电势能之和保持不变。</div>
+  </div>
+
+  <!-- ===================== ③ 路径无关 ===================== -->
+<div class="concl"><span class="lab">一句话结论</span><p>在中点，场强和加速度为零，速率最大。在转向点，速度为零，加速度指向中点。</p></div>
+</section>
+</section>
+<section class="sec structure-theme" id="t3" data-structure="theme">
+<header class="sec-head structure-theme-head"><div class="sec-tag">THEME 03 · 功能关系</div><h2>③ 沿三条不同的路径，电场力做功相同吗？</h2><p class="sec-lead">让 <i>q</i> = +2.0 μC 的试探电荷从 A（−1.50，0.55）沿三条路径分别移到 B（1.25，−0.75），坐标单位为米。观察各段做功怎样累积。</p></header>
+<section class="subsec" id="m3">
+<div class="card">
+    
+    <div class="figure"><svg id="svgPath" viewBox="0 0 760 407" width="100%" role="img" aria-label="电场力做功与路径无关"></svg></div>
+<div class="figcap"><b>FIG.04</b><span>从 A 到 B，每条路径上的空心动点表示当前位置。到达同一终点时比较三条路径的累计功。</span></div>
+    <div class="rw" style="gap:6px">
+      <button id="bPath">播放</button>
+      <button id="bPause" disabled>继续</button><button id="bFinish">直接到终点</button>
+      <span class="num" id="vProg" style="min-width:120px">进度 0%</span>
+    </div>
+    <div class="grid">
+      <div class="cell"><b>① 直线累计</b><span id="rW1">—</span></div>
+      <div class="cell"><b>② 折线累计</b><span id="rW2">—</span></div>
+      <div class="cell"><b>③ 曲线累计</b><span id="rW3">—</span></div>
+      <div class="cell"><b>理论值 q(φ<sub>A</sub>−φ<sub>B</sub>)</b><span id="rWth">—</span></div>
+      <div class="cell"><b>① 瞬时功率 P<sub>1</sub></b><span id="rP1">—</span></div>
+      <div class="cell"><b>② 瞬时功率 P<sub>2</sub></b><span id="rP2">—</span></div>
+      <div class="cell"><b>③ 瞬时功率 P<sub>3</sub></b><span id="rP3">—</span></div>
+      <div class="cell"><b>瞬时功率的比较条件</b><span>在所示位置按同一速率 v<sub>0</sub> = 0.50 m/s 比较。三条路线同步显示路径参数进度，并不代表用时相同，P = q<b>E</b>·<b>v</b>（μW）</span></div>
+    </div>
+    <div class="note">
+      到达同一终点时，三条路径上的理论总功相同。数值积分会有微小的离散误差。静电力的总功只由电荷量和起终点的电势差决定，与中间怎么走<b>完全无关</b> —— 这正是「电势」这个概念能被定义的前提。<br>
+      对比三条路径的<b>瞬时功率</b>：它们在对应进度下通常不同，某些区段甚至为负（电场力在做负功）；
+      可只要把全程的功率对时间积分，三条路径得到的总功必然相等。点「暂停」可以在任意位置停下来观察这三个数。
+    </div>
+  </div>
+
+  <!-- ===================== ④ 例题 ===================== -->
+<div class="concl"><span class="lab">一句话结论</span><p>静电力做功 W = qU<sub>AB</sub>，只由电荷量和始末位置的电势差决定。</p></div>
+</section>
+</section>
+<section class="sec structure-theme" id="t4" data-structure="theme">
+<header class="sec-head structure-theme-head"><div class="sec-tag">THEME 04 · 读图方法</div><h2>④ 读图时，先看哪个量？</h2><p class="sec-lead">先辨认图像描述的是空间分布还是运动过程，再用斜率、面积和零点检验判断。</p></header>
+<section class="subsec structure-synthesis" id="m16-method">
+<div class="card">
+<ol>
+<li><b>先定横轴：</b>横轴是位置 x，图在描述空间分布；横轴是时间 t，图在描述运动过程。横轴认错，后面全错。</li>
+<li><b>再读斜率：</b>电势—位置图斜率的负值给场强；电势能—位置图斜率的负值给电场力；速度—时间图斜率给加速度。</li>
+<li><b>看面积：</b>场强—位置图的有向面积给电势差；速度—时间图面积给位移；面积有正负，先定正方向再累加。</li>
+<li><b>找零点与截距：</b>先找零场强、零电势或零势能的位置，再分段判断增减；两图交点不一定代表“相遇”，要回到横轴含义和纵轴物理量。</li>
+</ol>
+
+</div>
+</section>
+</section>
+<section class="sec structure-practice" id="m4">
+<header class="sec-head">
+<div class="sec-tag">05 · 例题闯关</div>
+<h2>⑤ 例题闯关（选自本讲考向与课时作业）</h2>
+<p class="sec-lead">点选你认为正确的选项（多选要选全），点「核对」看教师版解析。图中未标注数据的均为示意图，仅表示变化趋势。</p>
+</header>
+<div id="quiz"></div>
+
+  <div class="card">
+    <b>参数与出处</b>
+    <table class="tbl">
+      <tr><th>物理量</th><th>取值</th><th>说明</th></tr>
+      <tr><td>两点电荷位置</td><td>x = ±2.0 m</td><td>等量同号正电荷</td></tr>
+      <tr><td>每个电荷 kQ</td><td>700 V·m</td><td>Q = kQ/k ≈ 7.8×10<sup>−8</sup> C</td></tr>
+      <tr><td>试探电荷 q</td><td>默认 +2.0 μC</td><td>可调，含负值（用于翻转 E<sub>p</sub>–x）</td></tr>
+      <tr><td>小球质量 m</td><td>默认 1.0 g</td><td>仅在②节参与动力学</td></tr>
+      <tr><td>题目答案</td><td>教师版原文</td><td>第16讲（教师版）逐题对应</td></tr>
+    </table>
+    <div class="note">
+      电场图由两点电荷的电势计算。周期运动只考虑电场力，路径演示另按给定路线移动。
+    </div>
+  </div>
+
+  <p class="foot">单文件离线课件 · 建议用 Safari / Chrome 打开<br>配套：星火高三公用教案 第16讲（学生版 / 教师版）</p>
+</section>
+<section class="sec" id="sum" data-structure="summary">
+<header class="sec-head"><div class="sec-tag">Summary · 带走一页</div><h2>电场图像题 · 一页带走</h2><p class="sec-lead">看清横轴，辨认斜率和有向面积，再用能量守恒核对计算。</p></header>
+<div class="sum-wrap"><div class="sum-fig"><div class="path">
+<div class="path-step"><h4>① 先看横轴</h4><p>横轴是位置 <i>x</i>，读空间分布。横轴是时间 <i>t</i>，读运动过程。</p></div>
+<div class="path-step"><h4>② 由斜率求场强，由有向面积求电势差</h4><p>沿 <i>x</i> 轴从 A 移到 B，先认清积分方向。</p>
+<span class="fx"><math><msub><mi>E</mi><mi>x</mi></msub><mo>=</mo><mo>−</mo><mfrac><mrow><mi mathvariant="normal">d</mi><mi>φ</mi></mrow><mrow><mi mathvariant="normal">d</mi><mi>x</mi></mrow></mfrac>
+<mspace width="1em"/><msub><mi>U</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub><mo>=</mo><msubsup><mo>∫</mo><msub><mi>x</mi><mi>A</mi></msub><msub><mi>x</mi><mi>B</mi></msub></msubsup><msub><mi>E</mi><mi>x</mi></msub><mi mathvariant="normal">d</mi><mi>x</mi></math></span></div>
+<div class="path-step"><h4>③ 回到本讲的双正电荷模型</h4><p>两场源在 ±<i>d</i> 处，<i>d</i> = 2.0 m。取无穷远处电势为零。在两电荷之间，|<i>x</i>| &lt; <i>d</i>。</p>
+<span class="fx"><math><mi>φ</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>k</mi><mi>Q</mi></mrow><mrow><mi>d</mi><mo>+</mo><mi>x</mi></mrow></mfrac><mo>+</mo><mfrac><mrow><mi>k</mi><mi>Q</mi></mrow><mrow><mi>d</mi><mo>−</mo><mi>x</mi></mrow></mfrac></math></span></div>
+<div class="path-step"><h4>④ 用做功核对能量变化</h4><p>静电力做功只由电荷量与始末电势差决定。</p><span class="fx"><math><msub><mi>W</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub><mo>=</mo><mi>q</mi><msub><mi>U</mi><mrow><mi>A</mi><mi>B</mi></mrow></msub><mo>=</mo><mo>−</mo><mi>Δ</mi><msub><mi>E</mi><mi>p</mi></msub></math></span></div>
+</div></div><div class="take">
+<div class="take-item"><i>01</i><p><b>中点场强为零，电势是多少？</b><br>本讲模型中，两部分场强抵消，两部分电势相加，得到 700 V。</p></div>
+<div class="take-item"><i>02</i><p><b>改变试探电荷的正负，哪些量反向？</b><br>电势和场强保持不变，电势能与电场力的符号翻转。电势能图的斜率等于 −<i>F</i><sub>x</sub>。</p></div>
+<div class="take-item"><i>03</i><p><b>正电荷经过中点时，速率为何最大？</b><br>正电荷在两电荷之间沿连线运动且只受电场力时，<i>v</i>–<i>t</i> 图的斜率为 <i>a</i> = <i>qE</i><sub>x</sub>/<i>m</i>。在中点加速度为零，电势能最小，速率最大。</p></div>
+<div class="take-item"><i>04</i><p><b>总功相同，过程也相同吗？</b><br>同一电荷从相同起点沿不同路径移到相同终点，瞬时功率可以不同。分别对各自的时间积分，得到的总功相同。</p></div>
+</div></div></section>
+<details class="sec other-note" id="notes">
+<summary><div class="sec-head"><div class="sec-tag">06 · Notes</div><h2>⑥ 说明</h2><p class="sec-lead">使用、打印、来源与交互说明（默认收起，点击展开）。</p></div></summary>
+<div class="card"><table class="tbl"><tr><th>项目</th><th>说明</th></tr><tr><th>本讲结构</th><td>四个主题、五道例题和总结；5 题题干、选项、答案与解析保留，未增删。</td></tr><tr><th>答案与打印</th><td>闯关题点选选项后按「核对」显示解析，可按「重做」；本讲无预展开答案区。浏览器打印保留题目与图。</td></tr><tr><th>来源与校订</th><td>原件为 WPS 历史版改版前课件；构建入口 cfg16.py 与 layout16.py；科学表述按 science/16.json 与题源校订登记在构建时校订。</td></tr><tr><th>交互与公式</th><td>6 个滑块与配套按钮（四图联动、v–t 生成、路径无关演示）+ 5 道闯关题；公式与上下标用 MathML/真上下标，支持深浅主题与字号切换。</td></tr></table></div>
+</details>
+</main>
+<footer class="foot">
+  <div>第 16 讲 · 电场中的功能关系及图像 · 单文件离线课件</div>
+  <div><a href="index.html">⌂ 返回课件目录</a> · 闯关题点选后按「核对」查看解析；支持浏览器打印</div>
+</footer>
+<script>
+(function(){
+'use strict';
+
+var $ = function(id){ return document.getElementById(id); };
+var D = 2.0;      /* 点电荷到原点距离 m */
+var KQ = 700.0;   /* 每个点电荷的 kQ，单位 V·m */
+var XR = 1.75;    /* 四图 x 显示范围 */
+
+function phi(x){ return KQ/(D+x) + KQ/(D-x); }
+function Ex(x){ return KQ/((D+x)*(D+x)) - KQ/((D-x)*(D-x)); }
+
+/* ---------- 数值格式 ---------- */
+function num(v,d=2){return isFinite(v)?(Math.abs(v)<.5*10**(-d)?0:v).toFixed(d):'—';}
+function sgn(v,d=2){return (Math.abs(v)<.5*10**(-d)?'':v>0?'+':'−')+num(Math.abs(v),d);}
+function PX(o,x){ return o.x0 + (x-o.xmin)/(o.xmax-o.xmin)*o.w; }
+function PY(o,y){ return o.y0 + o.h - (y-o.ymin)/(o.ymax-o.ymin)*o.h; }
+
+/* 四种量共用同一电势函数。横坐标 x 用米，电量用 μC，正文读数依次为 V、V/m、μJ、μN。 */
+const v16 = {
+  ink:'#1F3146',muted:'#43596F',purple:'#5842AF',teal:'#067461',red:'#B13641',
+  blue:'#195CA9',orange:'#A55312',grid:'#DCE5EE',axis:'#8A9EB2',white:'#FFF'
+};
+const n16=x=>Number(x.toFixed(3));
+function text16(x,y,s,size=13,c=v16.ink,anchor='start',weight=400){
+  s=String(s).replace(/²/g,'<tspan font-size="'+(size*.74)+'" baseline-shift="29%">2</tspan>').replace(/@([a-zA-Zφ])/g,'<tspan font-style="italic">$1</tspan>')
+    .replace(/_([xpQk0123])/g,'<tspan font-size="'+Math.max(10.5,size*.8)+'" baseline-shift="-18%">$1</tspan>');
+  return '<text x="'+n16(x)+'" y="'+n16(y)+'" font-size="'+size+'" fill="'+c+'" text-anchor="'+anchor+'" font-weight="'+weight+'">'+s+'</text>';
+}
+function rect16(x,y,w,h,fill,r=0,stroke='none'){
+  return '<rect x="'+n16(x)+'" y="'+n16(y)+'" width="'+n16(w)+'" height="'+n16(h)+'" rx="'+r+'" fill="'+fill+'" stroke="'+stroke+'"/>';
+}
+function dot16(x,y,r,c,attrs=''){
+  return '<circle cx="'+n16(x)+'" cy="'+n16(y)+'" r="'+r+'" fill="'+c+'" '+attrs+'/>';
+}
+function line16(x,y,X,Y,c=v16.grid,w=1,extra=''){
+  return '<line x1="'+n16(x)+'" y1="'+n16(y)+'" x2="'+n16(X)+'" y2="'+n16(Y)+'" stroke="'+c+'" stroke-width="'+w+'" '+extra+'/>';
+}
+function path16(d,c,w=2,extra=''){
+  return '<path d="'+d+'" stroke="'+c+'" stroke-linejoin="round" stroke-width="'+w+'" fill="none" '+extra+'/>';
+}
+function sample16(o,fn,n,a=o.xmin,b=o.xmax){
+  let d='';
+  for(let i=0;i<=n;i++){const x=a+(b-a)*i/n;d+=(i?'L':'M')+n16(PX(o,x))+' '+n16(PY(o,fn(x)));}
+  return d;
+}
+function tick16(x,d=2){
+  return Number(x.toFixed(d)).toString().replace('-','−');
+}
+function axes16(o,xTicks,yTicks,sz=13){
+  const ox=o.x0,oy=o.y0,b=oy+o.h,r=ox+o.w;
+  let s=rect16(ox,oy,o.w,o.h,v16.white,0,v16.grid);
+  for(const val of yTicks){
+    const y=PY(o,val);
+    s+=line16(ox,y,r,y,val===0?v16.axis:v16.grid,val===0?1.4:1);
+    s+=text16(ox-9,y+4.4,tick16(val),sz,v16.muted,'end');
+  }
+  for(const val of xTicks){
+    const x=PX(o,val);
+    s+=line16(x,oy,x,b,val===0?v16.axis:v16.grid);
+    s+=text16(x,b+18,tick16(val),sz,v16.muted,'middle');
+  }
+  return s;
+}
+// 同时裁去越出横、纵轴范围的部分，保留通过采样点的真实斜率。
+function tangent16(o,x,y,slope,c,id){
+  const X=PX(o,x),Y=PY(o,y),k=-slope*o.h*(o.xmax-o.xmin)/((o.ymax-o.ymin)*o.w);
+  const extent=43/Math.hypot(1,k);
+  const span=direction=>{
+    const dy=k*direction,xb=direction>0?o.x0+o.w-X:X-o.x0;
+    const yb=dy>0?(o.y0+o.h-Y)/dy:dy<0?(o.y0-Y)/dy:Infinity;
+    return Math.max(0,Math.min(extent,xb,yb))*direction;
+  };
+  const l=span(-1),r=span(1);
+  return line16(X+l,Y+k*l,X+r,Y+k*r,c,2.1,'data-tangent="'+id+'"');
+}
+function drawCover16(){
+  const C=v16, T=MOT.T,vm=MOT.vs[MOT.vs.length>>1];
+  let s='';
+  const plots=[
+    ['电势  @φ / V',phi,500,1760,[700,1600],C.purple,'phi'],
+    ['场强  @E_x / (V/m)',Ex,-3100,3100,[-2500,0,2500],C.red,'field'],
+    ['电势能  @E_p / μJ',x=>MOT.q*1e6*phi(x),1000,3520,[1400,3200],C.orange,'energy'],
+    ['速度  @v / (m/s)',t=>stateAt(t).v,-vm*1.18,vm*1.18,[-vm,0,vm],C.blue,'speed']
+  ];
+  plots.forEach(([name,fn,min,max,yt,c,key],i)=>{
+    const x=i%2*254+5,y=Math.floor(i/2)*198+5,time=i===3;
+    const o={x0:x+53,y0:y+43,w:170,h:104,xmin:time?0:-1.5,xmax:time?T:1.5,ymin:min,ymax:max};
+    s+=rect16(x,y,248,190,'#FFFFFF',12,C.grid);
+    s+=text16(x+14,y+26,name,17,c,'start',650);
+    s+=axes16(o,time?[0,T/2,T]:[-1,0,1],yt,15);
+    s+=path16(sample16(o,fn,180),c,2.4,'data-cover="'+key+'"');
+    s+=text16(x+123,y+182,time?'时间 @t / s':'位置 @x / m',14,C.muted,'middle');
+    s+=dot16(PX(o,time?T/4:0),PY(o,fn(time?T/4:0)),4.5,c,'stroke="white" stroke-width="1.6"');
+  });
+  $('cover16').innerHTML=s;
+}
+let wide16=false;
+function drawFour(){
+  const q=+$('sQ').value,x1=+$('sX').value,x2=+$('sX2').value,C=v16;
+  const Ep_=x=>q*phi(x), Fx_=x=>q*Ex(x), dphidx=-Ex(x1);
+  const limit=Math.max(Math.abs(x1),Math.abs(x2))>1.4,wide=wide16||limit;
+  const xr=wide?XR:1.4,epTop=wide?3200:1500,epLow=wide?-160:-80,efMax=wide?12000:2050;
+  const epLabels=wide?[0,1000,2000,3000]:[0,350,700,1050,1400];
+  const efLabels=wide?[-10000,-5000,0,5000,10000]:[-1800,-900,0,900,1800];
+  $('bScale16').textContent=limit?'已显示全范围':wide?'放大中段':'显示全范围';
+  $('bScale16').disabled=limit;
+  $('bX12').setAttribute('aria-pressed',x1===-1.2&&x2===0);
+  $('bXSym').setAttribute('aria-pressed',x1===-1.2&&x2===1.2);
+  const S=Math.abs(q)||1;
+  const positive=q===0?[-1,0,1]:epLabels.map(v=>v*q);
+  const plots=[
+    ['电势  @φ / V',phi,epLow,epTop,epLabels,C.purple,'phi'],
+    ['场强  @E_x / (V/m)',Ex,-efMax,efMax,efLabels,C.red,'field'],
+    ['电势能  @E_p / μJ',Ep_,q===0?-1.2:Math.min(epLow*S,epTop*q),q===0?1.2:Math.max(-epLow*S,epTop*q),positive,C.orange,'energy'],
+    ['电场力  @F_x / μN',Fx_,-efMax*S,efMax*S,efLabels.map(v=>v*S),C.blue,'force']
+  ];
+  let s='';
+  s+=dot16(24,21,4,C.purple)+text16(35,26,'起点 @x_1 = '+num(x1,2).replace('-','−')+' m',13,C.purple,'start',600);
+  s+=dot16(193,21,4.5,C.white,'stroke="#067461" stroke-width="2"')+text16(204,26,'终点 @x_2 = '+num(x2,2).replace('-','−')+' m',13,C.teal,'start',600);
+  s+=text16(398,26,'@q = '+tick16(q,1)+' μC',13,C.ink,'start',600);
+  s+=text16(735,26,x1===x2?'起点与终点重合':x1<x2?'积分方向　从左向右 →':'积分方向　← 从右向左',13,C.muted,'end');
+  for(let i=0;i<plots.length;i++){
+    const [title,fn,min,max,ticks,c,key]=plots[i],X=10+375*(i%2),Y=42+223*Math.floor(i/2);
+    const o={x0:X+63,y0:Y+45,w:278,h:137,xmin:-xr,xmax:xr,ymin:min,ymax:max};
+    s+='<g data-plot="'+key+'" data-limits="'+[o.xmin,o.xmax,min,max].join(' ')+'">';
+    s+=rect16(X,Y,365,214,C.white,11,C.grid);
+    s+=text16(X+15,Y+26,title,14.5,c,'start',650);
+    s+=text16(X+343,Y+26,'@x / m',13,C.muted,'end');
+    s+=axes16(o,wide?[-1.5,-1,-.5,0,.5,1,1.5]:[-1.2,-.8,-.4,0,.4,.8,1.2],ticks,12.5);
+    if(i===1 && x1!==x2){
+      const lo=Math.min(x1,x2),hi=Math.max(x1,x2),dir=Math.sign(x2-x1);
+      for(const [a,b] of [[lo,Math.min(0,hi)],[Math.max(lo,0),hi]]){
+        if(a>=b)continue;
+        const fill=dir*Ex((a+b)/2)>0?'#178764':'#C64758';
+        const area='M'+n16(PX(o,a))+' '+n16(PY(o,0))+sample16(o,Ex,100,a,b).replace(/^M/,'L')+'L'+n16(PX(o,b))+' '+n16(PY(o,0))+'Z';
+        s+='<path d="'+area+'" fill="'+fill+'" fill-opacity=".52"/>';
+      }
+    }
+    s+=path16(sample16(o,fn,350),c,2.25,'data-curve="'+key+'"');
+    if(!i)s+=tangent16(o,x1,phi(x1),dphidx,C.blue,'phi');
+    for(const [nx,x,cursor] of [[2,x2,C.teal],[1,x1,C.purple]]){
+      const Xp=PX(o,x),Yp=PY(o,fn(x));
+      if(nx===1||x1!==x2)s+=line16(Xp,o.y0,Xp,o.y0+o.h,cursor,1.3,'stroke-dasharray="4 3"');
+      s+=dot16(Xp,Yp,nx===1?3.8:x1===x2?6.5:5.2,nx===1?cursor:C.white,'data-cursor="'+nx+'" data-value="'+fn(x)+'" stroke="'+(nx===1?C.white:cursor)+'" stroke-width="2"');
+    }
+    s+='</g>';
+  }
+  $('svgFour').innerHTML=s;
+  $('bQflip').disabled=!q;
+
+  /* 读数 */
+  var U = phi(x1) - phi(x2);          /* V，等于 ∫E dx */
+  var W = q*U;                        /* μJ */
+  $('rPhi').textContent = num(phi(x1),2) + ' V';
+  $('rE').textContent   = sgn(Ex(x1),2) + ' V/m';
+  $('rF').textContent   = sgn(Fx_(x1),1) + ' μN';
+  $('rEp').textContent  = sgn(Ep_(x1),1) + ' μJ';
+  $('rK').innerHTML = sgn(dphidx,2) + ' V/m（= −<i>E</i><sub>x</sub>）';
+  $('rU').textContent   = sgn(U,2) + ' V';
+  $('rW').textContent   = sgn(W,1) + ' μJ';
+  $('rD').textContent   = sgn(-W,1) + ' μJ';
+  $('vX').textContent   = num(x1,2).replace('-','−') + ' m';
+  $('vX2').textContent  = num(x2,2).replace('-','−') + ' m';
+  $('vQ').textContent   = sgn(q,1) + ' μC';
+}
+
+/* ==================================================================
+   ② 周期运动 + v-t
+   ================================================================== */
+var MOT = null, playing = false, tNow = 0, lastTs = 0;
+
+
+// x = A cos θ。能量守恒给出 dt/dθ，表达式在两个转向点都连续。
+function buildMotion(){
+  const A=+$('sA').value,q=+$('sQ3').value*1e-6,m=+$('sM').value*1e-3;
+  const rate=th=>Math.sqrt(m*(D*D-A*A)*(D*D-(A*Math.cos(th))**2)/(4*D*q*KQ));
+  const vTh=th=>A*Math.sin(th)/rate(th);
+  const N=800,dt=Math.PI/N,ts=[0],vs=[0];let t=0;
+  for(let i=0;i<N;i++){
+    t+=dt*(rate(i*dt)+4*rate((i+.5)*dt)+rate((i+1)*dt))/6;
+    ts.push(t);vs.push(vTh((i+1)*dt));
+  }
+  return {A,q,m,ts,vs,T:2*t,vTh,dt};
+}
+function stateAt(time){
+  const M=MOT,half=M.T/2,u=(time%M.T+M.T)%M.T,out=u>half,t=out?M.T-u:u;
+  if(t<1e-10)return {x:M.A,v:0};
+  if(Math.abs(t-half)<1e-10)return {x:-M.A,v:0};
+  let l=0,r=M.ts.length-1;
+  while(r-l>1){const k=(l+r)>>1;if(M.ts[k]<=t)l=k;else r=k;}
+  const a=(l+(t-M.ts[l])/(M.ts[r]-M.ts[l]))*M.dt;
+  return {x:Math.abs(a-Math.PI/2)<1e-9?0:M.A*Math.cos(a),v:(out?1:-1)*M.vTh(a)};
+}
+function drawDevice(){
+  const C=v16,M=MOT,st=stateAt(tNow),xp=x=>380+133*x;
+  const Ek=.5*M.m*st.v**2*1e6,Eph=M.q*phi(st.x)*1e6,total=Eph+Ek;
+  const vmax=M.vs[M.vs.length>>1],force=M.q*Ex(st.x),maxF=M.q*Math.abs(Ex(M.A));
+  let s=rect16(8,8,744,211,C.white,12,C.grid);
+  s+=text16(28,36,'正电荷从 +@A 处由静止释放',15,C.ink,'start',650);
+  s+=text16(727,36,'@A = '+num(M.A,2)+' m　 @q = +'+num(M.q*1e6,1)+' μC　 @m = '+num(M.m*1e3,1)+' g',13,C.muted,'end');
+  s+=line16(56,107,697,107,C.axis,1.5)+'<path d="M706 107 l-11 -5 v10 Z" fill="'+C.axis+'"/>';
+  for(let j=-2;j<=2;j++){
+    const x=xp(j);
+    if(Math.abs(j)===2){
+      s+=dot16(x,107,14,'#FCE8E9','stroke="#B13641" stroke-width="1.5"');
+      s+=text16(x,112,'+Q',13,C.red,'middle',600);
+    }else s+=line16(x,102,x,112,C.axis,1.4);
+    s+=text16(x,140,tick16(j),13,C.muted,'middle');
+  }
+  s+=text16(724,141,'@x / m',13,C.ink,'end');
+  for(const x of [-M.A,M.A])s+=line16(xp(x),63,xp(x),117,C.purple,1.15,'stroke-dasharray="3 4"');
+  const cx=xp(st.x);
+  s+=line16(cx,57,cx,107,'#8091A7',1.1,'stroke-dasharray="2 4"');
+  s+=dot16(cx,107,10,C.purple,'data-position="'+st.x+'"');
+  s+=text16(cx,112,'+',15,C.white,'middle',600);
+  function vector(y,rel,c,name){
+    const dx=54*rel,tip=cx+dx,sgn=Math.sign(dx);
+    if(Math.abs(dx)<.15)return dot16(cx,y,2.3,c,'data-vector="'+name+'" data-dx="'+dx+'"');
+    const len=Math.min(9,Math.abs(dx)*.65),w=Math.min(4.4,len*.65),neck=tip-sgn*len;
+    return line16(cx,y,neck,y,c,2.3,'data-vector="'+name+'" data-dx="'+dx+'"')+
+      '<path d="M'+tip+' '+y+' L'+neck+' '+(y-w)+' V'+(y+w)+' Z" fill="'+c+'"/>';
+  }
+  s+=vector(61,st.v/vmax,C.blue,'velocity')+vector(82,force/maxF,C.orange,'force');
+  s+=text16(29,66,'速度 @v',13,C.blue,'start',600)+text16(29,87,'力 @F_x',13,C.orange,'start',600);
+  s+=text16(731,66,num(st.v,3)+' m/s',13,C.blue,'end',600);
+  s+=text16(731,87,num(force*1e6,1)+' μN',13,C.orange,'end',600);
+  s+=text16(32,171,'动能 @E_k  '+num(Ek,1)+' μJ',14,C.blue,'start',600);
+  s+=text16(380,171,'总能量  '+num(total,1)+' μJ',14,C.ink,'middle',600);
+  s+=text16(728,171,'电势能 @E_p  '+num(Eph,1)+' μJ',14,C.orange,'end',600);
+  const fraction=Ek/total;
+  s+=rect16(32,186,696*fraction,13,C.blue)+rect16(32+696*fraction,186,696*(1-fraction),13,C.orange);
+  $('svgDev').innerHTML=s;
+  $('rTt').textContent=num(tNow,2)+' s';
+  $('rTx').textContent=num(st.x,3)+' m';
+  $('rTv').textContent=num(st.v,3)+' m/s';
+  $('rTa').textContent=sgn(force/M.m,3)+' m/s²';
+  $('rTE').textContent=num(total,1)+' μJ';
+}
+function drawVT(){
+  const C=v16,M=MOT,vmax=M.vs[M.vs.length>>1],o={x0:75,y0:61,w:642,h:156,xmin:0,xmax:2*M.T,ymin:-vmax*1.15,ymax:vmax*1.15};
+  const st=stateAt(tNow),a=M.q*Ex(st.x)/M.m;
+  const fn=t=>stateAt(t).v;
+  if(!M.base){
+    let b=rect16(8,8,744,265,C.white,12,C.grid);
+    b+=text16(30,37,'速度  @v / (m/s)',15,C.ink,'start',650);
+    b+=text16(286,37,'周期  @T = '+num(M.T,3)+' s',14,C.purple,'middle',600);
+    b+=axes16(o,Array.from({length:9},(_,j)=>M.T*j/4),[-vmax,-vmax/2,0,vmax/2,vmax],12.5);
+    b+=path16(sample16(o,fn,800),'#A55B62',2.15,'data-curve="vt"');
+    b+=text16(395,259,'时间  @t / s',13,C.muted,'middle');
+    M.base=b;
+  }
+  let s=M.base+text16(728,37,'切线斜率  @a = '+sgn(a,3)+' m/s²',14,C.blue,'end',600);
+  const count=Math.max(2,Math.ceil(400*tNow/M.T));
+  if(tNow>0)s+=path16(sample16(o,fn,count,0,tNow),C.red,2.6);
+  s+=line16(PX(o,tNow),o.y0,PX(o,tNow),o.y0+o.h,C.purple,1.25,'stroke-dasharray="4 4"');
+  s+=tangent16(o,tNow,st.v,a,C.blue,'velocity');
+  s+=dot16(PX(o,tNow),PY(o,st.v),4.8,C.red,'stroke="#FFF" stroke-width="1.5" data-time="'+tNow+'"');
+  $('svgVT').innerHTML=s;
+  $('rT').textContent=num(M.T,3)+' s';
+  $('rT0').textContent=num(2*Math.PI/Math.sqrt(4*KQ*M.q/(M.m*D**3)),3)+' s';
+  $('rVmax').textContent=num(vmax,3)+' m/s';
+  $('rAmax').textContent=num(Math.abs(M.q*Ex(M.A)/M.m),3)+' m/s²';
+}
+function seekMotion16(fraction){
+  playing=false;tNow=MOT.T*fraction;
+  $('bPlay').textContent='播放';$('bPlay').className='';
+  drawDevice();drawVT();
+}
+function upd3(){
+  MOT=buildMotion();
+  $('vA').textContent=num(MOT.A,2)+' m';
+  $('vQ3').textContent=num(MOT.q*1e6,1)+' μC';
+  $('vM').textContent=num(MOT.m*1e3,1)+' g';
+  seekMotion16(0);
+}
+
+function loop(ts){
+  if (!playing){ lastTs = ts; requestAnimationFrame(loop); return; }
+  var dt = (ts - lastTs)/1000;
+  lastTs = ts;
+  if (!isFinite(dt) || dt <= 0) dt = 1/60;
+  if (dt > 0.05) dt = 0.05;
+  tNow = (tNow + dt) % (2*MOT.T);
+  drawDevice(); drawVT();
+  requestAnimationFrame(loop);
+}
+
+/* ==================================================================
+   ③ 路径无关
+   ================================================================== */
+var PA = [-1.50, 0.55], PB = [1.25, -0.75], PC = [0.20, 1.40], PM = [-0.20, 1.15];
+function phi2(x,y){
+  var r1 = Math.sqrt((x+D)*(x+D)+y*y), r2 = Math.sqrt((x-D)*(x-D)+y*y);
+  return KQ/r1 + KQ/r2;
+}
+function E2(x,y){
+  var r1 = Math.sqrt((x+D)*(x+D)+y*y), r2 = Math.sqrt((x-D)*(x-D)+y*y);
+  var c1 = r1*r1*r1, c2 = r2*r2*r2;
+  return [ KQ*(x+D)/c1 + KQ*(x-D)/c2, KQ*y/c1 + KQ*y/c2 ];
+}
+function pathFn(kind, s){
+  if (kind === 0) return [PA[0]+(PB[0]-PA[0])*s, PA[1]+(PB[1]-PA[1])*s];
+  if (kind === 1){
+    if (s < 0.5) { var u = s*2; return [PA[0]+(PM[0]-PA[0])*u, PA[1]+(PM[1]-PA[1])*u]; }
+    var v = (s-0.5)*2; return [PM[0]+(PB[0]-PM[0])*v, PM[1]+(PB[1]-PM[1])*v];
+  }
+  var b = 1-s;
+  return [ b*b*PA[0] + 2*b*s*PC[0] + s*s*PB[0], b*b*PA[1] + 2*b*s*PC[1] + s*s*PB[1] ];
+}
+function accumulate(kind, sTo, steps){
+  var q = 2e-6, W = 0, i;
+  for (i=0;i<steps;i++){
+    var s0 = sTo*i/steps, s1 = sTo*(i+1)/steps, sm = (s0+s1)/2;
+    var p0 = pathFn(kind,s0), p1 = pathFn(kind,s1), pm = pathFn(kind,sm);
+    var e = E2(pm[0], pm[1]);
+    W += q*(e[0]*(p1[0]-p0[0]) + e[1]*(p1[1]-p0[1]));
+  }
+  return W;   /* J */
+}
+var progP = 0;
+var V0P  = 0.50;                /* 演示用的恒定速率 m/s，只为让瞬时功率有确定数值 */
+var QTEST = 2e-6;               /* 试探电荷 q = 2.0 μC，与 accumulate / 理论值口径一致 */
+/* 瞬时功率 P = q E·v = q v₀ (E·t̂)，t̂ 为路径在该处的单位切向 */
+function instP(kind, s){
+  var h = 1e-4, s0 = Math.max(0, s-h), s1 = Math.min(1, s+h);
+  if(kind===1){ if(s<.5)s1=Math.min(.5,s1); else s0=Math.max(.5,s0); }
+  var a = pathFn(kind, s0), b = pathFn(kind, s1);
+  var tx = b[0]-a[0], ty = b[1]-a[1], L = Math.sqrt(tx*tx + ty*ty);
+  if (L < 1e-12) return 0;
+  var pp = pathFn(kind, s), e = E2(pp[0], pp[1]);
+  return QTEST * V0P * (e[0]*tx/L + e[1]*ty/L);   /* W */
+}
+
+/* 绘图与积分使用同一对场源。以各场源为极点，在半径不超过 d 处寻找 φ>φ(0) 的等势线。 */
+const route16=['#195CA9','#067461','#A55312'];
+let map16='';
+function drawPath(){
+  const C=v16,mx=x=>380+103*x,my=y=>215-103*y;
+  if(!map16){
+    let bg=rect16(8,8,744,391,C.white,12,C.grid);
+    const xmin=mx(-3),xmax=mx(3),ymin=my(1.5),ymax=my(-1.3);
+    bg+='<defs><clipPath id="pathField16"><rect x="'+xmin+'" y="'+ymin+'" width="'+(xmax-xmin)+'" height="'+(ymax-ymin)+'"/></clipPath></defs>';
+    bg+=rect16(xmin,ymin,xmax-xmin,ymax-ymin,'#F8FAFD',0,C.grid);
+    for(let j=-3;j<=3;j++){
+      bg+=line16(mx(j),ymin,mx(j),ymax,j?C.grid:C.axis);
+      bg+=text16(mx(j),ymax+18,tick16(j),13,C.muted,'middle');
+    }
+    for(let j=-1;j<=1;j++){
+      bg+=line16(xmin,my(j),xmax,my(j),j?C.grid:C.axis);
+      bg+=text16(xmin-10,my(j)+4,tick16(j),13,C.muted,'end');
+    }
+    bg+=text16(40,63,'@y / m',13,C.muted,'middle');
+    bg+=text16(380,388,'@x / m',13,C.muted,'middle');
+    bg+='<g clip-path="url(#pathField16)">';
+    for(const center of [-D,D])for(const level of [760,900,1250,1700]){
+      let d='';
+      for(let i=0;i<=200;i++){
+        const a=i*Math.PI/100,co=Math.cos(a),si=Math.sin(a);
+        let lo=0,hi=D;
+        for(let k=0;k<29;k++){
+          const r=(lo+hi)*.5;
+          if(phi2(center+r*co,r*si)>level)lo=r;else hi=r;
+        }
+        d+=(i?'L':'M')+n16(mx(center+lo*co))+' '+n16(my(lo*si));
+      }
+      bg+=path16(d+'Z','#6D8199',1.2,'stroke-dasharray="4 4"');
+    }
+    bg+='</g>';
+    for(const center of [-D,D]){
+      bg+=dot16(mx(center),my(0),13,'#FCE8E9','stroke="#B13641" stroke-width="1.3"');
+      bg+=text16(mx(center),my(0)+5,'+Q',13,C.red,'middle',600);
+    }
+    const points=['① 直线','② 折线','③ 曲线'];
+    for(let k=0;k<3;k++){
+      const c=route16[k],x=55+135*k;
+      bg+=line16(x,34,x+23,34,c,2.8)+text16(x+31,39,points[k],14,c,'start',600);
+      let d='';
+      for(let j=0;j<=240;j++){
+        const p=pathFn(k,j/240);
+        d+=(j?'L':'M')+n16(mx(p[0]))+' '+n16(my(p[1]));
+      }
+      bg+=path16(d,c,2.3);
+      for (const u of [[.298],[.31,.53],[.424]][k]){
+      const a=pathFn(k,u),b=pathFn(k,u+.0001);
+      const angle=Math.atan2(a[1]-b[1],b[0]-a[0])*180/Math.PI;
+      bg+='<path d="M9 0 L-8 -5.6 L-5 0 L-8 5.6 Z" transform="translate('+mx(a[0])+' '+my(a[1])+') rotate('+angle+')" fill="'+c+'"/>';
+    }
+    }
+    bg+=text16(712,39,'灰色虚线为等势线',13,C.muted,'end');
+    for(const [label,p,dx] of [['起点 A',PA,-35],['终点 B',PB,35]]){
+      const start=p===PA;
+      bg+=dot16(mx(p[0]),my(p[1]),5,start?C.purple:C.white,'stroke="'+(start?C.purple:C.teal)+'" stroke-width="2"');
+      bg+=rect16(mx(p[0])+dx-25,my(p[1])-22,50,20,'#F8FAFD',3);
+      bg+=text16(mx(p[0])+dx,my(p[1])-7,label,14,C.ink,'middle',700);
+    }
+    map16=bg;
+  }
+  let s=map16;
+  for(let k=0;k<3;k++){
+    const p=pathFn(k,progP);
+    if(progP>0&&progP<1)s+=dot16(mx(p[0]),my(p[1]),5,C.white,'stroke="'+route16[k]+'" stroke-width="2.3"');
+    const w=accumulate(k,progP,Math.max(2,Math.round(7000*progP)))*1e6;
+    $('rW'+(k+1)).textContent=num(w,2)+' μJ';
+    const atCorner=k===1&&Math.abs(progP-.5)<1e-9;
+    $('rP'+(k+1)).textContent=atCorner?'折点处方向突变':num(instP(k,progP)*1e6,2)+' μW';
+  }
+  $('bPause').disabled=!pathPlaying && (progP>=1 || progP===0);
+  $('svgPath').innerHTML=s;
+  $('rWth').textContent=num(QTEST*(phi2(...PA)-phi2(...PB))*1e6,2)+' μJ';
+  $('vProg').textContent='进度 '+Math.floor(progP*100)+'%';
+}
+
+var pathPlaying = false, pathLast = 0;
+function pathLoop(ts){
+  if (!pathPlaying){ pathLast = ts; requestAnimationFrame(pathLoop); return; }
+  var dt = (ts - pathLast)/1000; pathLast = ts;
+  if (!isFinite(dt) || dt <= 0) dt = 1/60;
+  if (dt > 0.05) dt = 0.05;
+  progP += dt/6;                 /* 6 秒走完 */
+  if (progP >= 1){ progP = 1; pathPlaying = false; $('bPath').textContent = '重播';
+    $('bPause').textContent = '继续'; $('bPause').className = ''; drawPath(); requestAnimationFrame(pathLoop); return; }
+  drawPath();
+  requestAnimationFrame(pathLoop);
+}
+
+/* ==================================================================
+   ④ 例题
+   ================================================================== */
+var QS = [
+ { tag:'考点二 · 考向1【例1】v–t 图（2023 广东二模）', multi:false, ans:['C'],
+   t:'A、B 是某电场中一条电场线上的两点。一带负电的点电荷仅受电场力，从 A 沿电场线运动到 B，其 v–t 图像如图（速度减小、斜率绝对值减小）。则',
+   fig:'vt',
+   o:['该电荷到达 B 点后将静止不动','该电荷在 A 点的电势能比 B 点高','A 点的电势比 B 点高','A 点的电场强度比 B 点小'],
+   ex:'<b>答 C。</b>v–t 斜率＝加速度：到 B 时速度为零但斜率不为零，仍会返回 → A 错；动能减小则电势能增大，A 点电势能比 B 点低 → B 错；负电荷电势能越大处电势越低，A 点电势能低 → A 点电势高 → C 对；斜率绝对值减小说明受力变小、场强变小，A 点场强大于 B 点 → D 错。' },
+
+ { tag:'考点二 · 考向2【例2】φ–x 图（2024 广东东莞模拟）', multi:false, ans:['A'],
+   t:'x 轴方向存在一静电场，φ–x 图像如图。一电子以一定初速度沿 x 轴从 O 点运动到 x₄，仅受电场力。则该电子',
+   fig:'phix',
+   o:['在 x₁ 处电势能最小','从 x₂ 到 x₃ 与从 x₃ 到 x₄ 受到的电场力方向相反','在 x₁ 处受到的电场力最大','在 x₃ 处电势为零，电场强度也为零'],
+   ex:'<b>答 A。</b>E<sub>p</sub> = qφ，电子 q &lt; 0，电势越高的地方电势能越小；x₁ 处电势最高 → 电子在 x₁ 电势能最小 → A 对。φ–x 图线斜率的相反数给出沿 x 轴的场强分量：x₂→x₃ 与 x₃→x₄ 段斜率符号相同，场强方向相同 → B 错；x₁ 处斜率为 0，电场力为 0 → C 错；x₃ 处 φ = 0 但斜率不为 0，场强不为 0 → D 错。'},
+
+ { tag:'考点二 · 考向3【例3】E<sub>p</sub>–x 图（质子）', multi:false, ans:['A'],
+   t:'某电场中建立 x 轴，一个质子仅在电场力作用下沿 x 轴正方向运动，经过间距相等的 A、B、C 三点，其电势能随坐标变化如图（一直减小，且斜率绝对值逐渐减小）。则',
+   fig:'epx',
+   o:['A 点电势高于 C 点电势','B 点的电场强度小于 C 点','质子经过 A 点的速率大于 C 点','A、B 两点电势差小于 B、C 两点电势差'],
+   ex:'<b>答 A。</b>质子 q &gt; 0，E<sub>p</sub> = qφ 随 x 一直减小 → 电势一直降低 → A 点电势高于 C 点 → A 对。E<sub>p</sub>–x 斜率绝对值 = 电场力大小，斜率逐渐减小 → 场强减小，B 点场强大于 C 点 → B 错；电势能减小则动能增大，A 点速率小于 C 点 → C 错；相等位移上电势能减小量越来越小，故 U<sub>AB</sub> 大于 U<sub>BC</sub> → D 错。'},
+
+ { tag:'考点二 · 考向4【例4】平行金属板旁的 x 轴', multi:false, ans:['D'],
+   t:'完全相同的平行金属板 A、B 带等量异种电荷，两板正中心记为 O，以 O 为原点建立 x 轴并使 x 轴平行于板面贴在板间中面上。测得 x 轴上的场强随 x 变化的图像关于纵轴对称。则',
+   fig:'plate',
+   o:['沿 x 轴正方向电势降低','A、B 两板的电势差可由该图求出','将电子在 O 点由静止释放，电势能增加','使电子沿 x 轴在板间移动，电势能不变'],
+   ex:'<b>答 D。</b>两板对称，中面上的场强垂直于板面（与 x 轴垂直），沿 x 轴移动时电场力不做功 → x 轴是等势线 → A 错、D 对；该图只给出中面上各位置的场强大小。要求板间电势差，还需沿跨板路径的场强分布和板距 → B 错；在 O 点释放电子，电场力做正功，电势能减小 → C 错。'},
+
+ { tag:'考点二 · 考向1【变式2】v–t 图越走越平（正电荷）', multi:false, ans:['B'],
+   t:'一质量为 m、电荷量为 q 的正电荷从 a 点由静止释放，仅在电场力作用下沿直线 abc 运动，其 v–t 图像如图：图线在 b 点处斜率最大、最大值为 k，到 c 点时斜率为 0。则',
+   fig:'vt2',
+   o:['该正电荷从 a 到 c 的过程中，电势能先减小后增大','b 点的电场强度大小为 mk/q，方向由 b 指向 c','a、b 两点的电势差 U<sub>ab</sub> = mv²/(2q)（其中 v 是 c 点的速率）','从 a 到 c 电势逐渐升高，c 点的电势最大'],
+   ex:'<b>答 B。</b>v–t 斜率即加速度：b 处斜率最大 → a<sub>b</sub> = k，由 qE = ma 得 E<sub>b</sub> = mk/q；正电荷受力方向就是场强方向，故沿运动方向由 b 指向 c → B 对。整个过程速度一直在增大，电场力始终做正功，电势能一直减小 → A 错；mv²/(2q) 是 a→c 的电势差 U<sub>ac</sub>，而 U<sub>ac</sub> = U<sub>ab</sub> + U<sub>bc</sub> 且两项都为正，所以 U<sub>ab</sub> 一定小于它 → C 错；沿电场线方向电势降低，从 a 到 c 电势逐渐降低 → D 错。' }
+
+];
+
+function buildQuiz(){
+  var host = $('quiz'), html = '', i, j;
+  for (i=0;i<QS.length;i++){
+    var q = QS[i];
+    html += '<div class="q"><div class="q-h">'+q.tag+(q.multi?'（多选）':'（单选）')+'</div>';
+    html += '<div class="q-t">'+(i+1)+'．'+q.t+'</div>';
+    if (q.fig) html += '<div id="fig'+i+'"></div>';
+    html += '<div id="opts'+i+'">';
+    for (j=0;j<q.o.length;j++){
+      html += '<button class="opt" id="o'+i+'_'+j+'">'+String.fromCharCode(65+j)+'．'+q.o[j]+'</button>';
+    }
+    html += '</div>';
+    html += '<div style="margin-top:.4rem"><button id="ck'+i+'">核对</button> <button id="rs'+i+'">重做</button>'
+          + ' <span class="verdict" id="vd'+i+'"></span></div>';
+    html += '<div class="ex" id="ex'+i+'">'+q.ex+'</div>';
+    html += '</div>';
+  }
+  host.innerHTML = html;
+
+  for (i=0;i<QS.length;i++){
+    (function(idx){
+      var q = QS[idx], sel = [];
+      if (q.fig && FIGS[q.fig]) { var fid = $('fig'+idx); if (fid) fid.innerHTML = FIGS[q.fig](); }
+      for (var k=0;k<q.o.length;k++){
+        (function(kk){
+          var btn = $('o'+idx+'_'+kk);
+          if (!btn) return;
+          btn.addEventListener('click', function(){
+            var c = String.fromCharCode(65+kk), p = sel.indexOf(c);
+            if (p>=0){ sel.splice(p,1); btn.className = 'opt'; }
+            else { sel.push(c); btn.className = 'opt sel'; }
+          });
+        })(k);
+      }
+      var ck = $('ck'+idx), rs = $('rs'+idx);
+      if (ck) ck.addEventListener('click', function(){
+        var ok = sel.length === q.ans.length;
+        if (ok) for (var z=0;z<q.ans.length;z++) if (sel.indexOf(q.ans[z])<0) ok = false;
+        for (var k2=0;k2<q.o.length;k2++){
+          var c2 = String.fromCharCode(65+k2), b2 = $('o'+idx+'_'+k2);
+          if (!b2) continue;
+          if (q.ans.indexOf(c2)>=0) b2.className = 'opt ok';
+          else if (sel.indexOf(c2)>=0) b2.className = 'opt no';
+          else b2.className = 'opt';
+        }
+        var vd = $('vd'+idx);
+        if (vd) vd.innerHTML = ok ? '<span class="vok">✓ 正确　答案 '+q.ans.join('')+'</span>'
+                                  : '<span class="vno">✗ 你的选择 '+sel.join('')+'　正确答案 '+q.ans.join('')+'</span>';
+        var ex = $('ex'+idx); if (ex) ex.className = 'ex show';
+      });
+      if (rs) rs.addEventListener('click', function(){
+        sel = [];
+        for (var k3=0;k3<q.o.length;k3++){ var b3 = $('o'+idx+'_'+k3); if (b3) b3.className = 'opt'; }
+        var vd2 = $('vd'+idx); if (vd2) vd2.innerHTML = '';
+        var ex2 = $('ex'+idx); if (ex2) ex2.className = 'ex';
+      });
+    })(i);
+  }
+}
+
+var FIGS = {
+  vt: function(){
+    var s = '<svg viewBox="0 0 560 170">';
+    s += '<rect x="60" y="20" width="440" height="120" fill="#fff" stroke="#DDDAD2"/>';
+    s += '<text x="52" y="34" font-size="11" fill="#888780" text-anchor="end">v</text>';
+    s += '<text x="500" y="155" font-size="11" fill="#888780" text-anchor="end">t</text>';
+    s += '<line x1="60" y1="140" x2="500" y2="140" stroke="#2C2C2A"/>';
+    s += '<line x1="60" y1="20" x2="60" y2="140" stroke="#2C2C2A"/>';
+    s += '<text x="46" y="28" font-size="10" fill="#888780" text-anchor="end">v₀</text>';
+    /* v(u) = v₀(1 - 1.5u + 0.5u²)：u∈[0,1]，单调减到 0；dv/du ∝ -(1.5-u)，
+       故 |斜率| 由 1.5v₀ 线性降到 0.5v₀ —— 递减且在 B 点不为零（到 B 后会返回） */
+    var XA = 60, XB = 460, Y0 = 140, HV = 110, u, i, d = '';
+    for (i=0;i<=80;i++){
+      u = i/80;
+      d += (i?'L':'M') + (XA+(XB-XA)*u).toFixed(2) + ' ' + (Y0 - HV*(1 - 1.5*u + 0.5*u*u)).toFixed(2);
+    }
+    s += '<path d="'+d+'" fill="none" stroke="#A32D2D" stroke-width="2"/>';
+    s += '<line x1="60" y1="30" x2="500" y2="30" stroke="#BFBCAF" stroke-dasharray="3 3"/>';
+    s += '<circle cx="60" cy="30" r="3.4" fill="#A32D2D"/>';
+    s += '<circle cx="460" cy="140" r="3.4" fill="#A32D2D"/>';
+    s += '<text x="60" y="164" font-size="10.5" fill="#888780" text-anchor="middle">A</text>';
+    s += '<text x="470" y="155" font-size="10" fill="#888780" text-anchor="middle">B</text>';
+    s += '<text x="300" y="14" font-size="10.5" fill="#888780" text-anchor="middle">示意图：减速到零，斜率绝对值逐渐减小（B 处仍不为零）</text>';
+    s += '</svg>';
+    return s;
+  },
+  phix: function(){
+    var s = '<svg viewBox="0 0 560 175">';
+    s += '<rect x="60" y="20" width="440" height="120" fill="#fff" stroke="#DDDAD2"/>';
+    s += '<text x="52" y="34" font-size="11" fill="#888780" text-anchor="end">φ</text>';
+    s += '<text x="500" y="158" font-size="11" fill="#888780" text-anchor="end">x</text>';
+    s += '<line x1="60" y1="140" x2="500" y2="140" stroke="#2C2C2A"/>';
+    s += '<line x1="60" y1="20" x2="60" y2="140" stroke="#2C2C2A"/>';
+    /* φ(x)/φ₀ = (1-t²)/(1+t²)，t = (x-x₁)/(x₃-x₁)：
+       x₁ 处极大且斜率为 0；x₃ 处 φ=0 而斜率不为 0；右侧单调下降 */
+    var X1 = 190, X3 = 310, WT = X3-X1, XA = 60, XB = 500, YZ = 95, SC = 55, i, x, t, d = '', YY;
+    s += '<line x1="'+(XA+2)+'" y1="'+YZ+'" x2="'+(XB-2)+'" y2="'+YZ+'" stroke="#BFBCAF" stroke-dasharray="3 3"/>';
+    s += '<text x="'+(XA-3)+'" y="'+(YZ+3.5)+'" font-size="9.5" fill="#888780" text-anchor="end">0</text>';
+    for (i=0;i<=120;i++){
+      x = XA + (XB-XA)*i/120;
+      t = (x-X1)/WT;
+      YY = YZ - SC*(1-t*t)/(1+t*t);
+      d += (i?'L':'M') + x.toFixed(1) + ' ' + YY.toFixed(1);
+    }
+    s += '<path d="'+d+'" fill="none" stroke="#534AB7" stroke-width="2"/>';
+    var marks = [['x₁',190],['x₂',250],['x₃',310],['x₄',440]], k;
+    for (k=0;k<marks.length;k++){
+      s += '<line x1="'+marks[k][1]+'" y1="140" x2="'+marks[k][1]+'" y2="146" stroke="#888780"/>';
+      s += '<text x="'+marks[k][1]+'" y="160" font-size="10" fill="#888780" text-anchor="middle">'+marks[k][0]+'</text>';
+    }
+    s += '<text x="60" y="158" font-size="10" fill="#888780" text-anchor="middle">O</text>';
+    s += '<text x="300" y="14" font-size="10.5" fill="#888780" text-anchor="middle">示意图：x₁ 处取极大（斜率为 0），x₃ 处 φ 过零但斜率不为 0</text>';
+    s += '</svg>';
+    return s;
+  },
+  epx: function(){
+    var s = '<svg viewBox="0 0 560 175">';
+    s += '<rect x="60" y="20" width="440" height="120" fill="#fff" stroke="#DDDAD2"/>';
+    s += '<text x="52" y="34" font-size="11" fill="#888780" text-anchor="end">E<tspan dy="2" font-size="8">p</tspan></text>';
+    s += '<text x="500" y="158" font-size="11" fill="#888780" text-anchor="end">x</text>';
+    s += '<line x1="60" y1="140" x2="500" y2="140" stroke="#2C2C2A"/>';
+    s += '<line x1="60" y1="20" x2="60" y2="140" stroke="#2C2C2A"/>';
+    var pts = Array.from({length:161},function(_,i){var u=i/40;return [60+100*u,36+40*u-4.25*u*u];});
+    var d = '', i;
+    for (i=0;i<pts.length;i++) d += (i?'L':'M')+pts[i][0]+' '+pts[i][1];
+    s += '<path d="'+d+'" fill="none" stroke="#D97706" stroke-width="2"/>';
+    var marks = [['A',160],['B',260],['C',360]], k;
+    for (k=0;k<marks.length;k++){
+      s += '<line x1="'+marks[k][1]+'" y1="140" x2="'+marks[k][1]+'" y2="147" stroke="#888780"/>';
+      s += '<text x="'+marks[k][1]+'" y="161" font-size="10.5" fill="#888780" text-anchor="middle">'+marks[k][0]+'</text>';
+    }
+    s += '<text x="300" y="14" font-size="10.5" fill="#888780" text-anchor="middle">示意图：E<tspan dy="2" font-size="8">p</tspan> 一直减小，斜率绝对值逐渐减小（场强变小）</text>';
+    s += '</svg>';
+    return s;
+  },
+  plate: function(){
+    var s = '<svg viewBox="0 0 560 180">';
+    s += '<text x="280" y="14" font-size="10.5" fill="#888780" text-anchor="middle">示意图：x 轴贴在两板之间的中面上，场强垂直于板面</text>';
+    s += '<rect x="80" y="40" width="400" height="12" fill="#DDDAD2"/>';
+    s += '<rect x="80" y="128" width="400" height="12" fill="#DDDAD2"/>';
+    s += '<text x="70" y="52" font-size="11" fill="#5F5E5A" text-anchor="end">A 板</text>';
+    s += '<text x="70" y="141" font-size="11" fill="#5F5E5A" text-anchor="end">B 板</text>';
+    s += '<line x1="70" y1="90" x2="500" y2="90" stroke="#534AB7" stroke-width="1.4"/>';
+    s += '<text x="506" y="94" font-size="11" fill="#534AB7">x</text>';
+    s += '<circle cx="285" cy="90" r="4" fill="#534AB7"/>';
+    s += '<text x="285" y="82" font-size="11" fill="#534AB7" text-anchor="middle">O</text>';
+    /* x(u) = CX + HALF·(u+0.34u³)/1.34：u 等间距取值 → 中间密、两侧疏 */
+    var i, u, ex, CX = 290, HALF = 185, CB = 0.34;
+    for (i=0;i<7;i++){
+      u = (i-3)/3;
+      ex = CX + HALF*(u + CB*u*u*u)/(1+CB);
+      ex = Math.round(ex*10)/10;
+      s += '<line x1="'+ex+'" y1="128" x2="'+ex+'" y2="52" stroke="#A32D2D" stroke-opacity=".45" stroke-width="1"/>';
+      s += '<path d="M'+ex+' 128 l-3 7 l6 0 Z" fill="#A32D2D" fill-opacity=".45"/>';
+    }
+    s += '<text x="285" y="166" font-size="10.5" fill="#888780" text-anchor="middle">对称中面上的电场垂直于 x 轴。场强大小关于中心对称，沿 x 移动时电势不变</text>';
+    s += '</svg>';
+    return s;
+  },
+  vt2: function(){
+    var s = '<svg viewBox="0 0 560 180">';
+    s += '<rect x="60" y="20" width="440" height="120" fill="#fff" stroke="#DDDAD2"/>';
+    s += '<text x="52" y="34" font-size="11" fill="#888780" text-anchor="end">v</text>';
+    s += '<text x="500" y="158" font-size="11" fill="#888780" text-anchor="end">t</text>';
+    s += '<line x1="60" y1="140" x2="500" y2="140" stroke="#2C2C2A"/>';
+    s += '<line x1="60" y1="140" x2="60" y2="20" stroke="#2C2C2A"/>';
+    /* a(u) = k·(1-u²)(1+4u)/2.25：a(0)=0.44k > 0，u=1/2 处取极大 k，u=1 处恰为 0；
+       v ∝ V(u) = ∫₀^u (1+4w-w²-4w³)dw = u + 2u² - u³/3 - u⁴ */
+    var XA = 60, XB = 480, YZ = 140, HV = 100, i, u, d = '', yHalf;
+    function Vv(w){ return w + 2*w*w - w*w*w/3 - w*w*w*w; }
+    for (i=0;i<=100;i++){
+      u = i/100;
+      d += (i?'L':'M') + (XA+(XB-XA)*u).toFixed(2) + ' ' + (YZ - HV*Vv(u)/Vv(1)).toFixed(2);
+    }
+    s += '<path d="'+d+'" fill="none" stroke="#A32D2D" stroke-width="2"/>';
+    yHalf = YZ - HV*Vv(0.5)/Vv(1);            /* b 点（u=1/2）纵坐标由公式算出 */
+    s += '<circle cx="'+(XA+(XB-XA)/2).toFixed(1)+'" cy="'+yHalf.toFixed(1)+'" r="3.4" fill="#A32D2D"/>';
+    s += '<circle cx="'+XB+'" cy="'+(YZ-HV)+'" r="3.4" fill="#A32D2D"/>';
+    var mk = [['a',XA,YZ],['b',XA+(XB-XA)/2,yHalf],['c',XB,YZ-HV]], k;
+    for (k=0;k<mk.length;k++){
+      s += '<line x1="'+mk[k][1]+'" y1="140" x2="'+mk[k][1]+'" y2="148" stroke="#888780"/>';
+      s += '<text x="'+mk[k][1]+'" y="162" font-size="11" fill="#888780" text-anchor="middle">'+mk[k][0]+'</text>';
+    }
+    s += '<text x="300" y="14" font-size="10.5" fill="#888780" text-anchor="middle">示意图：v 一直增大，斜率（加速度）在 b 处最大、在 c 处为零</text>';
+    s += '</svg>';
+    return s;
+  },
+};
+
+/* ==================================================================
+   绑定
+   ================================================================== */
+function bind(id, fn){ var e = $(id); if (e) e.addEventListener('input', fn); }
+function click(id, fn){ var e = $(id); if (e) e.addEventListener('click', fn); }
+
+bind('sX',  drawFour);
+bind('sX2', drawFour);
+bind('sQ',  drawFour);
+click('bX12', function(){ $('sX').value='-1.20'; $('sX2').value='0.00'; drawFour(); });
+click('bXSym', function(){ $('sX').value='-1.20'; $('sX2').value='1.20'; drawFour(); });
+click('bQflip', function(){ var v = +$('sQ').value; $('sQ').value = -v; drawFour(); });
+
+bind('sA',upd3);
+bind('sQ3',upd3);
+bind('sM',upd3);
+click('bPlay', function(){
+  playing = !playing;
+  $('bPlay').textContent = playing ? '暂停' : '播放';
+  $('bPlay').className = playing ? 'on' : '';
+});
+click('bReset',()=>seekMotion16(0));
+click('bQuarter',()=>seekMotion16(.25));
+click('bHalf',()=>seekMotion16(.5));
+click('bReturn',()=>seekMotion16(.75));
+click('bScale16',function(){wide16=!wide16; drawFour();});
+click('bCenter',function(){ $('sX').value='0';drawFour(); });
+
+click('bFinish',function(){
+  progP=1;pathPlaying=false;
+  $('bPause').textContent='继续';$('bPause').className='';
+  $('bPath').textContent='重播';drawPath();
+});
+click('bPath', function(){
+  progP = 0; pathPlaying = true;
+  $('bPath').textContent = '播放中…';
+  $('bPause').textContent = '暂停'; $('bPause').className = 'on';
+  drawPath();
+});
+click('bPause', function(){
+  if (progP >= 1) progP = 0;                 /* 已走完则从头再来 */
+  pathPlaying = !pathPlaying;
+  $('bPause').textContent = pathPlaying ? '暂停' : '继续';
+  $('bPause').className   = pathPlaying ? 'on' : '';
+  $('bPath').textContent  = pathPlaying ? '播放中…' : '重播';
+  drawPath();
+});
+
+/* 初始化 */
+drawFour();
+buildQuiz();
+/* 坐标轴补注独立于原题图生成脚本，保留原题干、作答判定和图形轨迹。 */
+const vAxis16=document.querySelector('#fig0 svg');
+if(vAxis16)vAxis16.insertAdjacentHTML('beforeend',
+  '<path d="M60 20V10 M500 140H515" fill="none" stroke="#2c2c2a" stroke-width="1"/>'+
+  '<path d="M60 7L57 14H63Z M517 140L510 137V143Z" fill="#2c2c2a"/>'+
+  '<text data-axiszero="true" x="53" y="151" fill="#43596F" text-anchor="end">0</text>');
+upd3();
+drawCover16();
+drawPath();
+requestAnimationFrame(function(ts){ lastTs = ts; requestAnimationFrame(loop); });
+requestAnimationFrame(function(ts){ pathLast = ts; requestAnimationFrame(pathLoop); });
+
+})();
+</script>
+
+
+<script>
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  var btn = document.getElementById('themeBtn');
+  var KEY = 'wb-courseware-theme';
+  function setTheme(t) {
+    var dark = (t === 'dark');
+    root.setAttribute('data-theme', dark ? 'dark' : 'light');
+    if (btn) btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+    try { localStorage.setItem(KEY, dark ? 'dark' : 'light'); } catch (e) {}
+  }
+  if (btn) btn.addEventListener('click', function () {
+    setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+  var prog = document.getElementById('navProg');
+  function onScroll() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var y = window.pageYOffset || h.scrollTop || 0;
+    if (prog) prog.style.width = (max > 0 ? (y / max * 100) : 0).toFixed(2) + '%';
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+  var links = [].slice.call(document.querySelectorAll('.nav-links a'));
+  var map = {};
+  links.forEach(function (a) {
+    var id = (a.getAttribute('href') || '').replace('#', '');
+    var el = id && document.getElementById(id);
+    if (el) map[id] = a;
+  });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (a) { a.classList.remove('active'); });
+        if (map[e.target.id]) map[e.target.id].classList.add('active');
+      });
+    }, { rootMargin: '-44% 0px -50% 0px' });
+    Object.keys(map).forEach(function (id) { io.observe(document.getElementById(id)); });
+  }
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce && 'IntersectionObserver' in window) {
+    var ro = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
+    [].slice.call(document.querySelectorAll('.card, .q, .sec-head, .concl, .take-item, .path-step')).forEach(function (el) {
+      el.classList.add('reveal'); ro.observe(el);
+    });
+  }
+  var hero = document.getElementById('heroSvg');
+  var paths = hero ? [].slice.call(hero.querySelectorAll('path[data-orbit]')) : [];
+  var dots = hero ? [].slice.call(hero.querySelectorAll('circle[data-dot]')) : [];
+  if (hero && !reduce && paths.length && paths.length === dots.length) {
+    var lens = paths.map(function (p) { return p.getTotalLength(); });
+    var t0 = null, DUR = 5600;
+    var frame = function (now) {
+      if (t0 === null) t0 = now;
+      var t = ((now - t0) % DUR) / DUR;
+      var e = t < 0.10 ? 0 : (t > 0.90 ? 1 : (t - 0.10) / 0.80);
+      e = e < 0 ? 0 : (e > 1 ? 1 : e);
+      var fade = (e <= 0.001 || e >= 0.999) ? 0.3 : 1;
+      for (var i = 0; i < paths.length; i++) {
+        var pt = paths[i].getPointAtLength(lens[i] * e);
+        var d = dots[i];
+        if (!d) continue;
+        d.setAttribute('cx', pt.x.toFixed(1));
+        d.setAttribute('cy', pt.y.toFixed(1));
+        d.setAttribute('opacity', fade);
+      }
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  }
+})();
+</script>
+
+<script id="other-formula-runtime">
+(function(){
+  'use strict';
+  if(window.__otherMathFix)return; window.__otherMathFix=true;
+  var SUB={'₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9','ₐ':'a','ₑ':'e','ₒ':'o','ₓ':'x','ₕ':'h','ₖ':'k','ₗ':'l','ₘ':'m','ₙ':'n','ₚ':'p','ₛ':'s','ₜ':'t'};
+  var SUP={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'−','⁺':'+'};
+  var NS='http://www.w3.org/2000/svg';
+  var SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,CODE:1,PRE:1,MATH:1,NOSCRIPT:1};
+  function hasMark(s){
+    if(!s)return false;
+    return /[A-Za-z0-9\u0391-\u03c9][_^]|[\u00b2\u00b3\u2070-\u209f]/.test(s);
+  }
+  function split(s){
+    var out=[],buf='',i=0,n=s.length,prev='';
+    function pushText(){ if(buf){out.push({k:'t',s:buf});buf='';} }
+    function baseBefore(){ return i>0 && /[A-Za-z0-9\u0391-\u03c9\u4e00-\u9fff]/.test(s.charAt(i-1)); }
+    while(i<n){
+      var ch=s.charAt(i), map=SUB[ch]?SUB:(SUP[ch]?SUP:null);
+      if(map){
+        pushText(); var k=(SUB[ch]?'sub':'sup'), j=i, v='';
+        while(j<n && (SUB[s.charAt(j)]||SUP[s.charAt(j)])){
+          var t=SUB[s.charAt(j)]||SUP[s.charAt(j)]; v+=t; j++;
+        }
+        out.push({k:k,s:v.replace(/-/g,'−')}); i=j; continue;
+      }
+      if((ch==='_'||ch==='^') && baseBefore()){
+        var kind=(ch==='_'?'sub':'sup'), rest=s.slice(i+1), m=null;
+        if(ch==='^') m=rest.match(/^\(([^()<>]+)\)/)||rest.match(/^([0-9]+(?:\.[0-9]+)?)/);
+        else m=rest.match(/^([A-Za-z0-9]+)/);
+        if(m){ pushText(); out.push({k:kind,s:m[1].replace(/-/g,'−')}); i+=1+m[0].length; continue; }
+      }
+      buf+=ch; i++;
+    }
+    pushText(); return out;
+  }
+  function fixText(node, svg){
+    var s=node.nodeValue;
+    if(!hasMark(s)) return;
+    var parts=split(s), p=node.parentNode;
+    if(!p||!parts.length) return;
+    if(parts.length===1 && parts[0].k==='t') return;
+    var frag=document.createDocumentFragment(), j;
+    for(j=0;j<parts.length;j++){
+      var part=parts[j];
+      if(part.k==='t'){ frag.appendChild(document.createTextNode(part.s)); continue; }
+      var el;
+      if(svg){
+        el=document.createElementNS(NS,'tspan');
+        el.setAttribute('baseline-shift', part.k==='sup'?'super':'sub');
+        el.setAttribute('font-size','100%');
+      } else {
+        el=document.createElement(part.k);
+      }
+      el.appendChild(document.createTextNode(part.s));
+      frag.appendChild(el);
+    }
+    p.replaceChild(frag,node);
+  }
+  function inSvg(node){
+    var p=node.parentNode;
+    while(p&&p.nodeType===1){
+      if(p.tagName&&p.tagName.toLowerCase()==='svg') return true;
+      p=p.parentNode;
+    }
+    return false;
+  }
+  function walk(node, svg){
+    if(!node) return;
+    if(node.nodeType===3){ fixText(node, svg); return; }
+    if(node.nodeType!==1) return;
+    var tag=(node.tagName||'').toUpperCase();
+    if(SKIP[tag]) return;
+    var isSvg=svg || tag==='SVG';
+    for(var c=node.firstChild;c;){ var nxt=c.nextSibling; walk(c,isSvg); c=nxt; }
+  }
+  function init(){
+    walk(document.body,false);
+    if(!window.MutationObserver) return;
+    var ob=new MutationObserver(function(muts){
+      for(var i=0;i<muts.length;i++){
+        var m=muts[i];
+        if(m.type==='childList'){
+          for(var j=0;j<m.addedNodes.length;j++){
+            var nd=m.addedNodes[j];
+            if(nd.nodeType===3) fixText(nd, inSvg(nd));
+            else if(nd.nodeType===1) walk(nd, inSvg(nd));
+          }
+        } else if(m.type==='characterData' && m.target.nodeType===3){
+          fixText(m.target, inSvg(m.target));
+        }
+      }
+    });
+    ob.observe(document.body,{childList:true,subtree:true,characterData:true});
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init,{once:true});
+  else init();
+})();
+</script>
+<!-- WBKIT:START:SCRIPT -->
+<script id="wbk-runtime">
+/* WorkBuddy Courseware UI Kit v1.0 · 零依赖、零请求、幂等初始化。 */
+(function(){
+  'use strict';
+  if(window.__wbkInit)return; window.__wbkInit=true;
+  var root=document.documentElement;
+  function ready(fn){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fn,{once:true});else fn();}
+  ready(function(){
+    root.classList.add('wbk-enhanced');
+    var main=document.querySelector('main.doc')||document.querySelector('main')||document.querySelector('.wrap');
+    if(main&&!main.id)main.id='wbk-main';
+    var toast=document.getElementById('wbkToast'),toastTimer;
+    function say(text){if(!toast)return;toast.textContent=text;toast.classList.add('wbk-show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){toast.classList.remove('wbk-show');},1500);}
+    function bindFontButton(host,before){
+      if(!host||document.getElementById('wbkFont'))return;
+      var font=document.createElement('button');font.id='wbkFont';font.type='button';font.className='wbk-nav-btn';
+      font.textContent='Aa';font.title='切换正文字号：标准 / 大 / 特大';font.setAttribute('aria-label','切换正文字号');font.setAttribute('aria-live','polite');
+      host.insertBefore(font,before||null);
+      var sizes=['standard','large','xlarge'],labels=['标准字号','大字号','特大字号'];
+      var saved='standard';try{saved=localStorage.getItem('wbk-font')||'standard';}catch(e){}
+      if(sizes.indexOf(saved)<0)saved='standard';
+      function applySize(size,notify){if(size==='standard')root.removeAttribute('data-wbk-font');else root.setAttribute('data-wbk-font',size);
+        font.setAttribute('data-size',size);font.title='当前'+labels[sizes.indexOf(size)]+'，点击切换';if(notify)say(labels[sizes.indexOf(size)]);
+        try{localStorage.setItem('wbk-font',size);}catch(e){}}
+      applySize(saved,false);font.addEventListener('click',function(){var next=sizes[(sizes.indexOf(font.getAttribute('data-size')||'standard')+1)%sizes.length];applySize(next,true);});
+    }
+    var actions=document.querySelector('.nav-act');
+    if(actions){
+      bindFontButton(actions,actions.firstChild);
+    }else{
+      /* 专题页没有 nav-act 时仍提供 Aa 字号工具，放在左下角固定工具区。 */
+      var tools=document.querySelector('.wbk-float-tools');
+      if(!tools){tools=document.createElement('div');tools.className='wbk-float-tools';document.body.appendChild(tools);}
+      bindFontButton(tools,null);
+    }
+    if(actions&&!document.getElementById('wbkMenu')){
+      var links=document.querySelector('.nav-links');
+      if(links){
+        var wrap=document.createElement('div');wrap.className='wbk-menu-wrap';
+        var menu=document.createElement('button');menu.id='wbkMenu';menu.type='button';menu.className='wbk-nav-btn';menu.textContent='章节';
+        menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-controls','wbkToc');
+        var toc=document.createElement('nav');toc.id='wbkToc';toc.className='wbk-toc';toc.setAttribute('aria-label','移动端章节导航');toc.hidden=true;
+        Array.prototype.forEach.call(links.querySelectorAll('a[href^="#"]'),function(a){var n=a.cloneNode(true);n.removeAttribute('class');n.setAttribute('data-wbk-target',a.getAttribute('href').slice(1));toc.appendChild(n);});
+        wrap.appendChild(menu);wrap.appendChild(toc);actions.insertBefore(wrap,actions.firstChild);
+        function close(){toc.hidden=true;menu.setAttribute('aria-expanded','false');}
+        menu.addEventListener('click',function(){var open=toc.hidden;toc.hidden=!open;menu.setAttribute('aria-expanded',String(open));});
+        toc.addEventListener('click',function(e){if(e.target.closest('a'))close();});
+        document.addEventListener('click',function(e){if(!wrap.contains(e.target))close();});
+        document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!toc.hidden){close();menu.focus();}});
+        function syncToc(){var current=links.querySelector('a.active');Array.prototype.forEach.call(toc.querySelectorAll('a'),function(a){a.classList.toggle('active',!!current&&a.getAttribute('data-wbk-target')===current.getAttribute('href').slice(1));});}
+        new MutationObserver(syncToc).observe(links,{subtree:true,attributes:true,attributeFilter:['class']});syncToc();
+      }
+    }
+    var top=document.getElementById('wbkTop');
+    if(top)top.addEventListener('click',function(){window.scrollTo({top:0,behavior:(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)?'auto':'smooth'});});
+    var progress=document.querySelector('.nav-prog');
+    if(progress){progress.setAttribute('role','progressbar');progress.setAttribute('aria-label','阅读进度');progress.setAttribute('aria-valuemin','0');progress.setAttribute('aria-valuemax','100');}
+    var ticking=false;
+    function onScroll(){if(ticking)return;ticking=true;requestAnimationFrame(function(){var y=window.pageYOffset||root.scrollTop||0;
+      if(top)top.hidden=y<600;if(progress){var max=root.scrollHeight-root.clientHeight;var value=max>0?Math.min(100,Math.max(0,y/max*100)):0;progress.setAttribute('aria-valuenow',value.toFixed(0));}
+      ticking=false;});}
+    window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll,{passive:true});onScroll();
+    /* 长独立公式获得可聚焦的横向滚动容器；短公式保持居中，无 JS 数学依赖。
+       后续动态载入的 math[display="block"] 由观察器补包裹，主题切换由 CSS 令牌自动生效。 */
+    function wrapBlockMath(){
+      Array.prototype.forEach.call(document.querySelectorAll('math[display="block"]'),function(math,index){
+        if(math.parentElement&&math.parentElement.classList.contains('wbk-formula'))return;
+        var box=document.createElement('span');box.className='wbk-formula';box.tabIndex=0;box.setAttribute('role','region');
+        box.setAttribute('aria-label','独立公式 '+(index+1)+'，窄屏可横向滚动');math.parentNode.insertBefore(box,math);box.appendChild(math);
+      });
+    }
+    wrapBlockMath();
+    if(window.MutationObserver&&document.body){
+      var pending=false;
+      function scheduleWrap(){if(pending)return;pending=true;var raf=window.requestAnimationFrame||function(fn){return setTimeout(fn,16);};raf(function(){pending=false;wrapBlockMath();});}
+      var wrapObserver=new MutationObserver(function(mutations){
+        for(var i=0;i<mutations.length;i++){
+          var m=mutations[i];
+          if(m.type==='attributes'||(m.addedNodes&&m.addedNodes.length)){scheduleWrap();return;}
+        }
+      });
+      wrapObserver.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['display']});
+    }
+    /* URL 仅用于本地验收截图，不发起请求：?theme=dark、?answers=open。 */
+    try{var params=new URLSearchParams(location.search);
+      if(params.get('theme')==='dark'&&document.getElementById('themeBtn')){root.setAttribute('data-theme','dark');var themeBtn=document.getElementById('themeBtn');if(themeBtn)themeBtn.setAttribute('aria-label','切换到浅色模式');}
+      if(params.get('answers')==='open'){document.querySelectorAll('details:not(.note-fold):not(.other-note)').forEach(function(d){d.open=true;});var all=document.getElementById('wbAnsAll');if(all)all.textContent='全部收起';}
+    }catch(e){}
+  });
+})();
+</script>
+<!-- WBKIT:END:SCRIPT -->
+</body>
+</html>

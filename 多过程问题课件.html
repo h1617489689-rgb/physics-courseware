@@ -1,42 +1,518 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
-<head>
+<html lang="zh-CN" class="wbk-topic">
+<head><script>try{if(localStorage.getItem('wb-courseware-theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}</script><script id="topic-readout-helper">
+function topicSetReadout(id, value, keepUnit) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  var text = (value === null || value === undefined) ? '' : String(value);
+  var math = null, txt = null, i, n;
+  for (i = 0; i < el.childNodes.length; i++) {
+    n = el.childNodes[i];
+    if (!math && n.nodeType === 1 && String(n.tagName).toLowerCase() === 'math') math = n;
+    if (!txt && n.nodeType === 3) txt = n;
+  }
+  if (!math && el._topicUnitMath) math = el._topicUnitMath;
+  if (keepUnit === false) {
+    if (math && math.parentNode === el) el.removeChild(math);
+    if (math) el._topicUnitMath = math;
+    el.textContent = text;
+    return;
+  }
+  if (math) {
+    if (math.parentNode !== el) el.appendChild(math);
+    el._topicUnitMath = null;
+    if (txt) txt.nodeValue = text + ' ';
+    else el.insertBefore(document.createTextNode(text + ' '), math);
+  } else {
+    el.textContent = text;
+  }
+}
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>匀变速直线运动 · 多过程问题 · 可视化课件 · Lemin Huang</title>
 <style>
   body {
     margin: 0; padding: 24px 16px 48px;
-    background: #FAFAF8; color: #2C2C2A;
+    background: var(--tc-FAFAF8, #FAFAF8); color: var(--tc-2C2C2A, #2C2C2A);
     font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; line-height: 1.7;
   }
   .wrap { max-width: 900px; margin: 0 auto; }
-  h1 { font-size: 22px; color: #534AB7; margin: 0 0 6px; }
-  .lead { font-size: 14px; color: #55534E; margin: 0 0 22px; }
-  .card { background: #fff; border: 1px solid #E4E2DC; border-radius: 12px; padding: 18px 20px 22px; margin-bottom: 26px; }
-  h2 { font-size: 17px; color: #534AB7; margin: 0 0 4px; }
-  .src { font-size: 13px; color: #7A7872; margin: 0 0 12px; }
-  .q { font-size: 14px; background: #F4F3EF; border-left: 4px solid #534AB7; padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 0 0 14px; }
-  .steps { font-size: 13px; background: #F7F9F4; border: 1px solid #DDE7D4; border-radius: 8px; padding: 8px 14px; margin: 0 0 14px; color: #2F4A22; }
+  h1 { font-size: 22px; color: var(--tc-534AB7, #534AB7); margin: 0 0 6px; }
+  .lead { font-size: 14px; color: var(--tc-55534E, #55534E); margin: 0 0 22px; }
+  .card { background: var(--tc-FFFFFF, #fff); border: 1px solid var(--tc-E4E2DC, #E4E2DC); border-radius: 12px; padding: 18px 20px 22px; margin-bottom: 26px; }
+  h2 { font-size: 17px; color: var(--tc-534AB7, #534AB7); margin: 0 0 4px; }
+  .src { font-size: 13px; color: var(--tc-7A7872, #7A7872); margin: 0 0 12px; }
+  .q { font-size: 14px; background: var(--tc-F4F3EF, #F4F3EF); border-left: 4px solid var(--tc-534AB7, #534AB7); padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 0 0 14px; }
+  .steps { font-size: 13px; background: var(--tc-F7F9F4, #F7F9F4); border: 1px solid var(--tc-DDE7D4, #DDE7D4); border-radius: 8px; padding: 8px 14px; margin: 0 0 14px; color: var(--tc-2F4A22, #2F4A22); }
   .ctrls { display: flex; flex-wrap: wrap; gap: 14px 26px; margin-bottom: 14px; }
   .ctl { display: flex; align-items: center; gap: 8px; font-size: 13px; }
-  .ctl label { color: #55534E; white-space: nowrap; }
+  .ctl label { color: var(--tc-55534E, #55534E); white-space: nowrap; }
   .ctl input[type=range] { width: 132px; }
-  .ctl .val { font-weight: 500; color: #534AB7; min-width: 66px; }
+  .ctl .val { font-weight: 500; color: var(--tc-534AB7, #534AB7); min-width: 66px; }
   .btns { margin: 10px 0 14px; }
-  button { font-family: inherit; font-size: 13px; padding: 6px 16px; margin-right: 10px; border: 1px solid #534AB7; background: #fff; color: #534AB7; border-radius: 8px; cursor: pointer; }
-  button:hover { background: #534AB7; color: #fff; }
+  button { font-family: inherit; font-size: 13px; padding: 6px 16px; margin-right: 10px; border: 1px solid var(--tc-534AB7, #534AB7); background: var(--tc-FFFFFF, #fff); color: var(--tc-534AB7, #534AB7); border-radius: 8px; cursor: pointer; }
+  button:hover { background: var(--tc-534AB7, #534AB7); color: var(--tc-FFFFFF, #fff); }
   .rows { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
-  .kpi { flex: 1 1 150px; border: 1px solid #E4E2DC; border-radius: 10px; padding: 8px 12px; background: #FDFDFC; }
-  .kpi .k { font-size: 12px; color: #7A7872; display: block; }
+  .kpi { flex: 1 1 150px; border: 1px solid var(--tc-E4E2DC, #E4E2DC); border-radius: 10px; padding: 8px 12px; background: var(--tc-FDFDFC, #FDFDFC); }
+  .kpi .k { font-size: 12px; color: var(--tc-7A7872, #7A7872); display: block; }
   .kpi .v { font-size: 15px; font-weight: 500; }
-  .kpi.ok .v { color: #0F6E56; }
-  .kpi.warn .v { color: #D97706; }
-  .kpi.bad .v { color: #A32D2D; }
-  .note { font-size: 13px; color: #55534E; margin: 14px 0 0; }
+  .kpi.ok .v { color: var(--tc-0F6E56, #0F6E56); }
+  .kpi.warn .v { color: var(--tc-D97706, #D97706); }
+  .kpi.bad .v { color: var(--tc-A32D2D, #A32D2D); }
+  .note { font-size: 13px; color: var(--tc-55534E, #55534E); margin: 14px 0 0; }
   svg { display: block; margin: 0 auto; }
 </style>
 <!-- local-offline-topic -->
+<style id="topic-spec">
+body,button,input,select,textarea{font-family:"Times New Roman","Microsoft YaHei","PingFang SC","Noto Sans SC",serif;}
+svg text{font-family:"Times New Roman","Microsoft YaHei","PingFang SC",serif;}
+math{font-family:"Times New Roman","Cambria Math","Latin Modern Math","STIX Two Math",serif;font-size:1.06em;line-height:1.7;}
+math:not([display="block"]){max-width:none;vertical-align:baseline;}
+#themeBtn{position:fixed;left:18px;top:16px;z-index:930;display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 12px;border:1px solid var(--line-soft,rgba(0,0,0,.12));border-radius:999px;background:var(--surface,#fff);color:var(--primary-ink,#453CA0);font:650 12.5px/1 "Times New Roman","Microsoft YaHei",serif;cursor:pointer;box-shadow:var(--shadow,0 2px 8px rgba(0,0,0,.12));}
+#themeBtn:hover{border-color:var(--primary,#534AB7);}
+#themeBtn:focus-visible{outline:3px solid var(--wbk-focus,#185FA5);outline-offset:3px;}
+@media print{
+  #themeBtn,.wbk-float-tools,button,input[type=range],select,.ctrls,.sw,.bar,.btns{display:none!important;}
+  body{background:#fff!important;color:#000!important;}
+  .card,.q,section,details,svg{break-inside:avoid;page-break-inside:avoid;}
+  details summary{display:none!important;}
+}
+/* 专题 SVG 中性灰刻度文字：仅覆盖带这些 fill 的 text/tspan，不动线、背景与物理配色。
+   浅色改为 #5F5E5A（对白/卡片底 ≥5.6:1）；深色沿用既有 fill 映射（#8C9BB5/#AEBACE）。 */
+@media screen{
+  html:not([data-theme="dark"]) svg text[fill="#8A8882"],
+  html:not([data-theme="dark"]) svg tspan[fill="#8A8882"],
+  html:not([data-theme="dark"]) svg text[fill="#888780"],
+  html:not([data-theme="dark"]) svg tspan[fill="#888780"],
+  html:not([data-theme="dark"]) svg text[fill="#7A7872"],
+  html:not([data-theme="dark"]) svg tspan[fill="#7A7872"],
+  html:not([data-theme="dark"]) svg text[fill="#8A8A84"],
+  html:not([data-theme="dark"]) svg tspan[fill="#8A8A84"]{fill:#5F5E5A!important;}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important;}}
+@media screen{
+html[data-theme="dark"],html.wbk-topic[data-theme="dark"]{--bg:#070B14;--surface:#0F1726;--surface-2:#141D2E;--surface-3:#1A2438;--ink:#E9EEF9;--ink-2:#C6D2E5;--muted:#8C9BB5;--faint:#6F7D95;--line:rgba(255,255,255,.16);--line-soft:rgba(255,255,255,.075);--primary:#8E86F2;--primary-2:#A79FF7;--primary-ink:#B7B0FB;--primary-soft:rgba(124,116,232,.16);--ok:#4ADE80;--warn:#F5B544;--danger:#FF8585;--blue:#74BCF2;--tc-shadow-rgb:255,255,255;--tc-light-rgb:15,23,38;color-scheme:dark;--tc-0F6E56:#4ADE80;--tc-185FA5:#74BCF2;--tc-2C2C2A:#E9EEF9;--tc-2F4A22:#C1D6B7;--tc-534AB7:#A79FF7;--tc-55534E:#C6D2E5;--tc-5F5E5A:#AEBACE;--tc-7A7872:#8C9BB5;--tc-8A8882:#8C9BB5;--tc-A32D2D:#FF8585;--tc-B4B2A9:#6F7D95;--tc-B5D4F4:#1B3A58;--tc-D3D1C7:#3A465C;--tc-D8D6D0:#3A465C;--tc-D97706:#F5B544;--tc-DDE7D4:#21271B;--tc-E4E2DC:#263247;--tc-EFEEE9:#24231E;--tc-F1EFE8:#141D2E;--tc-F4F3EF:#141D2E;--tc-F7F9F4:#22271B;--tc-FAFAF8:#070B14;--tc-FDFDFC:#0F1726;--tc-FFFFFF:#0F1726;}
+html[data-theme="dark"] [fill="#FAFAF8"]{fill:var(--tc-FAFAF8)!important}
+html[data-theme="dark"] [stroke="#FAFAF8"]{stroke:var(--tc-FAFAF8)!important}
+html[data-theme="dark"] [fill="#2C2C2A"]{fill:var(--tc-2C2C2A)!important}
+html[data-theme="dark"] [stroke="#2C2C2A"]{stroke:var(--tc-2C2C2A)!important}
+html[data-theme="dark"] [fill="#534AB7"]{fill:var(--tc-534AB7)!important}
+html[data-theme="dark"] [stroke="#534AB7"]{stroke:var(--tc-534AB7)!important}
+html[data-theme="dark"] [fill="#55534E"]{fill:var(--tc-55534E)!important}
+html[data-theme="dark"] [stroke="#55534E"]{stroke:var(--tc-55534E)!important}
+html[data-theme="dark"] [fill="#fff"]{fill:var(--tc-FFFFFF)!important}
+html[data-theme="dark"] [stroke="#fff"]{stroke:var(--tc-FFFFFF)!important}
+html[data-theme="dark"] [fill="#E4E2DC"]{fill:var(--tc-E4E2DC)!important}
+html[data-theme="dark"] [stroke="#E4E2DC"]{stroke:var(--tc-E4E2DC)!important}
+html[data-theme="dark"] [fill="#7A7872"]{fill:var(--tc-7A7872)!important}
+html[data-theme="dark"] [stroke="#7A7872"]{stroke:var(--tc-7A7872)!important}
+html[data-theme="dark"] [fill="#F4F3EF"]{fill:var(--tc-F4F3EF)!important}
+html[data-theme="dark"] [stroke="#F4F3EF"]{stroke:var(--tc-F4F3EF)!important}
+html[data-theme="dark"] [fill="#F7F9F4"]{fill:var(--tc-F7F9F4)!important}
+html[data-theme="dark"] [stroke="#F7F9F4"]{stroke:var(--tc-F7F9F4)!important}
+html[data-theme="dark"] [fill="#DDE7D4"]{fill:var(--tc-DDE7D4)!important}
+html[data-theme="dark"] [stroke="#DDE7D4"]{stroke:var(--tc-DDE7D4)!important}
+html[data-theme="dark"] [fill="#2F4A22"]{fill:var(--tc-2F4A22)!important}
+html[data-theme="dark"] [stroke="#2F4A22"]{stroke:var(--tc-2F4A22)!important}
+html[data-theme="dark"] [fill="#FDFDFC"]{fill:var(--tc-FDFDFC)!important}
+html[data-theme="dark"] [stroke="#FDFDFC"]{stroke:var(--tc-FDFDFC)!important}
+html[data-theme="dark"] [fill="#0F6E56"]{fill:var(--tc-0F6E56)!important}
+html[data-theme="dark"] [stroke="#0F6E56"]{stroke:var(--tc-0F6E56)!important}
+html[data-theme="dark"] [fill="#D97706"]{fill:var(--tc-D97706)!important}
+html[data-theme="dark"] [stroke="#D97706"]{stroke:var(--tc-D97706)!important}
+html[data-theme="dark"] [fill="#A32D2D"]{fill:var(--tc-A32D2D)!important}
+html[data-theme="dark"] [stroke="#A32D2D"]{stroke:var(--tc-A32D2D)!important}
+html[data-theme="dark"] [fill="#EFEEE9"]{fill:var(--tc-EFEEE9)!important}
+html[data-theme="dark"] [stroke="#EFEEE9"]{stroke:var(--tc-EFEEE9)!important}
+html[data-theme="dark"] [fill="#8A8882"]{fill:var(--tc-8A8882)!important}
+html[data-theme="dark"] [stroke="#8A8882"]{stroke:var(--tc-8A8882)!important}
+html[data-theme="dark"] [fill="#D8D6D0"]{fill:var(--tc-D8D6D0)!important}
+html[data-theme="dark"] [stroke="#D8D6D0"]{stroke:var(--tc-D8D6D0)!important}
+html[data-theme="dark"] [fill="#B4B2A9"]{fill:var(--tc-B4B2A9)!important}
+html[data-theme="dark"] [stroke="#B4B2A9"]{stroke:var(--tc-B4B2A9)!important}
+html[data-theme="dark"] [fill="#F1EFE8"]{fill:var(--tc-F1EFE8)!important}
+html[data-theme="dark"] [stroke="#F1EFE8"]{stroke:var(--tc-F1EFE8)!important}
+html[data-theme="dark"] [fill="#5F5E5A"]{fill:var(--tc-5F5E5A)!important}
+html[data-theme="dark"] [stroke="#5F5E5A"]{stroke:var(--tc-5F5E5A)!important}
+html[data-theme="dark"] [fill="#D3D1C7"]{fill:var(--tc-D3D1C7)!important}
+html[data-theme="dark"] [stroke="#D3D1C7"]{stroke:var(--tc-D3D1C7)!important}
+html[data-theme="dark"] [fill="#B5D4F4"]{fill:var(--tc-B5D4F4)!important}
+html[data-theme="dark"] [stroke="#B5D4F4"]{stroke:var(--tc-B5D4F4)!important}
+html[data-theme="dark"] [fill="#185FA5"]{fill:var(--tc-185FA5)!important}
+html[data-theme="dark"] [stroke="#185FA5"]{stroke:var(--tc-185FA5)!important}
+}
+</style>
+<!-- WBKIT:START v1.0.0 · 构建时内联 WBKit UI 与 MathML 排版；零外链 -->
+<meta name="wbk-version" content="1.0.0">
+<style id="wbk-tokens">
+/* WorkBuddy Courseware UI Kit · tokens v1.0
+   只新增 wbk- 前缀令牌并映射到既有变量；不请求字体、图片或任何网络资源。 */
+:root{
+  --wbk-font-sans:"Times New Roman",var(--sans,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",serif);
+  --wbk-font-math:"Times New Roman","Cambria Math","Latin Modern Math","STIX Two Math",serif;
+  --wbk-font-mono:var(--mono,ui-monospace,SFMono-Regular,Consolas,monospace);
+  --wbk-fs-body:16px; --wbk-fs-small:12.5px; --wbk-fs-formula:1.06em;
+  --wbk-lh-body:1.85; --wbk-lh-formula:1.7;
+  --wbk-space-1:4px; --wbk-space-2:8px; --wbk-space-3:12px; --wbk-space-4:16px;
+  --wbk-space-5:24px; --wbk-space-6:32px; --wbk-space-7:48px; --wbk-space-8:64px;
+  --wbk-radius-sm:9px; --wbk-radius-md:12px; --wbk-radius-lg:16px;
+  --wbk-control-h:38px; --wbk-touch-h:44px; --wbk-nav-h:58px; --wbk-content-w:1160px;
+  --wbk-focus:#185FA5; --wbk-formula-bg:rgba(75,66,174,.045); --wbk-formula-line:rgba(75,66,174,.18);
+  --wbk-ease:cubic-bezier(.22,.61,.36,1); --wbk-duration:160ms;
+}
+html[data-theme="dark"]{
+  --wbk-focus:#A79FF7; --wbk-formula-bg:rgba(142,134,242,.075); --wbk-formula-line:rgba(167,159,247,.24);
+}
+html[data-wbk-font="large"]{--wbk-fs-body:17.5px}
+html[data-wbk-font="xlarge"]{--wbk-fs-body:19px}
+@media print{:root{--wbk-fs-body:11.5pt;--wbk-formula-bg:transparent;--wbk-formula-line:rgba(0,0,0,.18)}}
+</style>
+<style id="wbk-skin">
+/* WorkBuddy Courseware UI Kit · skin v1.0。所有新增类均以 wbk- 隔离。 */
+/* 专题页没有讲次外壳的 --surface 等变量；仅在 html.wbk-topic 上补齐套件所需映射。 */
+html.wbk-topic{
+  --bg:#FAFAF8; --surface:#FFFFFF; --surface-2:#F1EFE8; --surface-3:#E4E2DC;
+  --ink:#2C2C2A; --ink-2:#3B3934; --muted:#5F5E5A; --faint:#888780;
+  --line:rgba(0,0,0,.22); --line-soft:rgba(0,0,0,.12);
+  --primary:#534AB7; --primary-2:#6A61D6; --primary-ink:#453CA0; --primary-soft:#EEEDFB;
+  --ok:#0F6E56; --warn:#854F0B; --danger:#A32D2D; --blue:#185FA5;
+  --shadow:0 1px 2px rgba(0,0,0,.05),0 8px 20px -12px rgba(0,0,0,.18);
+  --shadow-lg:0 18px 40px -24px rgba(0,0,0,.28);
+  --sans:"Microsoft YaHei","PingFang SC",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+}
+html{scroll-padding-top:calc(var(--wbk-nav-h) + 22px)}
+body{font-family:var(--wbk-font-sans);font-size:var(--wbk-fs-body);line-height:var(--wbk-lh-body)}
+::selection{background:color-mix(in srgb,var(--primary) 22%,transparent)}
+a,button,summary,input{ -webkit-tap-highlight-color:transparent }
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,[tabindex]:focus-visible{
+  outline:3px solid var(--wbk-focus);outline-offset:3px
+}
+.wbk-skip{position:fixed;left:16px;top:8px;z-index:1000;padding:9px 14px;border-radius:9px;
+  background:var(--surface);color:var(--primary-ink);border:2px solid var(--primary);transform:translateY(-160%)}
+.wbk-skip:focus{transform:none}
+.nav{box-shadow:0 1px 0 color-mix(in srgb,var(--primary) 5%,transparent)}
+.nav-inner{gap:10px}.nav-links{gap:0}.nav-links a{padding:8px 7px;font-size:12.5px;min-height:36px;display:inline-flex;align-items:center}
+.nav-links a.active{font-weight:650;box-shadow:inset 0 -2px var(--primary)}
+.icon-btn,.wbk-nav-btn{height:var(--wbk-control-h);min-width:var(--wbk-control-h);border:1px solid var(--line-soft);
+  border-radius:10px;background:var(--surface);color:var(--muted);display:inline-grid;place-items:center;
+  padding:0 10px;font:650 12.5px/1 var(--wbk-font-sans);cursor:pointer;transition:all var(--wbk-duration) var(--wbk-ease)}
+.icon-btn:hover,.wbk-nav-btn:hover,.wbk-nav-btn[aria-expanded="true"]{color:var(--primary-ink);border-color:var(--primary);background:var(--primary-soft)}
+.wbk-menu-wrap{position:relative;display:none}
+.wbk-toc{position:absolute;right:0;top:calc(100% + 12px);width:min(320px,calc(100vw - 32px));padding:10px;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--wbk-radius-md);box-shadow:var(--shadow-lg)}
+.wbk-toc[hidden]{display:none}.wbk-toc a{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 10px;
+  border-radius:8px;color:var(--ink-2);font-size:14px}.wbk-toc a::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--line)}
+.wbk-toc a:hover,.wbk-toc a.active{background:var(--primary-soft);color:var(--primary-ink)}.wbk-toc a.active::before{background:var(--primary)}
+.wbk-top{position:fixed;right:24px;bottom:88px;z-index:110;min-width:48px;height:48px;padding:0 13px;border:1px solid var(--line);
+  border-radius:999px;background:var(--surface);color:var(--primary-ink);box-shadow:var(--shadow-lg);cursor:pointer;
+  font:700 16px/1 var(--wbk-font-sans);display:flex;align-items:center;justify-content:center;gap:5px}
+.wbk-top[hidden]{display:none}.wbk-top span{font-size:12px}.wbk-top:hover{transform:translateY(-2px);border-color:var(--primary)}
+.wbk-float-tools{position:fixed;left:18px;bottom:18px;z-index:110;display:flex;gap:8px}
+.wbk-toast{position:fixed;left:50%;bottom:28px;z-index:200;transform:translate(-50%,12px);padding:8px 14px;
+  border-radius:999px;background:var(--ink);color:var(--bg);box-shadow:var(--shadow);font-size:12.5px;opacity:0;pointer-events:none;
+  transition:opacity var(--wbk-duration),transform var(--wbk-duration)}
+.wbk-toast.wbk-show{opacity:1;transform:translate(-50%,0)}
+.hero h1{text-wrap:balance}.sec-head{position:relative}.sec h2{text-wrap:balance;max-width:30ch}
+.btn.ghost{color:var(--ink);background:color-mix(in srgb,var(--surface) 76%,transparent)}
+.btn.ghost:hover{color:var(--primary-ink);border-color:var(--primary)}
+html[data-theme="dark"] .btn.ghost{color:var(--ink-2)}
+html[data-theme="dark"] .btn.ghost:hover{color:var(--primary)}
+.card,.q{border-color:color-mix(in srgb,var(--primary) 8%,var(--line-soft))}
+.q-h{font-family:var(--wbk-font-sans);font-weight:650;letter-spacing:.025em}
+.figcap,.foot{color:var(--muted)}
+.grid .cell span{font-variant-numeric:tabular-nums}.num,.ansline{font-variant-numeric:tabular-nums}
+details.wb-det>summary,.wb-ansbtn,#wbAnsAll{min-height:38px;box-sizing:border-box}
+#wbAnsBar{border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow-lg);backdrop-filter:blur(14px)}
+#wbAnsAll{cursor:pointer}.wb-ansbody{overflow-wrap:anywhere}
+/* MathML 与纯文本公式共用同一条基线、颜色和间距令牌。 */
+math{font-family:var(--wbk-font-math);font-size:var(--wbk-fs-formula);line-height:var(--wbk-lh-formula);color:inherit}
+math:not([display="block"]){max-width:none;vertical-align:baseline;padding:0 .02em}
+.wbk-formula{display:block;max-width:100%;margin:14px 0;padding:12px 14px;overflow-x:auto;overflow-y:hidden;
+  border:1px solid var(--wbk-formula-line);border-radius:var(--wbk-radius-sm);background:var(--wbk-formula-bg);
+  box-decoration-break:clone;-webkit-box-decoration-break:clone;scrollbar-width:thin;scrollbar-color:var(--primary) transparent}
+.wbk-formula math[display="block"]{display:block math;margin:0 auto;text-align:center;line-height:1.8}
+.wbk-formula:focus-visible{outline-offset:2px}
+.fx,.wbk-fx{font-family:var(--wbk-font-math);font-size:1em;line-height:1.8;border:1px solid var(--wbk-formula-line);
+  background:var(--wbk-formula-bg);border-radius:7px;padding:3px 9px;display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
+.path-step .fx{margin-top:9px;background:var(--wbk-formula-bg);font-family:var(--wbk-font-math);font-size:1em}
+.q-t,.note,.concl p,.tbl td{overflow-wrap:anywhere}
+@media (max-width:1080px){.wbk-menu-wrap{display:block}.nav-links{display:none}}
+@media (max-width:900px){.wbk-top{right:18px;bottom:86px}.sec h2{max-width:none}}
+@media (max-width:560px){
+  :root{--wbk-control-h:42px}.nav-inner{gap:8px}.nav-act{gap:6px}.wbk-nav-btn{padding:0 9px}
+  .wbk-top{width:46px;min-width:46px;height:46px;padding:0;right:14px}.wbk-top span{display:none}
+  .wbk-formula{margin:12px 0;padding:10px 11px}.doc{overflow:visible}
+  details.wb-det>summary,.wb-ansbtn,#wbAnsAll{min-height:44px}.ogrid{gap:8px}
+}
+@media (prefers-reduced-motion:reduce){.wbk-top,.wbk-toast,.wbk-nav-btn{transition:none}.wbk-top:hover{transform:none}}
+@media print{
+  .wbk-skip,.wbk-top,.wbk-toast,.wbk-menu-wrap,.wbk-nav-btn,.wbk-float-tools{display:none!important}
+  body{font-size:var(--wbk-fs-body)}.wbk-formula{overflow:visible;break-inside:avoid;page-break-inside:avoid;padding:7pt 8pt;margin:7pt 0}
+  .wbk-formula math[display="block"]{font-size:10.5pt}
+  .fx,.wbk-fx{overflow:visible;break-inside:avoid}
+  .q,.card,.concl,.path-step{break-inside:avoid;page-break-inside:avoid}
+  details.wb-det>summary{display:none!important}.wb-ansbtn{display:none!important}
+}
+</style>
+<style id="wbk-font-scale">
+@media screen {
+html[data-wbk-font="large"] main.doc .tbl th,
+  html[data-wbk-font="large"] .wrap div.note,
+  html[data-wbk-font="large"] main:not(.doc) div.note{font-size:13.67188px}
+html[data-wbk-font="large"] main.doc table{font-size:14px}
+html[data-wbk-font="large"] main.doc table.cmp,
+  html[data-wbk-font="large"] main.doc .q p,
+  html[data-wbk-font="large"] main.doc .hint,
+  html[data-wbk-font="large"] main.doc .q-origin,
+  html[data-wbk-font="large"] main.doc .intro,
+  html[data-wbk-font="large"] main.doc .sub,
+  html[data-wbk-font="large"] main.doc .key,
+  html[data-wbk-font="large"] main.doc .sol,
+  html[data-wbk-font="large"] main.doc .pit,
+  html[data-wbk-font="large"] main.doc .note-fold-lead,
+  html[data-wbk-font="large"] main.doc .law .item,
+  html[data-wbk-font="large"] main.doc details.more .more-body,
+  html[data-wbk-font="large"] .sub,
+  html[data-wbk-font="large"] .wrap .sub,
+  html[data-wbk-font="large"] main:not(.doc) .sub,
+  html[data-wbk-font="large"] .wrap .intro,
+  html[data-wbk-font="large"] main:not(.doc) .intro,
+  html[data-wbk-font="large"] .wrap .phase,
+  html[data-wbk-font="large"] main:not(.doc) .phase,
+  html[data-wbk-font="large"] .wrap .sol,
+  html[data-wbk-font="large"] main:not(.doc) .sol,
+  html[data-wbk-font="large"] .wrap .key,
+  html[data-wbk-font="large"] main:not(.doc) .key,
+  html[data-wbk-font="large"] .wrap .pit,
+  html[data-wbk-font="large"] main:not(.doc) .pit,
+  html[data-wbk-font="large"] .wrap .verdict,
+  html[data-wbk-font="large"] main:not(.doc) .verdict,
+  html[data-wbk-font="large"] .wrap .warn,
+  html[data-wbk-font="large"] main:not(.doc) .warn,
+  html[data-wbk-font="large"] .wrap .src,
+  html[data-wbk-font="large"] main:not(.doc) .src,
+  html[data-wbk-font="large"] .wrap .steps,
+  html[data-wbk-font="large"] main:not(.doc) .steps,
+  html[data-wbk-font="large"] .wrap p.note,
+  html[data-wbk-font="large"] main:not(.doc) p.note,
+  html[data-wbk-font="large"] .wrap table:not(:has(tr.grp)),
+  html[data-wbk-font="large"] main:not(.doc) table:not(:has(tr.grp)){font-size:14.21875px}
+html[data-wbk-font="large"] main.doc .ansline,
+  html[data-wbk-font="large"] main.doc .tbl,
+  html[data-wbk-font="large"] main.doc .dstep,
+  html[data-wbk-font="large"] main.doc .path-step p,
+  html[data-wbk-font="large"] main.doc .structure-selftest .note,
+  html[data-wbk-font="large"] .wrap .opt,
+  html[data-wbk-font="large"] main:not(.doc) .opt,
+  html[data-wbk-font="large"] .wrap div.q p,
+  html[data-wbk-font="large"] main:not(.doc) div.q p,
+  html[data-wbk-font="large"] .wrap table:has(tr.grp) th,
+  html[data-wbk-font="large"] main:not(.doc) table:has(tr.grp) th,
+  html[data-wbk-font="large"] .wrap table:has(tr.grp) td,
+  html[data-wbk-font="large"] main:not(.doc) table:has(tr.grp) td,
+  html[data-wbk-font="large"] .wrap ol.steps,
+  html[data-wbk-font="large"] main:not(.doc) ol.steps,
+  html[data-wbk-font="large"] .wrap .why,
+  html[data-wbk-font="large"] main:not(.doc) .why{font-size:14.76562px}
+html[data-wbk-font="large"] main.doc .ex,
+  html[data-wbk-font="large"] main.doc .opts,
+  html[data-wbk-font="large"] main.doc .opt,
+  html[data-wbk-font="large"] main.doc .take-item p{font-size:15.09375px}
+html[data-wbk-font="large"] main.doc .why,
+  html[data-wbk-font="large"] main.doc .deriv-lead,
+  html[data-wbk-font="large"] main.doc .tipbox,
+  html[data-wbk-font="large"] main.doc details.structure-answer .answer-body,
+  html[data-wbk-font="large"] .wrap details.structure-answer .answer-body,
+  html[data-wbk-font="large"] main:not(.doc) details.structure-answer .answer-body,
+  html[data-wbk-font="large"] main:not(.doc) .opt,
+  html[data-wbk-font="large"] .wrap .lead,
+  html[data-wbk-font="large"] main:not(.doc) .lead,
+  html[data-wbk-font="large"] .wrap p.q,
+  html[data-wbk-font="large"] main:not(.doc) p.q,
+  html[data-wbk-font="large"] .wrap .stem,
+  html[data-wbk-font="large"] main:not(.doc) .stem,
+  html[data-wbk-font="large"] .wrap table:has(tr.grp) tr.grp td,
+  html[data-wbk-font="large"] main:not(.doc) table:has(tr.grp) tr.grp td,
+  html[data-wbk-font="large"] .wrap tr.grp td,
+  html[data-wbk-font="large"] main:not(.doc) tr.grp td{font-size:15.3125px}
+html[data-wbk-font="large"] main.doc .note,
+  html[data-wbk-font="large"] main.doc .structure-guide,
+  html[data-wbk-font="large"] main.doc .concl p,
+  html[data-wbk-font="large"] main.doc .q-full,
+  html[data-wbk-font="large"] main.doc .q-full p,
+  html[data-wbk-font="large"] main.doc .path-step h4{font-size:15.85938px}
+html[data-wbk-font="large"] main.doc .q-t{font-size:16.95312px}
+html[data-wbk-font="large"] main.doc .thesis .q-t{font-size:17.5px}
+html[data-wbk-font="large"] main.doc .sec-lead,
+  html[data-wbk-font="large"] main.doc .hero-lead{font-size:18.04688px}
+html[data-wbk-font="large"] main.doc .thesis .lead-line{font-size:18.59375px}
+html[data-wbk-font="large"] .wrap p[style*="font-size:13px"],
+  html[data-wbk-font="large"] main:not(.doc) p[style*="font-size:13px"]{font-size:14.21875px !important}
+html[data-wbk-font="xlarge"] main.doc .tbl th,
+  html[data-wbk-font="xlarge"] .wrap div.note,
+  html[data-wbk-font="xlarge"] main:not(.doc) div.note{font-size:14.84375px}
+html[data-wbk-font="xlarge"] main.doc table{font-size:15.2px}
+html[data-wbk-font="xlarge"] main.doc table.cmp,
+  html[data-wbk-font="xlarge"] main.doc .q p,
+  html[data-wbk-font="xlarge"] main.doc .hint,
+  html[data-wbk-font="xlarge"] main.doc .q-origin,
+  html[data-wbk-font="xlarge"] main.doc .intro,
+  html[data-wbk-font="xlarge"] main.doc .sub,
+  html[data-wbk-font="xlarge"] main.doc .key,
+  html[data-wbk-font="xlarge"] main.doc .sol,
+  html[data-wbk-font="xlarge"] main.doc .pit,
+  html[data-wbk-font="xlarge"] main.doc .note-fold-lead,
+  html[data-wbk-font="xlarge"] main.doc .law .item,
+  html[data-wbk-font="xlarge"] main.doc details.more .more-body,
+  html[data-wbk-font="xlarge"] .sub,
+  html[data-wbk-font="xlarge"] .wrap .sub,
+  html[data-wbk-font="xlarge"] main:not(.doc) .sub,
+  html[data-wbk-font="xlarge"] .wrap .intro,
+  html[data-wbk-font="xlarge"] main:not(.doc) .intro,
+  html[data-wbk-font="xlarge"] .wrap .phase,
+  html[data-wbk-font="xlarge"] main:not(.doc) .phase,
+  html[data-wbk-font="xlarge"] .wrap .sol,
+  html[data-wbk-font="xlarge"] main:not(.doc) .sol,
+  html[data-wbk-font="xlarge"] .wrap .key,
+  html[data-wbk-font="xlarge"] main:not(.doc) .key,
+  html[data-wbk-font="xlarge"] .wrap .pit,
+  html[data-wbk-font="xlarge"] main:not(.doc) .pit,
+  html[data-wbk-font="xlarge"] .wrap .verdict,
+  html[data-wbk-font="xlarge"] main:not(.doc) .verdict,
+  html[data-wbk-font="xlarge"] .wrap .warn,
+  html[data-wbk-font="xlarge"] main:not(.doc) .warn,
+  html[data-wbk-font="xlarge"] .wrap .src,
+  html[data-wbk-font="xlarge"] main:not(.doc) .src,
+  html[data-wbk-font="xlarge"] .wrap .steps,
+  html[data-wbk-font="xlarge"] main:not(.doc) .steps,
+  html[data-wbk-font="xlarge"] .wrap p.note,
+  html[data-wbk-font="xlarge"] main:not(.doc) p.note,
+  html[data-wbk-font="xlarge"] .wrap table:not(:has(tr.grp)),
+  html[data-wbk-font="xlarge"] main:not(.doc) table:not(:has(tr.grp)){font-size:15.4375px}
+html[data-wbk-font="xlarge"] main.doc .ansline,
+  html[data-wbk-font="xlarge"] main.doc .tbl,
+  html[data-wbk-font="xlarge"] main.doc .dstep,
+  html[data-wbk-font="xlarge"] main.doc .path-step p,
+  html[data-wbk-font="xlarge"] main.doc .structure-selftest .note,
+  html[data-wbk-font="xlarge"] .wrap .opt,
+  html[data-wbk-font="xlarge"] main:not(.doc) .opt,
+  html[data-wbk-font="xlarge"] .wrap div.q p,
+  html[data-wbk-font="xlarge"] main:not(.doc) div.q p,
+  html[data-wbk-font="xlarge"] .wrap table:has(tr.grp) th,
+  html[data-wbk-font="xlarge"] main:not(.doc) table:has(tr.grp) th,
+  html[data-wbk-font="xlarge"] .wrap table:has(tr.grp) td,
+  html[data-wbk-font="xlarge"] main:not(.doc) table:has(tr.grp) td,
+  html[data-wbk-font="xlarge"] .wrap ol.steps,
+  html[data-wbk-font="xlarge"] main:not(.doc) ol.steps,
+  html[data-wbk-font="xlarge"] .wrap .why,
+  html[data-wbk-font="xlarge"] main:not(.doc) .why{font-size:16.03125px}
+html[data-wbk-font="xlarge"] main.doc .ex,
+  html[data-wbk-font="xlarge"] main.doc .opts,
+  html[data-wbk-font="xlarge"] main.doc .opt,
+  html[data-wbk-font="xlarge"] main.doc .take-item p{font-size:16.3875px}
+html[data-wbk-font="xlarge"] main.doc .why,
+  html[data-wbk-font="xlarge"] main.doc .deriv-lead,
+  html[data-wbk-font="xlarge"] main.doc .tipbox,
+  html[data-wbk-font="xlarge"] main.doc details.structure-answer .answer-body,
+  html[data-wbk-font="xlarge"] .wrap details.structure-answer .answer-body,
+  html[data-wbk-font="xlarge"] main:not(.doc) details.structure-answer .answer-body,
+  html[data-wbk-font="xlarge"] main:not(.doc) .opt,
+  html[data-wbk-font="xlarge"] .wrap .lead,
+  html[data-wbk-font="xlarge"] main:not(.doc) .lead,
+  html[data-wbk-font="xlarge"] .wrap p.q,
+  html[data-wbk-font="xlarge"] main:not(.doc) p.q,
+  html[data-wbk-font="xlarge"] .wrap .stem,
+  html[data-wbk-font="xlarge"] main:not(.doc) .stem,
+  html[data-wbk-font="xlarge"] .wrap table:has(tr.grp) tr.grp td,
+  html[data-wbk-font="xlarge"] main:not(.doc) table:has(tr.grp) tr.grp td,
+  html[data-wbk-font="xlarge"] .wrap tr.grp td,
+  html[data-wbk-font="xlarge"] main:not(.doc) tr.grp td{font-size:16.625px}
+html[data-wbk-font="xlarge"] main.doc .note,
+  html[data-wbk-font="xlarge"] main.doc .structure-guide,
+  html[data-wbk-font="xlarge"] main.doc .concl p,
+  html[data-wbk-font="xlarge"] main.doc .q-full,
+  html[data-wbk-font="xlarge"] main.doc .q-full p,
+  html[data-wbk-font="xlarge"] main.doc .path-step h4{font-size:17.21875px}
+html[data-wbk-font="xlarge"] main.doc .q-t{font-size:18.40625px}
+html[data-wbk-font="xlarge"] main.doc .thesis .q-t{font-size:19px}
+html[data-wbk-font="xlarge"] main.doc .sec-lead,
+  html[data-wbk-font="xlarge"] main.doc .hero-lead{font-size:19.59375px}
+html[data-wbk-font="xlarge"] main.doc .thesis .lead-line{font-size:20.1875px}
+html[data-wbk-font="xlarge"] .wrap p[style*="font-size:13px"],
+  html[data-wbk-font="xlarge"] main:not(.doc) p[style*="font-size:13px"]{font-size:15.43750px !important}
+}
+</style>
+<style id="wbk-font-scale-print">
+@media print{
+  html[data-wbk-font="large"],html[data-wbk-font="xlarge"]{--wbk-fs-body:11.5pt}
+}
+</style>
+<style id="wbk-h2-width">
+@media screen and (min-width:901px){
+  .sec-head h2{max-width:none}
+}
+</style>
+<style id="wbk-text-contrast">
+@media screen{
+/* 浅色主题：橙/橙红/红与中性灰文字加深到同色系，对白/卡片底 ≥4.5:1 */
+html:not([data-theme="dark"]) svg text[fill="#D97706"],
+html:not([data-theme="dark"]) svg tspan[fill="#D97706"]{fill:#994B00!important}
+html:not([data-theme="dark"]) svg text[fill="#D85A30"],
+html:not([data-theme="dark"]) svg tspan[fill="#D85A30"]{fill:#A33D12!important}
+html:not([data-theme="dark"]) svg text[fill="#E24B4A"],
+html:not([data-theme="dark"]) svg tspan[fill="#E24B4A"]{fill:#B3261F!important}
+html:not([data-theme="dark"]) svg text[fill="#8A8A84"],
+html:not([data-theme="dark"]) svg tspan[fill="#8A8A84"]{fill:#5F5E5A!important}
+html:not([data-theme="dark"]) svg text[fill="#8A8882"],
+html:not([data-theme="dark"]) svg tspan[fill="#8A8882"]{fill:#5F5E5A!important}
+html:not([data-theme="dark"]) svg text[fill="#888780"],
+html:not([data-theme="dark"]) svg tspan[fill="#888780"]{fill:#5F5E5A!important}
+html:not([data-theme="dark"]) svg text[fill="#7A7872"],
+html:not([data-theme="dark"]) svg tspan[fill="#7A7872"]{fill:#5F5E5A!important}
+html:not([data-theme="dark"]) svg text[fill="#9C9A92"],
+html:not([data-theme="dark"]) svg tspan[fill="#9C9A92"]{fill:#5F5E5A!important}
+/* 深色主题：每个 SVG 只做一次背景变量判定，文字按变量取色 */
+html[data-theme="dark"] svg{--wbk-tc-D97706:#F5B544;--wbk-tc-D85A30:#E3A28C;--wbk-tc-E24B4A:#E68A89;--wbk-tc-185FA5:#74BCF2;--wbk-tc-0F6E56:#4ADE80;--wbk-tc-5F5E5A:#C9C6BD;--wbk-tc-854F0B:#F5B544;--wbk-tc-A32D2D:#FF8F8F;--wbk-tc-534AB7:#A79FF7;--wbk-tc-8A8A84:#C9C6BD;--wbk-tc-8A8882:#C9C6BD;--wbk-tc-888780:#C9C6BD;--wbk-tc-7A7872:#C9C6BD;--wbk-tc-9C9A92:#C9C6BD;--wbk-tc-halo:var(--viz-bg,#0B1220)}
+html[data-theme="dark"] svg:has(> rect[x="0"][y="0"][fill="#fff"]),
+html[data-theme="dark"] svg:has(> rect[x="0"][y="0"][fill="#ffffff"]),
+html[data-theme="dark"] svg:has(> rect[x="0"][y="0"][fill="white"]),
+html[data-theme="dark"] svg:has(> rect[x="0"][y="0"][fill="#F5F8FC"]){--wbk-tc-D97706:#994B00;--wbk-tc-D85A30:#A33D12;--wbk-tc-E24B4A:#B3261F;--wbk-tc-185FA5:#185FA5;--wbk-tc-0F6E56:#0F6E56;--wbk-tc-5F5E5A:#5F5E5A;--wbk-tc-854F0B:#854F0B;--wbk-tc-A32D2D:#A32D2D;--wbk-tc-534AB7:#534AB7;--wbk-tc-8A8A84:#5F5E5A;--wbk-tc-8A8882:#5F5E5A;--wbk-tc-888780:#5F5E5A;--wbk-tc-7A7872:#5F5E5A;--wbk-tc-9C9A92:#5F5E5A;--wbk-tc-halo:#FFFFFF}
+html[data-theme="dark"] svg text[fill="#D97706"],
+html[data-theme="dark"] svg tspan[fill="#D97706"]{fill:var(--wbk-tc-D97706,#F5B544)!important}
+html[data-theme="dark"] svg text[fill="#D85A30"],
+html[data-theme="dark"] svg tspan[fill="#D85A30"]{fill:var(--wbk-tc-D85A30,#E3A28C)!important}
+html[data-theme="dark"] svg text[fill="#E24B4A"],
+html[data-theme="dark"] svg tspan[fill="#E24B4A"]{fill:var(--wbk-tc-E24B4A,#E68A89)!important}
+html[data-theme="dark"] svg text[fill="#185FA5"],
+html[data-theme="dark"] svg tspan[fill="#185FA5"]{fill:var(--wbk-tc-185FA5,#74BCF2)!important}
+html[data-theme="dark"] svg text[fill="#0F6E56"],
+html[data-theme="dark"] svg tspan[fill="#0F6E56"]{fill:var(--wbk-tc-0F6E56,#4ADE80)!important}
+html[data-theme="dark"] svg text[fill="#5F5E5A"],
+html[data-theme="dark"] svg tspan[fill="#5F5E5A"]{fill:var(--wbk-tc-5F5E5A,#C9C6BD)!important}
+html[data-theme="dark"] svg text[fill="#854F0B"],
+html[data-theme="dark"] svg tspan[fill="#854F0B"]{fill:var(--wbk-tc-854F0B,#F5B544)!important}
+html[data-theme="dark"] svg text[fill="#A32D2D"],
+html[data-theme="dark"] svg tspan[fill="#A32D2D"]{fill:var(--wbk-tc-A32D2D,#FF8F8F)!important}
+html[data-theme="dark"] svg text[fill="#534AB7"],
+html[data-theme="dark"] svg tspan[fill="#534AB7"]{fill:var(--wbk-tc-534AB7,#A79FF7)!important}
+html[data-theme="dark"] svg text[fill="#8A8A84"],
+html[data-theme="dark"] svg tspan[fill="#8A8A84"]{fill:var(--wbk-tc-8A8A84,#C9C6BD)!important}
+html[data-theme="dark"] svg text[fill="#8A8882"],
+html[data-theme="dark"] svg tspan[fill="#8A8882"]{fill:var(--wbk-tc-8A8882,#C9C6BD)!important}
+html[data-theme="dark"] svg text[fill="#888780"],
+html[data-theme="dark"] svg tspan[fill="#888780"]{fill:var(--wbk-tc-888780,#C9C6BD)!important}
+html[data-theme="dark"] svg text[fill="#7A7872"],
+html[data-theme="dark"] svg tspan[fill="#7A7872"]{fill:var(--wbk-tc-7A7872,#C9C6BD)!important}
+html[data-theme="dark"] svg text[fill="#9C9A92"],
+html[data-theme="dark"] svg tspan[fill="#9C9A92"]{fill:var(--wbk-tc-9C9A92,#C9C6BD)!important}
+html[data-theme="dark"] svg text[paint-order="stroke"],
+html[data-theme="dark"] svg tspan[paint-order="stroke"],
+html[data-theme="dark"] svg text[paint-order="stroke"] tspan{stroke:var(--wbk-tc-halo)!important}
+}
+</style>
+<!-- WBKIT:END -->
 <meta name="author" content="Lemin Huang">
 <style>
 .course-credit {
@@ -50,21 +526,26 @@
 </style>
 </head>
 <body>
-<a href="index.html" style="position:fixed;top:12px;right:12px;z-index:999;background:#534AB7;color:#fff;padding:7px 14px;border-radius:999px;font-size:13px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.18);">⌂ 返回目录</a>
+<!-- WBKit shell：apply 脚本注入 body 起点；交互按钮由 shell.js 幂等创建。 -->
+<a class="wbk-skip" href="#wbk-main">跳至正文</a>
+<button class="wbk-top" id="wbkTop" type="button" aria-label="返回页首" title="返回页首" hidden>↑<span>顶部</span></button>
+<div class="wbk-toast" id="wbkToast" role="status" aria-live="polite" aria-atomic="true"></div>
+<button id="themeBtn" type="button" aria-label="切换到深色模式" title="切换深色 / 浅色">深色</button>
+<a href="index.html" style="position:fixed;top:12px;right:12px;z-index:999;background:var(--tc-534AB7, #534AB7);color:var(--tc-FFFFFF, #fff);padding:7px 14px;border-radius:999px;font-size:13px;text-decoration:none;box-shadow:0 2px 8px rgba(var(--tc-shadow-rgb,0,0,0),.18);">⌂ 返回目录</a>
 
-<div class="wrap">
+<div class="wrap" id="wbk-main">
   <h1>匀变速直线运动 · 多过程问题<span class="course-credit" aria-label="课件制作 Lemin Huang">Lemin Huang</span></h1>
   <p class="lead">三步法：① 画分段示意 → ② 标出共用速度（前段末速＝后段初速）→ ③ 逐段套公式</p>
 
   <section class="card">
     <h2>模块一 · 跳伞：自由落体 + 匀减速落地</h2>
     <p class="src">题源：东莞中学松山湖学校 2025—2026 学年高一第一次段考 Q16</p>
-    <p class="q">直升机悬停在离地面 224 m 处，运动员离开飞机做自由落体运动，运动 5 s 后打开降落伞，展伞后匀减速下降，落地速度 5 m/s。求展伞时离地高度、减速过程的加速度、空中运动的总时间。</p>
-    <div class="steps">连接点：<b>展伞瞬间的速度 v₁ = g·t₁</b>——它既是自由落体段的末速度，也是减速段的初速度，两段共用这一个速度。</div>
+    <p class="q">直升机悬停在离地面 224 m 处，运动员离开飞机做自由落体运动，运动 5 s 后打开降落伞，展伞后匀减速下降，落地速度 5 <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><mi mathvariant="normal">s</mi></mrow></mrow></math>。求展伞时离地高度、减速过程的加速度、空中运动的总时间。</p>
+    <div class="steps">连接点：<b>展伞瞬间的速度 <math><mrow><mrow><msub><mi>v</mi><mn>1</mn></msub><mo>=</mo><mi>g</mi><mo>·</mo><msub><mi>t</mi><mn>1</mn></msub></mrow></mrow></math></b>——它既是自由落体段的末速度，也是减速段的初速度，两段共用这一个速度。</div>
     <div class="ctrls">
       <div class="ctl"><label>离地高度 H</label><input type="range" id="s1H" min="150" max="320" step="1" value="224" data-dig="0"><span class="val" id="s1HV">224 m</span></div>
-      <div class="ctl"><label>自由落体时间 t₁</label><input type="range" id="s1T" min="2" max="6.5" step="0.1" value="5" data-dig="1"><span class="val" id="s1TV">5.0 s</span></div>
-      <div class="ctl"><label>落地速度 v</label><input type="range" id="s1V" min="1" max="15" step="0.5" value="5" data-dig="1"><span class="val" id="s1VV">5.0 m/s</span></div>
+      <div class="ctl"><label>自由落体时间 <math><mrow><msub><mi>t</mi><mn>1</mn></msub></mrow></math></label><input type="range" id="s1T" min="2" max="6.5" step="0.1" value="5" data-dig="1"><span class="val" id="s1TV">5.0 s</span></div>
+      <div class="ctl"><label>落地速度 v</label><input type="range" id="s1V" min="1" max="15" step="0.5" value="5" data-dig="1"><span class="val" id="s1VV">5.0 <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><mi mathvariant="normal">s</mi></mrow></mrow></math></span></div>
     </div>
     <div class="btns"><button id="btn1Play">播放</button><button id="btn1Reset">重播</button></div>
     <svg id="svg1" viewBox="0 0 680 440" width="100%" role="img" aria-label="跳伞过程的竖直分段示意与速度时间图"></svg>
@@ -74,17 +555,17 @@
       <div class="kpi"><span class="k">减速加速度</span><span class="v" id="k1c">—</span></div>
       <div class="kpi"><span class="k">减速用时 / 总时间</span><span class="v" id="k1d">—</span></div>
     </div>
-    <p class="note">把 <b>t₁ 调大</b>：展伞前落得更多，剩余高度变小，减速段必须用更大加速度才停得下来；<b>t₁ 调到 h₁ ≥ H</b> 时自由落体段本身就超标了，读数会直接给出提示。</p>
+    <p class="note">把 <b><math><mrow><msub><mi>t</mi><mn>1</mn></msub></mrow></math> 调大</b>：展伞前落得更多，剩余高度变小，减速段必须用更大加速度才停得下来；<b><math><mrow><msub><mi>t</mi><mn>1</mn></msub></mrow></math> 调到 <math><mrow><mrow><msub><mi>h</mi><mn>1</mn></msub><mo>≥</mo><mi>H</mi></mrow></mrow></math></b> 时自由落体段本身就超标了，读数会直接给出提示。</p>
   </section>
 
   <section class="card">
     <h2>模块二 · 跳水：空中自由落体 + 入水匀减速到最低点</h2>
     <p class="src">题源：东莞市东华高级中学 2024—2025 学年高一 10 月月考 Q13</p>
     <p class="q">运动员从最高点到入水为自由落体，最高点至水面高 11.25 m；入水后匀减速下降 4.5 m 到达最低点。求入水瞬间速度、入水后的加速度、全过程总时间。</p>
-    <div class="steps">连接点：<b>入水瞬间的速度</b>由自由落体段给出（v = √(2gh₁)），它同时是入水减速段的初速度，末速度为 0。</div>
+    <div class="steps">连接点：<b>入水瞬间的速度</b>由自由落体段给出（<math><mrow><mrow><mi>v</mi><mo>=</mo><msqrt><mrow><mn>2</mn><mi>g</mi><msub><mi>h</mi><mn>1</mn></msub></mrow></msqrt></mrow></mrow></math>），它同时是入水减速段的初速度，末速度为 0。</div>
     <div class="ctrls">
-      <div class="ctl"><label>最高点到水面 h₁</label><input type="range" id="s2A" min="4" max="20" step="0.25" value="11.25" data-dig="2"><span class="val" id="s2AV">11.25 m</span></div>
-      <div class="ctl"><label>入水深度 h₂</label><input type="range" id="s2B" min="2" max="10" step="0.25" value="4.5" data-dig="2"><span class="val" id="s2BV">4.50 m</span></div>
+      <div class="ctl"><label>最高点到水面 <math><mrow><mrow><msub><mi>h</mi><mn>1</mn></msub></mrow></mrow></math></label><input type="range" id="s2A" min="4" max="20" step="0.25" value="11.25" data-dig="2"><span class="val" id="s2AV">11.25 m</span></div>
+      <div class="ctl"><label>入水深度 <math><mrow><mrow><msub><mi>h</mi><mn>2</mn></msub></mrow></mrow></math></label><input type="range" id="s2B" min="2" max="10" step="0.25" value="4.5" data-dig="2"><span class="val" id="s2BV">4.50 m</span></div>
     </div>
     <div class="btns"><button id="btn2Play">播放</button><button id="btn2Reset">重播</button></div>
     <svg id="svg2" viewBox="0 0 680 440" width="100%" role="img" aria-label="跳水过程的竖直分段示意与速度时间图"></svg>
@@ -98,13 +579,13 @@
   </section>
 
   <section class="card">
-    <h2>模块三 · 卡车：减速至 v₁ 再加速回原速</h2>
+    <h2>模块三 · 卡车：减速至 <math><mrow><mrow><msub><mi>v</mi><mn>1</mn></msub></mrow></mrow></math> 再加速回原速</h2>
     <p class="src">题源：广东东莞高级中学 2025—2026 学年高一第一次教学质量检查 Q19</p>
-    <p class="q">卡车以 v₀ 匀速行驶，遇红灯开始匀减速，减速到 v₁ 时信号变绿，随即加速，只用了减速过程一半的时间就加速回原速，全过程共 12 s。求两段加速度大小、指定时刻的速度、全过程位移，并画出 v–t 与 a–t 图像。</p>
-    <div class="steps">先解时间关系：<b>t₁ + t₂ = 12 s 且 t₂ = t₁ / 2</b>，得 t₁ = 8 s、t₂ = 4 s，两段加速度才算得出来。</div>
+    <p class="q">卡车以 <math><mrow><mrow><msub><mi>v</mi><mn>0</mn></msub></mrow></mrow></math> 匀速行驶，遇红灯开始匀减速，减速到 <math><mrow><mrow><msub><mi>v</mi><mn>1</mn></msub></mrow></mrow></math> 时信号变绿，随即加速，只用了减速过程一半的时间就加速回原速，全过程共 12 s。求两段加速度大小、指定时刻的速度、全过程位移，并画出 v–t 与 a–t 图像。</p>
+    <div class="steps">先解时间关系：<b><math><mrow><mrow><msub><mi>t</mi><mn>1</mn></msub><mo>+</mo><msub><mi>t</mi><mn>2</mn></msub><mo>=</mo><mn>12</mn><mi mathvariant="normal">s</mi></mrow></mrow></math> 且 <math><mrow><mrow><msub><mi>t</mi><mn>2</mn></msub><mo>=</mo><mfrac><msub><mi>t</mi><mn>1</mn></msub><mn>2</mn></mfrac></mrow></mrow></math></b>，得 <math><mrow><msub><mi>t</mi><mn>1</mn></msub></mrow></math> = 8 s、<math><mrow><msub><mi>t</mi><mn>2</mn></msub></mrow></math> = 4 s，两段加速度才算得出来。</div>
     <div class="ctrls">
-      <div class="ctl"><label>初速度 v₀</label><input type="range" id="s3V0" min="6" max="20" step="0.5" value="10" data-dig="1"><span class="val" id="s3V0V">10.0 m/s</span></div>
-      <div class="ctl"><label>减速末速度 v₁（小于 v₀）</label><input type="range" id="s3V1" min="0" max="8" step="0.5" value="2" data-dig="1"><span class="val" id="s3V1V">2.0 m/s</span></div>
+      <div class="ctl"><label>初速度 <math><mrow><mrow><msub><mi>v</mi><mn>0</mn></msub></mrow></mrow></math></label><input type="range" id="s3V0" min="6" max="20" step="0.5" value="10" data-dig="1"><span class="val" id="s3V0V">10.0 <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><mi mathvariant="normal">s</mi></mrow></mrow></math></span></div>
+      <div class="ctl"><label>减速末速度 <math><mrow><mrow><msub><mi>v</mi><mn>1</mn></msub></mrow></mrow></math>（小于 <math><mrow><mrow><msub><mi>v</mi><mn>0</mn></msub></mrow></mrow></math>）</label><input type="range" id="s3V1" min="0" max="8" step="0.5" value="2" data-dig="1"><span class="val" id="s3V1V">2.0 <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><mi mathvariant="normal">s</mi></mrow></mrow></math></span></div>
       <div class="ctl"><label>全过程时间 t</label><input type="range" id="s3T" min="6" max="20" step="0.5" value="12" data-dig="1"><span class="val" id="s3TV">12.0 s</span></div>
     </div>
     <div class="btns"><button id="btn3Play">播放</button><button id="btn3Reset">重播</button></div>
@@ -127,7 +608,7 @@ function f(x, d) { return (+x).toFixed(d); }
 function bindSliders(pairs) {
   pairs.forEach(function (p) {
     var el = $(p.id), out = $(p.id + 'V');
-    function upd() { out.textContent = f(el.value, p.dig) + p.unit; }
+    function upd() { var v = f(el.value, p.dig); if (out.querySelector && out.querySelector('math')) { topicSetReadout(p.id + 'V', v, true); } else { out.textContent = v + p.unit; } }
     el.addEventListener('input', upd);
     upd();
   });
@@ -146,13 +627,13 @@ function vtChart(cfg) {
     var v = cfg.vTop * i / 4;
     if (i) {
       g += '<line x1="' + px0 + '" y1="' + VY(v) + '" x2="' + px1 + '" y2="' + VY(v) + '" stroke="#EFEEE9" stroke-width="0.5"/>';
-      g += '<text x="' + (px0 - 6) + '" y="' + (VY(v) + 4) + '" font-size="11" fill="#8A8882" text-anchor="end">' + f(v, 0) + '</text>';
+      g += '<text x="' + (px0 - 6) + '" y="' + (VY(v) + 4) + '" font-size="12" fill="#8A8882" text-anchor="end">' + fmtY(v) + '</text>';
     }
   }
   var tStep = cfg.T <= 6 ? 1 : (cfg.T <= 14 ? 2 : 4);
   for (i = 0; i <= cfg.T + 1e-9; i += tStep) {
     g += '<line x1="' + TX(i) + '" y1="' + py0 + '" x2="' + TX(i) + '" y2="' + (py0 + 4) + '" stroke="#D8D6D0" stroke-width="0.5"/>';
-    g += '<text x="' + TX(i) + '" y="' + (py0 + 17) + '" font-size="11" fill="#8A8882" text-anchor="middle">' + f(i, 0) + '</text>';
+    g += '<text x="' + TX(i) + '" y="' + (py0 + 17) + '" font-size="12" fill="#8A8882" text-anchor="middle">' + f(i, 0) + '</text>';
   }
   /* 面积（位移）填充 */
   var tCut = cfg.tElapsed || 0;
@@ -178,11 +659,11 @@ function vtChart(cfg) {
   });
   if (cfg.divideT !== undefined && cfg.divideT > 0 && cfg.divideT < cfg.T) {
     g += '<line x1="' + TX(cfg.divideT) + '" y1="' + py1 + '" x2="' + TX(cfg.divideT) + '" y2="' + py0 + '" stroke="#B4B2A9" stroke-width="1" stroke-dasharray="4 3"/>';
-    g += '<text x="' + (TX(cfg.divideT) + 4) + '" y="' + (py1 + 12) + '" font-size="11" fill="#7A7872">分段点 t=' + f(cfg.divideT, cfg.dig) + ' s</text>';
+    g += '<text x="' + (TX(cfg.divideT) + 4) + '" y="' + (py1 + 12) + '" font-size="12" fill="#7A7872">分段点 ' + fmtSegT(cfg.divideT) + ' s</text>';
   }
   if (cfg.marks) cfg.marks.forEach(function (m) {
     g += '<circle cx="' + TX(m.t) + '" cy="' + VY(m.v) + '" r="4" fill="' + m.color + '"/>';
-    g += '<text x="' + (TX(m.t) + 6) + '" y="' + (VY(m.v) + (m.dy || -9)) + '" font-size="11" fill="' + m.color + '" paint-order="stroke" stroke="#FAFAF8" stroke-width="3">' + m.text + '</text>';
+    g += '<text x="' + (TX(m.t) + 6) + '" y="' + (VY(m.v) + (m.dy || -9)) + '" font-size="12" fill="' + m.color + '" paint-order="stroke" stroke="#FAFAF8" stroke-width="3">' + m.text + '</text>';
   });
   var vv = 0;
   if (tCut > 0) {
@@ -209,7 +690,7 @@ function dispBar(x, y, w, h, items, total) {
     var wid = base > 0 ? (Math.max(0, it.v) / base) * w : 0;
     if (acc + wid > w) wid = Math.max(0, w - acc);
     g += '<rect x="' + (x + acc) + '" y="' + y + '" width="' + wid + '" height="' + h + '" fill="' + it.fill + '" stroke="' + it.color + '" stroke-width="0.5"/>';
-    if (wid > 50) g += '<text x="' + (x + acc + wid / 2) + '" y="' + (y + h / 2 + 4) + '" font-size="11" fill="' + it.color + '" text-anchor="middle">' + it.label + '</text>';
+    if (wid > 50) g += '<text x="' + (x + acc + wid / 2) + '" y="' + (y + h / 2 + 4) + '" font-size="12" fill="' + it.color + '" text-anchor="middle">' + it.label + '</text>';
     acc += wid;
   });
   g += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="none" stroke="#D8D6D0" stroke-width="0.5"/>';
@@ -248,7 +729,7 @@ function p1Draw() {
   s += '<line x1="120" y1="' + yTop + '" x2="120" y2="' + yOpen + '" stroke="#A32D2D" stroke-width="2.5"/>';
   s += '<line x1="120" y1="' + yOpen + '" x2="120" y2="' + yBot + '" stroke="#0F6E56" stroke-width="2.5"/>';
   s += '<line x1="112" y1="' + yOpen + '" x2="140" y2="' + yOpen + '" stroke="#534AB7" stroke-width="1.5"/>';
-  s += '<text x="146" y="' + (yOpen + 4) + '" font-size="11" fill="#534AB7">展伞点</text>';
+  s += '<text x="146" y="' + (yOpen + 4) + '" font-size="12" fill="#534AB7">展伞点</text>';
   s += '<circle cx="120" cy="' + yTop + '" r="6" fill="#D3D1C7" stroke="#5F5E5A" stroke-width="1"/>';
   s += '<text x="92" y="' + (yTop - 8) + '" font-size="12" fill="#5F5E5A" text-anchor="middle">起跳</text>';
   var yDot = c.ok
@@ -256,8 +737,8 @@ function p1Draw() {
       : yOpen + ((c.v1*(P1.t-P1.t1)-0.5*c.a2*(P1.t-P1.t1)**2)/c.h2) * (yBot - yOpen))
     : yBot;
   s += '<circle cx="120" cy="' + Math.max(yTop, Math.min(yBot, yDot)) + '" r="7" fill="#B5D4F4" stroke="#185FA5" stroke-width="1"/>';
-  s += '<text x="60" y="' + (yTop + 16) + '" font-size="11" fill="#A32D2D">H = ' + f(P1.H, 0) + ' m</text>';
-  s += '<text x="60" y="' + (yOpen + 4) + '" font-size="11" fill="#0F6E56" text-anchor="end">剩余 ' + f(c.h2, 0) + ' m</text>';
+  s += '<text x="60" y="' + (yTop + 16) + '" font-size="12" fill="#A32D2D">H = ' + f(P1.H, 0) + ' m</text>';
+  s += '<text x="60" y="' + (yOpen + 4) + '" font-size="12" fill="#0F6E56" text-anchor="end">剩余 ' + f(c.h2, 0) + ' m</text>';
 
   var x0 = 372, px0 = 424, px1 = 640, py0 = 300, py1 = 96;
   s += '<text x="' + x0 + '" y="30" font-size="13" fill="#55534E">速度—时间图</text>';
@@ -314,9 +795,9 @@ function p2Draw() {
   s += '<line x1="120" y1="' + ySurf + '" x2="120" y2="' + yBot + '" stroke="#0F6E56" stroke-width="2.5"/>';
   s += '<circle cx="120" cy="' + yTop + '" r="6" fill="#D3D1C7" stroke="#5F5E5A" stroke-width="1"/>';
   s += '<text x="92" y="' + (yTop - 8) + '" font-size="12" fill="#5F5E5A" text-anchor="middle">最高点</text>';
-  s += '<text x="132" y="' + (yTop + 18) + '" font-size="11" fill="#A32D2D">自由落体 h₁ = ' + f(P2.h1, 2) + ' m</text>';
-  s += '<text x="132" y="' + (ySurf + 20) + '" font-size="11" fill="#0F6E56">匀减速 h₂ = ' + f(P2.h2, 2) + ' m</text>';
-  s += '<text x="132" y="' + (yBot - 4) + '" font-size="11" fill="#0F6E56">最低点（v = 0）</text>';
+  s += '<text x="132" y="' + (yTop + 18) + '" font-size="12" fill="#A32D2D">自由落体 h₁ = ' + f(P2.h1, 2) + ' m</text>';
+  s += '<text x="132" y="' + (ySurf + 20) + '" font-size="12" fill="#0F6E56">匀减速 h₂ = ' + f(P2.h2, 2) + ' m</text>';
+  s += '<text x="132" y="' + (yBot - 4) + '" font-size="12" fill="#0F6E56">最低点（v = 0）</text>';
   var yDot = P2.t <= c.t1
     ? yTop + (P2.t / c.t1)**2 * (ySurf - yTop)
     : ySurf + (1-((c.T-P2.t)/c.t2)**2) * (yBot - ySurf);
@@ -352,20 +833,23 @@ function p2Draw() {
    ============================================================ */
 var P3 = { v0: 10, v1: 2, T: 12, t: 0, playing: false };
 
-function p3Read() { P3.v0 = +$('s3V0').value; $('s3V1').max=Math.min(8,P3.v0-0.5);P3.v1=+$('s3V1').value;$('s3V1V').textContent=f(P3.v1,1)+' m/s'; P3.T = +$('s3T').value; }
+function p3Read() { P3.v0 = +$('s3V0').value; $('s3V1').max=Math.min(8,P3.v0-0.5);P3.v1=+$('s3V1').value;topicSetReadout('s3V1V', f(P3.v1,1), true); P3.T = +$('s3T').value; }
+function fmtA(x){var s=Math.abs(x).toFixed(4);while(s.charAt(s.length-1)==='0')s=s.slice(0,-1);if(s.charAt(s.length-1)==='.')s+='00';else if(s.length-s.indexOf('.')-1<2)s+='0';return (x<0?'−':'+')+s;}
+function fmtY(x){var s=(+x).toFixed(2);while(s.indexOf('.')>=0&&s.charAt(s.length-1)==='0')s=s.slice(0,-1);if(s.charAt(s.length-1)==='.')s=s.slice(0,-1);return s;}
+function fmtSegT(x){if(Math.abs(x-Math.round(x))<1e-9)return 't='+Math.round(x);var s=(+x).toFixed(2);while(s.indexOf('.')>=0&&s.charAt(s.length-1)==='0')s=s.slice(0,-1);if(s.charAt(s.length-1)==='.')s=s.slice(0,-1);return 't≈'+s;}
 function p3Calc() {
   var v0 = P3.v0, v1 = Math.min(P3.v1, v0 - 0.5), T = P3.T;
   var t1 = 2 * T / 3, t2 = T / 3;
-  var a1 = (v0 - v1) / t1, a2 = (v0 - v1) / t2;
+  var a1 = -(v0 - v1) / t1, a2 = (v0 - v1) / t2;
   var x1 = (v0 + v1) / 2 * t1, x2 = (v0 + v1) / 2 * t2;
-  function vAt(tt) { return tt <= t1 ? v0 - a1 * tt : v1 + a2 * (tt - t1); }
+  function vAt(tt) { return tt <= t1 ? v0 + a1 * tt : v1 + a2 * (tt - t1); }
   return { v0: v0, v1: v1, t1: t1, t2: t2, a1: a1, a2: a2, x1: x1, x2: x2, X: x1 + x2, vAt: vAt };
 }
 
 function p3Draw() {
   var c = p3Calc(), s = '';
   var px0 = 128, px1 = 620, py0 = 240, py1 = 86;
-  s += '<text x="40" y="30" font-size="13" fill="#55534E">① 速度—时间图</text>';
+  s += '<text x="40" y="18" font-size="13" fill="#55534E">① 速度—时间图</text>';
   s += vtChart({
     x0: px0, x1: px1, y0: py0, y1: py1, T: P3.T,
     vTop: Math.max(5, Math.ceil(c.v0 / 5) * 5), tElapsed: P3.t, dig: 0, divideT: c.t1,
@@ -387,30 +871,30 @@ function p3Draw() {
   /* ② a–t 图 */
   var qx0 = 128, qx1 = 620, qy0 = 560, qy1 = 400, qmid = 480;
   s += '<text x="40" y="382" font-size="13" fill="#55534E">② 加速度—时间图（题目第(2)问要求作图）</text>';
-  var aTop = Math.max(1, Math.ceil(Math.max(c.a1, c.a2)));
+  var aTop = Math.max(1, Math.ceil(Math.max(Math.abs(c.a1), Math.abs(c.a2))));
   var AY = function (a) { return qmid - (a / aTop) * (qmid - qy1); };
   var BY = function (a) { return qmid + (Math.abs(a) / aTop) * (qy0 - qmid); };
   var TXX = function (t) { return qx0 + (t / P3.T) * (qx1 - qx0); };
   for (var i = 1; i <= 4; i++) {
     var av = aTop * i / 4;
     s += '<line x1="' + qx0 + '" y1="' + AY(av) + '" x2="' + qx1 + '" y2="' + AY(av) + '" stroke="#EFEEE9" stroke-width="0.5"/>';
-    s += '<text x="' + (qx0 - 6) + '" y="' + (AY(av) + 4) + '" font-size="11" fill="#8A8882" text-anchor="end">' + f(av, 1) + '</text>';
+    s += '<text x="' + (qx0 - 6) + '" y="' + (AY(av) + 4) + '" font-size="12" fill="#8A8882" text-anchor="end">' + f(av, 1) + '</text>';
     s += '<line x1="' + qx0 + '" y1="' + BY(av) + '" x2="' + qx1 + '" y2="' + BY(av) + '" stroke="#EFEEE9" stroke-width="0.5"/>';
-    s += '<text x="' + (qx0 - 6) + '" y="' + (BY(av) + 4) + '" font-size="11" fill="#8A8882" text-anchor="end">−' + f(av, 1) + '</text>';
+    s += '<text x="' + (qx0 - 6) + '" y="' + (BY(av) + 4) + '" font-size="12" fill="#8A8882" text-anchor="end">−' + f(av, 1) + '</text>';
   }
   s += '<line x1="' + qx0 + '" y1="' + qy0 + '" x2="' + qx1 + '" y2="' + qy0 + '" stroke="#D8D6D0" stroke-width="1"/>';
   s += '<line x1="' + qx0 + '" y1="' + qy1 + '" x2="' + qx0 + '" y2="' + qy0 + '" stroke="#D8D6D0" stroke-width="1"/>';
   s += '<line x1="' + qx0 + '" y1="' + qmid + '" x2="' + qx1 + '" y2="' + qmid + '" stroke="#B4B2A9" stroke-width="1" stroke-dasharray="4 3"/>';
-  s += '<text x="' + (qx0 - 6) + '" y="' + (qmid + 4) + '" font-size="11" fill="#8A8882" text-anchor="end">0</text>';
-  s += '<rect x="' + TXX(0) + '" y="' + AY(c.a1) + '" width="' + (TXX(c.t1) - TXX(0)) + '" height="' + (qmid - AY(c.a1)) + '" fill="rgba(217,119,6,.35)"/>';
-  s += '<rect x="' + TXX(c.t1) + '" y="' + qmid + '" width="' + (TXX(P3.T) - TXX(c.t1)) + '" height="' + (BY(c.a2) - qmid) + '" fill="rgba(15,110,86,.35)"/>';
-  s += '<text x="' + ((TXX(0) + TXX(c.t1)) / 2) + '" y="' + (AY(c.a1) - 8) + '" font-size="11" fill="#D97706" text-anchor="middle">+a₁ = ' + f(c.a1, 2) + ' m/s²</text>';
-  s += '<text x="' + ((TXX(c.t1) + TXX(P3.T)) / 2) + '" y="' + (BY(c.a2) - 8) + '" font-size="11" fill="#0F6E56" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">−a₂ = ' + f(c.a2, 2) + ' m/s²</text>';
+  s += '<text x="' + (qx0 - 6) + '" y="' + (qmid + 4) + '" font-size="12" fill="#8A8882" text-anchor="end">0</text>';
+  s += '<rect x="' + TXX(0) + '" y="' + qmid + '" width="' + (TXX(c.t1) - TXX(0)) + '" height="' + (BY(-c.a1) - qmid) + '" fill="rgba(217,119,6,.35)"/>';
+  s += '<rect x="' + TXX(c.t1) + '" y="' + AY(c.a2) + '" width="' + (TXX(P3.T) - TXX(c.t1)) + '" height="' + (qmid - AY(c.a2)) + '" fill="rgba(15,110,86,.35)"/>';
+  s += '<text x="' + ((TXX(0) + TXX(c.t1)) / 2) + '" y="' + (BY(-c.a1) + 16) + '" font-size="12" fill="#D97706" text-anchor="middle">a₁ = ' + fmtA(c.a1) + ' m/s²</text>';
+  s += '<text x="' + ((TXX(c.t1) + TXX(P3.T)) / 2) + '" y="' + (AY(c.a2) - 8) + '" font-size="12" fill="#0F6E56" text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="3">a₂ = ' + fmtA(c.a2) + ' m/s²</text>';
   s += '<line x1="' + TXX(c.t1) + '" y1="' + qy1 + '" x2="' + TXX(c.t1) + '" y2="' + qy0 + '" stroke="#B4B2A9" stroke-width="1" stroke-dasharray="4 3"/>';
   var tStep = P3.T <= 8 ? 1 : 2;
   for (var t = 0; t <= P3.T + 1e-9; t += tStep) {
     s += '<line x1="' + TXX(t) + '" y1="' + qy0 + '" x2="' + TXX(t) + '" y2="' + (qy0 + 4) + '" stroke="#D8D6D0" stroke-width="0.5"/>';
-    s += '<text x="' + TXX(t) + '" y="' + (qy0 + 17) + '" font-size="11" fill="#8A8882" text-anchor="middle">' + f(t, 0) + '</text>';
+    s += '<text x="' + TXX(t) + '" y="' + (qy0 + 17) + '" font-size="12" fill="#8A8882" text-anchor="middle">' + f(t, 0) + '</text>';
   }
   s += '<text x="' + qx1 + '" y="' + (qy0 + 35) + '" font-size="13" fill="#55534E" text-anchor="end">时间 t / s</text>';
   s += '<text x="' + (qx0 - 44) + '" y="' + (qy1 - 38) + '" font-size="13" fill="#55534E">a / (m·s⁻²)</text>';
@@ -418,7 +902,7 @@ function p3Draw() {
 
   $('svg3').innerHTML = s;
 
-  $('k3a').textContent = 'a₁ = ' + f(c.a1, 2) + ' ／ a₂ = ' + f(c.a2, 2) + ' m/s²';
+  $('k3a').textContent = 'a₁ = ' + fmtA(c.a1) + ' m/s² ／ a₂ = ' + fmtA(c.a2) + ' m/s²';
   $('k3b').textContent = 't₁ = ' + f(c.t1, 2) + ' s ｜ t₂ = ' + f(c.t2, 2) + ' s';
   $('k3c').textContent = 't=' + f(c.t1 / 4, 2) + ' s → ' + f(c.vAt(c.t1 / 4), 2) + '；t=' + f(c.t1 + c.t2 / 2, 2) + ' s → ' + f(c.vAt(c.t1 + c.t2 / 2), 2) + ' m/s';
   $('k3d').textContent = f(c.x1, 1) + ' ／ ' + f(c.x2, 1) + ' ／ ' + f(c.X, 1) + ' m';
@@ -478,5 +962,171 @@ function boot() {
 }
 boot();
 </script>
+
+<script id="topic-spec-js">
+(function(){
+'use strict';
+var SKIP={SCRIPT:1,STYLE:1,NOSCRIPT:1,TEXTAREA:1,OPTION:1,MATH:1,ANNOTATION:1,ANNOTATION_XML:1,TITLE:1,HEAD:1,TSPAN:1,MI:1,MO:1,MN:1,MTEXT:1,MROW:1,MSUB:1,MSUP:1,MSUBSUP:1,MFRAC:1,MSQRT:1,MFENCED:1,MSTYLE:1,MSPACE:1,SUP:1,SUB:1};
+var PATS=[
+ [/^(m\u00b7s\u207b\u00b9|m\u00b7s\u207b\u00b2|kg\u00b7m\/s|m\/s\u00b2|N\/m|m\/s|km\/s)/,'unit'],
+ [/^(N\u1d00|N\u0299)/,'prime'],
+ [/^([A-Za-z][\u2032]?)_([A-Za-z0-9]+)/,'asc'],
+ [/^([A-Za-z\u0394])([\u2080\u2081\u2082\u2083\u2084\u2085\u2086\u2087\u2088\u2089\u2099\u2098\u2096\u208a\u208b]+)([\u2032]?)([\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079]+)?/,'var'],
+ [/^10[\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079]+/,'ten'],
+ [/^([A-Za-z][\u2032]?)([\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079]+)/,'sup'],
+ [/^\u00bd/,'half'],
+ [/^([A-Za-z])\u2032/,'pr']
+];
+var SUB={'\u2080':'0','\u2081':'1','\u2082':'2','\u2083':'3','\u2084':'4','\u2085':'5','\u2086':'6','\u2087':'7','\u2088':'8','\u2089':'9','\u2099':'n','\u2098':'m','\u2096':'k','\u208a':'+','\u208b':'-'};
+var SUP={'\u2070':'0','\u00b9':'1','\u00b2':'2','\u00b3':'3','\u2074':'4','\u2075':'5','\u2076':'6','\u2077':'7','\u2078':'8','\u2079':'9'};
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function tag(n,c){return '<'+n+'>'+c+'</'+n+'>';}
+function subStr(raw){var s='',i;for(i=0;i<raw.length;i++)s+=(SUB[raw[i]]||raw[i]);return s;}
+function supStr(raw){var s='',i;for(i=0;i<raw.length;i++)s+=(SUP[raw[i]]||raw[i]);return s;}
+function tokenHtml(tok,kind,m){
+ if(kind==='pr'){return '';}
+ if(kind==='unit'){
+  if(tok==='m/s\u00b2')return 'm/s'+tag('sup','2');
+  if(tok==='m\u00b7s\u207b\u00b9')return 'm\u00b7s'+tag('sup','\u22121');
+  if(tok==='m\u00b7s\u207b\u00b2')return 'm\u00b7s'+tag('sup','\u22122');
+  return '';
+ }
+ if(kind==='prime'){return 'N'+tag('sub',tok==='N\u1d00'?'A':'B');}
+ if(kind==='half'){return '1/2';}
+ if(kind==='asc'){return esc(m[1])+tag('sub',esc(subStr(m[2])));}
+ if(kind==='ten'){return '10'+tag('sup',esc(supStr(tok.slice(2))));}
+ if(kind==='sup'){var base=m[1],pr='';if(base.indexOf('\u2032')>=0){base=base.replace('\u2032','');pr='\u2032';}return esc(base)+pr+tag('sup',esc(supStr(m[2])));}
+ if(kind==='var'){var raw=tok,base=raw[0],rest=raw.slice(1),prime=rest.indexOf('\u2032')>=0,j=0;rest=rest.replace('\u2032','');while(j<rest.length&&SUB[rest[j]])j++;var sb=rest.slice(0,j),sup=rest.slice(j);var out=esc(base);if(sb)out+=tag('sub',esc(subStr(sb)));if(sup)out+=tag('sup',esc(supStr(sup)));if(prime)out+='\u2032';return out;}
+ return '';
+}
+function matchHtml(text,i){var rest=text.slice(i),j;for(j=0;j<PATS.length;j++){var m=PATS[j][0].exec(rest);if(m){var h=tokenHtml(m[0],PATS[j][1],m);if(h)return {html:h,end:i+m[0].length};}}return null;}
+
+var NS='http://www.w3.org/2000/svg';
+function applySvg(root){var btn=document.getElementById('themeBtn');if(!btn)return;var key='wb-courseware-theme';var cur=root.getAttribute('data-theme')==='dark'?'dark':'light';function set(t){root.setAttribute('data-theme',t);btn.textContent=t==='dark'?'\u6d45\u8272':'\u6df1\u8272';btn.setAttribute('aria-label',t==='dark'?'\u5207\u6362\u5230\u6d45\u8272\u6a21\u5f0f':'\u5207\u6362\u5230\u6df1\u8272\u6a21\u5f0f');try{localStorage.setItem(key,t);}catch(e){}}btn.addEventListener('click',function(){set(root.getAttribute('data-theme')==='dark'?'light':'dark');});set(cur);}
+function tspan(text,shift,italic){var e=document.createElementNS(NS,'tspan');if(shift)e.setAttribute('baseline-shift',shift);if(italic)e.setAttribute('font-style','italic');e.textContent=text;return e;}
+function svgNodes(tok,kind,m){var out=[],base,sub,sup,i;
+ if(kind==='pr'){out.push(document.createTextNode(tok[0]));out.push(document.createTextNode('\u2032'));return out;}
+ if(kind==='unit'){if(tok==='m/s\u00b2'){out.push(document.createTextNode('m/s'));out.push(tspan('2','super'));}
+  else if(tok==='m\u00b7s\u207b\u00b9'){out.push(document.createTextNode('m\u00b7s'));out.push(tspan('\u22121','super'));}
+  else if(tok==='m\u00b7s\u207b\u00b2'){out.push(document.createTextNode('m\u00b7s'));out.push(tspan('\u22122','super'));}
+  else out.push(document.createTextNode(tok));return out;}
+ if(kind==='prime'){out.push(document.createTextNode('N'));out.push(tspan(tok==='N\u1d00'?'A':'B','sub'));return out;}
+ if(kind==='half'){out.push(document.createTextNode('1/2'));return out;}
+ if(kind==='asc'){out.push(tspan(m[1],null,true));out.push(tspan(m[2],'sub'));return out;}
+ if(kind==='ten'){out.push(document.createTextNode('10'));out.push(tspan(tok.slice(2).split('').map(function(c){return SUP[c]||c;}).join(''),'super'));return out;}
+ if(kind==='sup'){base=m[1];out.push(tspan(base.replace('\u2032',''),null,base.length===1));if(base.indexOf('\u2032')>=0)out.push(document.createTextNode('\u2032'));out.push(tspan(m[2].split('').map(function(c){return SUP[c]||c;}).join(''),'super'));return out;}
+ if(kind==='var'){var raw=tok;base=raw[0];var rest=raw.slice(1),prime=rest.indexOf('\u2032')>=0,j=0;rest=rest.replace('\u2032','');while(j<rest.length&&SUB[rest[j]])j++;sub=rest.slice(0,j);sup=rest.slice(j);out.push(tspan(base,null,true));if(sub)out.push(tspan(sub.split('').map(function(c){return SUB[c]||c;}).join(''),'sub'));if(sup)out.push(tspan(sup.split('').map(function(c){return SUP[c]||c;}).join(''),'super'));if(prime)out.push(document.createTextNode('\u2032'));return out;}
+ return out;
+}
+function matchSvg(text,i){var rest=text.slice(i),j;for(j=0;j<PATS.length;j++){var m=PATS[j][0].exec(rest);if(m){var kind=PATS[j][1],tok=m[0];if(kind==='pr')continue;if(kind==='unit'&&tok!=='m/s\u00b2'&&tok!=='m\u00b7s\u207b\u00b9'&&tok!=='m\u00b7s\u207b\u00b2')continue;return {nodes:svgNodes(tok,kind,m),end:i+tok.length};}}return null;}
+function convertSvgText(node){var text=node.nodeValue,i=0,frag=document.createDocumentFragment(),buf='',hit,changed=false;
+ while(i<text.length){hit=matchSvg(text,i);if(hit){if(buf){frag.appendChild(document.createTextNode(buf));buf='';}for(var k=0;k<hit.nodes.length;k++)frag.appendChild(hit.nodes[k]);i=hit.end;changed=true;}else{buf+=text[i];i++;}}
+ if(!changed)return;if(buf)frag.appendChild(document.createTextNode(buf));node.parentNode.replaceChild(frag,node);
+}
+function htmlNodes(html){var tpl=document.createElement('template');tpl.innerHTML=html;return tpl.content;}
+function convertHtmlText(node){var text=node.nodeValue,i=0,frag=document.createDocumentFragment(),buf='',hit,changed=false;
+ while(i<text.length){hit=matchHtml(text,i);if(hit){if(buf){frag.appendChild(document.createTextNode(buf));buf='';}frag.appendChild(htmlNodes(hit.html));i=hit.end;changed=true;}else{buf+=text[i];i++;}}
+ if(!changed)return;if(buf)frag.appendChild(document.createTextNode(buf));node.parentNode.replaceChild(frag,node);
+}
+function processText(node){if(!node||node.nodeType!==3||!node.nodeValue||!node.nodeValue.trim())return;var p=node.parentNode;if(!p||p.nodeType!==1)return;var q=p,inSvg=false;while(q&&q.nodeType===1){if(q.namespaceURI&&/mathml/i.test(q.namespaceURI))return;var t=String(q.tagName||'').toUpperCase();if(SKIP[t])return;if(t==='SVG'){inSvg=true;break;}q=q.parentNode;}if(inSvg){if(String(p.tagName||'').toUpperCase()==='TEXT')convertSvgText(node);return;}convertHtmlText(node);}
+function walk(node){if(!node)return;if(node.nodeType===3){processText(node);return;}if(node.nodeType!==1)return;if(node.namespaceURI&&/mathml/i.test(node.namespaceURI))return;if(SKIP[String(node.tagName||'').toUpperCase()])return;var w=document.createTreeWalker(node,NodeFilter.SHOW_TEXT,null,false),arr=[],x;while(w.nextNode())arr.push(w.currentNode);for(x=0;x<arr.length;x++)processText(arr[x]);}
+function bootTopic(){var root=document.documentElement;applySvg(root);walk(document.body);if(window.MutationObserver&&document.body){var pending=[],scheduled=false;function flush(){scheduled=false;var arr=pending;pending=[];for(var i=0;i<arr.length;i++)walk(arr[i]);}function schedule(n){pending.push(n);if(!scheduled){scheduled=true;(window.requestAnimationFrame||function(f){return setTimeout(f,16);})(flush);}}new MutationObserver(function(muts){for(var i=0;i<muts.length;i++){var m=muts[i];if(m.type==='childList'&&m.addedNodes){for(var j=0;j<m.addedNodes.length;j++)if(m.addedNodes[j].nodeType===1||m.addedNodes[j].nodeType===3)schedule(m.addedNodes[j]);}else if(m.type==='characterData'){schedule(m.target);}}}).observe(document.body,{childList:true,subtree:true,characterData:true});}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bootTopic,{once:true});else bootTopic();
+
+})();
+</script>
+<!-- WBKIT:START:SCRIPT -->
+<script id="wbk-runtime">
+/* WorkBuddy Courseware UI Kit v1.0 · 零依赖、零请求、幂等初始化。 */
+(function(){
+  'use strict';
+  if(window.__wbkInit)return; window.__wbkInit=true;
+  var root=document.documentElement;
+  function ready(fn){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fn,{once:true});else fn();}
+  ready(function(){
+    root.classList.add('wbk-enhanced');
+    var main=document.querySelector('main.doc')||document.querySelector('main')||document.querySelector('.wrap');
+    if(main&&!main.id)main.id='wbk-main';
+    var toast=document.getElementById('wbkToast'),toastTimer;
+    function say(text){if(!toast)return;toast.textContent=text;toast.classList.add('wbk-show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){toast.classList.remove('wbk-show');},1500);}
+    function bindFontButton(host,before){
+      if(!host||document.getElementById('wbkFont'))return;
+      var font=document.createElement('button');font.id='wbkFont';font.type='button';font.className='wbk-nav-btn';
+      font.textContent='Aa';font.title='切换正文字号：标准 / 大 / 特大';font.setAttribute('aria-label','切换正文字号');font.setAttribute('aria-live','polite');
+      host.insertBefore(font,before||null);
+      var sizes=['standard','large','xlarge'],labels=['标准字号','大字号','特大字号'];
+      var saved='standard';try{saved=localStorage.getItem('wbk-font')||'standard';}catch(e){}
+      if(sizes.indexOf(saved)<0)saved='standard';
+      function applySize(size,notify){if(size==='standard')root.removeAttribute('data-wbk-font');else root.setAttribute('data-wbk-font',size);
+        font.setAttribute('data-size',size);font.title='当前'+labels[sizes.indexOf(size)]+'，点击切换';if(notify)say(labels[sizes.indexOf(size)]);
+        try{localStorage.setItem('wbk-font',size);}catch(e){}}
+      applySize(saved,false);font.addEventListener('click',function(){var next=sizes[(sizes.indexOf(font.getAttribute('data-size')||'standard')+1)%sizes.length];applySize(next,true);});
+    }
+    var actions=document.querySelector('.nav-act');
+    if(actions){
+      bindFontButton(actions,actions.firstChild);
+    }else{
+      /* 专题页没有 nav-act 时仍提供 Aa 字号工具，放在左下角固定工具区。 */
+      var tools=document.querySelector('.wbk-float-tools');
+      if(!tools){tools=document.createElement('div');tools.className='wbk-float-tools';document.body.appendChild(tools);}
+      bindFontButton(tools,null);
+    }
+    if(actions&&!document.getElementById('wbkMenu')){
+      var links=document.querySelector('.nav-links');
+      if(links){
+        var wrap=document.createElement('div');wrap.className='wbk-menu-wrap';
+        var menu=document.createElement('button');menu.id='wbkMenu';menu.type='button';menu.className='wbk-nav-btn';menu.textContent='章节';
+        menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-controls','wbkToc');
+        var toc=document.createElement('nav');toc.id='wbkToc';toc.className='wbk-toc';toc.setAttribute('aria-label','移动端章节导航');toc.hidden=true;
+        Array.prototype.forEach.call(links.querySelectorAll('a[href^="#"]'),function(a){var n=a.cloneNode(true);n.removeAttribute('class');n.setAttribute('data-wbk-target',a.getAttribute('href').slice(1));toc.appendChild(n);});
+        wrap.appendChild(menu);wrap.appendChild(toc);actions.insertBefore(wrap,actions.firstChild);
+        function close(){toc.hidden=true;menu.setAttribute('aria-expanded','false');}
+        menu.addEventListener('click',function(){var open=toc.hidden;toc.hidden=!open;menu.setAttribute('aria-expanded',String(open));});
+        toc.addEventListener('click',function(e){if(e.target.closest('a'))close();});
+        document.addEventListener('click',function(e){if(!wrap.contains(e.target))close();});
+        document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!toc.hidden){close();menu.focus();}});
+        function syncToc(){var current=links.querySelector('a.active');Array.prototype.forEach.call(toc.querySelectorAll('a'),function(a){a.classList.toggle('active',!!current&&a.getAttribute('data-wbk-target')===current.getAttribute('href').slice(1));});}
+        new MutationObserver(syncToc).observe(links,{subtree:true,attributes:true,attributeFilter:['class']});syncToc();
+      }
+    }
+    var top=document.getElementById('wbkTop');
+    if(top)top.addEventListener('click',function(){window.scrollTo({top:0,behavior:(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)?'auto':'smooth'});});
+    var progress=document.querySelector('.nav-prog');
+    if(progress){progress.setAttribute('role','progressbar');progress.setAttribute('aria-label','阅读进度');progress.setAttribute('aria-valuemin','0');progress.setAttribute('aria-valuemax','100');}
+    var ticking=false;
+    function onScroll(){if(ticking)return;ticking=true;requestAnimationFrame(function(){var y=window.pageYOffset||root.scrollTop||0;
+      if(top)top.hidden=y<600;if(progress){var max=root.scrollHeight-root.clientHeight;var value=max>0?Math.min(100,Math.max(0,y/max*100)):0;progress.setAttribute('aria-valuenow',value.toFixed(0));}
+      ticking=false;});}
+    window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll,{passive:true});onScroll();
+    /* 长独立公式获得可聚焦的横向滚动容器；短公式保持居中，无 JS 数学依赖。
+       后续动态载入的 math[display="block"] 由观察器补包裹，主题切换由 CSS 令牌自动生效。 */
+    function wrapBlockMath(){
+      Array.prototype.forEach.call(document.querySelectorAll('math[display="block"]'),function(math,index){
+        if(math.parentElement&&math.parentElement.classList.contains('wbk-formula'))return;
+        var box=document.createElement('span');box.className='wbk-formula';box.tabIndex=0;box.setAttribute('role','region');
+        box.setAttribute('aria-label','独立公式 '+(index+1)+'，窄屏可横向滚动');math.parentNode.insertBefore(box,math);box.appendChild(math);
+      });
+    }
+    wrapBlockMath();
+    if(window.MutationObserver&&document.body){
+      var pending=false;
+      function scheduleWrap(){if(pending)return;pending=true;var raf=window.requestAnimationFrame||function(fn){return setTimeout(fn,16);};raf(function(){pending=false;wrapBlockMath();});}
+      var wrapObserver=new MutationObserver(function(mutations){
+        for(var i=0;i<mutations.length;i++){
+          var m=mutations[i];
+          if(m.type==='attributes'||(m.addedNodes&&m.addedNodes.length)){scheduleWrap();return;}
+        }
+      });
+      wrapObserver.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['display']});
+    }
+    /* URL 仅用于本地验收截图，不发起请求：?theme=dark、?answers=open。 */
+    try{var params=new URLSearchParams(location.search);
+      if(params.get('theme')==='dark'&&document.getElementById('themeBtn')){root.setAttribute('data-theme','dark');var themeBtn=document.getElementById('themeBtn');if(themeBtn)themeBtn.setAttribute('aria-label','切换到浅色模式');}
+      if(params.get('answers')==='open'){document.querySelectorAll('details:not(.note-fold):not(.other-note)').forEach(function(d){d.open=true;});var all=document.getElementById('wbAnsAll');if(all)all.textContent='全部收起';}
+    }catch(e){}
+  });
+})();
+</script>
+<!-- WBKIT:END:SCRIPT -->
 </body>
 </html>

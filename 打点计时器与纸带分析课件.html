@@ -1,37 +1,468 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
-<head>
+<html lang="zh-CN" class="wbk-topic">
+<head><script>try{if(localStorage.getItem('wb-courseware-theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>打点计时器与纸带分析 · 可视化课件 · Lemin Huang</title>
 <style>
   * { box-sizing: border-box; }
-  body { margin: 0; padding: 2rem 1rem 4rem; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: #FAFAF8; color: #2C2C2A; font-size: 14px; line-height: 1.6; }
+  body { margin: 0; padding: 2rem 1rem 4rem; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: var(--tc-FAFAF8, #FAFAF8); color: var(--tc-2C2C2A, #2C2C2A); font-size: 14px; line-height: 1.6; }
   .wrap { max-width: 780px; margin: 0 auto; }
   h1 { font-size: 22px; font-weight: 500; margin: 0 0 6px; }
-  .sub { color: #5F5E5A; font-size: 13px; margin-bottom: 2.5rem; }
-  h2 { font-size: 17px; font-weight: 500; margin: 3rem 0 0.4rem; padding-left: 12px; border-left: 4px solid #0F6E56; }
-  .intro { color: #5F5E5A; font-size: 13px; margin: 0 0 1rem; }
-  .card { background: #fff; border: 0.5px solid rgba(0,0,0,.15); border-radius: 12px; padding: 1.25rem 1.4rem; margin-top: 1rem; }
+  .sub { color: var(--tc-5F5E5A, #5F5E5A); font-size: 13px; margin-bottom: 2.5rem; }
+  h2 { font-size: 17px; font-weight: 500; margin: 3rem 0 0.4rem; padding-left: 12px; border-left: 4px solid var(--tc-0F6E56, #0F6E56); }
+  .intro { color: var(--tc-5F5E5A, #5F5E5A); font-size: 13px; margin: 0 0 1rem; }
+  .card { background: var(--tc-FFFFFF, #fff); border: 0.5px solid rgba(var(--tc-shadow-rgb,0,0,0),.15); border-radius: 12px; padding: 1.25rem 1.4rem; margin-top: 1rem; }
   .grid { display: grid; gap: 12px; }
   .metrics { grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); margin: 14px 0 12px; }
-  .metric { background: #F1EFE8; border-radius: 8px; padding: 0.8rem; }
-  .metric .lab { font-size: 12px; color: #5F5E5A; margin-bottom: 4px; }
+  .metric { background: var(--tc-F1EFE8, #F1EFE8); border-radius: 8px; padding: 0.8rem; }
+  .metric .lab { font-size: 12px; color: var(--tc-5F5E5A, #5F5E5A); margin-bottom: 4px; }
   .metric .val { font-size: 19px; font-weight: 500; }
-  .ok { color: #0F6E56; } .bad { color: #A32D2D; } .info { color: #185FA5; }
+  .ok { color: var(--tc-0F6E56, #0F6E56); } .bad { color: var(--tc-A32D2D, #A32D2D); } .info { color: var(--tc-185FA5, #185FA5); }
   label.ctl { display: flex; flex-direction: column; gap: 5px; font-size: 13px; }
   .ctls { display: flex; gap: 20px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 6px; }
-  input[type=range] { width: 165px; accent-color: #0F6E56; }
+  input[type=range] { width: 165px; accent-color: var(--tc-0F6E56, #0F6E56); }
   svg text { font-family: inherit; }
   table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  th, td { text-align: left; padding: 8px 10px; border-bottom: 0.5px solid rgba(0,0,0,.1); }
-  th { color: #5F5E5A; font-weight: 500; background: #F1EFE8; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 0.5px solid rgba(var(--tc-shadow-rgb,0,0,0),.1); }
+  th { color: var(--tc-5F5E5A, #5F5E5A); font-weight: 500; background: var(--tc-F1EFE8, #F1EFE8); }
   .step { display: flex; gap: 10px; margin: 10px 0; align-items: flex-start; }
-  .step .no { flex: none; width: 24px; height: 24px; border-radius: 50%; background: #E1F5EE; color: #085041; font-size: 13px; font-weight: 500; display: flex; align-items: center; justify-content: center; margin-top: 2px; }
-  .pit { border-left: 4px solid #D85A30; background: #FAECE7; border-radius: 0 8px 8px 0; padding: 0.6rem 1rem; font-size: 13px; margin: 8px 0; }
-  .foot { margin-top: 3.5rem; color: #888780; font-size: 12px; text-align: center; }
+  .step .no { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--tc-E1F5EE, #E1F5EE); color: var(--tc-085041, #085041); font-size: 13px; font-weight: 500; display: flex; align-items: center; justify-content: center; margin-top: 2px; }
+  .pit { border-left: 4px solid var(--tc-D85A30, #D85A30); background: var(--tc-FAECE7, #FAECE7); border-radius: 0 8px 8px 0; padding: 0.6rem 1rem; font-size: 13px; margin: 8px 0; }
+  .foot { margin-top: 3.5rem; color: var(--tc-888780, #888780); font-size: 12px; text-align: center; }
 </style>
 <!-- local-offline-topic -->
+<style id="topic-spec">
+body,button,input,select,textarea{font-family:"Times New Roman","Microsoft YaHei","PingFang SC","Noto Sans SC",serif;}
+svg text{font-family:"Times New Roman","Microsoft YaHei","PingFang SC",serif;}
+math{font-family:"Times New Roman","Cambria Math","Latin Modern Math","STIX Two Math",serif;font-size:1.06em;line-height:1.7;}
+math:not([display="block"]){max-width:none;vertical-align:baseline;}
+#themeBtn{position:fixed;left:18px;top:16px;z-index:930;display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 12px;border:1px solid var(--line-soft,rgba(0,0,0,.12));border-radius:999px;background:var(--surface,#fff);color:var(--primary-ink,#453CA0);font:650 12.5px/1 "Times New Roman","Microsoft YaHei",serif;cursor:pointer;box-shadow:var(--shadow,0 2px 8px rgba(0,0,0,.12));}
+#themeBtn:hover{border-color:var(--primary,#534AB7);}
+#themeBtn:focus-visible{outline:3px solid var(--wbk-focus,#185FA5);outline-offset:3px;}
+@media print{
+  #themeBtn,.wbk-float-tools,button,input[type=range],select,.ctrls,.sw,.bar,.btns{display:none!important;}
+  body{background:#fff!important;color:#000!important;}
+  .card,.q,section,details,svg{break-inside:avoid;page-break-inside:avoid;}
+  details summary{display:none!important;}
+}
+/* 专题 SVG 中性灰刻度文字：仅覆盖带这些 fill 的 text/tspan，不动线、背景与物理配色。
+   浅色改为 #5F5E5A（对白/卡片底 ≥5.6:1）；深色沿用既有 fill 映射（#8C9BB5/#AEBACE）。 */
+@media screen{
+  html:not([data-theme="dark"]) svg text[fill="#8A8882"],
+  html:not([data-theme="dark"]) svg tspan[fill="#8A8882"],
+  html:not([data-theme="dark"]) svg text[fill="#888780"],
+  html:not([data-theme="dark"]) svg tspan[fill="#888780"],
+  html:not([data-theme="dark"]) svg text[fill="#7A7872"],
+  html:not([data-theme="dark"]) svg tspan[fill="#7A7872"],
+  html:not([data-theme="dark"]) svg text[fill="#8A8A84"],
+  html:not([data-theme="dark"]) svg tspan[fill="#8A8A84"]{fill:#5F5E5A!important;}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important;}}
+@media screen{
+html[data-theme="dark"],html.wbk-topic[data-theme="dark"]{--bg:#070B14;--surface:#0F1726;--surface-2:#141D2E;--surface-3:#1A2438;--ink:#E9EEF9;--ink-2:#C6D2E5;--muted:#8C9BB5;--faint:#6F7D95;--line:rgba(255,255,255,.16);--line-soft:rgba(255,255,255,.075);--primary:#8E86F2;--primary-2:#A79FF7;--primary-ink:#B7B0FB;--primary-soft:rgba(124,116,232,.16);--ok:#4ADE80;--warn:#F5B544;--danger:#FF8585;--blue:#74BCF2;--tc-shadow-rgb:255,255,255;--tc-light-rgb:15,23,38;color-scheme:dark;--tc-085041:#4ADE80;--tc-0F6E56:#4ADE80;--tc-185FA5:#74BCF2;--tc-2C2C2A:#E9EEF9;--tc-534AB7:#A79FF7;--tc-5F5E5A:#AEBACE;--tc-888780:#8C9BB5;--tc-A32D2D:#FF8585;--tc-B4B2A9:#6F7D95;--tc-D85A30:#E3A28C;--tc-E1F5EE:#0E2A22;--tc-F1EFE8:#141D2E;--tc-FAECE7:#2A1A14;--tc-FAFAF8:#070B14;--tc-FFFFFF:#0F1726;}
+html[data-theme="dark"] [fill="#FAFAF8"]{fill:var(--tc-FAFAF8)!important}
+html[data-theme="dark"] [stroke="#FAFAF8"]{stroke:var(--tc-FAFAF8)!important}
+html[data-theme="dark"] [fill="#2C2C2A"]{fill:var(--tc-2C2C2A)!important}
+html[data-theme="dark"] [stroke="#2C2C2A"]{stroke:var(--tc-2C2C2A)!important}
+html[data-theme="dark"] [fill="#5F5E5A"]{fill:var(--tc-5F5E5A)!important}
+html[data-theme="dark"] [stroke="#5F5E5A"]{stroke:var(--tc-5F5E5A)!important}
+html[data-theme="dark"] [fill="#0F6E56"]{fill:var(--tc-0F6E56)!important}
+html[data-theme="dark"] [stroke="#0F6E56"]{stroke:var(--tc-0F6E56)!important}
+html[data-theme="dark"] [fill="#fff"]{fill:var(--tc-FFFFFF)!important}
+html[data-theme="dark"] [stroke="#fff"]{stroke:var(--tc-FFFFFF)!important}
+html[data-theme="dark"] [fill="#F1EFE8"]{fill:var(--tc-F1EFE8)!important}
+html[data-theme="dark"] [stroke="#F1EFE8"]{stroke:var(--tc-F1EFE8)!important}
+html[data-theme="dark"] [fill="#A32D2D"]{fill:var(--tc-A32D2D)!important}
+html[data-theme="dark"] [stroke="#A32D2D"]{stroke:var(--tc-A32D2D)!important}
+html[data-theme="dark"] [fill="#185FA5"]{fill:var(--tc-185FA5)!important}
+html[data-theme="dark"] [stroke="#185FA5"]{stroke:var(--tc-185FA5)!important}
+html[data-theme="dark"] [fill="#E1F5EE"]{fill:var(--tc-E1F5EE)!important}
+html[data-theme="dark"] [stroke="#E1F5EE"]{stroke:var(--tc-E1F5EE)!important}
+html[data-theme="dark"] [fill="#085041"]{fill:var(--tc-085041)!important}
+html[data-theme="dark"] [stroke="#085041"]{stroke:var(--tc-085041)!important}
+html[data-theme="dark"] [fill="#D85A30"]{fill:var(--tc-D85A30)!important}
+html[data-theme="dark"] [stroke="#D85A30"]{stroke:var(--tc-D85A30)!important}
+html[data-theme="dark"] [fill="#FAECE7"]{fill:var(--tc-FAECE7)!important}
+html[data-theme="dark"] [stroke="#FAECE7"]{stroke:var(--tc-FAECE7)!important}
+html[data-theme="dark"] [fill="#888780"]{fill:var(--tc-888780)!important}
+html[data-theme="dark"] [stroke="#888780"]{stroke:var(--tc-888780)!important}
+html[data-theme="dark"] [fill="#534AB7"]{fill:var(--tc-534AB7)!important}
+html[data-theme="dark"] [stroke="#534AB7"]{stroke:var(--tc-534AB7)!important}
+html[data-theme="dark"] [fill="#B4B2A9"]{fill:var(--tc-B4B2A9)!important}
+html[data-theme="dark"] [stroke="#B4B2A9"]{stroke:var(--tc-B4B2A9)!important}
+}
+</style>
+<!-- WBKIT:START v1.0.0 · 构建时内联 WBKit UI 与 MathML 排版；零外链 -->
+<meta name="wbk-version" content="1.0.0">
+<style id="wbk-tokens">
+/* WorkBuddy Courseware UI Kit · tokens v1.0
+   只新增 wbk- 前缀令牌并映射到既有变量；不请求字体、图片或任何网络资源。 */
+:root{
+  --wbk-font-sans:"Times New Roman",var(--sans,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",serif);
+  --wbk-font-math:"Times New Roman","Cambria Math","Latin Modern Math","STIX Two Math",serif;
+  --wbk-font-mono:var(--mono,ui-monospace,SFMono-Regular,Consolas,monospace);
+  --wbk-fs-body:16px; --wbk-fs-small:12.5px; --wbk-fs-formula:1.06em;
+  --wbk-lh-body:1.85; --wbk-lh-formula:1.7;
+  --wbk-space-1:4px; --wbk-space-2:8px; --wbk-space-3:12px; --wbk-space-4:16px;
+  --wbk-space-5:24px; --wbk-space-6:32px; --wbk-space-7:48px; --wbk-space-8:64px;
+  --wbk-radius-sm:9px; --wbk-radius-md:12px; --wbk-radius-lg:16px;
+  --wbk-control-h:38px; --wbk-touch-h:44px; --wbk-nav-h:58px; --wbk-content-w:1160px;
+  --wbk-focus:#185FA5; --wbk-formula-bg:rgba(75,66,174,.045); --wbk-formula-line:rgba(75,66,174,.18);
+  --wbk-ease:cubic-bezier(.22,.61,.36,1); --wbk-duration:160ms;
+}
+html[data-theme="dark"]{
+  --wbk-focus:#A79FF7; --wbk-formula-bg:rgba(142,134,242,.075); --wbk-formula-line:rgba(167,159,247,.24);
+}
+html[data-wbk-font="large"]{--wbk-fs-body:17.5px}
+html[data-wbk-font="xlarge"]{--wbk-fs-body:19px}
+@media print{:root{--wbk-fs-body:11.5pt;--wbk-formula-bg:transparent;--wbk-formula-line:rgba(0,0,0,.18)}}
+</style>
+<style id="wbk-skin">
+/* WorkBuddy Courseware UI Kit · skin v1.0。所有新增类均以 wbk- 隔离。 */
+/* 专题页没有讲次外壳的 --surface 等变量；仅在 html.wbk-topic 上补齐套件所需映射。 */
+html.wbk-topic{
+  --bg:#FAFAF8; --surface:#FFFFFF; --surface-2:#F1EFE8; --surface-3:#E4E2DC;
+  --ink:#2C2C2A; --ink-2:#3B3934; --muted:#5F5E5A; --faint:#888780;
+  --line:rgba(0,0,0,.22); --line-soft:rgba(0,0,0,.12);
+  --primary:#534AB7; --primary-2:#6A61D6; --primary-ink:#453CA0; --primary-soft:#EEEDFB;
+  --ok:#0F6E56; --warn:#854F0B; --danger:#A32D2D; --blue:#185FA5;
+  --shadow:0 1px 2px rgba(0,0,0,.05),0 8px 20px -12px rgba(0,0,0,.18);
+  --shadow-lg:0 18px 40px -24px rgba(0,0,0,.28);
+  --sans:"Microsoft YaHei","PingFang SC",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+}
+html{scroll-padding-top:calc(var(--wbk-nav-h) + 22px)}
+body{font-family:var(--wbk-font-sans);font-size:var(--wbk-fs-body);line-height:var(--wbk-lh-body)}
+::selection{background:color-mix(in srgb,var(--primary) 22%,transparent)}
+a,button,summary,input{ -webkit-tap-highlight-color:transparent }
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,[tabindex]:focus-visible{
+  outline:3px solid var(--wbk-focus);outline-offset:3px
+}
+.wbk-skip{position:fixed;left:16px;top:8px;z-index:1000;padding:9px 14px;border-radius:9px;
+  background:var(--surface);color:var(--primary-ink);border:2px solid var(--primary);transform:translateY(-160%)}
+.wbk-skip:focus{transform:none}
+.nav{box-shadow:0 1px 0 color-mix(in srgb,var(--primary) 5%,transparent)}
+.nav-inner{gap:10px}.nav-links{gap:0}.nav-links a{padding:8px 7px;font-size:12.5px;min-height:36px;display:inline-flex;align-items:center}
+.nav-links a.active{font-weight:650;box-shadow:inset 0 -2px var(--primary)}
+.icon-btn,.wbk-nav-btn{height:var(--wbk-control-h);min-width:var(--wbk-control-h);border:1px solid var(--line-soft);
+  border-radius:10px;background:var(--surface);color:var(--muted);display:inline-grid;place-items:center;
+  padding:0 10px;font:650 12.5px/1 var(--wbk-font-sans);cursor:pointer;transition:all var(--wbk-duration) var(--wbk-ease)}
+.icon-btn:hover,.wbk-nav-btn:hover,.wbk-nav-btn[aria-expanded="true"]{color:var(--primary-ink);border-color:var(--primary);background:var(--primary-soft)}
+.wbk-menu-wrap{position:relative;display:none}
+.wbk-toc{position:absolute;right:0;top:calc(100% + 12px);width:min(320px,calc(100vw - 32px));padding:10px;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--wbk-radius-md);box-shadow:var(--shadow-lg)}
+.wbk-toc[hidden]{display:none}.wbk-toc a{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 10px;
+  border-radius:8px;color:var(--ink-2);font-size:14px}.wbk-toc a::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--line)}
+.wbk-toc a:hover,.wbk-toc a.active{background:var(--primary-soft);color:var(--primary-ink)}.wbk-toc a.active::before{background:var(--primary)}
+.wbk-top{position:fixed;right:24px;bottom:88px;z-index:110;min-width:48px;height:48px;padding:0 13px;border:1px solid var(--line);
+  border-radius:999px;background:var(--surface);color:var(--primary-ink);box-shadow:var(--shadow-lg);cursor:pointer;
+  font:700 16px/1 var(--wbk-font-sans);display:flex;align-items:center;justify-content:center;gap:5px}
+.wbk-top[hidden]{display:none}.wbk-top span{font-size:12px}.wbk-top:hover{transform:translateY(-2px);border-color:var(--primary)}
+.wbk-float-tools{position:fixed;left:18px;bottom:18px;z-index:110;display:flex;gap:8px}
+.wbk-toast{position:fixed;left:50%;bottom:28px;z-index:200;transform:translate(-50%,12px);padding:8px 14px;
+  border-radius:999px;background:var(--ink);color:var(--bg);box-shadow:var(--shadow);font-size:12.5px;opacity:0;pointer-events:none;
+  transition:opacity var(--wbk-duration),transform var(--wbk-duration)}
+.wbk-toast.wbk-show{opacity:1;transform:translate(-50%,0)}
+.hero h1{text-wrap:balance}.sec-head{position:relative}.sec h2{text-wrap:balance;max-width:30ch}
+.btn.ghost{color:var(--ink);background:color-mix(in srgb,var(--surface) 76%,transparent)}
+.btn.ghost:hover{color:var(--primary-ink);border-color:var(--primary)}
+html[data-theme="dark"] .btn.ghost{color:var(--ink-2)}
+html[data-theme="dark"] .btn.ghost:hover{color:var(--primary)}
+.card,.q{border-color:color-mix(in srgb,var(--primary) 8%,var(--line-soft))}
+.q-h{font-family:var(--wbk-font-sans);font-weight:650;letter-spacing:.025em}
+.figcap,.foot{color:var(--muted)}
+.grid .cell span{font-variant-numeric:tabular-nums}.num,.ansline{font-variant-numeric:tabular-nums}
+details.wb-det>summary,.wb-ansbtn,#wbAnsAll{min-height:38px;box-sizing:border-box}
+#wbAnsBar{border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow-lg);backdrop-filter:blur(14px)}
+#wbAnsAll{cursor:pointer}.wb-ansbody{overflow-wrap:anywhere}
+/* MathML 与纯文本公式共用同一条基线、颜色和间距令牌。 */
+math{font-family:var(--wbk-font-math);font-size:var(--wbk-fs-formula);line-height:var(--wbk-lh-formula);color:inherit}
+math:not([display="block"]){max-width:none;vertical-align:baseline;padding:0 .02em}
+.wbk-formula{display:block;max-width:100%;margin:14px 0;padding:12px 14px;overflow-x:auto;overflow-y:hidden;
+  border:1px solid var(--wbk-formula-line);border-radius:var(--wbk-radius-sm);background:var(--wbk-formula-bg);
+  box-decoration-break:clone;-webkit-box-decoration-break:clone;scrollbar-width:thin;scrollbar-color:var(--primary) transparent}
+.wbk-formula math[display="block"]{display:block math;margin:0 auto;text-align:center;line-height:1.8}
+.wbk-formula:focus-visible{outline-offset:2px}
+.fx,.wbk-fx{font-family:var(--wbk-font-math);font-size:1em;line-height:1.8;border:1px solid var(--wbk-formula-line);
+  background:var(--wbk-formula-bg);border-radius:7px;padding:3px 9px;display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
+.path-step .fx{margin-top:9px;background:var(--wbk-formula-bg);font-family:var(--wbk-font-math);font-size:1em}
+.q-t,.note,.concl p,.tbl td{overflow-wrap:anywhere}
+@media (max-width:1080px){.wbk-menu-wrap{display:block}.nav-links{display:none}}
+@media (max-width:900px){.wbk-top{right:18px;bottom:86px}.sec h2{max-width:none}}
+@media (max-width:560px){
+  :root{--wbk-control-h:42px}.nav-inner{gap:8px}.nav-act{gap:6px}.wbk-nav-btn{padding:0 9px}
+  .wbk-top{width:46px;min-width:46px;height:46px;padding:0;right:14px}.wbk-top span{display:none}
+  .wbk-formula{margin:12px 0;padding:10px 11px}.doc{overflow:visible}
+  details.wb-det>summary,.wb-ansbtn,#wbAnsAll{min-height:44px}.ogrid{gap:8px}
+}
+@media (prefers-reduced-motion:reduce){.wbk-top,.wbk-toast,.wbk-nav-btn{transition:none}.wbk-top:hover{transform:none}}
+@media print{
+  .wbk-skip,.wbk-top,.wbk-toast,.wbk-menu-wrap,.wbk-nav-btn,.wbk-float-tools{display:none!important}
+  body{font-size:var(--wbk-fs-body)}.wbk-formula{overflow:visible;break-inside:avoid;page-break-inside:avoid;padding:7pt 8pt;margin:7pt 0}
+  .wbk-formula math[display="block"]{font-size:10.5pt}
+  .fx,.wbk-fx{overflow:visible;break-inside:avoid}
+  .q,.card,.concl,.path-step{break-inside:avoid;page-break-inside:avoid}
+  details.wb-det>summary{display:none!important}.wb-ansbtn{display:none!important}
+}
+</style>
+<style id="wbk-font-scale">
+@media screen {
+html[data-wbk-font="large"] main.doc .tbl th,
+  html[data-wbk-font="large"] .wrap div.note,
+  html[data-wbk-font="large"] main:not(.doc) div.note{font-size:13.67188px}
+html[data-wbk-font="large"] main.doc table{font-size:14px}
+html[data-wbk-font="large"] main.doc table.cmp,
+  html[data-wbk-font="large"] main.doc .q p,
+  html[data-wbk-font="large"] main.doc .hint,
+  html[data-wbk-font="large"] main.doc .q-origin,
+  html[data-wbk-font="large"] main.doc .intro,
+  html[data-wbk-font="large"] main.doc .sub,
+  html[data-wbk-font="large"] main.doc .key,
+  html[data-wbk-font="large"] main.doc .sol,
+  html[data-wbk-font="large"] main.doc .pit,
+  html[data-wbk-font="large"] main.doc .note-fold-lead,
+  html[data-wbk-font="large"] main.doc .law .item,
+  html[data-wbk-font="large"] main.doc details.more .more-body,
+  html[data-wbk-font="large"] .sub,
+  html[data-wbk-font="large"] .wrap .sub,
+  html[data-wbk-font="large"] main:not(.doc) .sub,
+  html[data-wbk-font="large"] .wrap .intro,
+  html[data-wbk-font="large"] main:not(.doc) .intro,
+  html[data-wbk-font="large"] .wrap .phase,
+  html[data-wbk-font="large"] main:not(.doc) .phase,
+  html[data-wbk-font="large"] .wrap .sol,
+  html[data-wbk-font="large"] main:not(.doc) .sol,
+  html[data-wbk-font="large"] .wrap .key,
+  html[data-wbk-font="large"] main:not(.doc) .key,
+  html[data-wbk-font="large"] .wrap .pit,
+  html[data-wbk-font="large"] main:not(.doc) .pit,
+  html[data-wbk-font="large"] .wrap .verdict,
+  html[data-wbk-font="large"] main:not(.doc) .verdict,
+  html[data-wbk-font="large"] .wrap .warn,
+  html[data-wbk-font="large"] main:not(.doc) .warn,
+  html[data-wbk-font="large"] .wrap .src,
+  html[data-wbk-font="large"] main:not(.doc) .src,
+  html[data-wbk-font="large"] .wrap .steps,
+  html[data-wbk-font="large"] main:not(.doc) .steps,
+  html[data-wbk-font="large"] .wrap p.note,
+  html[data-wbk-font="large"] main:not(.doc) p.note,
+  html[data-wbk-font="large"] .wrap table:not(:has(tr.grp)),
+  html[data-wbk-font="large"] main:not(.doc) table:not(:has(tr.grp)){font-size:14.21875px}
+html[data-wbk-font="large"] main.doc .ansline,
+  html[data-wbk-font="large"] main.doc .tbl,
+  html[data-wbk-font="large"] main.doc .dstep,
+  html[data-wbk-font="large"] main.doc .path-step p,
+  html[data-wbk-font="large"] main.doc .structure-selftest .note,
+  html[data-wbk-font="large"] .wrap .opt,
+  html[data-wbk-font="large"] main:not(.doc) .opt,
+  html[data-wbk-font="large"] .wrap div.q p,
+  html[data-wbk-font="large"] main:not(.doc) div.q p,
+  html[data-wbk-font="large"] .wrap table:has(tr.grp) th,
+  html[data-wbk-font="large"] main:not(.doc) table:has(tr.grp) th,
+  html[data-wbk-font="large"] .wrap table:has(tr.grp) td,
+  html[data-wbk-font="large"] main:not(.doc) table:has(tr.grp) td,
+  html[data-wbk-font="large"] .wrap ol.steps,
+  html[data-wbk-font="large"] main:not(.doc) ol.steps,
+  html[data-wbk-font="large"] .wrap .why,
+  html[data-wbk-font="large"] main:not(.doc) .why{font-size:14.76562px}
+html[data-wbk-font="large"] main.doc .ex,
+  html[data-wbk-font="large"] main.doc .opts,
+  html[data-wbk-font="large"] main.doc .opt,
+  html[data-wbk-font="large"] main.doc .take-item p{font-size:15.09375px}
+html[data-wbk-font="large"] main.doc .why,
+  html[data-wbk-font="large"] main.doc .deriv-lead,
+  html[data-wbk-font="large"] main.doc .tipbox,
+  html[data-wbk-font="large"] main.doc details.structure-answer .answer-body,
+  html[data-wbk-font="large"] .wrap details.structure-answer .answer-body,
+  html[data-wbk-font="large"] main:not(.doc) details.structure-answer .answer-body,
+  html[data-wbk-font="large"] main:not(.doc) .opt,
+  html[data-wbk-font="large"] .wrap .lead,
+  html[data-wbk-font="large"] main:not(.doc) .lead,
+  html[data-wbk-font="large"] .wrap p.q,
+  html[data-wbk-font="large"] main:not(.doc) p.q,
+  html[data-wbk-font="large"] .wrap .stem,
+  html[data-wbk-font="large"] main:not(.doc) .stem,
+  html[data-wbk-font="large"] .wrap table:has(tr.grp) tr.grp td,
+  html[data-wbk-font="large"] main:not(.doc) table:has(tr.grp) tr.grp td,
+  html[data-wbk-font="large"] .wrap tr.grp td,
+  html[data-wbk-font="large"] main:not(.doc) tr.grp td{font-size:15.3125px}
+html[data-wbk-font="large"] main.doc .note,
+  html[data-wbk-font="large"] main.doc .structure-guide,
+  html[data-wbk-font="large"] main.doc .concl p,
+  html[data-wbk-font="large"] main.doc .q-full,
+  html[data-wbk-font="large"] main.doc .q-full p,
+  html[data-wbk-font="large"] main.doc .path-step h4{font-size:15.85938px}
+html[data-wbk-font="large"] main.doc .q-t{font-size:16.95312px}
+html[data-wbk-font="large"] main.doc .thesis .q-t{font-size:17.5px}
+html[data-wbk-font="large"] main.doc .sec-lead,
+  html[data-wbk-font="large"] main.doc .hero-lead{font-size:18.04688px}
+html[data-wbk-font="large"] main.doc .thesis .lead-line{font-size:18.59375px}
+html[data-wbk-font="large"] .wrap p[style*="font-size:13px"],
+  html[data-wbk-font="large"] main:not(.doc) p[style*="font-size:13px"]{font-size:14.21875px !important}
+html[data-wbk-font="xlarge"] main.doc .tbl th,
+  html[data-wbk-font="xlarge"] .wrap div.note,
+  html[data-wbk-font="xlarge"] main:not(.doc) div.note{font-size:14.84375px}
+html[data-wbk-font="xlarge"] main.doc table{font-size:15.2px}
+html[data-wbk-font="xlarge"] main.doc table.cmp,
+  html[data-wbk-font="xlarge"] main.doc .q p,
+  html[data-wbk-font="xlarge"] main.doc .hint,
+  html[data-wbk-font="xlarge"] main.doc .q-origin,
+  html[data-wbk-font="xlarge"] main.doc .intro,
+  html[data-wbk-font="xlarge"] main.doc .sub,
+  html[data-wbk-font="xlarge"] main.doc .key,
+  html[data-wbk-font="xlarge"] main.doc .sol,
+  html[data-wbk-font="xlarge"] main.doc .pit,
+  html[data-wbk-font="xlarge"] main.doc .note-fold-lead,
+  html[data-wbk-font="xlarge"] main.doc .law .item,
+  html[data-wbk-font="xlarge"] main.doc details.more .more-body,
+  html[data-wbk-font="xlarge"] .sub,
+  html[data-wbk-font="xlarge"] .wrap .sub,
+  html[data-wbk-font="xlarge"] main:not(.doc) .sub,
+  html[data-wbk-font="xlarge"] .wrap .intro,
+  html[data-wbk-font="xlarge"] main:not(.doc) .intro,
+  html[data-wbk-font="xlarge"] .wrap .phase,
+  html[data-wbk-font="xlarge"] main:not(.doc) .phase,
+  html[data-wbk-font="xlarge"] .wrap .sol,
+  html[data-wbk-font="xlarge"] main:not(.doc) .sol,
+  html[data-wbk-font="xlarge"] .wrap .key,
+  html[data-wbk-font="xlarge"] main:not(.doc) .key,
+  html[data-wbk-font="xlarge"] .wrap .pit,
+  html[data-wbk-font="xlarge"] main:not(.doc) .pit,
+  html[data-wbk-font="xlarge"] .wrap .verdict,
+  html[data-wbk-font="xlarge"] main:not(.doc) .verdict,
+  html[data-wbk-font="xlarge"] .wrap .warn,
+  html[data-wbk-font="xlarge"] main:not(.doc) .warn,
+  html[data-wbk-font="xlarge"] .wrap .src,
+  html[data-wbk-font="xlarge"] main:not(.doc) .src,
+  html[data-wbk-font="xlarge"] .wrap .steps,
+  html[data-wbk-font="xlarge"] main:not(.doc) .steps,
+  html[data-wbk-font="xlarge"] .wrap p.note,
+  html[data-wbk-font="xlarge"] main:not(.doc) p.note,
+  html[data-wbk-font="xlarge"] .wrap table:not(:has(tr.grp)),
+  html[data-wbk-font="xlarge"] main:not(.doc) table:not(:has(tr.grp)){font-size:15.4375px}
+html[data-wbk-font="xlarge"] main.doc .ansline,
+  html[data-wbk-font="xlarge"] main.doc .tbl,
+  html[data-wbk-font="xlarge"] main.doc .dstep,
+  html[data-wbk-font="xlarge"] main.doc .path-step p,
+  html[data-wbk-font="xlarge"] main.doc .structure-selftest .note,
+  html[data-wbk-font="xlarge"] .wrap .opt,
+  html[data-wbk-font="xlarge"] main:not(.doc) .opt,
+  html[data-wbk-font="xlarge"] .wrap div.q p,
+  html[data-wbk-font="xlarge"] main:not(.doc) div.q p,
+  html[data-wbk-font="xlarge"] .wrap table:has(tr.grp) th,
+  html[data-wbk-font="xlarge"] main:not(.doc) table:has(tr.grp) th,
+  html[data-wbk-font="xlarge"] .wrap table:has(tr.grp) td,
+  html[data-wbk-font="xlarge"] main:not(.doc) table:has(tr.grp) td,
+  html[data-wbk-font="xlarge"] .wrap ol.steps,
+  html[data-wbk-font="xlarge"] main:not(.doc) ol.steps,
+  html[data-wbk-font="xlarge"] .wrap .why,
+  html[data-wbk-font="xlarge"] main:not(.doc) .why{font-size:16.03125px}
+html[data-wbk-font="xlarge"] main.doc .ex,
+  html[data-wbk-font="xlarge"] main.doc .opts,
+  html[data-wbk-font="xlarge"] main.doc .opt,
+  html[data-wbk-font="xlarge"] main.doc .take-item p{font-size:16.3875px}
+html[data-wbk-font="xlarge"] main.doc .why,
+  html[data-wbk-font="xlarge"] main.doc .deriv-lead,
+  html[data-wbk-font="xlarge"] main.doc .tipbox,
+  html[data-wbk-font="xlarge"] main.doc details.structure-answer .answer-body,
+  html[data-wbk-font="xlarge"] .wrap details.structure-answer .answer-body,
+  html[data-wbk-font="xlarge"] main:not(.doc) details.structure-answer .answer-body,
+  html[data-wbk-font="xlarge"] main:not(.doc) .opt,
+  html[data-wbk-font="xlarge"] .wrap .lead,
+  html[data-wbk-font="xlarge"] main:not(.doc) .lead,
+  html[data-wbk-font="xlarge"] .wrap p.q,
+  html[data-wbk-font="xlarge"] main:not(.doc) p.q,
+  html[data-wbk-font="xlarge"] .wrap .stem,
+  html[data-wbk-font="xlarge"] main:not(.doc) .stem,
+  html[data-wbk-font="xlarge"] .wrap table:has(tr.grp) tr.grp td,
+  html[data-wbk-font="xlarge"] main:not(.doc) table:has(tr.grp) tr.grp td,
+  html[data-wbk-font="xlarge"] .wrap tr.grp td,
+  html[data-wbk-font="xlarge"] main:not(.doc) tr.grp td{font-size:16.625px}
+html[data-wbk-font="xlarge"] main.doc .note,
+  html[data-wbk-font="xlarge"] main.doc .structure-guide,
+  html[data-wbk-font="xlarge"] main.doc .concl p,
+  html[data-wbk-font="xlarge"] main.doc .q-full,
+  html[data-wbk-font="xlarge"] main.doc .q-full p,
+  html[data-wbk-font="xlarge"] main.doc .path-step h4{font-size:17.21875px}
+html[data-wbk-font="xlarge"] main.doc .q-t{font-size:18.40625px}
+html[data-wbk-font="xlarge"] main.doc .thesis .q-t{font-size:19px}
+html[data-wbk-font="xlarge"] main.doc .sec-lead,
+  html[data-wbk-font="xlarge"] main.doc .hero-lead{font-size:19.59375px}
+html[data-wbk-font="xlarge"] main.doc .thesis .lead-line{font-size:20.1875px}
+html[data-wbk-font="xlarge"] .wrap p[style*="font-size:13px"],
+  html[data-wbk-font="xlarge"] main:not(.doc) p[style*="font-size:13px"]{font-size:15.43750px !important}
+}
+</style>
+<style id="wbk-font-scale-print">
+@media print{
+  html[data-wbk-font="large"],html[data-wbk-font="xlarge"]{--wbk-fs-body:11.5pt}
+}
+</style>
+<style id="wbk-h2-width">
+@media screen and (min-width:901px){
+  .sec-head h2{max-width:none}
+}
+</style>
+<style id="wbk-text-contrast">
+@media screen{
+/* 浅色主题：橙/橙红/红与中性灰文字加深到同色系，对白/卡片底 ≥4.5:1 */
+html:not([data-theme="dark"]) svg text[fill="#D97706"],
+html:not([data-theme="dark"]) svg tspan[fill="#D97706"]{fill:#994B00!important}
+html:not([data-theme="dark"]) svg text[fill="#D85A30"],
+html:not([data-theme="dark"]) svg tspan[fill="#D85A30"]{fill:#A33D12!important}
+html:not([data-theme="dark"]) svg text[fill="#E24B4A"],
+html:not([data-theme="dark"]) svg tspan[fill="#E24B4A"]{fill:#B3261F!important}
+html:not([data-theme="dark"]) svg text[fill="#8A8A84"],
+html:not([data-theme="dark"]) svg tspan[fill="#8A8A84"]{fill:#5F5E5A!important}
+html:not([data-theme="dark"]) svg text[fill="#8A8882"],
+html:not([data-theme="dark"]) svg tspan[fill="#8A8882"]{fill:#5F5E5A!important}
+html:not([data-theme="dark"]) svg text[fill="#888780"],
+html:not([data-theme="dark"]) svg tspan[fill="#888780"]{fill:#5F5E5A!important}
+html:not([data-theme="dark"]) svg text[fill="#7A7872"],
+html:not([data-theme="dark"]) svg tspan[fill="#7A7872"]{fill:#5F5E5A!important}
+html:not([data-theme="dark"]) svg text[fill="#9C9A92"],
+html:not([data-theme="dark"]) svg tspan[fill="#9C9A92"]{fill:#5F5E5A!important}
+/* 深色主题：每个 SVG 只做一次背景变量判定，文字按变量取色 */
+html[data-theme="dark"] svg{--wbk-tc-D97706:#F5B544;--wbk-tc-D85A30:#E3A28C;--wbk-tc-E24B4A:#E68A89;--wbk-tc-185FA5:#74BCF2;--wbk-tc-0F6E56:#4ADE80;--wbk-tc-5F5E5A:#C9C6BD;--wbk-tc-854F0B:#F5B544;--wbk-tc-A32D2D:#FF8F8F;--wbk-tc-534AB7:#A79FF7;--wbk-tc-8A8A84:#C9C6BD;--wbk-tc-8A8882:#C9C6BD;--wbk-tc-888780:#C9C6BD;--wbk-tc-7A7872:#C9C6BD;--wbk-tc-9C9A92:#C9C6BD;--wbk-tc-halo:var(--viz-bg,#0B1220)}
+html[data-theme="dark"] svg:has(> rect[x="0"][y="0"][fill="#fff"]),
+html[data-theme="dark"] svg:has(> rect[x="0"][y="0"][fill="#ffffff"]),
+html[data-theme="dark"] svg:has(> rect[x="0"][y="0"][fill="white"]),
+html[data-theme="dark"] svg:has(> rect[x="0"][y="0"][fill="#F5F8FC"]){--wbk-tc-D97706:#994B00;--wbk-tc-D85A30:#A33D12;--wbk-tc-E24B4A:#B3261F;--wbk-tc-185FA5:#185FA5;--wbk-tc-0F6E56:#0F6E56;--wbk-tc-5F5E5A:#5F5E5A;--wbk-tc-854F0B:#854F0B;--wbk-tc-A32D2D:#A32D2D;--wbk-tc-534AB7:#534AB7;--wbk-tc-8A8A84:#5F5E5A;--wbk-tc-8A8882:#5F5E5A;--wbk-tc-888780:#5F5E5A;--wbk-tc-7A7872:#5F5E5A;--wbk-tc-9C9A92:#5F5E5A;--wbk-tc-halo:#FFFFFF}
+html[data-theme="dark"] svg text[fill="#D97706"],
+html[data-theme="dark"] svg tspan[fill="#D97706"]{fill:var(--wbk-tc-D97706,#F5B544)!important}
+html[data-theme="dark"] svg text[fill="#D85A30"],
+html[data-theme="dark"] svg tspan[fill="#D85A30"]{fill:var(--wbk-tc-D85A30,#E3A28C)!important}
+html[data-theme="dark"] svg text[fill="#E24B4A"],
+html[data-theme="dark"] svg tspan[fill="#E24B4A"]{fill:var(--wbk-tc-E24B4A,#E68A89)!important}
+html[data-theme="dark"] svg text[fill="#185FA5"],
+html[data-theme="dark"] svg tspan[fill="#185FA5"]{fill:var(--wbk-tc-185FA5,#74BCF2)!important}
+html[data-theme="dark"] svg text[fill="#0F6E56"],
+html[data-theme="dark"] svg tspan[fill="#0F6E56"]{fill:var(--wbk-tc-0F6E56,#4ADE80)!important}
+html[data-theme="dark"] svg text[fill="#5F5E5A"],
+html[data-theme="dark"] svg tspan[fill="#5F5E5A"]{fill:var(--wbk-tc-5F5E5A,#C9C6BD)!important}
+html[data-theme="dark"] svg text[fill="#854F0B"],
+html[data-theme="dark"] svg tspan[fill="#854F0B"]{fill:var(--wbk-tc-854F0B,#F5B544)!important}
+html[data-theme="dark"] svg text[fill="#A32D2D"],
+html[data-theme="dark"] svg tspan[fill="#A32D2D"]{fill:var(--wbk-tc-A32D2D,#FF8F8F)!important}
+html[data-theme="dark"] svg text[fill="#534AB7"],
+html[data-theme="dark"] svg tspan[fill="#534AB7"]{fill:var(--wbk-tc-534AB7,#A79FF7)!important}
+html[data-theme="dark"] svg text[fill="#8A8A84"],
+html[data-theme="dark"] svg tspan[fill="#8A8A84"]{fill:var(--wbk-tc-8A8A84,#C9C6BD)!important}
+html[data-theme="dark"] svg text[fill="#8A8882"],
+html[data-theme="dark"] svg tspan[fill="#8A8882"]{fill:var(--wbk-tc-8A8882,#C9C6BD)!important}
+html[data-theme="dark"] svg text[fill="#888780"],
+html[data-theme="dark"] svg tspan[fill="#888780"]{fill:var(--wbk-tc-888780,#C9C6BD)!important}
+html[data-theme="dark"] svg text[fill="#7A7872"],
+html[data-theme="dark"] svg tspan[fill="#7A7872"]{fill:var(--wbk-tc-7A7872,#C9C6BD)!important}
+html[data-theme="dark"] svg text[fill="#9C9A92"],
+html[data-theme="dark"] svg tspan[fill="#9C9A92"]{fill:var(--wbk-tc-9C9A92,#C9C6BD)!important}
+html[data-theme="dark"] svg text[paint-order="stroke"],
+html[data-theme="dark"] svg tspan[paint-order="stroke"],
+html[data-theme="dark"] svg text[paint-order="stroke"] tspan{stroke:var(--wbk-tc-halo)!important}
+}
+</style>
+<!-- WBKIT:END -->
 <meta name="author" content="Lemin Huang">
 <style>
 .course-credit {
@@ -45,8 +476,13 @@
 </style>
 </head>
 <body>
-<a href="index.html" style="position:fixed;top:12px;right:12px;z-index:999;background:#534AB7;color:#fff;padding:7px 14px;border-radius:999px;font-size:13px;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.18);">⌂ 返回目录</a>
-<div class="wrap">
+<!-- WBKit shell：apply 脚本注入 body 起点；交互按钮由 shell.js 幂等创建。 -->
+<a class="wbk-skip" href="#wbk-main">跳至正文</a>
+<button class="wbk-top" id="wbkTop" type="button" aria-label="返回页首" title="返回页首" hidden>↑<span>顶部</span></button>
+<div class="wbk-toast" id="wbkToast" role="status" aria-live="polite" aria-atomic="true"></div>
+<button id="themeBtn" type="button" aria-label="切换到深色模式" title="切换深色 / 浅色">深色</button>
+<a href="index.html" style="position:fixed;top:12px;right:12px;z-index:999;background:var(--tc-534AB7, #534AB7);color:var(--tc-FFFFFF, #fff);padding:7px 14px;border-radius:999px;font-size:13px;text-decoration:none;box-shadow:0 2px 8px rgba(var(--tc-shadow-rgb,0,0,0),.18);">⌂ 返回目录</a>
+<div class="wrap" id="wbk-main">
   <h1>打点计时器与纸带分析<span class="course-credit" aria-label="课件制作 Lemin Huang">Lemin Huang</span></h1>
   <p class="sub">仪器认识 ｜ 打点过程模拟 ｜ 纸带求速度与加速度 ｜ 实验操作纪律</p>
 
@@ -65,11 +501,11 @@
   </div>
 
   <h2>二、打点过程模拟</h2>
-  <p class="intro">拖动滑块改变小车的 v₀ 和 a，看纸带上点距怎么变：匀速 → 点距均匀；加速 → 点距越来越大。默认每 5 个间隔取一个<b>计数点</b>，即 T = 0.1 s。调节时每格为 0.02 s。</p>
+  <p class="intro">拖动滑块改变小车的 <math><mrow><msub><mi>v</mi><mn>0</mn></msub></mrow></math> 和 a，看纸带上点距怎么变：匀速 → 点距均匀；加速 → 点距越来越大。默认每 5 个间隔取一个<b>计数点</b>，即 <math><mrow><mrow><mi>T</mi><mo>=</mo><mn>0.1</mn><mi mathvariant="normal">s</mi></mrow></mrow></math>。调节时每格为 0.02 s。</p>
   <div class="card">
     <div class="ctls">
-      <label class="ctl">v₀ = <b id="b10">0.40</b> m/s<input type="range" id="s10" min="0" max="1.2" step="0.05" value="0.4" style="width:150px"></label>
-      <label class="ctl">a = <b id="b11">1.2</b> m/s²<input type="range" id="s11" min="0" max="3" step="0.1" value="1.2" style="width:150px"></label>
+      <label class="ctl"><math><mrow><msub><mi>v</mi><mn>0</mn></msub></mrow></math> = <b id="b10">0.40</b> <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><mi mathvariant="normal">s</mi></mrow></mrow></math><input type="range" id="s10" min="0" max="1.2" step="0.05" value="0.4" style="width:150px"></label>
+      <label class="ctl">a = <b id="b11">1.2</b> <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><msup><mi mathvariant="normal">s</mi><mn>2</mn></msup></mrow></mrow></math><input type="range" id="s11" min="0" max="3" step="0.1" value="1.2" style="width:150px"></label>
       <label class="ctl">计数间隔 T = <b id="b12">0.10</b> s<input type="range" id="s12" min="0.06" max="0.12" step="0.02" value="0.10" style="width:150px"></label>
     </div>
     <svg id="svg1" viewBox="0 0 680 200" width="100%" role="img" aria-label="打点纸带模拟"></svg>
@@ -80,12 +516,12 @@
   <p class="intro">上面的卡片里其实藏了纸带分析的两个标准动作——它们的正确性可以实时验证：</p>
   <div class="card">
     <div class="metrics grid">
-      <div class="metric"><div class="lab">计数点 2 的瞬时速度（x₁ 为第 0 到第 1 点的位移）<br>vₙ = (xₙ + xₙ₊₁) / 2T</div><div class="val ok" id="mVn">—</div></div>
-      <div class="metric"><div class="lab">该点真实速度 v₀ + 2aT</div><div class="val info" id="mVt">—</div></div>
-      <div class="metric"><div class="lab">求加速度：逐差法<br>a = (x₄+x₅+x₆−x₁−x₂−x₃)/9T²</div><div class="val bad" id="mAf">—</div></div>
+      <div class="metric"><div class="lab">计数点 2 的瞬时速度（<math><mrow><msub><mi>x</mi><mn>1</mn></msub></mrow></math> 为第 0 到第 1 点的位移）<br><math><mrow><mrow><msub><mi>v</mi><mi>n</mi></msub><mo>=</mo><mfrac><mrow><msub><mi>x</mi><mi>n</mi></msub><mo>+</mo><msub><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><mrow><mn>2</mn><mi>T</mi></mrow></mfrac></mrow></mrow></math></div><div class="val ok" id="mVn">—</div></div>
+      <div class="metric"><div class="lab">该点真实速度 <math><mrow><mrow><msub><mi>v</mi><mn>0</mn></msub><mo>+</mo><mn>2</mn><mi>a</mi><mi>T</mi></mrow></mrow></math></div><div class="val info" id="mVt">—</div></div>
+      <div class="metric"><div class="lab">求加速度：逐差法<br><math><mrow><mrow><mi>a</mi><mo>=</mo><mfrac><mrow><msub><mi>x</mi><mn>4</mn></msub><mo>+</mo><msub><mi>x</mi><mn>5</mn></msub><mo>+</mo><msub><mi>x</mi><mn>6</mn></msub><mo>−</mo><msub><mi>x</mi><mn>1</mn></msub><mo>−</mo><msub><mi>x</mi><mn>2</mn></msub><mo>−</mo><msub><mi>x</mi><mn>3</mn></msub></mrow><mrow><mn>9</mn><msup><mi>T</mi><mn>2</mn></msup></mrow></mfrac></mrow></mrow></math></div><div class="val bad" id="mAf">—</div></div>
       <div class="metric"><div class="lab">设定的真实 a</div><div class="val" id="mAt">—</div></div>
     </div>
-    <p style="font-size:13px;color:#5F5E5A;margin:6px 0 0;">为什么"平均速度 = 中间时刻瞬时速度"？因为匀变速的 v–t 图是直线，梯形中位线正好在 t/2 处——平均速度被中间时刻"原价买断"。一般变速运动中，用邻近两段的平均速度估计瞬时速度通常只是近似。</p>
+    <p style="font-size:13px;color:var(--tc-5F5E5A, #5F5E5A);margin:6px 0 0;">为什么"平均速度 = 中间时刻瞬时速度"？因为匀变速的 v–t 图是直线，梯形中位线正好在 t/2 处——平均速度被中间时刻"原价买断"。一般变速运动中，用邻近两段的平均速度估计瞬时速度通常只是近似。</p>
   </div>
 
   <h2>四、实验操作纪律（步骤 + 易错）</h2>
@@ -94,8 +530,8 @@
     <div class="step"><div class="no">2</div><div>小车应<b>靠近打点计时器</b>释放，充分利用纸带长度。</div></div>
     <div class="step"><div class="no">3</div><div>纸带穿过限位孔时保持<b>与限位孔平行</b>，减小摩擦阻力带来的系统误差。</div></div>
     <div class="step"><div class="no">4</div><div>实验结束<b>先断开电源</b>再取纸带。</div></div>
-    <div class="step"><div class="no">5</div><div>数据处理：舍去开头过密的点，选取清晰的点作为计数点（每 5 个间隔取一个 → T = 0.1 s）。</div></div>
-    <div class="pit">易错点：把"打点周期 0.02 s"和"计数点间隔 0.1 s"混用。题目若说"每两个计数点间还有 4 个点"，间隔是 5×0.02 = 0.1 s，不是 0.08 s。</div>
+    <div class="step"><div class="no">5</div><div>数据处理：舍去开头过密的点，选取清晰的点作为计数点（每 5 个间隔取一个 → <math><mrow><mrow><mi>T</mi><mo>=</mo><mn>0.1</mn><mi mathvariant="normal">s</mi></mrow></mrow></math>）。</div></div>
+    <div class="pit">易错点：把"打点周期 0.02 s"和"计数点间隔 0.1 s"混用。题目若说"每两个计数点间还有 4 个点"，间隔是 <math><mrow><mrow><mrow><mn>5</mn><mo>×</mo><mn>0.02</mn></mrow><mo>=</mo><mn>0.1</mn></mrow></mrow></math> s，不是 0.08 s。</div>
     <div class="pit">易错点：等时间隔内，点距小表示该段平均速率小（不折返）。只有已知一直加速时，才可由密到疏推断先后。</div>
   </div>
 
@@ -122,14 +558,14 @@ for(let i=0;i<6;i++){const x1=ox+ss[i]*sc,x2=ox+ss[i+1]*sc;
 s+='<line x1="'+x1+'" y1="102" x2="'+x2+'" y2="102" stroke="#0F6E56" stroke-width="1.5"/>';
 s+='<line x1="'+x1+'" y1="97" x2="'+x1+'" y2="107" stroke="#0F6E56" stroke-width="1"/>';
 s+='<line x1="'+x2+'" y1="97" x2="'+x2+'" y2="107" stroke="#0F6E56" stroke-width="1"/>';
-s+='<text x="'+((x1+x2)/2)+'" y="124" font-size="12" fill="#085041" text-anchor="middle">x'+(i+1)+'</text>';}
+s+='<text x="'+((x1+x2)/2)+'" y="124" font-size="12" fill="#085041" text-anchor="middle">x<tspan baseline-shift="sub">'+(i+1)+'</tspan></text>';}
 s+='<text x="'+(ox+270)+'" y="150" font-size="12" fill="#5F5E5A" text-anchor="middle">计数点 0–6（每 '+Math.round(T*50)+' 个打点间隔取一个计数点，T 为计数间隔）</text>';
 g('svg1').innerHTML=ss[6]===0?'<circle cx="70" cy="70" r="4"/><text x="90" y="75">静止，计数点 0–6 全部重合</text>':s;
 let sc2='';
 for(let n=1;n<=5;n++){
 const vn=(xs[n-1]+xs[n])/(2*T);
 const vt=v0+a*T*n;
-sc2+='<div class="metric" style="background:#F1EFE8;border-radius:8px;padding:0.55rem 0.4rem;text-align:center;"><div style="font-size:12px;color:#5F5E5A;">计数点 '+n+'</div><div style="font-size:14px;font-weight:500;color:#0F6E56;">中间时刻法 '+vn.toFixed(3)+'</div><div style="font-size:12px;color:#185FA5;">真实 '+vt.toFixed(3)+' m/s</div></div>';
+sc2+='<div class="metric" style="background:var(--tc-F1EFE8, #F1EFE8);border-radius:8px;padding:0.55rem 0.4rem;text-align:center;"><div style="font-size:12px;color:var(--tc-5F5E5A, #5F5E5A);">计数点 '+n+'</div><div style="font-size:14px;font-weight:500;color:var(--tc-0F6E56, #0F6E56);">中间时刻法 '+vn.toFixed(3)+'</div><div style="font-size:12px;color:var(--tc-185FA5, #185FA5);">真实 '+vt.toFixed(3)+' m/s</div></div>';
 }
 g('vCards').innerHTML=sc2;
 const L=xs[0]+xs[1]+xs[2],R=xs[3]+xs[4]+xs[5],D=R-L;
@@ -141,5 +577,171 @@ g('mAt').textContent=a.toFixed(2)+' m/s²';
 ['s10','s11','s12'].forEach(i=>g(i).addEventListener('input',upd));upd();
 })();
 </script>
+
+<script id="topic-spec-js">
+(function(){
+'use strict';
+var SKIP={SCRIPT:1,STYLE:1,NOSCRIPT:1,TEXTAREA:1,OPTION:1,MATH:1,ANNOTATION:1,ANNOTATION_XML:1,TITLE:1,HEAD:1,TSPAN:1,MI:1,MO:1,MN:1,MTEXT:1,MROW:1,MSUB:1,MSUP:1,MSUBSUP:1,MFRAC:1,MSQRT:1,MFENCED:1,MSTYLE:1,MSPACE:1,SUP:1,SUB:1};
+var PATS=[
+ [/^(m\u00b7s\u207b\u00b9|m\u00b7s\u207b\u00b2|kg\u00b7m\/s|m\/s\u00b2|N\/m|m\/s|km\/s)/,'unit'],
+ [/^(N\u1d00|N\u0299)/,'prime'],
+ [/^([A-Za-z][\u2032]?)_([A-Za-z0-9]+)/,'asc'],
+ [/^([A-Za-z\u0394])([\u2080\u2081\u2082\u2083\u2084\u2085\u2086\u2087\u2088\u2089\u2099\u2098\u2096\u208a\u208b]+)([\u2032]?)([\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079]+)?/,'var'],
+ [/^10[\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079]+/,'ten'],
+ [/^([A-Za-z][\u2032]?)([\u2070\u00b9\u00b2\u00b3\u2074\u2075\u2076\u2077\u2078\u2079]+)/,'sup'],
+ [/^\u00bd/,'half'],
+ [/^([A-Za-z])\u2032/,'pr']
+];
+var SUB={'\u2080':'0','\u2081':'1','\u2082':'2','\u2083':'3','\u2084':'4','\u2085':'5','\u2086':'6','\u2087':'7','\u2088':'8','\u2089':'9','\u2099':'n','\u2098':'m','\u2096':'k','\u208a':'+','\u208b':'-'};
+var SUP={'\u2070':'0','\u00b9':'1','\u00b2':'2','\u00b3':'3','\u2074':'4','\u2075':'5','\u2076':'6','\u2077':'7','\u2078':'8','\u2079':'9'};
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function tag(n,c){return '<'+n+'>'+c+'</'+n+'>';}
+function subStr(raw){var s='',i;for(i=0;i<raw.length;i++)s+=(SUB[raw[i]]||raw[i]);return s;}
+function supStr(raw){var s='',i;for(i=0;i<raw.length;i++)s+=(SUP[raw[i]]||raw[i]);return s;}
+function tokenHtml(tok,kind,m){
+ if(kind==='pr'){return '';}
+ if(kind==='unit'){
+  if(tok==='m/s\u00b2')return 'm/s'+tag('sup','2');
+  if(tok==='m\u00b7s\u207b\u00b9')return 'm\u00b7s'+tag('sup','\u22121');
+  if(tok==='m\u00b7s\u207b\u00b2')return 'm\u00b7s'+tag('sup','\u22122');
+  return '';
+ }
+ if(kind==='prime'){return 'N'+tag('sub',tok==='N\u1d00'?'A':'B');}
+ if(kind==='half'){return '1/2';}
+ if(kind==='asc'){return esc(m[1])+tag('sub',esc(subStr(m[2])));}
+ if(kind==='ten'){return '10'+tag('sup',esc(supStr(tok.slice(2))));}
+ if(kind==='sup'){var base=m[1],pr='';if(base.indexOf('\u2032')>=0){base=base.replace('\u2032','');pr='\u2032';}return esc(base)+pr+tag('sup',esc(supStr(m[2])));}
+ if(kind==='var'){var raw=tok,base=raw[0],rest=raw.slice(1),prime=rest.indexOf('\u2032')>=0,j=0;rest=rest.replace('\u2032','');while(j<rest.length&&SUB[rest[j]])j++;var sb=rest.slice(0,j),sup=rest.slice(j);var out=esc(base);if(sb)out+=tag('sub',esc(subStr(sb)));if(sup)out+=tag('sup',esc(supStr(sup)));if(prime)out+='\u2032';return out;}
+ return '';
+}
+function matchHtml(text,i){var rest=text.slice(i),j;for(j=0;j<PATS.length;j++){var m=PATS[j][0].exec(rest);if(m){var h=tokenHtml(m[0],PATS[j][1],m);if(h)return {html:h,end:i+m[0].length};}}return null;}
+
+var NS='http://www.w3.org/2000/svg';
+function applySvg(root){var btn=document.getElementById('themeBtn');if(!btn)return;var key='wb-courseware-theme';var cur=root.getAttribute('data-theme')==='dark'?'dark':'light';function set(t){root.setAttribute('data-theme',t);btn.textContent=t==='dark'?'\u6d45\u8272':'\u6df1\u8272';btn.setAttribute('aria-label',t==='dark'?'\u5207\u6362\u5230\u6d45\u8272\u6a21\u5f0f':'\u5207\u6362\u5230\u6df1\u8272\u6a21\u5f0f');try{localStorage.setItem(key,t);}catch(e){}}btn.addEventListener('click',function(){set(root.getAttribute('data-theme')==='dark'?'light':'dark');});set(cur);}
+function tspan(text,shift,italic){var e=document.createElementNS(NS,'tspan');if(shift)e.setAttribute('baseline-shift',shift);if(italic)e.setAttribute('font-style','italic');e.textContent=text;return e;}
+function svgNodes(tok,kind,m){var out=[],base,sub,sup,i;
+ if(kind==='pr'){out.push(document.createTextNode(tok[0]));out.push(document.createTextNode('\u2032'));return out;}
+ if(kind==='unit'){if(tok==='m/s\u00b2'){out.push(document.createTextNode('m/s'));out.push(tspan('2','super'));}
+  else if(tok==='m\u00b7s\u207b\u00b9'){out.push(document.createTextNode('m\u00b7s'));out.push(tspan('\u22121','super'));}
+  else if(tok==='m\u00b7s\u207b\u00b2'){out.push(document.createTextNode('m\u00b7s'));out.push(tspan('\u22122','super'));}
+  else out.push(document.createTextNode(tok));return out;}
+ if(kind==='prime'){out.push(document.createTextNode('N'));out.push(tspan(tok==='N\u1d00'?'A':'B','sub'));return out;}
+ if(kind==='half'){out.push(document.createTextNode('1/2'));return out;}
+ if(kind==='asc'){out.push(tspan(m[1],null,true));out.push(tspan(m[2],'sub'));return out;}
+ if(kind==='ten'){out.push(document.createTextNode('10'));out.push(tspan(tok.slice(2).split('').map(function(c){return SUP[c]||c;}).join(''),'super'));return out;}
+ if(kind==='sup'){base=m[1];out.push(tspan(base.replace('\u2032',''),null,base.length===1));if(base.indexOf('\u2032')>=0)out.push(document.createTextNode('\u2032'));out.push(tspan(m[2].split('').map(function(c){return SUP[c]||c;}).join(''),'super'));return out;}
+ if(kind==='var'){var raw=tok;base=raw[0];var rest=raw.slice(1),prime=rest.indexOf('\u2032')>=0,j=0;rest=rest.replace('\u2032','');while(j<rest.length&&SUB[rest[j]])j++;sub=rest.slice(0,j);sup=rest.slice(j);out.push(tspan(base,null,true));if(sub)out.push(tspan(sub.split('').map(function(c){return SUB[c]||c;}).join(''),'sub'));if(sup)out.push(tspan(sup.split('').map(function(c){return SUP[c]||c;}).join(''),'super'));if(prime)out.push(document.createTextNode('\u2032'));return out;}
+ return out;
+}
+function matchSvg(text,i){var rest=text.slice(i),j;for(j=0;j<PATS.length;j++){var m=PATS[j][0].exec(rest);if(m){var kind=PATS[j][1],tok=m[0];if(kind==='pr')continue;if(kind==='unit'&&tok!=='m/s\u00b2'&&tok!=='m\u00b7s\u207b\u00b9'&&tok!=='m\u00b7s\u207b\u00b2')continue;return {nodes:svgNodes(tok,kind,m),end:i+tok.length};}}return null;}
+function convertSvgText(node){var text=node.nodeValue,i=0,frag=document.createDocumentFragment(),buf='',hit,changed=false;
+ while(i<text.length){hit=matchSvg(text,i);if(hit){if(buf){frag.appendChild(document.createTextNode(buf));buf='';}for(var k=0;k<hit.nodes.length;k++)frag.appendChild(hit.nodes[k]);i=hit.end;changed=true;}else{buf+=text[i];i++;}}
+ if(!changed)return;if(buf)frag.appendChild(document.createTextNode(buf));node.parentNode.replaceChild(frag,node);
+}
+function htmlNodes(html){var tpl=document.createElement('template');tpl.innerHTML=html;return tpl.content;}
+function convertHtmlText(node){var text=node.nodeValue,i=0,frag=document.createDocumentFragment(),buf='',hit,changed=false;
+ while(i<text.length){hit=matchHtml(text,i);if(hit){if(buf){frag.appendChild(document.createTextNode(buf));buf='';}frag.appendChild(htmlNodes(hit.html));i=hit.end;changed=true;}else{buf+=text[i];i++;}}
+ if(!changed)return;if(buf)frag.appendChild(document.createTextNode(buf));node.parentNode.replaceChild(frag,node);
+}
+function processText(node){if(!node||node.nodeType!==3||!node.nodeValue||!node.nodeValue.trim())return;var p=node.parentNode;if(!p||p.nodeType!==1)return;var q=p,inSvg=false;while(q&&q.nodeType===1){if(q.namespaceURI&&/mathml/i.test(q.namespaceURI))return;var t=String(q.tagName||'').toUpperCase();if(SKIP[t])return;if(t==='SVG'){inSvg=true;break;}q=q.parentNode;}if(inSvg){if(String(p.tagName||'').toUpperCase()==='TEXT')convertSvgText(node);return;}convertHtmlText(node);}
+function walk(node){if(!node)return;if(node.nodeType===3){processText(node);return;}if(node.nodeType!==1)return;if(node.namespaceURI&&/mathml/i.test(node.namespaceURI))return;if(SKIP[String(node.tagName||'').toUpperCase()])return;var w=document.createTreeWalker(node,NodeFilter.SHOW_TEXT,null,false),arr=[],x;while(w.nextNode())arr.push(w.currentNode);for(x=0;x<arr.length;x++)processText(arr[x]);}
+function bootTopic(){var root=document.documentElement;applySvg(root);walk(document.body);if(window.MutationObserver&&document.body){var pending=[],scheduled=false;function flush(){scheduled=false;var arr=pending;pending=[];for(var i=0;i<arr.length;i++)walk(arr[i]);}function schedule(n){pending.push(n);if(!scheduled){scheduled=true;(window.requestAnimationFrame||function(f){return setTimeout(f,16);})(flush);}}new MutationObserver(function(muts){for(var i=0;i<muts.length;i++){var m=muts[i];if(m.type==='childList'&&m.addedNodes){for(var j=0;j<m.addedNodes.length;j++)if(m.addedNodes[j].nodeType===1||m.addedNodes[j].nodeType===3)schedule(m.addedNodes[j]);}else if(m.type==='characterData'){schedule(m.target);}}}).observe(document.body,{childList:true,subtree:true,characterData:true});}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bootTopic,{once:true});else bootTopic();
+
+})();
+</script>
+<!-- WBKIT:START:SCRIPT -->
+<script id="wbk-runtime">
+/* WorkBuddy Courseware UI Kit v1.0 · 零依赖、零请求、幂等初始化。 */
+(function(){
+  'use strict';
+  if(window.__wbkInit)return; window.__wbkInit=true;
+  var root=document.documentElement;
+  function ready(fn){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fn,{once:true});else fn();}
+  ready(function(){
+    root.classList.add('wbk-enhanced');
+    var main=document.querySelector('main.doc')||document.querySelector('main')||document.querySelector('.wrap');
+    if(main&&!main.id)main.id='wbk-main';
+    var toast=document.getElementById('wbkToast'),toastTimer;
+    function say(text){if(!toast)return;toast.textContent=text;toast.classList.add('wbk-show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){toast.classList.remove('wbk-show');},1500);}
+    function bindFontButton(host,before){
+      if(!host||document.getElementById('wbkFont'))return;
+      var font=document.createElement('button');font.id='wbkFont';font.type='button';font.className='wbk-nav-btn';
+      font.textContent='Aa';font.title='切换正文字号：标准 / 大 / 特大';font.setAttribute('aria-label','切换正文字号');font.setAttribute('aria-live','polite');
+      host.insertBefore(font,before||null);
+      var sizes=['standard','large','xlarge'],labels=['标准字号','大字号','特大字号'];
+      var saved='standard';try{saved=localStorage.getItem('wbk-font')||'standard';}catch(e){}
+      if(sizes.indexOf(saved)<0)saved='standard';
+      function applySize(size,notify){if(size==='standard')root.removeAttribute('data-wbk-font');else root.setAttribute('data-wbk-font',size);
+        font.setAttribute('data-size',size);font.title='当前'+labels[sizes.indexOf(size)]+'，点击切换';if(notify)say(labels[sizes.indexOf(size)]);
+        try{localStorage.setItem('wbk-font',size);}catch(e){}}
+      applySize(saved,false);font.addEventListener('click',function(){var next=sizes[(sizes.indexOf(font.getAttribute('data-size')||'standard')+1)%sizes.length];applySize(next,true);});
+    }
+    var actions=document.querySelector('.nav-act');
+    if(actions){
+      bindFontButton(actions,actions.firstChild);
+    }else{
+      /* 专题页没有 nav-act 时仍提供 Aa 字号工具，放在左下角固定工具区。 */
+      var tools=document.querySelector('.wbk-float-tools');
+      if(!tools){tools=document.createElement('div');tools.className='wbk-float-tools';document.body.appendChild(tools);}
+      bindFontButton(tools,null);
+    }
+    if(actions&&!document.getElementById('wbkMenu')){
+      var links=document.querySelector('.nav-links');
+      if(links){
+        var wrap=document.createElement('div');wrap.className='wbk-menu-wrap';
+        var menu=document.createElement('button');menu.id='wbkMenu';menu.type='button';menu.className='wbk-nav-btn';menu.textContent='章节';
+        menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-controls','wbkToc');
+        var toc=document.createElement('nav');toc.id='wbkToc';toc.className='wbk-toc';toc.setAttribute('aria-label','移动端章节导航');toc.hidden=true;
+        Array.prototype.forEach.call(links.querySelectorAll('a[href^="#"]'),function(a){var n=a.cloneNode(true);n.removeAttribute('class');n.setAttribute('data-wbk-target',a.getAttribute('href').slice(1));toc.appendChild(n);});
+        wrap.appendChild(menu);wrap.appendChild(toc);actions.insertBefore(wrap,actions.firstChild);
+        function close(){toc.hidden=true;menu.setAttribute('aria-expanded','false');}
+        menu.addEventListener('click',function(){var open=toc.hidden;toc.hidden=!open;menu.setAttribute('aria-expanded',String(open));});
+        toc.addEventListener('click',function(e){if(e.target.closest('a'))close();});
+        document.addEventListener('click',function(e){if(!wrap.contains(e.target))close();});
+        document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!toc.hidden){close();menu.focus();}});
+        function syncToc(){var current=links.querySelector('a.active');Array.prototype.forEach.call(toc.querySelectorAll('a'),function(a){a.classList.toggle('active',!!current&&a.getAttribute('data-wbk-target')===current.getAttribute('href').slice(1));});}
+        new MutationObserver(syncToc).observe(links,{subtree:true,attributes:true,attributeFilter:['class']});syncToc();
+      }
+    }
+    var top=document.getElementById('wbkTop');
+    if(top)top.addEventListener('click',function(){window.scrollTo({top:0,behavior:(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)?'auto':'smooth'});});
+    var progress=document.querySelector('.nav-prog');
+    if(progress){progress.setAttribute('role','progressbar');progress.setAttribute('aria-label','阅读进度');progress.setAttribute('aria-valuemin','0');progress.setAttribute('aria-valuemax','100');}
+    var ticking=false;
+    function onScroll(){if(ticking)return;ticking=true;requestAnimationFrame(function(){var y=window.pageYOffset||root.scrollTop||0;
+      if(top)top.hidden=y<600;if(progress){var max=root.scrollHeight-root.clientHeight;var value=max>0?Math.min(100,Math.max(0,y/max*100)):0;progress.setAttribute('aria-valuenow',value.toFixed(0));}
+      ticking=false;});}
+    window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll,{passive:true});onScroll();
+    /* 长独立公式获得可聚焦的横向滚动容器；短公式保持居中，无 JS 数学依赖。
+       后续动态载入的 math[display="block"] 由观察器补包裹，主题切换由 CSS 令牌自动生效。 */
+    function wrapBlockMath(){
+      Array.prototype.forEach.call(document.querySelectorAll('math[display="block"]'),function(math,index){
+        if(math.parentElement&&math.parentElement.classList.contains('wbk-formula'))return;
+        var box=document.createElement('span');box.className='wbk-formula';box.tabIndex=0;box.setAttribute('role','region');
+        box.setAttribute('aria-label','独立公式 '+(index+1)+'，窄屏可横向滚动');math.parentNode.insertBefore(box,math);box.appendChild(math);
+      });
+    }
+    wrapBlockMath();
+    if(window.MutationObserver&&document.body){
+      var pending=false;
+      function scheduleWrap(){if(pending)return;pending=true;var raf=window.requestAnimationFrame||function(fn){return setTimeout(fn,16);};raf(function(){pending=false;wrapBlockMath();});}
+      var wrapObserver=new MutationObserver(function(mutations){
+        for(var i=0;i<mutations.length;i++){
+          var m=mutations[i];
+          if(m.type==='attributes'||(m.addedNodes&&m.addedNodes.length)){scheduleWrap();return;}
+        }
+      });
+      wrapObserver.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['display']});
+    }
+    /* URL 仅用于本地验收截图，不发起请求：?theme=dark、?answers=open。 */
+    try{var params=new URLSearchParams(location.search);
+      if(params.get('theme')==='dark'&&document.getElementById('themeBtn')){root.setAttribute('data-theme','dark');var themeBtn=document.getElementById('themeBtn');if(themeBtn)themeBtn.setAttribute('aria-label','切换到浅色模式');}
+      if(params.get('answers')==='open'){document.querySelectorAll('details:not(.note-fold):not(.other-note)').forEach(function(d){d.open=true;});var all=document.getElementById('wbAnsAll');if(all)all.textContent='全部收起';}
+    }catch(e){}
+  });
+})();
+</script>
+<!-- WBKIT:END:SCRIPT -->
 </body>
 </html>

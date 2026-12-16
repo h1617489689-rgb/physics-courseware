@@ -1,0 +1,2840 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第6讲 万有引力与航天 · 可视化课件 · Lemin Huang</title>
+<meta name="description" content="高三物理一轮复习第6讲：开普勒三定律、万有引力与重力、天体质量与密度、宇宙速度与卫星参量、卫星变轨、三类卫星比较与广东高考真题演练。单文件离线可用。">
+<script>try{if(localStorage.getItem('wb-courseware-theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}</script>
+<style>
+
+/* ==== 源件内联样式（补 style.css 未定义类；style.css 在后覆盖同名规则） ==== */
+
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 2rem 1rem 4rem; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: #FAFAF8; color: #2C2C2A; font-size: 14px; line-height: 1.6; }
+  h1 { font-size: 22px; font-weight: 500; margin: 0 0 6px; }
+  .sub { color: #5F5E5A; font-size: 13px; margin-bottom: 2rem; }
+  h2 { font-size: 17px; font-weight: 500; margin: 3rem 0 0.4rem; padding-left: 12px; border-left: 4px solid #185FA5; }
+  .intro { color: #5F5E5A; font-size: 13px; margin: 0 0 1rem; }
+  .card { background: #fff; border: 0.5px solid rgba(0,0,0,.15); border-radius: 12px; padding: 1.25rem 1.4rem; margin-top: 1rem; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  @media (max-width: 640px){ .grid2 { grid-template-columns: 1fr; } .grid3 { grid-template-columns: 1fr; } }
+  .mini { background: #F7F6F1; border-radius: 10px; padding: 8px 10px 10px; }
+  .mini .cap { font-size: 12px; color: #5F5E5A; line-height: 1.5; margin-top: 4px; }
+  .mini .cap b { color: #2C2C2A; }
+  .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin: 14px 0 8px; }
+  .metric { background: #F1EFE8; border-radius: 8px; padding: 0.7rem 0.8rem; }
+  .metric .lab { font-size: 12px; color: #5F5E5A; margin-bottom: 3px; }
+  .metric .val { font-size: 18px; font-weight: 500; }
+  .ok { color: #0F6E56; } .bad { color: #A32D2D; } .info { color: #185FA5; } .vio { color: #534AB7; } .amber { color: #854F0B; }
+  .ctls { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 6px; }
+  label.ctl { display: flex; flex-direction: column; gap: 5px; font-size: 13px; }
+  input[type=range] { width: 140px; accent-color: #185FA5; }
+  button { background: transparent; border: 0.5px solid rgba(0,0,0,.3); border-radius: 8px; padding: 6px 14px; font-size: 13px; cursor: pointer; font-family: inherit; }
+  button.pri { background: #185FA5; color: #fff; border-color: #185FA5; }
+  .pllab { font-size: 13px; color: #6b6b6b; align-self: center; }
+  button.pl { font-size: 12px; padding: 4px 11px; border-radius: 14px; }
+  button.pl.on { background: #534AB7; color: #fff; border-color: #534AB7; }
+  svg text { font-family: inherit; }
+  .phase { border-radius: 8px; padding: 0.6rem 1rem; font-size: 13px; font-weight: 500; background: #F1EFE8; color: #5F5E5A; margin: 8px 0; }
+  .phase.run { background: #E6F1FB; color: #185FA5; }
+  .sol { border-left: 4px solid #185FA5; background: #E6F1FB; border-radius: 0 8px 8px 0; padding: 0.7rem 1rem; font-size: 13px; margin: 8px 0; }
+  .key { border-left: 4px solid #0F6E56; background: #E1F5EE; border-radius: 0 8px 8px 0; padding: 0.6rem 1rem; font-size: 13px; margin: 8px 0; }
+  .pit { border-left: 4px solid #D85A30; background: #FAECE7; border-radius: 0 8px 8px 0; padding: 0.6rem 1rem; font-size: 13px; margin: 8px 0; }
+  table.cmp { width: 100%; border-collapse: collapse; font-size: 13px; margin: 10px 0; }
+  table.cmp th, table.cmp td { border: 0.5px solid rgba(0,0,0,.18); padding: 6px 8px; text-align: center; }
+  table.cmp th { background: #F1EFE8; font-weight: 500; }
+  table.cmp td.hl { color: #185FA5; font-weight: 500; }
+  .law { display: grid; gap: 10px; }
+  .law .item { background: #F7F6F1; border-radius: 8px; padding: 0.7rem 1rem; font-size: 13px; }
+  .law .item b { color: #185FA5; }
+  .q { border: 0.5px solid rgba(0,0,0,.15); border-radius: 10px; padding: 0.9rem 1.1rem; margin: 10px 0; background: #fff; }
+  .q .tag { display: inline-block; font-size: 12px; color: #fff; border-radius: 6px; padding: 1px 8px; margin-bottom: 6px; }
+  .q p { margin: 4px 0; font-size: 13px; }
+  .q .hint { color: #5F5E5A; font-size: 13px; background: #F1EFE8; border-radius: 6px; padding: 6px 10px; margin-top: 6px; }
+  .math { font-family: Georgia, "Times New Roman", serif; }
+  .foot { margin-top: 3.5rem; color: #888780; font-size: 12px; text-align: center; }
+  .vscale { margin: 10px 0 2px; padding: 10px 14px 12px; border: 0.5px solid rgba(0,0,0,.15); border-radius: 10px; background: #FAFBFD; }
+  .vscale .vttl { font-size: 12.5px; color: #5F5E5A; line-height: 1.6; }
+  .vscale .vttl b { color: #0F6E56; }
+  .vrow { display: flex; align-items: center; gap: 10px; margin: 7px 0; font-size: 12.5px; }
+  .vrow .vl { width: 126px; flex: none; color: #5F5E5A; }
+  .vrow .vtrack { flex: 1; height: 12px; background: #EDF0F4; border-radius: 6px; overflow: hidden; }
+  .vrow .vbar { display: block; height: 100%; border-radius: 6px; background: #9DB8D8; }
+  .vrow .vn { width: 104px; flex: none; text-align: right; color: #2C2C2A; font-variant-numeric: tabular-nums; }
+  .vrow.cur .vl { color: #0F6E56; font-weight: 600; }
+  .vrow.cur .vbar { background: #1D9E75; }
+  .vrow.cur .vn { color: #0F6E56; font-weight: 600; }
+  .satbar { font-size: 13px; color: #534AB7; background: #EFEDFA; border-radius: 8px;
+            padding: 6px 12px; margin: 10px 0 2px; }
+  .satbar b { font-size: 14px; font-weight: 600; }
+  .satbar span { color: #5F5E5A; margin-left: 6px; }
+
+
+/* ===== 答案折叠 · 统一注入（2026-10-02）===== */
+.wb-ansbtn { display: inline-flex; align-items: center; gap: .42em; margin: .62em 0 .42em;
+  padding: .3em .95em; border: 1px solid #CFCBEF; border-radius: 999px; background: #F4F2FC;
+  color: #534AB7; font-family: inherit; font-size: 12.5px; font-weight: 600; line-height: 1.5;
+  cursor: pointer; -webkit-user-select: none; user-select: none;
+  transition: background .15s, border-color .15s; }
+.wb-ansbtn:hover { background: #E9E5F9; border-color: #534AB7; }
+.wb-ansbtn:focus-visible { outline: 2px solid #534AB7; outline-offset: 2px; }
+.wb-ansbtn::before { content: "\25B8"; font-size: .9em; line-height: 1; }
+.wb-ansbtn[aria-expanded="true"]::before { content: "\25BE"; }
+.wb-ansbody { display: none; }
+.wb-ansbody.wb-show { display: block !important; }
+
+details.wb-det > summary { display: inline-flex; align-items: center; gap: .42em; margin: .62em 0 .42em;
+  padding: .3em .95em; border: 1px solid #CFCBEF; border-radius: 999px; background: #F4F2FC;
+  color: #534AB7; font-size: 12.5px; font-weight: 600; line-height: 1.5; cursor: pointer;
+  list-style: none; -webkit-user-select: none; user-select: none;
+  transition: background .15s, border-color .15s; }
+details.wb-det > summary::-webkit-details-marker { display: none; }
+details.wb-det > summary::marker { content: ""; }
+details.wb-det > summary:hover { background: #E9E5F9; border-color: #534AB7; }
+details.wb-det > summary:focus-visible { outline: 2px solid #534AB7; outline-offset: 2px; }
+details.wb-det > summary::before { content: "\25B8"; font-size: .9em; line-height: 1; }
+details.wb-det[open] > summary::before { content: "\25BE"; }
+details.wb-det[open] > summary { margin-bottom: .3em; }
+
+#wbAnsBar { position: fixed; right: 16px; bottom: 16px; z-index: 9998; display: none;
+  align-items: center; gap: 9px; padding: 6px 8px 6px 13px; border: 1px solid #E2DFD6;
+  border-radius: 999px; background: rgba(255,255,255,.95); font-family: inherit;
+  box-shadow: 0 4px 18px rgba(44,44,42,.14);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+#wbAnsBar.wb-on { display: inline-flex; }
+#wbAnsCnt { font-size: 11.5px; color: #6B6A65; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#wbAnsAll { border: 1px solid #534AB7; border-radius: 999px; background: #534AB7; color: #fff;
+  font-family: inherit; font-size: 12px; font-weight: 600; line-height: 1.5; padding: .28em 1em;
+  cursor: pointer; white-space: nowrap; transition: background .15s; }
+#wbAnsAll:hover { background: #453CA0; }
+#wbAnsAll:focus-visible { outline: 2px solid #534AB7; outline-offset: 2px; }
+@media print { #wbAnsBar { display: none !important; } }
+
+/* ==========================================================================
+   第20讲 · 可视化课件 设计系统 v4
+   参考「波的干涉与衍射」互动课件的信息层级：粘性导航 / 大字首屏 / 章节骨架 /
+   舞台化演示区 / 数据条。全部为本地内联样式，零外链，可离线打开。
+   ========================================================================== */
+
+/* ---------- 1. 设计令牌 ---------- */
+:root{
+  --bg:#F4F3EE; --bg-2:#FBFAF6;
+  --surface:#FFFFFF; --surface-2:#F4F2EC; --surface-3:#EDEAE2;
+  --ink:#1B1A17; --ink-2:#3B3934; --muted:#6B6860; --faint:#8D8A82;
+  --line:rgba(24,22,18,.16); --line-soft:rgba(24,22,18,.085);
+  --primary:#4B42AE; --primary-2:#6A61D6; --primary-soft:#EDEAFB; --primary-ink:#3E36A0;
+  --ok:#0F6E56; --warn:#A9550A; --danger:#A32D2D; --blue:#185FA5;
+  --viz-bg:#FFFFFF; --grid:rgba(75,66,174,.085);
+  --c-curve:#534AB7; --c-ok:#0F6E56; --c-red:#A32D2D; --c-warn:#B45309;
+  --c-blue:#185FA5; --c-axis:#888780; --c-text:#5F5E5A;
+  --nav-bg:rgba(244,243,238,.86);
+  --shadow:0 1px 2px rgba(24,22,18,.05), 0 12px 32px -16px rgba(24,22,18,.22);
+  --shadow-lg:0 30px 70px -34px rgba(24,22,18,.34);
+  --r:16px; --r-md:12px; --r-sm:9px;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --maxw:1160px;
+}
+html[data-theme="dark"]{
+  --bg:#070B14; --bg-2:#0A101C;
+  --surface:#0F1726; --surface-2:#141D2E; --surface-3:#1A2438;
+  --ink:#E9EEF9; --ink-2:#C6D2E5; --muted:#8C9BB5; --faint:#6F7D95;
+  --line:rgba(255,255,255,.16); --line-soft:rgba(255,255,255,.075);
+  --primary:#8E86F2; --primary-2:#A79FF7; --primary-soft:rgba(124,116,232,.16); --primary-ink:#B7B0FB;
+  --ok:#4ADE80; --warn:#F5B544; --danger:#FF8585; --blue:#6CB6F0;
+  --viz-bg:#0B1220; --grid:rgba(142,134,242,.12);
+  --c-curve:#A79FF7; --c-ok:#4ADE80; --c-red:#FF8F8F; --c-warn:#F5B544;
+  --c-blue:#74BCF2; --c-axis:#7C8AA3; --c-text:#AEBACE;
+  --nav-bg:rgba(7,11,20,.84);
+  --shadow:0 1px 0 rgba(255,255,255,.04), 0 20px 44px -22px rgba(0,0,0,.85);
+  --shadow-lg:0 40px 90px -40px rgba(0,0,0,.95);
+}
+
+/* ---------- 2. 基础 ---------- */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--sans); font-size:16px; line-height:1.85;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  background-image:
+    radial-gradient(1100px 520px at 18% -8%, rgba(75,66,174,.055), transparent 62%),
+    radial-gradient(900px 460px at 92% 2%, rgba(24,95,165,.04), transparent 60%);
+  background-repeat:no-repeat;
+}
+html[data-theme="dark"] body{
+  background-image:
+    radial-gradient(1100px 560px at 16% -6%, rgba(124,116,232,.16), transparent 64%),
+    radial-gradient(900px 480px at 94% 0%, rgba(64,140,220,.10), transparent 62%);
+}
+img{max-width:100%}
+a{color:var(--primary);text-decoration:none}
+code,kbd{font-family:var(--mono);font-size:.92em}
+
+.doc{max-width:var(--maxw);margin:0 auto;padding:0 26px 80px}
+
+/* 章节骨架 */
+.sec{padding:72px 0 26px;border-top:1px solid var(--line-soft);scroll-margin-top:88px}
+.sec:first-of-type{border-top:0}
+.sec-head{max-width:860px;margin:0 0 26px}
+.sec-tag{
+  display:flex;align-items:center;gap:10px;
+  font:600 11.5px/1 var(--mono);letter-spacing:.2em;color:var(--primary);
+  text-transform:uppercase;
+}
+.sec-tag::before{content:"";width:28px;height:1px;background:currentColor;opacity:.55}
+.sec h2{
+  font-size:clamp(24px,2.9vw,33px);font-weight:780;line-height:1.28;
+  letter-spacing:-.018em;margin:14px 0 0;color:var(--ink);
+}
+.sec-lead{margin:12px 0 0;color:var(--muted);font-size:16.5px;line-height:1.95;max-width:74ch}
+
+/* ---------- 3. 顶部导航 ---------- */
+.nav{
+  position:sticky;top:0;z-index:120;
+  background:var(--nav-bg);
+  -webkit-backdrop-filter:saturate(160%) blur(14px);backdrop-filter:saturate(160%) blur(14px);
+  border-bottom:1px solid var(--line-soft);
+}
+.nav-inner{
+  max-width:var(--maxw);margin:0 auto;padding:0 26px;height:58px;
+  display:flex;align-items:center;gap:22px;
+}
+.nav-brand{display:flex;align-items:center;gap:10px;color:var(--ink);flex:0 0 auto}
+.nav-idx{
+  width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+  background:var(--primary);color:#fff;font:700 12.5px/1 var(--mono);
+  box-shadow:0 4px 14px -6px rgba(75,66,174,.75);
+}
+html[data-theme="dark"] .nav-idx{color:#080D17}
+.nav-tt{font-size:14px;font-weight:650;letter-spacing:-.01em;white-space:nowrap}
+.nav-tt small{display:block;font:500 10.5px/1.4 var(--mono);color:var(--faint);letter-spacing:.06em}
+.nav-links{display:flex;align-items:center;gap:2px;margin-left:auto;flex-wrap:nowrap;overflow:hidden}
+.nav-links a{
+  font-size:13px;color:var(--muted);padding:8px 11px;border-radius:8px;white-space:nowrap;
+  transition:color .16s,background .16s;
+}
+.nav-links a:hover{color:var(--ink);background:var(--surface-2)}
+.nav-links a.active{color:var(--primary);background:var(--primary-soft)}
+.nav-act{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.icon-btn{
+  width:34px;height:34px;padding:0;border-radius:10px;display:grid;place-items:center;
+  border:1px solid var(--line-soft);background:var(--surface);color:var(--muted);
+}
+.icon-btn:hover{color:var(--primary);border-color:var(--primary)}
+.icon-btn svg{width:17px;height:17px;display:block}
+.nav-back{
+  font-size:12.5px;font-weight:600;padding:7px 13px;border-radius:999px;
+  background:var(--surface);border:1px solid var(--line-soft);color:var(--ink-2);
+}
+.nav-back:hover{border-color:var(--primary);color:var(--primary)}
+.nav-prog{height:2px;background:transparent}
+.nav-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--primary),var(--primary-2))}
+
+/* ---------- 4. 首屏 ---------- */
+.hero{
+  display:grid;grid-template-columns:1.06fr .94fr;gap:56px;align-items:center;
+  padding:64px 0 40px;
+}
+.hero-eyebrow{
+  font:600 12px/1 var(--mono);letter-spacing:.22em;color:var(--primary);
+  display:flex;align-items:center;gap:9px;
+}
+.hero-eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;
+  box-shadow:0 0 0 4px var(--primary-soft)}
+.hero h1{
+  font-size:clamp(34px,4.5vw,54px);font-weight:820;line-height:1.14;
+  letter-spacing:-.035em;margin:18px 0 0;color:var(--ink);
+}
+.hero h1 em{
+  font-style:normal;color:var(--primary);
+  background:linear-gradient(transparent 66%, var(--primary-soft) 66%, var(--primary-soft) 94%, transparent 94%);
+  padding:0 2px;
+}
+.hero-lead{margin:20px 0 0;font-size:16.5px;line-height:1.95;color:var(--muted);max-width:52ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0}
+.chip{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:12.5px;color:var(--ink-2);
+  background:var(--surface);border:1px solid var(--line-soft);
+  padding:7px 12px;border-radius:999px;box-shadow:var(--shadow);
+}
+.chip b{font-family:var(--mono);font-size:12px;color:var(--primary);font-weight:700}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0 0}
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:11px 20px;border-radius:11px;font-size:14px;font-weight:650;
+  background:var(--primary);color:#fff;border:1px solid var(--primary);
+  box-shadow:0 10px 24px -14px rgba(75,66,174,.9);
+  transition:transform .16s,box-shadow .16s,background .16s;
+}
+html[data-theme="dark"] .btn{color:#080D17}
+.btn:hover{transform:translateY(-1px);box-shadow:0 16px 30px -14px rgba(75,66,174,.95);color:#fff}
+.btn.ghost{background:var(--surface);color:var(--ink-2);border-color:var(--line);box-shadow:var(--shadow)}
+.btn.ghost:hover{color:var(--primary);border-color:var(--primary)}
+.btn::after{content:"→";font-family:var(--mono);opacity:.7}
+.btn.ghost::after{content:"↓"}
+
+.hero-fig{
+  margin:0;background:var(--surface);border:1px solid var(--line-soft);border-radius:20px;
+  box-shadow:var(--shadow-lg);overflow:hidden;
+}
+.hero-fig-top{
+  display:flex;align-items:center;gap:8px;padding:13px 16px;
+  border-bottom:1px solid var(--line-soft);
+  font:600 11.5px/1 var(--mono);letter-spacing:.08em;color:var(--faint);
+}
+.hero-fig-top .dot{width:7px;height:7px;border-radius:50%;background:var(--ok);
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 18%,transparent)}
+#heroSvg{padding:10px 8px 4px}
+.hero-fig figcaption{
+  padding:10px 16px 14px;font-size:12.5px;color:var(--faint);line-height:1.7;
+}
+.hero-fig figcaption b{color:var(--primary);font-family:var(--mono);font-weight:600}
+
+/* ---------- 5. 卡片 ---------- */
+.card{
+  background:var(--surface);border:1px solid var(--line-soft);border-radius:var(--r);
+  padding:24px 26px;margin:18px 0;box-shadow:var(--shadow);
+}
+.card-lab{padding-bottom:18px}
+.q-t{margin:0;font-size:15.5px;line-height:1.95;color:var(--ink-2)}
+.q-t b{color:var(--ink);font-weight:650}
+.card + .card{margin-top:14px}
+.hr{height:1px;background:var(--line-soft);margin:26px 0}
+
+/* 本讲主线 */
+.thesis{position:relative;overflow:hidden}
+.thesis::before{
+  content:"";position:absolute;inset:0 auto 0 0;width:4px;
+  background:linear-gradient(180deg,var(--primary),var(--primary-2));
+}
+.thesis .q-t{font-size:16px}
+.thesis .lead-line{font-size:17px;color:var(--ink);font-weight:600;margin:0 0 10px;letter-spacing:-.01em}
+
+/* ---------- 6. 控件 ---------- */
+.rw{
+  display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+  margin:16px 0 10px;padding:12px 15px;
+  background:var(--surface-2);border:1px solid var(--line-soft);border-radius:var(--r-md);
+}
+.rw label{min-width:0;flex:0 1 auto;font-size:13.5px;color:var(--muted);line-height:1.5}
+.rw label b,.rw label strong{color:var(--ink-2)}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;flex:1 1 220px;min-width:160px;height:22px;
+  background:transparent;cursor:pointer;accent-color:var(--primary);
+}
+input[type=range]::-webkit-slider-runnable-track{
+  height:4px;border-radius:999px;background:var(--surface-3);
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:17px;height:17px;border-radius:50%;margin-top:-6.5px;
+  background:var(--surface);border:2.5px solid var(--primary);
+  box-shadow:0 2px 6px rgba(24,22,18,.22);transition:transform .12s;
+}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.12)}
+input[type=range]::-moz-range-track{height:4px;border-radius:999px;background:var(--surface-3)}
+input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;
+  background:var(--surface);border:2.5px solid var(--primary)}
+.num{
+  min-width:92px;text-align:right;flex:0 0 auto;
+  font:700 13.5px/1.4 var(--mono);font-variant-numeric:tabular-nums;
+  color:var(--primary-ink);background:var(--primary-soft);
+  padding:5px 10px;border-radius:8px;
+}
+button{
+  font:inherit;font-size:13.5px;font-weight:600;
+  border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);
+  padding:8px 16px;cursor:pointer;transition:all .16s;
+}
+button:hover{border-color:var(--primary);color:var(--primary)}
+button.on{background:var(--primary);border-color:var(--primary);color:#fff}
+html[data-theme="dark"] button.on{color:#080D17}
+.rw button{margin:0}
+
+/* ---------- 7. 数据条 ---------- */
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));
+  gap:9px;margin:16px 0 4px;
+}
+.cell{
+  background:var(--surface-2);border:1px solid var(--line-soft);
+  border-radius:var(--r-sm);padding:10px 13px 11px;
+}
+.cell b{
+  display:block;font-size:11.5px;font-weight:500;letter-spacing:.02em;
+  color:var(--faint);margin-bottom:3px;line-height:1.5;
+}
+.cell span{
+  font:700 16.5px/1.4 var(--mono);font-variant-numeric:tabular-nums;color:var(--ink);
+}
+.cell span.k{color:var(--primary-ink)}
+.cell span.e{color:var(--ok)}
+.cell span.p{color:var(--warn)}
+.cell span.f{color:var(--blue)}
+.cell span.r{color:var(--danger)}
+.k{color:var(--primary-ink)}
+.e{color:var(--ok)}
+.p{color:var(--warn)}
+.f{color:var(--blue)}
+.r{color:var(--danger)}
+
+/* ---------- 8. 解析 / 提示 ---------- */
+.note{
+  background:var(--primary-soft);border-left:3px solid var(--primary);
+  border-radius:0 var(--r-md) var(--r-md) 0;
+  padding:15px 19px;margin:16px 0 2px;
+  font-size:14.5px;line-height:1.95;color:var(--ink-2);
+}
+.note b{color:var(--ink)}
+.pill{
+  display:inline-block;border-radius:999px;padding:2px 10px;font-size:11.5px;
+  background:var(--surface-2);color:var(--muted);margin-right:6px;
+  font-family:var(--mono);letter-spacing:.03em;
+}
+.tag{font-size:11.5px;color:var(--faint);font-family:var(--mono)}
+
+/* 橙色「这是考点」框 */
+.why{
+  background:color-mix(in srgb,var(--warn) 8%,var(--surface));
+  border-left:4px solid var(--warn);border-radius:var(--r-md);
+  padding:16px 20px;font-size:14px;line-height:1.95;color:var(--ink-2);
+}
+.why .hd{color:var(--warn);font-weight:650}
+.why b{color:var(--ink)}
+
+/* 选读折叠 */
+details{margin-top:12px}
+summary{cursor:pointer;font-size:13px;color:var(--primary);font-weight:600}
+details.more{
+  margin:16px 0 4px;background:var(--surface-2);
+  border:1px solid var(--line-soft);border-radius:var(--r-md);padding:12px 16px;
+}
+details.more > summary{font-size:12.5px;color:var(--primary-ink);list-style:none}
+details.more > summary::-webkit-details-marker{display:none}
+details.more[open] > summary{padding-bottom:9px;border-bottom:1px solid var(--line-soft);margin-bottom:10px}
+details.more .more-body{font-size:13px;line-height:1.95;color:var(--ink-2)}
+details.more .more-body b{color:var(--ink)}
+details.more .more-body .warn{color:var(--danger)}
+
+/* 解析正文 */
+.ex{
+  display:none;margin-top:12px;font-size:13.8px;line-height:1.95;color:var(--ink-2);
+  border-top:1px dashed var(--line);padding-top:12px;
+}
+.ex.show{display:block}
+details[open] > .ex, details[open] .ex{display:block}
+
+/* 答案折叠：默认收起，答案与解析一起藏在面板里 */
+details.wb-det{margin:12px 0 6px}
+details.wb-det > summary{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:0;                     /* 文本节点隐藏，文案交给 ::after，便于展开时换字 */
+  font-weight:600;color:var(--primary);
+  background:var(--primary-soft);
+  border:1px solid color-mix(in srgb,var(--primary) 24%,transparent);
+  border-radius:999px;padding:5px 15px 5px 12px;
+  cursor:pointer;list-style:none;user-select:none;transition:all .16s;
+}
+details.wb-det > summary::-webkit-details-marker{display:none}
+details.wb-det > summary::marker{content:""}
+details.wb-det > summary::before{
+  content:"▸";font-size:10.5px;line-height:1;transition:transform .16s;
+}
+details.wb-det > summary::after{content:"显示答案与解析";font-size:13px}
+details.wb-det[open] > summary::before{transform:rotate(90deg)}
+details.wb-det[open] > summary::after{content:"收起答案与解析"}
+details.wb-det > summary:hover{
+  background:color-mix(in srgb,var(--primary) 15%,var(--surface));
+  border-color:var(--primary);
+}
+details.wb-det .ansline{display:block;width:fit-content;margin:12px 0 8px}
+details.wb-det .ex{margin-top:0;border-top:0;padding-top:0}
+
+/* ---------- 9. 演示舞台 ---------- */
+.figure{
+  margin:14px 0 4px;padding:10px;
+  background:var(--viz-bg);
+  border:1px solid var(--line-soft);border-radius:var(--r-md);
+  background-image:radial-gradient(var(--grid) 1px, transparent 1px);
+  background-size:19px 19px;background-position:0 0;
+  overflow:hidden;
+}
+.figure svg{display:block;width:100%;height:auto}
+.figcap{
+  display:flex;gap:8px;align-items:baseline;
+  font-size:12.5px;line-height:1.7;color:var(--faint);margin:8px 3px 16px;
+}
+.figcap b{font:700 11px/1.6 var(--mono);letter-spacing:.08em;color:var(--primary);flex:0 0 auto}
+
+/* 例题里的可视化块 */
+.viz{
+  margin:16px 0 10px;padding:14px 15px 8px;
+  border:1px solid color-mix(in srgb,var(--primary) 24%,transparent);
+  border-radius:var(--r-md);
+  background:color-mix(in srgb,var(--primary) 3.5%,var(--surface));
+}
+.viz-h{font-size:12.5px;font-weight:650;color:var(--primary-ink);margin-bottom:8px;letter-spacing:.01em}
+.viz .rw{background:transparent;border:0;padding:6px 0;margin:8px 0 4px}
+.viz .rw label{font-size:12.5px}
+.viz button{
+  font-size:12.5px;padding:5px 13px;border-radius:7px;
+  border:1px solid color-mix(in srgb,var(--primary) 45%,transparent);
+  color:var(--primary);background:var(--surface);
+}
+.viz button.on{background:var(--primary);color:#fff}
+html[data-theme="dark"] .viz button.on{color:#080D17}
+.viz .figure{margin:6px 0 4px;background:var(--viz-bg)}
+
+/* 积累进度条 + 阶段条 */
+.pbar-wrap{margin:18px 0 12px}
+.pbar-lab{display:flex;justify-content:space-between;align-items:baseline;gap:14px;
+  font-size:12.5px;color:var(--muted);margin-bottom:7px}
+.pbar-lab b{font-weight:600;color:var(--ink-2)}
+.pbar-lab .pv{font:700 13px var(--mono);color:var(--primary-ink);font-variant-numeric:tabular-nums}
+.pbar{height:9px;border-radius:999px;background:var(--surface-3);overflow:hidden}
+.pbar i{display:block;height:100%;width:0;border-radius:999px;
+  background:linear-gradient(90deg,var(--primary-2),var(--ok));transition:width .12s linear}
+.stage{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 6px}
+.stage span{
+  font-size:12px;line-height:1.6;color:var(--faint);
+  padding:9px 11px;border-radius:9px;background:var(--surface-2);
+  border:1px solid transparent;
+}
+.stage span.on{
+  color:var(--ink);background:var(--primary-soft);
+  border-color:color-mix(in srgb,var(--primary) 35%,transparent);
+}
+
+/* ---------- 10. 例题 ---------- */
+.q{
+  background:var(--surface);border:1px solid var(--line-soft);border-radius:var(--r);
+  padding:24px 26px 22px;margin:22px 0;box-shadow:var(--shadow);
+  scroll-margin-top:88px;
+}
+.q-h{
+  font:600 11.5px/1.6 var(--mono);letter-spacing:.05em;color:var(--primary);
+  margin:0 0 10px;padding-bottom:10px;border-bottom:1px solid var(--line-soft);
+}
+.q-t{font-size:15.5px;line-height:1.95}
+.q-img{background:#fff;border-radius:10px;padding:8px;margin:12px 0;text-align:center;
+  border:1px solid var(--line-soft)}
+.q-img img{max-width:100%;height:auto;border-radius:4px}
+.opts{font-size:13.8px;color:var(--ink-2);margin:10px 0 6px}
+.opts div{padding:3px 0}
+.opt{
+  display:block;width:100%;text-align:left;margin:6px 0;padding:9px 13px;
+  border-radius:9px;border:1px solid var(--line-soft);background:var(--surface);
+  font-size:13.8px;line-height:1.7;color:var(--ink-2);
+}
+.opt:hover{border-color:var(--primary);background:var(--primary-soft)}
+.opt.sel{border-color:var(--primary);background:var(--primary-soft)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--surface));color:var(--ok)}
+.opt.no{border-color:var(--danger);background:color-mix(in srgb,var(--danger) 9%,var(--surface));color:var(--danger)}
+.ansline{
+  display:inline-block;font:700 13.5px var(--mono);color:var(--ok);
+  background:color-mix(in srgb,var(--ok) 10%,var(--surface));
+  border:1px solid color-mix(in srgb,var(--ok) 28%,transparent);
+  padding:3px 11px;border-radius:999px;margin:8px 0 6px;
+}
+.ogrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 6px}
+.ogrid figure{margin:0}
+.ogrid img{width:100%;border:1px solid var(--line);border-radius:8px;background:#fff}
+.ogrid figcaption{font-size:11.5px;color:var(--faint);text-align:center;padding-top:5px}
+.ogrid figcaption.no{color:var(--danger);font-weight:600}
+
+/* 表格 */
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px;margin-top:8px;
+  border:1px solid var(--line-soft);border-radius:var(--r-md);overflow:hidden}
+.tbl th,.tbl td{padding:10px 13px;text-align:left;vertical-align:top;
+  border-bottom:1px solid var(--line-soft);line-height:1.8}
+.tbl tr:last-child td{border-bottom:0}
+.tbl th{background:var(--surface-2);color:var(--muted);font-weight:600;font-size:12.5px}
+.tbl td:first-child{color:var(--muted);white-space:nowrap}
+
+/* ---------- 11. 公式 ---------- */
+math{
+  font-size:1.04em;
+  font-family:"Times New Roman","Cambria Math","Latin Modern Math","STIX Two Math",serif;
+  color:inherit;
+}
+math[display="block"]{display:block math;margin:10px 0;text-align:center}
+.fx{background:var(--surface-2);border-radius:6px;padding:2px 7px;display:inline-block}
+
+/* ---------- 12. 总结页 ---------- */
+.sum-wrap{display:grid;grid-template-columns:1.12fr .88fr;gap:26px;align-items:start}
+.sum-fig{margin:0;padding:14px;background:var(--surface);border:1px solid var(--line-soft);
+  border-radius:var(--r);box-shadow:var(--shadow)}
+.sum-fig svg{display:block;width:100%;height:auto}
+.take{display:flex;flex-direction:column;gap:10px}
+.take-item{
+  display:flex;gap:13px;padding:15px 17px;background:var(--surface);
+  border:1px solid var(--line-soft);border-radius:var(--r-md);box-shadow:var(--shadow);
+}
+.take-item i{
+  flex:0 0 auto;width:24px;height:24px;border-radius:7px;display:grid;place-items:center;
+  background:var(--primary-soft);color:var(--primary-ink);font:700 11.5px/1 var(--mono);font-style:normal;
+}
+.take-item p{margin:0;font-size:13.8px;line-height:1.85;color:var(--ink-2)}
+.take-item p b{color:var(--ink)}
+
+/* ---------- 13. 页脚 ---------- */
+.foot{
+  margin-top:64px;padding:26px 0 0;border-top:1px solid var(--line-soft);
+  display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
+  font-size:12.5px;color:var(--faint);
+}
+.foot a{color:var(--muted);border-bottom:1px dotted var(--line)}
+.foot a:hover{color:var(--primary)}
+
+/* ---------- 14. 答案折叠（覆盖注入样式，深色适配） ---------- */
+html[data-theme="dark"] .wb-ansbtn,
+html[data-theme="dark"] details.wb-det > summary{
+  background:var(--primary-soft);border-color:color-mix(in srgb,var(--primary) 45%,transparent);
+  color:var(--primary-ink);
+}
+html[data-theme="dark"] .wb-ansbtn:hover,
+html[data-theme="dark"] details.wb-det > summary:hover{
+  background:color-mix(in srgb,var(--primary) 26%,transparent);
+}
+html[data-theme="dark"] #wbAnsBar{
+  background:rgba(15,23,38,.94);border-color:var(--line);box-shadow:var(--shadow);
+}
+html[data-theme="dark"] #wbAnsCnt{color:var(--muted)}
+html[data-theme="dark"] #wbAnsAll{
+  background:var(--primary);border-color:var(--primary);color:#080D17;
+}
+
+/* ---------- 15. 响应式 ---------- */
+@media (max-width:1080px){
+  .nav-links{display:none}
+}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;gap:32px;padding-top:44px}
+  .hero-lead{max-width:none}
+  .sum-wrap{grid-template-columns:1fr}
+  .doc{padding:0 20px 60px}
+  .nav-inner{padding:0 20px}
+  .sec{padding:52px 0 20px}
+  .card,.q{padding:20px}
+  .ogrid{grid-template-columns:repeat(2,1fr)}
+  .stage{grid-template-columns:1fr}
+}
+@media screen and (max-width:900px){
+  .mtbl{max-width:100%;overflow-x:auto}
+  table.cmp{display:block;max-width:100%;overflow-x:auto}
+  .mtbl math, table.cmp math{max-inline-size:none;overflow:visible}
+}
+@media (max-width:560px){
+  body{font-size:15.5px}
+  .nav-tt{display:none}
+  .hero h1{font-size:31px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .cell span{font-size:15px}
+}
+
+/* ---------- 16. 动效 ---------- */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .55s cubic-bezier(.22,.61,.36,1),transform .55s cubic-bezier(.22,.61,.36,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .btn{transition:none}
+}
+
+/* ---------- 17. 打印 ---------- */
+@media print{
+  html[data-theme]{--bg:#fff;--surface:#fff;--surface-2:#fff;--surface-3:#eee;
+    --ink:#000;--ink-2:#222;--muted:#444;--faint:#666;--line:rgba(0,0,0,.3);
+    --line-soft:rgba(0,0,0,.14);--viz-bg:#fff;--primary:#3B3390;--primary-ink:#3B3390;
+    --primary-soft:#F3F1FB;--ok:#0B5A46;--warn:#8A4400;--danger:#8A2020}
+  body{background:#fff;font-size:11.5pt}
+  .nav,.hero-fig,.hero-cta,.chips,#wbAnsBar{display:none!important}
+  .hero{padding:0 0 12pt;display:block}
+  .hero h1{font-size:22pt}
+  .doc{max-width:none;padding:0}
+  .card,.q,.sum-fig,.take-item{box-shadow:none;break-inside:avoid;page-break-inside:avoid}
+  .sec{padding:14pt 0 6pt}
+  .figure,.viz{background:#fff}
+  a{color:#000;text-decoration:none}
+}
+
+/* ---------- 18. 结论卡 / 总结路径 ---------- */
+.concl{
+  display:flex;gap:15px;align-items:flex-start;
+  margin:22px 0 6px;padding:18px 21px;
+  background:var(--primary-soft);
+  border:1px solid color-mix(in srgb,var(--primary) 26%,transparent);
+  border-radius:var(--r-md);
+}
+.concl .lab{
+  flex:0 0 auto;margin-top:3px;padding:5px 10px;border-radius:999px;
+  border:1px solid color-mix(in srgb,var(--primary) 50%,transparent);
+  font:700 10.5px/1 var(--mono);letter-spacing:.12em;color:var(--primary-ink);
+  background:var(--surface);white-space:nowrap;
+}
+.concl p{margin:0;font-size:14.5px;line-height:1.9;color:var(--ink-2)}
+.concl p b{color:var(--ink);font-weight:650}
+
+.q-index{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.q-index a{
+  font-size:12.5px;padding:6px 12px;border-radius:999px;
+  background:var(--surface);border:1px solid var(--line-soft);color:var(--muted);
+  box-shadow:var(--shadow);
+}
+.q-index a:hover{border-color:var(--primary);color:var(--primary)}
+.q-index a b{font-family:var(--mono);color:var(--primary);font-weight:700;margin-right:5px}
+
+.path{display:flex;flex-direction:column}
+.path-step{position:relative;padding:0 0 22px 30px;border-left:1px dashed var(--line)}
+.path-step:last-child{border-left-color:transparent;padding-bottom:0}
+.path-step::before{
+  content:"";position:absolute;left:-5.5px;top:7px;width:11px;height:11px;
+  border-radius:50%;background:var(--primary);box-shadow:0 0 0 4px var(--primary-soft);
+}
+.path-step h4{margin:0 0 5px;font-size:14.5px;font-weight:650;color:var(--ink);letter-spacing:-.01em}
+.path-step p{margin:0;font-size:13.5px;line-height:1.9;color:var(--muted)}
+.path-step .fx{margin-top:8px;font-family:var(--mono);font-size:12.5px;color:var(--primary-ink);
+  background:var(--primary-soft);padding:3px 9px;border-radius:6px;display:inline-block}
+
+@media print{
+  html[data-theme]{--c-curve:#3B3390;--c-ok:#0B5A46;--c-red:#8A2020;--c-warn:#8A4400;
+    --c-blue:#12467A;--c-axis:#6B6B6B;--c-text:#333}
+}
+
+/* ---------- 19. U1 打印态 reveal 展开（t10 用户授权；唯一允许的公共样式改动）。
+   干净冷打印时 IntersectionObserver 不触发、.reveal{opacity:0} 会把卡片印成空白页。
+   此独立 @media print 块只在打印态强制展开，不影响浅色/深色非打印态任何规则。 */
+@media print{
+  .reveal{opacity:1!important;transform:none!important;transition:none!important}
+}
+
+/* ---------- 20. D15：文末 ⑥说明折叠（标题与内容均在 details，默认收起） ---------- */
+details.sec.note-fold{margin-top:12px}
+details.sec.note-fold > summary{
+  display:block;list-style:none;cursor:pointer;
+  font-size:inherit;font-weight:inherit;color:inherit;
+}
+details.sec.note-fold > summary::-webkit-details-marker{display:none}
+details.sec.note-fold > summary::marker{content:""}
+details.sec.note-fold > summary .sec-head{margin-bottom:0}
+details.sec.note-fold[open] > summary .sec-head{margin-bottom:18px}
+details.sec.note-fold .note-body{padding-top:4px}
+details.sec.note-fold .note-fold-lead{margin:0 0 10px;color:var(--muted);font-size:13px}
+
+
+/* ---- v2 整屏外壳归一：源件讲稿型全局规则让位（不作为对 style.css 的修改） ---- */
+body { padding: 0; }
+h2 { border-left: 0; padding-left: 0; }
+
+/* ==== t8 深色态浅底白字修复：仅 html[data-theme="dark"] 生效；浅色/打印态不变。
+   颜色一律 v2 深色令牌，不动正文/题图/绘图/折叠机制。源件 <style> 硬编码浅底/深字，
+   style.css 对这些源件专属类 0 定义。==== */
+html[data-theme="dark"] .mini,
+html[data-theme="dark"] .metric,
+html[data-theme="dark"] .phase,
+html[data-theme="dark"] .phase.run,
+html[data-theme="dark"] .sol,
+html[data-theme="dark"] .key,
+html[data-theme="dark"] .pit,
+html[data-theme="dark"] .law .item,
+html[data-theme="dark"] .item,
+html[data-theme="dark"] table.cmp th,
+html[data-theme="dark"] table.cmp td,
+html[data-theme="dark"] th,
+html[data-theme="dark"] td,
+html[data-theme="dark"] .q .hint,
+html[data-theme="dark"] .vscale,
+html[data-theme="dark"] .satbar,
+html[data-theme="dark"] .tag,
+html[data-theme="dark"] .note,
+html[data-theme="dark"] .ex,
+html[data-theme="dark"] .ex.show,
+html[data-theme="dark"] .eqbox,
+html[data-theme="dark"] .eq,
+html[data-theme="dark"] .fx,
+html[data-theme="dark"] .step .no,
+html[data-theme="dark"] code,
+html[data-theme="dark"] .cell,
+html[data-theme="dark"] .wb-ansbtn,
+html[data-theme="dark"] .wb-ansbtn:hover,
+html[data-theme="dark"] details.wb-det > summary,
+html[data-theme="dark"] details.wb-det > summary:hover,
+html[data-theme="dark"] #wbAnsBar,
+html[data-theme="dark"] #wbAnsCnt,
+html[data-theme="dark"] #wbAnsAll {
+  background: var(--surface-2); border-color: var(--line);
+}
+
+html[data-theme="dark"] .intro,
+html[data-theme="dark"] .sub,
+html[data-theme="dark"] .foot,
+html[data-theme="dark"] .mini .cap,
+html[data-theme="dark"] .mini .cap b,
+html[data-theme="dark"] .metric .lab,
+html[data-theme="dark"] .metric .val,
+html[data-theme="dark"] .pllab,
+html[data-theme="dark"] .q-h,
+html[data-theme="dark"] .cell b,
+html[data-theme="dark"] .rw label,
+html[data-theme="dark"] label.ctl,
+html[data-theme="dark"] .law .item b,
+html[data-theme="dark"] table.cmp td.hl,
+html[data-theme="dark"] .vscale .vttl,
+html[data-theme="dark"] .vrow .vl,
+html[data-theme="dark"] .vrow .vn,
+html[data-theme="dark"] .satbar span,
+html[data-theme="dark"] .eq,
+html[data-theme="dark"] .eq *,
+html[data-theme="dark"] .eq .no,
+html[data-theme="dark"] .eqbox .cap,
+html[data-theme="dark"] .step .no,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] h4,
+html[data-theme="dark"] .q .tag,
+html[data-theme="dark"] .q .hint,
+html[data-theme="dark"] th,
+html[data-theme="dark"] .tbl th,
+html[data-theme="dark"] code,
+html[data-theme="dark"] .note,
+html[data-theme="dark"] .ex,
+html[data-theme="dark"] .ex.show,
+html[data-theme="dark"] .wb-ansbtn,
+html[data-theme="dark"] details.wb-det > summary,
+html[data-theme="dark"] #wbAnsCnt,
+html[data-theme="dark"] #wbAnsAll,
+html[data-theme="dark"] .sol,
+html[data-theme="dark"] .sol b,
+html[data-theme="dark"] .fx {
+  color: var(--ink-2);
+}
+
+html[data-theme="dark"] .ok,
+html[data-theme="dark"] .e,
+html[data-theme="dark"] .vok,
+html[data-theme="dark"] .ansline,
+html[data-theme="dark"] .vscale .vttl b,
+html[data-theme="dark"] .vrow.cur .vl,
+html[data-theme="dark"] .vrow.cur .vn,
+html[data-theme="dark"] .step .no {
+  color: var(--c-ok);
+}
+
+html[data-theme="dark"] .bad,
+html[data-theme="dark"] .r,
+html[data-theme="dark"] .vno {
+  color: var(--c-red);
+}
+
+html[data-theme="dark"] .info,
+html[data-theme="dark"] .f,
+html[data-theme="dark"] .law .item b,
+html[data-theme="dark"] table.cmp td.hl {
+  color: var(--c-blue);
+}
+
+html[data-theme="dark"] .vio,
+html[data-theme="dark"] .k,
+html[data-theme="dark"] .num,
+html[data-theme="dark"] .tag,
+html[data-theme="dark"] .satbar,
+html[data-theme="dark"] .pllab {
+  color: var(--c-curve);
+}
+
+html[data-theme="dark"] .amber,
+html[data-theme="dark"] .p,
+html[data-theme="dark"] .warm {
+  color: var(--c-warn);
+}
+
+
+</style>
+<!-- other2:formula-ui -->
+<style id="other-formula-ui">
+/* other2: 公式盒与 MathML 对齐、换行与打印；不改公共层。 */
+.eq > math, .fx > math { font-style: normal; }
+.eq > math { vertical-align: middle; }
+.eqbox { overflow-x: auto; }
+.eq, .eqbox, .fx { break-inside: avoid; page-break-inside: avoid; }
+details.other-note{padding:38px 0 20px;border-top:1px solid var(--line-soft);scroll-margin-top:88px}
+details.other-note>summary{cursor:pointer;list-style-position:inside}
+details.other-note>summary .sec-head{margin:0 0 8px}
+details.other-note .card{margin:0}
+@media print { .eq, .eqbox { overflow: visible; } .eq > math, .fx > math { font-size: 10.5pt; } }
+</style>
+<style id="other-structure-style">
+section.structure-theme > .structure-theme-head{margin-bottom:8px}
+section.subsec{margin-top:26px;padding-top:20px;border-top:1px dashed var(--line-soft);scroll-margin-top:88px}
+section.subsec:first-of-type,div.subsec:first-of-type{margin-top:10px;padding-top:0;border-top:0}
+section.subsec > .sec-head,div.subsec > .sec-head{margin-bottom:16px;max-width:860px}
+section.subsec > .sec-head .sec-tag,div.subsec > .sec-head .sec-tag{font-size:11.5px;letter-spacing:.16em;opacity:.92}
+section.subsec > .sec-head h3,div.subsec > .sec-head h3{font-size:clamp(21px,2.35vw,26px);font-weight:730;line-height:1.32;margin:8px 0 0;color:var(--ink)}
+section.subsec > .sec-head h4,div.subsec > .sec-head h4{font-size:clamp(17px,1.8vw,20px);font-weight:680;line-height:1.38;margin:14px 0 6px;color:var(--ink)}
+section.subsec h4{font-size:1.08rem;font-weight:650;line-height:1.45;margin:1.15rem 0 .35rem;color:var(--ink)}
+.structure-guide{margin:14px 0 18px;border-left:4px solid var(--primary);background:var(--primary-soft);border-radius:0 10px 10px 0;padding:12px 16px;color:var(--ink-2);font-size:14.5px;line-height:1.85}
+.structure-guide b{color:var(--primary-ink)}
+.structure-guide p{margin:5px 0 0}
+.structure-selftest{margin-top:22px;padding-top:18px;border-top:1px dashed var(--line-soft);scroll-margin-top:88px}
+.structure-selftest h3{font-size:clamp(19px,2vw,23px);font-weight:720;margin:0 0 8px;color:var(--ink)}
+.structure-selftest .note{font-size:13.5px;color:var(--muted);margin:0 0 10px}
+.structure-selftest ol{margin:8px 0 0;padding-left:22px}
+.structure-selftest li{margin:0 0 10px;line-height:1.8}
+details.structure-answer{margin:8px 0 0;border:1px solid var(--line-soft);border-radius:9px;background:var(--surface-2);padding:0 12px}
+details.structure-answer>summary{cursor:pointer;padding:9px 2px;font-size:14px;font-weight:650;color:var(--primary-ink)}
+details.structure-answer .answer-body{padding:2px 2px 11px;font-size:14px;line-height:1.8;color:var(--ink-2)}
+.structure-synthesis .card{margin-top:12px}
+@media print{
+ section.subsec,div.subsec{break-inside:avoid;page-break-inside:avoid}
+ .structure-guide{border-left:3px solid #555;background:#f6f6f4}
+ details.structure-answer{border-color:#bbb;background:#fff}
+ details.structure-answer>summary{display:none!important}
+ details.structure-answer .answer-body{display:block!important}
+}
+</style>
+<style id="lesson-six">
+/* 只内联到第 6 讲。字号以同一个阅读档位为准，保留打印样式。 */
+@media screen {
+  #doc, #nav {
+    --reading:var(--wbk-fs-body,16px);
+    --caption:calc(var(--reading) - 1px);
+    --datum:calc(var(--reading) + 2px);
+    --tint:color-mix(in srgb,var(--primary) 5%,var(--surface));
+    --tint-line:color-mix(in srgb,var(--primary) 16%,var(--surface));
+  }
+  #nav .nav-links a{font-size:clamp(14px,var(--caption),16px);padding-inline:7px;white-space:nowrap}
+  #nav .nav-links{gap:0}
+  #nav .nav-inner{gap:16px}
+  #nav .nav-brand{flex-shrink:0}
+  #nav .nav-tt{font-size:16px}
+  #nav .nav-tt small{font-size:12px;line-height:1.45}
+  #nav .nav-act a,#nav #wbkFont{font-size:14px}
+  #doc .hero{padding:42px 0 30px;grid-template-columns:1fr 1fr;gap:48px}
+  #doc .hero h1{font-size:clamp(36px,4.4vw,58px);line-height:1.22;letter-spacing:-.025em;margin:16px 0}
+  #doc .hero .hero-eyebrow{font:700 var(--caption)/1.5 var(--sans);letter-spacing:.07em}
+  #doc .hero .hero-lead{color:var(--muted);font-size:var(--datum);max-width:27em;line-height:1.85;margin-top:14px}
+  #doc .hero .chip,#doc .hero .chip b{font-size:var(--caption)}
+  #doc .hero .chips{gap:8px 12px;margin:20px 0 0}
+  #doc .hero .chip{padding:4px 0;box-shadow:none;background:none;border:none;border-radius:0}
+  #doc .hero .chip+.chip{padding-left:12px;border-left:1px solid var(--line)}
+  #doc .hero .hero-cta{margin-top:24px}
+  #doc .hero .btn{font-size:var(--reading);padding:14px 22px}
+  #doc .hero .hero-fig-top{font-size:var(--caption);letter-spacing:.045em;color:var(--muted)}
+  #doc .hero figcaption{font-size:var(--caption);color:var(--muted);padding:0 20px 15px}
+  #heroOrbitSvg text{font-size:16px}
+  #heroOrbitSvg #heroPeriLabel,#heroOrbitSvg #heroAphLabel{font-size:16px;font-weight:600}
+  #doc .sec{padding:44px 0 28px}
+  #doc .sec-head{max-width:none;margin-bottom:20px}
+  #doc .sec-head .sec-tag{font-size:14px;line-height:1.5;letter-spacing:.1em}
+  #doc .sec-head .sec-lead{max-width:60em;margin:9px 0 0;font-size:calc(var(--reading) + 1px);line-height:1.8}
+  #doc .structure-theme-head h2,#doc .structure-practice h2,#doc #sum h2{font-size:calc(var(--reading) + 15px);margin-top:8px;line-height:1.4}
+  #doc .subsec > .sec-head{margin:0 0 8px;max-width:none}
+  #doc .subsec > .sec-head h3{display:flex;align-items:center;gap:12px;margin:0;font-size:calc(var(--reading) + 7px);line-height:1.5}
+  #doc .six-num{flex:none;font-size:var(--caption);font-weight:650;color:var(--primary-ink);background:var(--primary-soft);padding:4px 10px;border-radius:6px}
+  #doc .subsec{scroll-margin-top:82px}
+  #doc .subsec+.subsec{padding-top:32px;margin-top:36px}
+  #doc .subsec .intro{color:var(--ink);font-size:calc(var(--reading) + 1px);line-height:1.85;margin:0 0 16px;max-width:61em}
+  #doc .card{padding:22px 24px;font-size:var(--reading);line-height:1.8}
+  #doc .thesis{font-size:var(--reading)}
+  #doc .card+.card{margin-top:22px}
+  #doc .card .ctls{align-items:center;gap:12px}
+  #doc .card .six-tools{background:var(--tint);border:1px solid var(--tint-line);border-radius:12px;
+    margin:0 0 14px;display:flex;align-items:center;flex-wrap:wrap;gap:16px 26px;padding:14px 20px}
+  #doc .ctls label.six-control{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;
+    flex:1 1 270px;min-width:0;gap:5px 14px;font-size:var(--reading);line-height:1.5;color:var(--ink)}
+  #doc .six-tools .six-control:only-child{grid-template-columns:auto minmax(200px,1fr) auto;align-items:center;gap:24px}
+  #doc .six-label{font-size:var(--reading);font-weight:600;color:var(--ink);white-space:nowrap}
+  #doc .six-label i,#doc .intro i{font-family:"Times New Roman",serif}
+  #doc .six-label sub,#doc .six-label sup{font-size:.8em;line-height:0;display:inline}
+  #doc .six-control span[id]{color:var(--primary-ink);font-size:var(--datum);font-weight:700;line-height:1.45;
+    font-variant-numeric:tabular-nums;white-space:nowrap;justify-self:end;min-width:3em;text-align:right}
+  #doc .six-control input[type=range]{grid-column:1/-1;flex:none;width:100%;min-width:0;height:24px;margin:0;
+    background:transparent;cursor:pointer;align-self:center}
+  #doc .six-control:only-child input[type=range]{grid-column:2;grid-row:1}
+  #doc .six-control:only-child span[id]{grid-column:3;grid-row:1}
+  #doc .six-control input[type=range]::-webkit-slider-runnable-track{height:5px;background:var(--tint-line);border-radius:10px}
+  #doc .six-control input[type=range]::-webkit-slider-thumb{margin-top:-6.5px;width:18px;height:18px;border:2.5px solid var(--primary);background:var(--surface)}
+  #doc .six-control input:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+  #doc .six-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+  #doc .ctls button{font-size:var(--caption);font-weight:600;padding:10px 15px;line-height:1.45;min-height:42px;
+    background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:9px}
+  #doc .ctls button.pri,#doc .ctls button.pl.on{background:var(--primary);border-color:var(--primary);color:var(--surface)}
+  #doc .ctls button.pl{padding:6px 16px;border-radius:99px;min-height:36px}
+  #doc .ctls button:hover{border-color:var(--primary)}
+  #doc .ctls button:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+  #doc .ctls .pllab,#doc .satbar,#doc .satbar b,#doc .satbar span{font-size:var(--caption)}
+  #doc #m3 .ctls:not(.six-tools){margin:0 0 15px}
+  #doc .satbar{padding:10px 15px;line-height:1.6;margin-bottom:14px}
+  #doc .figure{margin:12px 0 6px}
+  #doc .figcap{font-size:var(--caption);line-height:1.65;color:var(--muted);margin:6px 0 15px}
+  #doc .figcap b{font-size:calc(var(--caption) - 1px)}
+  #doc .metrics{gap:14px;margin:14px 0}
+  #doc .metric{padding:14px 16px;min-width:0}
+  #doc .metric .lab{font-size:var(--caption);color:var(--muted);line-height:1.65}
+  #doc .metric .val{font-size:calc(var(--reading) + 4px);line-height:1.5;font-weight:600;font-variant-numeric:tabular-nums}
+  #doc .key,#doc .sol,#doc .law .item,#doc .pit,#doc .vttl,#doc .phase,#doc .q p,#doc .q .hint,
+  #doc .thesis p,#doc .path-step p,#doc .take-item p,#doc .structure-guide p,#doc .concl p{font-size:var(--reading);line-height:1.84}
+  #doc table.cmp,#doc .cmp :is(th,td),#doc .vscale,#doc .foot,#doc .q .tag,#doc .concl .lab,
+  #doc .q .ex,#doc .other-note p,#doc .other-note li{font-size:var(--caption);line-height:1.7}
+  #doc .cmp :is(th,td){padding:9px 11px}
+  #doc .q .wb-det summary::before,#doc .q .wb-det summary::after{font-size:var(--caption)}
+  #doc .path-step h4{font-size:var(--datum)}
+  #doc .q .hint{overflow-wrap:anywhere}
+}
+@media screen and (max-width:1100px){
+  #doc .six-tools .six-control:only-child{grid-template-columns:1fr auto;gap:6px}
+  #doc .six-control:only-child span[id]{grid-column:2}
+  #doc .six-control:only-child input[type=range]{grid-column:1/-1;grid-row:2}
+  #doc .hero{gap:24px}
+  #doc .ctls label.six-control{flex-basis:310px}
+  #doc .six-label{white-space:normal}
+}
+@media screen and (max-width:860px){
+  #doc .hero{grid-template-columns:1fr}
+  #doc .card,#doc .card .six-tools{padding:14px}
+  #doc .metrics{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+}
+@media print{#doc .six-control{display:inline-block}#doc .six-control span[id]{margin-inline:6px}#doc .six-actions{display:none}}
+
+@media screen {
+  #doc .card .six-tools.six-gap{margin-top:14px}
+  #doc .metric{display:flex;flex-direction:column;align-items:flex-start}
+  #doc .metric .val{margin-top:auto;padding-top:4px}
+  #doc .intro,#doc .hero-lead,#doc .sec-lead,#doc .metric .lab{ text-wrap:pretty }
+  #doc #heroOrbitSvg text[fill="var(--faint)"]{fill:var(--muted)}
+  #doc #heroOrbitSvg #heroPeriLabel,#doc #heroOrbitSvg #heroAphLabel{paint-order:stroke;stroke:var(--surface-2);stroke-width:4}
+  html[data-theme="dark"] #doc :is(#svgGrav,#svg3b,#svgSatArt,#svgGh) circle[fill="#E6F1FB" i]{fill:#172c47;stroke:#809bb8}
+  html[data-theme="dark"] #doc .six-control input[type=range]::-webkit-slider-runnable-track{background:#49547b}
+  html[data-theme="dark"] #doc #svgGrav circle[fill="#2C2C2A" i]{fill:#e6efff}
+}
+@media screen and (min-width:1270px) {
+  body #wbAnsBar.wb-on{flex-direction:column;padding:8px;gap:4px;right:12px;border-radius:16px}
+  body #wbkTop{bottom:110px}
+  body #wbAnsBar.wb-on :is(button,span){font-size:14px}
+}
+
+@media screen{
+ #doc .six-unit{white-space:nowrap}
+ #doc .wb-det.hero-hint:not([open])>summary::after{content:'展开解题提示'}
+ #doc .wb-det.hero-hint[open]>summary::after{content:'收起解题提示'}
+ #doc .path .fx{font-style:normal;font-size:var(--reading)}
+ #doc .take-item i{font-size:var(--caption)}
+ #doc .six-tools .six-label sub,#doc .six-tools .six-label sup{font-size:.8em}
+}
+
+@media screen {
+ #doc #m3 .card:has(#bGR.pri) .satbar{display:none}
+ #doc #m3 #boxTr .metric .lab{color:var(--ink)}
+ #doc #m3 .metric .lab{font-weight:500}
+ html[data-theme="dark"] #doc #svgGrav [stroke="#0F6E56" i]{stroke:#40cc9e}
+ html[data-theme="dark"] #doc #svgGrav [fill="#0F6E56" i]{fill:#40cc9e}
+ html[data-theme="dark"] #doc #svgOrb text[fill="#B45309" i]{fill:#ffd084!important}
+ #doc #svgGrav text tspan[baseline-shift="-18%"]{font-size:78%!important}
+ body #wbkToast{top:66px;bottom:auto;left:auto;right:16px;max-width:110px;transform:none}
+}
+
+@media screen {
+ html[data-theme="dark"] #doc #svgGrav text[fill="#A32D2D" i][y="48"],
+ html[data-theme="dark"] #doc #svgGrav text[fill="#A32D2D" i][x="132"]{fill:#ffaaa6!important}
+ html[data-theme="dark"] #doc #svgGrav text[fill="#A32D2D" i]:nth-of-type(2){fill:#ffaaa6!important}
+ #doc .hero-fig figcaption{text-wrap:pretty}
+}
+
+</style>
+<!-- WBKIT:START v1.0.0 · 构建时内联 WBKit UI 与 MathML 排版；零外链 -->
+<meta name="wbk-version" content="1.0.0">
+<style id="wbk-tokens">
+/* WorkBuddy Courseware UI Kit · tokens v1.0
+   只新增 wbk- 前缀令牌并映射到既有变量；不请求字体、图片或任何网络资源。 */
+:root{
+  --wbk-font-sans:"Times New Roman",var(--sans,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",serif);
+  --wbk-font-math:"Times New Roman","Cambria Math","Latin Modern Math","STIX Two Math",serif;
+  --wbk-font-mono:var(--mono,ui-monospace,SFMono-Regular,Consolas,monospace);
+  --wbk-fs-body:16px; --wbk-fs-small:12.5px; --wbk-fs-formula:1.06em;
+  --wbk-lh-body:1.85; --wbk-lh-formula:1.7;
+  --wbk-space-1:4px; --wbk-space-2:8px; --wbk-space-3:12px; --wbk-space-4:16px;
+  --wbk-space-5:24px; --wbk-space-6:32px; --wbk-space-7:48px; --wbk-space-8:64px;
+  --wbk-radius-sm:9px; --wbk-radius-md:12px; --wbk-radius-lg:16px;
+  --wbk-control-h:38px; --wbk-touch-h:44px; --wbk-nav-h:58px; --wbk-content-w:1160px;
+  --wbk-focus:#185FA5; --wbk-formula-bg:rgba(75,66,174,.045); --wbk-formula-line:rgba(75,66,174,.18);
+  --wbk-ease:cubic-bezier(.22,.61,.36,1); --wbk-duration:160ms;
+}
+html[data-theme="dark"]{
+  --wbk-focus:#A79FF7; --wbk-formula-bg:rgba(142,134,242,.075); --wbk-formula-line:rgba(167,159,247,.24);
+}
+html[data-wbk-font="large"]{--wbk-fs-body:17.5px}
+html[data-wbk-font="xlarge"]{--wbk-fs-body:19px}
+@media print{:root{--wbk-fs-body:11.5pt;--wbk-formula-bg:transparent;--wbk-formula-line:rgba(0,0,0,.18)}}
+</style>
+<style id="wbk-skin">
+/* WorkBuddy Courseware UI Kit · skin v1.0。所有新增类均以 wbk- 隔离。 */
+/* 专题页没有讲次外壳的 --surface 等变量；仅在 html.wbk-topic 上补齐套件所需映射。 */
+html.wbk-topic{
+  --bg:#FAFAF8; --surface:#FFFFFF; --surface-2:#F1EFE8; --surface-3:#E4E2DC;
+  --ink:#2C2C2A; --ink-2:#3B3934; --muted:#5F5E5A; --faint:#888780;
+  --line:rgba(0,0,0,.22); --line-soft:rgba(0,0,0,.12);
+  --primary:#534AB7; --primary-2:#6A61D6; --primary-ink:#453CA0; --primary-soft:#EEEDFB;
+  --ok:#0F6E56; --warn:#854F0B; --danger:#A32D2D; --blue:#185FA5;
+  --shadow:0 1px 2px rgba(0,0,0,.05),0 8px 20px -12px rgba(0,0,0,.18);
+  --shadow-lg:0 18px 40px -24px rgba(0,0,0,.28);
+  --sans:"Microsoft YaHei","PingFang SC",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+}
+html{scroll-padding-top:calc(var(--wbk-nav-h) + 22px)}
+body{font-family:var(--wbk-font-sans);font-size:var(--wbk-fs-body);line-height:var(--wbk-lh-body)}
+::selection{background:color-mix(in srgb,var(--primary) 22%,transparent)}
+a,button,summary,input{ -webkit-tap-highlight-color:transparent }
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,[tabindex]:focus-visible{
+  outline:3px solid var(--wbk-focus);outline-offset:3px
+}
+.wbk-skip{position:fixed;left:16px;top:8px;z-index:1000;padding:9px 14px;border-radius:9px;
+  background:var(--surface);color:var(--primary-ink);border:2px solid var(--primary);transform:translateY(-160%)}
+.wbk-skip:focus{transform:none}
+.nav{box-shadow:0 1px 0 color-mix(in srgb,var(--primary) 5%,transparent)}
+.nav-inner{gap:10px}.nav-links{gap:0}.nav-links a{padding:8px 7px;font-size:12.5px;min-height:36px;display:inline-flex;align-items:center}
+.nav-links a.active{font-weight:650;box-shadow:inset 0 -2px var(--primary)}
+.icon-btn,.wbk-nav-btn{height:var(--wbk-control-h);min-width:var(--wbk-control-h);border:1px solid var(--line-soft);
+  border-radius:10px;background:var(--surface);color:var(--muted);display:inline-grid;place-items:center;
+  padding:0 10px;font:650 12.5px/1 var(--wbk-font-sans);cursor:pointer;transition:all var(--wbk-duration) var(--wbk-ease)}
+.icon-btn:hover,.wbk-nav-btn:hover,.wbk-nav-btn[aria-expanded="true"]{color:var(--primary-ink);border-color:var(--primary);background:var(--primary-soft)}
+.wbk-menu-wrap{position:relative;display:none}
+.wbk-toc{position:absolute;right:0;top:calc(100% + 12px);width:min(320px,calc(100vw - 32px));padding:10px;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--wbk-radius-md);box-shadow:var(--shadow-lg)}
+.wbk-toc[hidden]{display:none}.wbk-toc a{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 10px;
+  border-radius:8px;color:var(--ink-2);font-size:14px}.wbk-toc a::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--line)}
+.wbk-toc a:hover,.wbk-toc a.active{background:var(--primary-soft);color:var(--primary-ink)}.wbk-toc a.active::before{background:var(--primary)}
+.wbk-top{position:fixed;right:24px;bottom:88px;z-index:110;min-width:48px;height:48px;padding:0 13px;border:1px solid var(--line);
+  border-radius:999px;background:var(--surface);color:var(--primary-ink);box-shadow:var(--shadow-lg);cursor:pointer;
+  font:700 16px/1 var(--wbk-font-sans);display:flex;align-items:center;justify-content:center;gap:5px}
+.wbk-top[hidden]{display:none}.wbk-top span{font-size:12px}.wbk-top:hover{transform:translateY(-2px);border-color:var(--primary)}
+.wbk-float-tools{position:fixed;left:18px;bottom:18px;z-index:110;display:flex;gap:8px}
+.wbk-toast{position:fixed;left:50%;bottom:28px;z-index:200;transform:translate(-50%,12px);padding:8px 14px;
+  border-radius:999px;background:var(--ink);color:var(--bg);box-shadow:var(--shadow);font-size:12.5px;opacity:0;pointer-events:none;
+  transition:opacity var(--wbk-duration),transform var(--wbk-duration)}
+.wbk-toast.wbk-show{opacity:1;transform:translate(-50%,0)}
+.hero h1{text-wrap:balance}.sec-head{position:relative}.sec h2{text-wrap:balance;max-width:30ch}
+.btn.ghost{color:var(--ink);background:color-mix(in srgb,var(--surface) 76%,transparent)}
+.btn.ghost:hover{color:var(--primary-ink);border-color:var(--primary)}
+html[data-theme="dark"] .btn.ghost{color:var(--ink-2)}
+html[data-theme="dark"] .btn.ghost:hover{color:var(--primary)}
+.card,.q{border-color:color-mix(in srgb,var(--primary) 8%,var(--line-soft))}
+.q-h{font-family:var(--wbk-font-sans);font-weight:650;letter-spacing:.025em}
+.figcap,.foot{color:var(--muted)}
+.grid .cell span{font-variant-numeric:tabular-nums}.num,.ansline{font-variant-numeric:tabular-nums}
+details.wb-det>summary,.wb-ansbtn,#wbAnsAll{min-height:38px;box-sizing:border-box}
+#wbAnsBar{border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow-lg);backdrop-filter:blur(14px)}
+#wbAnsAll{cursor:pointer}.wb-ansbody{overflow-wrap:anywhere}
+/* MathML 与纯文本公式共用同一条基线、颜色和间距令牌。 */
+math{font-family:var(--wbk-font-math);font-size:var(--wbk-fs-formula);line-height:var(--wbk-lh-formula);color:inherit}
+math:not([display="block"]){max-width:none;vertical-align:baseline;padding:0 .02em}
+.wbk-formula{display:block;max-width:100%;margin:14px 0;padding:12px 14px;overflow-x:auto;overflow-y:hidden;
+  border:1px solid var(--wbk-formula-line);border-radius:var(--wbk-radius-sm);background:var(--wbk-formula-bg);
+  box-decoration-break:clone;-webkit-box-decoration-break:clone;scrollbar-width:thin;scrollbar-color:var(--primary) transparent}
+.wbk-formula math[display="block"]{display:block math;margin:0 auto;text-align:center;line-height:1.8}
+.wbk-formula:focus-visible{outline-offset:2px}
+.fx,.wbk-fx{font-family:var(--wbk-font-math);font-size:1em;line-height:1.8;border:1px solid var(--wbk-formula-line);
+  background:var(--wbk-formula-bg);border-radius:7px;padding:3px 9px;display:inline-block;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle}
+.path-step .fx{margin-top:9px;background:var(--wbk-formula-bg);font-family:var(--wbk-font-math);font-size:1em}
+.q-t,.note,.concl p,.tbl td{overflow-wrap:anywhere}
+@media (max-width:1080px){.wbk-menu-wrap{display:block}.nav-links{display:none}}
+@media (max-width:900px){.wbk-top{right:18px;bottom:86px}.sec h2{max-width:none}}
+@media (max-width:560px){
+  :root{--wbk-control-h:42px}.nav-inner{gap:8px}.nav-act{gap:6px}.wbk-nav-btn{padding:0 9px}
+  .wbk-top{width:46px;min-width:46px;height:46px;padding:0;right:14px}.wbk-top span{display:none}
+  .wbk-formula{margin:12px 0;padding:10px 11px}.doc{overflow:visible}
+  details.wb-det>summary,.wb-ansbtn,#wbAnsAll{min-height:44px}.ogrid{gap:8px}
+}
+@media (prefers-reduced-motion:reduce){.wbk-top,.wbk-toast,.wbk-nav-btn{transition:none}.wbk-top:hover{transform:none}}
+@media print{
+  .wbk-skip,.wbk-top,.wbk-toast,.wbk-menu-wrap,.wbk-nav-btn,.wbk-float-tools{display:none!important}
+  body{font-size:var(--wbk-fs-body)}.wbk-formula{overflow:visible;break-inside:avoid;page-break-inside:avoid;padding:7pt 8pt;margin:7pt 0}
+  .wbk-formula math[display="block"]{font-size:10.5pt}
+  .fx,.wbk-fx{overflow:visible;break-inside:avoid}
+  .q,.card,.concl,.path-step{break-inside:avoid;page-break-inside:avoid}
+  details.wb-det>summary{display:none!important}.wb-ansbtn{display:none!important}
+}
+</style>
+<style id="wbk-font-scale">
+@media screen {
+html[data-wbk-font="large"] main.doc .tbl th,
+  html[data-wbk-font="large"] .wrap div.note,
+  html[data-wbk-font="large"] main:not(.doc) div.note{font-size:13.67188px}
+html[data-wbk-font="large"] main.doc table{font-size:14px}
+html[data-wbk-font="large"] main.doc table.cmp,
+  html[data-wbk-font="large"] main.doc .q p,
+  html[data-wbk-font="large"] main.doc .hint,
+  html[data-wbk-font="large"] main.doc .q-origin,
+  html[data-wbk-font="large"] main.doc .intro,
+  html[data-wbk-font="large"] main.doc .sub,
+  html[data-wbk-font="large"] main.doc .key,
+  html[data-wbk-font="large"] main.doc .sol,
+  html[data-wbk-font="large"] main.doc .pit,
+  html[data-wbk-font="large"] main.doc .note-fold-lead,
+  html[data-wbk-font="large"] main.doc .law .item,
+  html[data-wbk-font="large"] main.doc details.more .more-body,
+  html[data-wbk-font="large"] .sub,
+  html[data-wbk-font="large"] .wrap .sub,
+  html[data-wbk-font="large"] main:not(.doc) .sub,
+  html[data-wbk-font="large"] .wrap .intro,
+  html[data-wbk-font="large"] main:not(.doc) .intro,
+  html[data-wbk-font="large"] .wrap .phase,
+  html[data-wbk-font="large"] main:not(.doc) .phase,
+  html[data-wbk-font="large"] .wrap .sol,
+  html[data-wbk-font="large"] main:not(.doc) .sol,
+  html[data-wbk-font="large"] .wrap .key,
+  html[data-wbk-font="large"] main:not(.doc) .key,
+  html[data-wbk-font="large"] .wrap .pit,
+  html[data-wbk-font="large"] main:not(.doc) .pit,
+  html[data-wbk-font="large"] .wrap .verdict,
+  html[data-wbk-font="large"] main:not(.doc) .verdict,
+  html[data-wbk-font="large"] .wrap .warn,
+  html[data-wbk-font="large"] main:not(.doc) .warn,
+  html[data-wbk-font="large"] .wrap .src,
+  html[data-wbk-font="large"] main:not(.doc) .src,
+  html[data-wbk-font="large"] .wrap .steps,
+  html[data-wbk-font="large"] main:not(.doc) .steps,
+  html[data-wbk-font="large"] .wrap p.note,
+  html[data-wbk-font="large"] main:not(.doc) p.note,
+  html[data-wbk-font="large"] .wrap table:not(:has(tr.grp)),
+  html[data-wbk-font="large"] main:not(.doc) table:not(:has(tr.grp)){font-size:14.21875px}
+html[data-wbk-font="large"] main.doc .ansline,
+  html[data-wbk-font="large"] main.doc .tbl,
+  html[data-wbk-font="large"] main.doc .dstep,
+  html[data-wbk-font="large"] main.doc .path-step p,
+  html[data-wbk-font="large"] main.doc .structure-selftest .note,
+  html[data-wbk-font="large"] .wrap .opt,
+  html[data-wbk-font="large"] main:not(.doc) .opt,
+  html[data-wbk-font="large"] .wrap div.q p,
+  html[data-wbk-font="large"] main:not(.doc) div.q p,
+  html[data-wbk-font="large"] .wrap table:has(tr.grp) th,
+  html[data-wbk-font="large"] main:not(.doc) table:has(tr.grp) th,
+  html[data-wbk-font="large"] .wrap table:has(tr.grp) td,
+  html[data-wbk-font="large"] main:not(.doc) table:has(tr.grp) td,
+  html[data-wbk-font="large"] .wrap ol.steps,
+  html[data-wbk-font="large"] main:not(.doc) ol.steps,
+  html[data-wbk-font="large"] .wrap .why,
+  html[data-wbk-font="large"] main:not(.doc) .why{font-size:14.76562px}
+html[data-wbk-font="large"] main.doc .ex,
+  html[data-wbk-font="large"] main.doc .opts,
+  html[data-wbk-font="large"] main.doc .opt,
+  html[data-wbk-font="large"] main.doc .take-item p{font-size:15.09375px}
+html[data-wbk-font="large"] main.doc .why,
+  html[data-wbk-font="large"] main.doc .deriv-lead,
+  html[data-wbk-font="large"] main.doc .tipbox,
+  html[data-wbk-font="large"] main.doc details.structure-answer .answer-body,
+  html[data-wbk-font="large"] .wrap details.structure-answer .answer-body,
+  html[data-wbk-font="large"] main:not(.doc) details.structure-answer .answer-body,
+  html[data-wbk-font="large"] main:not(.doc) .opt,
+  html[data-wbk-font="large"] .wrap .lead,
+  html[data-wbk-font="large"] main:not(.doc) .lead,
+  html[data-wbk-font="large"] .wrap p.q,
+  html[data-wbk-font="large"] main:not(.doc) p.q,
+  html[data-wbk-font="large"] .wrap .stem,
+  html[data-wbk-font="large"] main:not(.doc) .stem,
+  html[data-wbk-font="large"] .wrap table:has(tr.grp) tr.grp td,
+  html[data-wbk-font="large"] main:not(.doc) table:has(tr.grp) tr.grp td,
+  html[data-wbk-font="large"] .wrap tr.grp td,
+  html[data-wbk-font="large"] main:not(.doc) tr.grp td{font-size:15.3125px}
+html[data-wbk-font="large"] main.doc .note,
+  html[data-wbk-font="large"] main.doc .structure-guide,
+  html[data-wbk-font="large"] main.doc .concl p,
+  html[data-wbk-font="large"] main.doc .q-full,
+  html[data-wbk-font="large"] main.doc .q-full p,
+  html[data-wbk-font="large"] main.doc .path-step h4{font-size:15.85938px}
+html[data-wbk-font="large"] main.doc .q-t{font-size:16.95312px}
+html[data-wbk-font="large"] main.doc .thesis .q-t{font-size:17.5px}
+html[data-wbk-font="large"] main.doc .sec-lead,
+  html[data-wbk-font="large"] main.doc .hero-lead{font-size:18.04688px}
+html[data-wbk-font="large"] main.doc .thesis .lead-line{font-size:18.59375px}
+html[data-wbk-font="large"] .wrap p[style*="font-size:13px"],
+  html[data-wbk-font="large"] main:not(.doc) p[style*="font-size:13px"]{font-size:14.21875px !important}
+html[data-wbk-font="xlarge"] main.doc .tbl th,
+  html[data-wbk-font="xlarge"] .wrap div.note,
+  html[data-wbk-font="xlarge"] main:not(.doc) div.note{font-size:14.84375px}
+html[data-wbk-font="xlarge"] main.doc table{font-size:15.2px}
+html[data-wbk-font="xlarge"] main.doc table.cmp,
+  html[data-wbk-font="xlarge"] main.doc .q p,
+  html[data-wbk-font="xlarge"] main.doc .hint,
+  html[data-wbk-font="xlarge"] main.doc .q-origin,
+  html[data-wbk-font="xlarge"] main.doc .intro,
+  html[data-wbk-font="xlarge"] main.doc .sub,
+  html[data-wbk-font="xlarge"] main.doc .key,
+  html[data-wbk-font="xlarge"] main.doc .sol,
+  html[data-wbk-font="xlarge"] main.doc .pit,
+  html[data-wbk-font="xlarge"] main.doc .note-fold-lead,
+  html[data-wbk-font="xlarge"] main.doc .law .item,
+  html[data-wbk-font="xlarge"] main.doc details.more .more-body,
+  html[data-wbk-font="xlarge"] .sub,
+  html[data-wbk-font="xlarge"] .wrap .sub,
+  html[data-wbk-font="xlarge"] main:not(.doc) .sub,
+  html[data-wbk-font="xlarge"] .wrap .intro,
+  html[data-wbk-font="xlarge"] main:not(.doc) .intro,
+  html[data-wbk-font="xlarge"] .wrap .phase,
+  html[data-wbk-font="xlarge"] main:not(.doc) .phase,
+  html[data-wbk-font="xlarge"] .wrap .sol,
+  html[data-wbk-font="xlarge"] main:not(.doc) .sol,
+  html[data-wbk-font="xlarge"] .wrap .key,
+  html[data-wbk-font="xlarge"] main:not(.doc) .key,
+  html[data-wbk-font="xlarge"] .wrap .pit,
+  html[data-wbk-font="xlarge"] main:not(.doc) .pit,
+  html[data-wbk-font="xlarge"] .wrap .verdict,
+  html[data-wbk-font="xlarge"] main:not(.doc) .verdict,
+  html[data-wbk-font="xlarge"] .wrap .warn,
+  html[data-wbk-font="xlarge"] main:not(.doc) .warn,
+  html[data-wbk-font="xlarge"] .wrap .src,
+  html[data-wbk-font="xlarge"] main:not(.doc) .src,
+  html[data-wbk-font="xlarge"] .wrap .steps,
+  html[data-wbk-font="xlarge"] main:not(.doc) .steps,
+  html[data-wbk-font="xlarge"] .wrap p.note,
+  html[data-wbk-font="xlarge"] main:not(.doc) p.note,
+  html[data-wbk-font="xlarge"] .wrap table:not(:has(tr.grp)),
+  html[data-wbk-font="xlarge"] main:not(.doc) table:not(:has(tr.grp)){font-size:15.4375px}
+html[data-wbk-font="xlarge"] main.doc .ansline,
+  html[data-wbk-font="xlarge"] main.doc .tbl,
+  html[data-wbk-font="xlarge"] main.doc .dstep,
+  html[data-wbk-font="xlarge"] main.doc .path-step p,
+  html[data-wbk-font="xlarge"] main.doc .structure-selftest .note,
+  html[data-wbk-font="xlarge"] .wrap .opt,
+  html[data-wbk-font="xlarge"] main:not(.doc) .opt,
+  html[data-wbk-font="xlarge"] .wrap div.q p,
+  html[data-wbk-font="xlarge"] main:not(.doc) div.q p,
+  html[data-wbk-font="xlarge"] .wrap table:has(tr.grp) th,
+  html[data-wbk-font="xlarge"] main:not(.doc) table:has(tr.grp) th,
+  html[data-wbk-font="xlarge"] .wrap table:has(tr.grp) td,
+  html[data-wbk-font="xlarge"] main:not(.doc) table:has(tr.grp) td,
+  html[data-wbk-font="xlarge"] .wrap ol.steps,
+  html[data-wbk-font="xlarge"] main:not(.doc) ol.steps,
+  html[data-wbk-font="xlarge"] .wrap .why,
+  html[data-wbk-font="xlarge"] main:not(.doc) .why{font-size:16.03125px}
+html[data-wbk-font="xlarge"] main.doc .ex,
+  html[data-wbk-font="xlarge"] main.doc .opts,
+  html[data-wbk-font="xlarge"] main.doc .opt,
+  html[data-wbk-font="xlarge"] main.doc .take-item p{font-size:16.3875px}
+html[data-wbk-font="xlarge"] main.doc .why,
+  html[data-wbk-font="xlarge"] main.doc .deriv-lead,
+  html[data-wbk-font="xlarge"] main.doc .tipbox,
+  html[data-wbk-font="xlarge"] main.doc details.structure-answer .answer-body,
+  html[data-wbk-font="xlarge"] .wrap details.structure-answer .answer-body,
+  html[data-wbk-font="xlarge"] main:not(.doc) details.structure-answer .answer-body,
+  html[data-wbk-font="xlarge"] main:not(.doc) .opt,
+  html[data-wbk-font="xlarge"] .wrap .lead,
+  html[data-wbk-font="xlarge"] main:not(.doc) .lead,
+  html[data-wbk-font="xlarge"] .wrap p.q,
+  html[data-wbk-font="xlarge"] main:not(.doc) p.q,
+  html[data-wbk-font="xlarge"] .wrap .stem,
+  html[data-wbk-font="xlarge"] main:not(.doc) .stem,
+  html[data-wbk-font="xlarge"] .wrap table:has(tr.grp) tr.grp td,
+  html[data-wbk-font="xlarge"] main:not(.doc) table:has(tr.grp) tr.grp td,
+  html[data-wbk-font="xlarge"] .wrap tr.grp td,
+  html[data-wbk-font="xlarge"] main:not(.doc) tr.grp td{font-size:16.625px}
+html[data-wbk-font="xlarge"] main.doc .note,
+  html[data-wbk-font="xlarge"] main.doc .structure-guide,
+  html[data-wbk-font="xlarge"] main.doc .concl p,
+  html[data-wbk-font="xlarge"] main.doc .q-full,
+  html[data-wbk-font="xlarge"] main.doc .q-full p,
+  html[data-wbk-font="xlarge"] main.doc .path-step h4{font-size:17.21875px}
+html[data-wbk-font="xlarge"] main.doc .q-t{font-size:18.40625px}
+html[data-wbk-font="xlarge"] main.doc .thesis .q-t{font-size:19px}
+html[data-wbk-font="xlarge"] main.doc .sec-lead,
+  html[data-wbk-font="xlarge"] main.doc .hero-lead{font-size:19.59375px}
+html[data-wbk-font="xlarge"] main.doc .thesis .lead-line{font-size:20.1875px}
+html[data-wbk-font="xlarge"] .wrap p[style*="font-size:13px"],
+  html[data-wbk-font="xlarge"] main:not(.doc) p[style*="font-size:13px"]{font-size:15.43750px !important}
+}
+</style>
+<style id="wbk-font-scale-print">
+@media print{
+  html[data-wbk-font="large"],html[data-wbk-font="xlarge"]{--wbk-fs-body:11.5pt}
+}
+</style>
+<style id="wbk-h2-width">
+@media screen and (min-width:901px){
+  .sec-head h2{max-width:none}
+}
+</style>
+<style id="wbk-text-contrast">
+@media screen{
+/* 浅色主题：橙/橙红/红与中性灰文字加深到同色系，对白/卡片底 ≥4.5:1 */
+html:not([data-theme="dark"]) svg text[fill="#D97706"],
+html:not([data-theme="dark"]) svg tspan[fill="#D97706"]{fill:#994B00!important}
+html:not([data-theme="dark"]) svg text[fill="#D85A30"],
+html:not([data-theme="dark"]) svg tspan[fill="#D85A30"]{fill:#A33D12!important}
+html:not([data-theme="dark"]) svg text[fill="#E24B4A"],
+html:not([data-theme="dark"]) svg tspan[fill="#E24B4A"]{fill:#B3261F!important}
+html:not([data-theme="dark"]) svg text[fill="#8A8A84"],
+html:not([data-theme="dark"]) svg tspan[fill="#8A8A84"]{fill:#5F5E5A!important}
+html:not([data-theme="dark"]) svg text[fill="#8A8882"],
+html:not([data-theme="dark"]) svg tspan[fill="#8A8882"]{fill:#5F5E5A!important}
+html:not([data-theme="dark"]) svg text[fill="#888780"],
+html:not([data-theme="dark"]) svg tspan[fill="#888780"]{fill:#5F5E5A!important}
+html:not([data-theme="dark"]) svg text[fill="#7A7872"],
+html:not([data-theme="dark"]) svg tspan[fill="#7A7872"]{fill:#5F5E5A!important}
+html:not([data-theme="dark"]) svg text[fill="#9C9A92"],
+html:not([data-theme="dark"]) svg tspan[fill="#9C9A92"]{fill:#5F5E5A!important}
+/* 深色主题：每个 SVG 只做一次背景变量判定，文字按变量取色 */
+html[data-theme="dark"] svg{--wbk-tc-D97706:#F5B544;--wbk-tc-D85A30:#E3A28C;--wbk-tc-E24B4A:#E68A89;--wbk-tc-185FA5:#74BCF2;--wbk-tc-0F6E56:#4ADE80;--wbk-tc-5F5E5A:#C9C6BD;--wbk-tc-854F0B:#F5B544;--wbk-tc-A32D2D:#FF8F8F;--wbk-tc-534AB7:#A79FF7;--wbk-tc-8A8A84:#C9C6BD;--wbk-tc-8A8882:#C9C6BD;--wbk-tc-888780:#C9C6BD;--wbk-tc-7A7872:#C9C6BD;--wbk-tc-9C9A92:#C9C6BD;--wbk-tc-halo:var(--viz-bg,#0B1220)}
+html[data-theme="dark"] svg:has(> rect[x="0"][y="0"][fill="#fff"]),
+html[data-theme="dark"] svg:has(> rect[x="0"][y="0"][fill="#ffffff"]),
+html[data-theme="dark"] svg:has(> rect[x="0"][y="0"][fill="white"]),
+html[data-theme="dark"] svg:has(> rect[x="0"][y="0"][fill="#F5F8FC"]){--wbk-tc-D97706:#994B00;--wbk-tc-D85A30:#A33D12;--wbk-tc-E24B4A:#B3261F;--wbk-tc-185FA5:#185FA5;--wbk-tc-0F6E56:#0F6E56;--wbk-tc-5F5E5A:#5F5E5A;--wbk-tc-854F0B:#854F0B;--wbk-tc-A32D2D:#A32D2D;--wbk-tc-534AB7:#534AB7;--wbk-tc-8A8A84:#5F5E5A;--wbk-tc-8A8882:#5F5E5A;--wbk-tc-888780:#5F5E5A;--wbk-tc-7A7872:#5F5E5A;--wbk-tc-9C9A92:#5F5E5A;--wbk-tc-halo:#FFFFFF}
+html[data-theme="dark"] svg text[fill="#D97706"],
+html[data-theme="dark"] svg tspan[fill="#D97706"]{fill:var(--wbk-tc-D97706,#F5B544)!important}
+html[data-theme="dark"] svg text[fill="#D85A30"],
+html[data-theme="dark"] svg tspan[fill="#D85A30"]{fill:var(--wbk-tc-D85A30,#E3A28C)!important}
+html[data-theme="dark"] svg text[fill="#E24B4A"],
+html[data-theme="dark"] svg tspan[fill="#E24B4A"]{fill:var(--wbk-tc-E24B4A,#E68A89)!important}
+html[data-theme="dark"] svg text[fill="#185FA5"],
+html[data-theme="dark"] svg tspan[fill="#185FA5"]{fill:var(--wbk-tc-185FA5,#74BCF2)!important}
+html[data-theme="dark"] svg text[fill="#0F6E56"],
+html[data-theme="dark"] svg tspan[fill="#0F6E56"]{fill:var(--wbk-tc-0F6E56,#4ADE80)!important}
+html[data-theme="dark"] svg text[fill="#5F5E5A"],
+html[data-theme="dark"] svg tspan[fill="#5F5E5A"]{fill:var(--wbk-tc-5F5E5A,#C9C6BD)!important}
+html[data-theme="dark"] svg text[fill="#854F0B"],
+html[data-theme="dark"] svg tspan[fill="#854F0B"]{fill:var(--wbk-tc-854F0B,#F5B544)!important}
+html[data-theme="dark"] svg text[fill="#A32D2D"],
+html[data-theme="dark"] svg tspan[fill="#A32D2D"]{fill:var(--wbk-tc-A32D2D,#FF8F8F)!important}
+html[data-theme="dark"] svg text[fill="#534AB7"],
+html[data-theme="dark"] svg tspan[fill="#534AB7"]{fill:var(--wbk-tc-534AB7,#A79FF7)!important}
+html[data-theme="dark"] svg text[fill="#8A8A84"],
+html[data-theme="dark"] svg tspan[fill="#8A8A84"]{fill:var(--wbk-tc-8A8A84,#C9C6BD)!important}
+html[data-theme="dark"] svg text[fill="#8A8882"],
+html[data-theme="dark"] svg tspan[fill="#8A8882"]{fill:var(--wbk-tc-8A8882,#C9C6BD)!important}
+html[data-theme="dark"] svg text[fill="#888780"],
+html[data-theme="dark"] svg tspan[fill="#888780"]{fill:var(--wbk-tc-888780,#C9C6BD)!important}
+html[data-theme="dark"] svg text[fill="#7A7872"],
+html[data-theme="dark"] svg tspan[fill="#7A7872"]{fill:var(--wbk-tc-7A7872,#C9C6BD)!important}
+html[data-theme="dark"] svg text[fill="#9C9A92"],
+html[data-theme="dark"] svg tspan[fill="#9C9A92"]{fill:var(--wbk-tc-9C9A92,#C9C6BD)!important}
+html[data-theme="dark"] svg text[paint-order="stroke"],
+html[data-theme="dark"] svg tspan[paint-order="stroke"],
+html[data-theme="dark"] svg text[paint-order="stroke"] tspan{stroke:var(--wbk-tc-halo)!important}
+}
+</style>
+<!-- WBKIT:END -->
+<meta name="author" content="Lemin Huang">
+<style>
+.course-credit {
+  display:inline-block; white-space:nowrap; vertical-align:baseline;
+  font:italic 500 15px/1.15 Georgia, "Times New Roman", serif;
+  letter-spacing:.018em; color:inherit; border-inline-start:1px solid currentColor;
+  padding-inline-start:10px; margin-inline-start:12px;
+}
+.hero .hero-eyebrow {flex-wrap:wrap}
+.hero-eyebrow .course-credit {margin-inline-start:0; font-size:14px}
+</style>
+</head>
+<body>
+<!-- WBKit shell：apply 脚本注入 body 起点；交互按钮由 shell.js 幂等创建。 -->
+<a class="wbk-skip" href="#doc">跳至正文</a>
+<button class="wbk-top" id="wbkTop" type="button" aria-label="返回页首" title="返回页首" hidden>↑<span>顶部</span></button>
+<div class="wbk-toast" id="wbkToast" role="status" aria-live="polite" aria-atomic="true"></div>
+<div class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="nav-brand" href="#top">
+      <span class="nav-idx">06</span>
+      <span class="nav-tt">万有引力与航天<small>LECTURE 06 · 一轮复习</small></span>
+    </a>
+    <nav class="nav-links" aria-label="章节导航">
+      <a href="#m1">开普勒</a>
+      <a href="#m2">引力重力</a>
+      <a href="#m3">质量密度</a>
+      <a href="#m4">宇宙速度</a>
+      <a href="#m5">变轨</a>
+      <a href="#m6">三者比较</a>
+      <a href="#m8">易错</a>
+      <a href="#m7">真题</a>
+      <a href="#sum">带走一页</a>
+    </nav>
+    <div class="nav-act">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="切换到深色模式" title="切换深色 / 浅色">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/>
+        </svg>
+      </button>
+      <a class="nav-back" href="index.html">⌂ 目录</a>
+    </div>
+  </div>
+  <div class="nav-prog"><i id="navProg"></i></div>
+</div>
+<main class="doc" id="doc" data-structure="1">
+<header class="hero" id="top">
+  <div class="hero-copy">
+    <div class="hero-eyebrow">第6讲　·　高三物理一轮复习<span class="course-credit" aria-label="课件制作 Lemin Huang">Lemin Huang</span></div>
+    <h1>万有引力与<em>航天</em></h1>
+    <p class="hero-lead">行星为什么近处快、远处慢？卫星怎样从低轨道升到高轨道？从开普勒定律出发，用万有引力解释这些运动。</p>
+    <div class="chips">
+      <span class="chip"><b>六大考点</b> 交互演示</span>
+      <span class="chip"><b>4 道</b> 广东真题</span>
+      <span class="chip"><b>两种方法</b> 测天体质量</span>
+      
+    </div>
+    <div class="hero-cta">
+      <a class="btn" href="#m1">开始学习</a>
+      <a class="btn ghost" href="#m7">练习广东真题</a>
+    </div>
+  </div>
+  <figure class="hero-fig">
+    <div class="hero-fig-top"><span class="dot"></span>KEPLER · 等面积定律</div>
+    <div id="heroSvg"><svg id="heroOrbitSvg" viewBox="0 0 520 400" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="椭圆轨道与开普勒第二定律：太阳位于左焦点，相等时间扫过相等面积，近日点快、远日点慢；页面提供减动模式"><title>开普勒第二定律：太阳在左焦点，等时间扫过相等面积</title><desc>太阳 M 位于椭圆左焦点；图中两条扇形对应相同时间间隔，面积相等；动点在近日点快、远日点慢。</desc><rect x="18" y="18" width="484" height="364" rx="14" fill="var(--surface-2)" stroke="var(--line-soft)"/><ellipse id="heroEllipse" cx="270" cy="200" rx="188" ry="108" fill="none" stroke="var(--line-soft)" stroke-width="1.3"/><path id="heroOrbitPath" d="M 82 200 A 188 108 0 1 1 458 200 A 188 108 0 1 1 82 200" fill="none" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="5 6"/><path id="heroSweepPeri" d="M 116.12 200.00 L 154.03 115.00 L 151.85 115.99 L 149.65 117.03 L 147.43 118.11 L 145.20 119.23 L 142.95 120.39 L 140.69 121.60 L 138.41 122.87 L 136.12 124.18 L 133.81 125.55 L 131.49 126.98 L 129.15 128.47 L 126.81 130.02 L 124.45 131.64 L 122.08 133.34 L 119.71 135.12 L 117.33 136.98 L 114.95 138.92 L 112.57 140.96 L 110.20 143.11 L 107.84 145.36 L 105.50 147.72 L 103.18 150.20 L 100.89 152.81 L 98.65 155.56 L 96.47 158.45 L 94.35 161.49 L 92.33 164.69 L 90.41 168.05 L 88.63 171.57 L 87.00 175.25 L 85.56 179.09 L 84.32 183.07 L 83.33 187.18 L 82.60 191.39 L 82.15 195.68 L 82.00 200.00 L 82.15 204.32 L 82.60 208.61 L 83.33 212.82 L 84.32 216.93 L 85.56 220.91 L 87.00 224.75 L 88.63 228.43 L 90.41 231.95 L 92.33 235.31 L 94.35 238.51 L 96.47 241.55 L 98.65 244.44 L 100.89 247.19 L 103.18 249.80 L 105.50 252.28 L 107.84 254.64 L 110.20 256.89 L 112.57 259.04 L 114.95 261.08 L 117.33 263.02 L 119.71 264.88 L 122.08 266.66 L 124.45 268.36 L 126.81 269.98 L 129.15 271.53 L 131.49 273.02 L 133.81 274.45 L 136.12 275.82 L 138.41 277.13 L 140.69 278.40 L 142.95 279.61 L 145.20 280.77 L 147.43 281.89 L 149.65 282.97 L 151.85 284.01 L 154.03 285.00 Z" fill="var(--c-ok)" fill-opacity=".16" stroke="var(--c-ok)" stroke-opacity=".65" stroke-width="1.1"/><path id="heroSweepAph" d="M 116.12 200.00 L 456.05 215.52 L 456.16 215.09 L 456.26 214.66 L 456.36 214.23 L 456.46 213.80 L 456.55 213.37 L 456.65 212.94 L 456.73 212.51 L 456.82 212.08 L 456.90 211.65 L 456.98 211.22 L 457.06 210.79 L 457.13 210.36 L 457.20 209.93 L 457.27 209.49 L 457.34 209.06 L 457.40 208.63 L 457.46 208.20 L 457.51 207.77 L 457.57 207.34 L 457.62 206.91 L 457.66 206.48 L 457.71 206.04 L 457.75 205.61 L 457.78 205.18 L 457.82 204.75 L 457.85 204.32 L 457.88 203.89 L 457.90 203.45 L 457.93 203.02 L 457.95 202.59 L 457.96 202.16 L 457.98 201.73 L 457.99 201.30 L 457.99 200.86 L 458.00 200.43 L 458.00 200.00 L 458.00 199.57 L 457.99 199.14 L 457.99 198.70 L 457.98 198.27 L 457.96 197.84 L 457.95 197.41 L 457.93 196.98 L 457.90 196.55 L 457.88 196.11 L 457.85 195.68 L 457.82 195.25 L 457.78 194.82 L 457.75 194.39 L 457.71 193.96 L 457.66 193.52 L 457.62 193.09 L 457.57 192.66 L 457.51 192.23 L 457.46 191.80 L 457.40 191.37 L 457.34 190.94 L 457.27 190.51 L 457.20 190.07 L 457.13 189.64 L 457.06 189.21 L 456.98 188.78 L 456.90 188.35 L 456.82 187.92 L 456.73 187.49 L 456.65 187.06 L 456.55 186.63 L 456.46 186.20 L 456.36 185.77 L 456.26 185.34 L 456.16 184.91 L 456.05 184.48 Z" fill="var(--c-warn)" fill-opacity=".18" stroke="var(--c-warn)" stroke-opacity=".65" stroke-width="1.1"/><line id="heroRay" x1="116.12" y1="200" x2="458" y2="200" stroke="var(--primary)" stroke-width="1.1" stroke-dasharray="4 4" opacity=".55"/><circle cx="82" cy="200" r="3.4" fill="var(--c-ok)"/><circle id="heroFocus" data-hero-sun="1" cx="116.12" cy="200" r="22" fill="var(--c-blue)" opacity=".9"/><text x="116.12" y="205" font-size="14" fill="var(--surface)" text-anchor="middle" font-family="var(--mono)">M</text><circle id="heroBody" data-hero-body="1" cx="458" cy="200" r="7" fill="var(--c-warn)"/><text x="40" y="58" font-size="15" font-weight="700" fill="var(--ink)" font-family="var(--sans)">开普勒第二定律 · 轨道示意</text><text x="40" y="78" font-size="14" fill="var(--faint)" font-family="var(--mono)">太阳位于椭圆的左焦点</text><text id="heroPeriLabel" x="43" y="110" font-size="14" fill="var(--c-ok)" font-family="var(--mono)">近日点（快）</text><text id="heroAphLabel" x="392" y="307" font-size="14" fill="var(--c-warn)" font-family="var(--mono)">远日点（慢）</text><text x="40" y="355" font-size="16" fill="var(--muted)" font-family="var(--sans)">相同时间内，两个扇形的面积相等</text></svg></div>
+    <figcaption>观察相同时间内扫过的区域。行星在<b>近日点</b>附近快，在<b>远日点</b>附近慢。</figcaption>
+  </figure>
+</header>
+<div class="card thesis"><p class="lead-line">本讲主线</p><p class="q-t">万有引力 F引 = GMm/r<sup>2</sup> 是唯一源头：它一方面表现为重力 mg，一方面提供环绕的向心力。先认清中心天体与轨道半径，再判断向心力由谁提供，最后才选公式 —— 六大考点、四类卫星、变轨与真题都挂在这一条主线上。</p></div>
+<!-- ============ 考点一 ============ -->
+<section class="sec structure-theme" id="t1" data-structure="theme">
+<header class="sec-head structure-theme-head"><div class="sec-tag">THEME 01 · 模型</div><h2>① 开普勒定律与万有引力</h2><p class="sec-lead">相同时间内，行星在近日点和远日点附近各走多远？回到地球表面，万有引力又怎样影响重力？</p></header>
+<section class="subsec" id="m1"><header class="sec-head"><h3><span class="six-num">考点一</span>开普勒三定律</h3></header>
+<p class="intro">甲和乙在同一椭圆轨道上运行，初始时分别位于近日点和远日点。拖动滑块，比较<b>相同时间内扫过的面积</b>与两段弧长。</p>
+  <div class="card">
+    <div class="ctls six-tools"><label class="ctl six-control" for="sEcc"><span class="six-label">偏心率 <i>e</i></span><span id="vEcc">0.50</span><input type="range" id="sEcc" min="0" max="0.7" step="0.01" value="0.5"></label>
+      <label class="ctl six-control" for="sDt"><span class="six-label">扫过时间 Δ<i>t</i></span><span id="vDt">T/12</span><input type="range" id="sDt" min="8" max="30" step="1" value="12"></label>
+      <div class="six-actions"><button id="bKep" class="pri">播放 / 暂停</button>
+      <button id="bKepR">甲回到近日点</button>
+    </div></div>
+    <div class="figure"><svg id="svgKep" viewBox="0 0 680 380" width="100%" role="img" aria-label="开普勒第二定律：同一轨道上两个环绕物的等面积对比"></svg></div>
+<div class="figcap"><b>FIG.01</b><span>开普勒第二定律：同一轨道上两个环绕物的等面积对比</span></div>
+    <div class="metrics">
+      <div class="metric"><div class="lab">近日点距离 r<sub>1</sub></div><div class="val info" id="mRp">—</div></div>
+      <div class="metric"><div class="lab">远日点距离 r<sub>2</sub></div><div class="val info" id="mRa">—</div></div>
+      <div class="metric"><div class="lab">v近 ∶ v远 = r<sub>2</sub> ∶ r<sub>1</sub></div><div class="val ok" id="mVr">—</div></div>
+      <div class="metric"><div class="lab">扫过时间 Δt</div><div class="val vio" id="mDt">—</div></div>
+      <div class="metric"><div class="lab">S甲 ∶ S乙（图示面积）</div><div class="val ok" id="mSr">—</div></div>
+      <div class="metric"><div class="lab">各扫过面积 S = ½·ΔM·ab</div><div class="val amber" id="mS">—</div></div>
+    </div>
+    <div class="law">
+      <div class="item"><b>第一定律（轨道）</b>：轨道是椭圆，太阳在椭圆的<b>一个焦点</b>上（不是圆心！另一个焦点是空的，图中只画一个小圈）。</div>
+      <div class="item"><b>第二定律（面积）</b>：对<b>同一轨道上的任意环绕物</b>，它与太阳的连线在相等时间内扫过<b>相等面积</b>。所以近日点快、远日点慢，且 v<sub>1</sub>r<sub>1</sub> = v<sub>2</sub>r<sub>2</sub>。把两个环绕物放在同一轨道上、相位差 180°，同一 Δt 内的两块扇形面积必然相等——<b>面积相同、形状迥异</b>，这正是"面积定律"最直观的样子。</div>
+      <div class="item"><b>第三定律（周期）</b>：a<sup>3</sup>/T<sup>2</sup> = k，k 只与<b>中心天体</b>有关；中学阶段圆轨道时 a 即轨道半径 R。</div>
+    </div>
+    <div class="key" style="margin-top:10px;">口诀：<b>“同中心才能比 k，近快远慢面积等”</b>——月球绕地球和卫星绕地球可比（同中心天体），月球绕地球和地球绕太阳<b>不能</b>直接比。</div>
+  </div>
+
+  <div class="card">
+    <b>第三定律 · 两颗行星的比较</b>：两颗行星绕同一太阳，拖动外侧行星轨道半径，看周期比怎么变。
+    <div class="ctls six-tools six-gap"><label class="ctl six-control" for="sA2"><span class="six-label">轨道半长轴之比 <i>a</i><sub>2</sub>/<i>a</i><sub>1</sub></span><span id="vA2">1.6</span><input type="range" id="sA2" min="1.1" max="2.4" step="0.05" value="1.6"></label></div>
+    <div class="figure"><svg id="svgK3" viewBox="0 0 680 300" width="100%" role="img" aria-label="开普勒第三定律 · 两颗行星的比较"></svg></div>
+<div class="figcap"><b>FIG.02</b><span>开普勒第三定律 · 两颗行星的比较</span></div>
+    <div class="metrics">
+      <div class="metric"><div class="lab">周期比 T<sub>2</sub>/T<sub>1</sub> = (a<sub>2</sub>/a<sub>1</sub>)<sup>1.5</sup></div><div class="val info" id="mTr">—</div></div>
+      <div class="metric"><div class="lab">k<sub>1</sub> = a<sub>1</sub><sup>3</sup>/T<sub>1</sub><sup>2</sup></div><div class="val ok">1.00（归一）</div></div>
+      <div class="metric"><div class="lab">k<sub>2</sub> = a<sub>2</sub><sup>3</sup>/T<sub>2</sub><sup>2</sup></div><div class="val ok" id="mK2">1.00</div></div>
+    </div>
+  </div>
+
+  <!-- ============ 考点二 ============ -->
+<div class="concl"><span class="lab">一句话结论</span><p>面积定律讲同一轨道上速率随半径变，第三定律 a<sup>3</sup>/T<sup>2</sup> = k 只由中心天体决定；同一中心天体、环绕物质量可忽略时，比较公转周期可比较半长轴。</p></div>
+</section>
+<section class="subsec" id="m2"><header class="sec-head"><h3><span class="six-num">考点二</span>万有引力与重力</h3></header>
+<p class="intro">随地球自转的物体满足矢量关系 <b><i>F</i><sub>引</sub> = <i>mg</i> + <i>F</i><sub>向</sub></b>。向心力垂直指向地轴，重力方向通常与指向地心的方向略有偏差。改变纬度，观察三者的关系。</p>
+  <div class="card">
+    <div class="ctls six-tools"><label class="ctl six-control" for="sLat"><span class="six-label">纬度 <i>φ</i></span><span id="vLat">30°</span><input type="range" id="sLat" min="0" max="90" step="1" value="30"></label>
+      <label class="ctl six-control" for="sExag"><span class="six-label">向心力 <i>F</i><sub>向</sub> 放大倍数</span><span id="vExag">60×</span><input type="range" id="sExag" min="10" max="200" step="5" value="60"></label>
+      <div class="six-actions"><button id="bLatEQ">赤道 φ=0°</button>
+      <button id="bLat45">中纬 φ=45°</button>
+      <button id="bLatPOLE">极点 φ=90°</button>
+    </div></div>
+    <div class="figure"><svg id="svgGrav" viewBox="0 0 680 470" width="100%" role="img" aria-label="万有引力与重力的矢量分解"></svg></div>
+<div class="figcap"><b>FIG.03</b><span>万有引力与重力的矢量分解</span></div>
+    <div class="metrics">
+      <div class="metric"><div class="lab">F<sub>向</sub>/F<sub>引</sub>（真实占比）</div><div class="val amber" id="mFc">—</div></div>
+      <div class="metric"><div class="lab">mg/F<sub>引</sub>（真实）</div><div class="val info" id="mMg">—</div></div>
+      <div class="metric"><div class="lab">mg 与"指向地心"的夹角（真实）</div><div class="val vio" id="mAng">—</div></div>
+      <div class="metric"><div class="lab">向心加速度 a<sub>向</sub> = ω<sup>2</sup>Rcosφ</div><div class="val amber" id="mFcVal">—</div></div>
+    </div>
+    <div class="sol" data-wb-ans="skip"><b>矢量式：F<sub>引</sub> = mg + F<sub>向</sub></b>（图中虚线构成平行四边形，三力严格闭合）。<b>两极</b>（φ=90°）不随自转转动，F<sub>向</sub> = 0 → F<sub>引</sub> = mg，mg 与 F<sub>引</sub> 完全重合、g 最大；<b>赤道</b>（φ=0°）三力共线同向 → F<sub>引</sub> = mg + mω<sup>2</sup>R，g 最小。中间纬度上 mg 略微"偏离地心方向"，偏离角最大约 0.1°。</div>
+    <div class="key">在赤道上，向心加速度 ω<sup>2</sup>R ≈ 0.034 m/s<sup>2</sup>，约为 g 的 <b>0.35%</b>（所以图上把 F<sub>向</sub> 放大了 60 倍才画得出来）。正因为这么小，中学计算里常直接写 <b>F<sub>引</sub> ≈ mg</b>——但方向上的差别（竖直 ≠ 指向地心）是理解“重力方向”的关键。<br><b>看图提醒</b>：为了把 F<sub>向</sub> 画出来，图中它被放大了几十倍；按平行四边形作图后，<b>mg 的图示长度会明显短于 F<sub>引</sub></b>，这是放大带来的必然结果，真实比值请以上方数据卡为准。</div>
+  </div>
+
+  <div class="card">
+    <b>离地越高，g 越小</b>：g′ = GM/(R+h)<sup>2</sup>，即 g′/g = [R/(R+h)]<sup>2</sup>。拖动高度看重力加速度怎么衰减——<b>取 R = 6400 km、h = 36000 km，静止轨道处 g′ ≈ 0.223 m/s<sup>2</sup>，只有地面的 2.28%（即 0.0228 倍）</b>，注意不是 0.23 倍，自己算一遍核对。
+    <div class="ctls six-tools six-gap"><label class="ctl six-control" for="sH"><span class="six-label">距地高度 <i>h</i>（km）</span><span id="vH">0</span><input type="range" id="sH" min="0" max="40000" step="100" value="0"></label>
+      <div class="six-actions"><button id="bISS">国际空间站 400 km</button>
+      <button id="bSyncH">静止轨道约 36000 km</button>
+    </div></div>
+    <div class="figure"><svg id="svgGh" viewBox="0 0 680 260" width="100%" role="img" aria-label="重力加速度随高度变化"></svg></div>
+<div class="figcap"><b>FIG.04</b><span>重力加速度随高度变化</span></div>
+    <div class="metrics">
+      <div class="metric"><div class="lab">g′ = GM/(R+h)<sup>2</sup></div><div class="val info" id="mGh">9.80 m/s<sup>2</sup></div></div>
+      <div class="metric"><div class="lab">g′/g = [R/(R+h)]<sup>2</sup></div><div class="val vio" id="mGr">100%</div></div>
+      <div class="metric"><div class="lab">相当于地面的</div><div class="val ok" id="mGrx">1.000 倍</div></div>
+    </div>
+    <div class="key">两个推论：①匀质球壳<b>空腔内</b>引力为零；②匀质球体内部距球心 r 处，只由半径 r 的内球提供引力（F = GM′m/r<sup>²</sup>）——挖矿探测、球体内部问题就靠它。</div>
+  </div>
+
+  <!-- ============ 考点三 ============ -->
+<div class="concl"><span class="lab">一句话结论</span><p>重力不是万有引力本身，而是它减去（矢量）向心力后的分力；两极处自转向心加速度为零，二者相等，赤道处差最大，g 随纬度增大、随高度减小。</p></div>
+</section>
+</section>
+<section class="sec structure-theme" id="t2" data-structure="theme">
+<header class="sec-head structure-theme-head"><div class="sec-tag">THEME 02 · 反推</div><h2>② 天体质量、密度与宇宙速度</h2><p class="sec-lead">从表面的重力或卫星的轨道推算中心天体的质量，再比较不同高度上的环绕速度。</p></header>
+<section class="subsec" id="m3"><header class="sec-head"><h3><span class="six-num">考点三</span>天体质量与密度的两条路</h3></header>
+<p class="intro">用表面重力加速度 <i>g</i> 和半径 <i>R</i>，或卫星周期 <i>T</i> 和轨道半径 <i>r</i>，可以求出同一天体的质量。</p>
+  <div class="card">
+    <div class="ctls">
+      <button id="bGR" class="pri">g–R 法（天体表面）</button>
+      <button id="bTr">T–r 法（环绕卫星）</button>
+    </div>
+    <div class="ctls" style="margin-top:6px;">
+      <span class="pllab">预设天体：</span>
+      <button id="bPlEarth" class="pl on">地球</button>
+      <button id="bPlMoon" class="pl">月球</button>
+      <button id="bPlMercury" class="pl">水星</button>
+      <button id="bPlVenus" class="pl">金星</button>
+      <button id="bPlMars" class="pl">火星</button>
+      <button id="bPlJupiter" class="pl">木星</button>
+      <button id="bPlSaturn" class="pl">土星</button>
+    </div>
+    <div class="satbar">当前环绕卫星：<b id="satName">月球</b><span id="satTy">（天然卫星）</span><span id="satDim"></span></div>
+    <div id="boxGR">
+      <div class="ctls six-tools"><label class="ctl six-control" for="sG"><span class="six-label">表面重力加速度 <i>g</i>（m/s<sup>2</sup>）</span><span id="vG">9.8</span><input type="range" id="sG" min="1" max="26" step="0.01" value="9.8"></label>
+        <label class="ctl six-control" for="sR"><span class="six-label">天体半径 <i>R</i>（km）</span><span id="vR">6400</span><input type="range" id="sR" min="400" max="12000" step="1" value="6400"></label></div>
+      <div class="metrics">
+        <div class="metric"><div class="lab">质量 M = gR<sup>2</sup>/G</div><div class="val info" id="mMgr">—</div></div>
+        <div class="metric"><div class="lab">密度 ρ = 3g/(4πGR)</div><div class="val ok" id="mRhoGr">—</div></div>
+        <div class="metric"><div class="lab">第一宇宙速度 √(gR)</div><div class="val vio" id="mV1gr">—</div></div>
+      </div>
+    </div>
+    <div id="boxTr" style="display:none;">
+      <div class="ctls six-tools"><label class="ctl six-control" for="sRr"><span class="six-label">卫星轨道半径 <i>r</i></span><span id="vRr">—</span><input type="range" id="sRr" min="0" max="1000" step="1" value="795"></label>
+        <label class="ctl six-control" for="sT"><span class="six-label">卫星周期 <i>T</i></span><span id="vT">—</span><input type="range" id="sT" min="0" max="1000" step="1" value="990"></label></div>
+      <div class="metrics">
+        <div class="metric"><div class="lab">中心天体质量 M = 4π<sup>2</sup>r<sup>3</sup>/(GT<sup>2</sup>)</div><div class="val info" id="mMtr">—</div></div>
+        <div class="metric"><div class="lab">平均密度 ρ = 3M/(4πR<sup>3</sup>)<br><span class="six-unit"><i>R</i> = <span id="rUsed">6,400</span> km</span></div><div class="val ok" id="mRhoTr">—</div></div>
+        <div class="metric"><div class="lab">卫星环绕速度 v = 2πr/T</div><div class="val vio" id="mVtr">—</div></div>
+        <div class="metric"><div class="lab">与 g–R 法的质量比</div><div class="val" id="mRatio">—</div></div>
+      </div>
+      <div class="sol" data-wb-ans="skip">卫星<b>贴着天体表面飞</b>（r ≈ R）时有个秒杀式：<b>只要测出周期 T 就够了</b>——ρ = 3π/(GT<sup>2</sup>)，与半径无关。但真实卫星大多飞得比这高（当前 r/R = <b id="rOverR">1.00</b>），这时必须用上面的 ρ = 3M/(4πR<sup>3</sup>)，还得另外测出 R。</div>
+    </div>
+    <div class="vttl" style="margin-top:12px">表 ①　自力更生 —— 在天体表面测出 g 和 R，就能“称”出它的质量</div>
+    <table class="cmp" id="tblPl">
+      <thead><tr><th>天体</th><th>表面重力加速度 <i>g</i><br>（m/s<sup>2</sup>）</th><th>半径 R<br>（km）</th><th>质量 M = gR<sup>2</sup>/G<br>（kg）</th><th>平均密度 ρ<br>（kg/m<sup>3</sup>）</th><th>公布值<br>（kg）</th></tr></thead>
+      <tbody id="tblPlBody"></tbody>
+    </table>
+    <div class="vttl" style="margin-top:10px">表 ②　借助外援 —— 盯住一颗真实卫星，量出它的 r 和 T，同样能“称”出<b>中心天体</b>的质量</div>
+    <table class="cmp" id="tblSat">
+      <thead><tr><th>中心天体</th><th>环绕卫星</th><th>轨道半径 r<br>（km）</th><th>周期 T</th><th>r/R</th><th>反推 M = 4π<sup>2</sup>r<sup>3</sup>/(GT<sup>2</sup>)<br>（kg）</th><th>与表①之比</th></tr></thead>
+      <tbody id="tblSatBody"></tbody>
+    </table>
+    <div class="vttl" style="margin-top:6px"><b>★ = 人造探测器</b>。注意一件常识：<b>水星和金星没有天然卫星</b>——要“称”它们，只能靠人类送去的探测器：水星用 NASA 的<b>信使号</b>、金星用<b>麦哲伦号</b>；月球那一行用的是中国的<b>嫦娥一号</b>。其余四行都是天然卫星：地球—月球、火星—<b>火卫一（Phobos）</b>、木星—<b>木卫一（Io）</b>、土星—<b>土卫六（Titan）</b>。其中信使号走的是大椭圆（近水点 200 km、远水点 15 193 km），表中 r 取的是<b>半长轴</b>。</div>
+    <div class="key"><b>两条路测的是同一个 M</b>：表① 用表面数据算 gR<sup>²</sup>/G，表② 用卫星数据算 4π<sup>²</sup>r<sup>³</sup>/(GT<sup>²</sup>)。两式本是同一个 GM 的两种写法，所以最后一列应当接近 1.000 —— 这就是<b>互相验证</b>。水星（信使号 1.000）、地球（月球 1.002）、火星（火卫一 1.006）几乎完全吻合；木星、土星偏到 1.05~1.07，是因为它们是气态巨行星，R 只能取赤道半径、自转又极快，g 里混进了自转的离心效应 —— 这种时候反而是<b>卫星数据更可靠</b>。</div>
+    <div class="pit">易错：①T–r 法算出的是<b>中心天体</b>的质量（卫星自己的质量被约掉）；②密度 V = 4πR<sup>3</sup>/3 里的 R 只能代<b>中心天体半径</b>，ρ = 3π/(GT<sup>2</sup>) 的秒杀式仅在 r ≈ R 时成立；③中心天体半径 R 与卫星轨道半径 r 是两个量，别混；④<b>水星、金星没有天然卫星</b>，这是常识考点。</div>
+  </div>
+
+  <!-- ============ 考点四 ============ -->
+<div class="concl"><span class="lab">一句话结论</span><p>忽略自转、球对称时表面用 GM = gR<sup>2</sup>，环绕用 GM = 4π<sup>2</sup>r<sup>3</sup>/T<sup>2</sup>；密度再除以 4πR<sup>3</sup>/3。别把「表面 g」和「轨道向心加速度」混成同一个量。</p></div>
+</section>
+<section class="subsec" id="m4"><header class="sec-head"><h3><span class="six-num">考点四</span>宇宙速度与卫星参量</h3></header>
+<p class="intro">拖动滑块，观察速度箭头和下方的三条曲线。<b>圆轨道越高，环绕速度越小，周期越长。</b></p>
+  <div class="card">
+    <div class="ctls six-tools"><label class="ctl six-control" for="sR4"><span class="six-label">轨道半径 <i>r</i>（地球半径为 1）</span><span id="vR4">1.0</span><input type="range" id="sR4" min="1" max="8" step="0.01" value="1"></label>
+      <div class="six-actions"><button id="bRlow">近地轨道 1.0R</button>
+      <button id="bRgeo">同步轨道 6.61R</button>
+      <button id="bRhi">高轨 8.0R</button>
+    </div></div>
+    <div class="figure"><svg id="svgSatArt" viewBox="0 0 680 390" width="100%" role="img" aria-label="卫星与轨道实物示意图"></svg></div>
+<div class="figcap"><b>FIG.05</b><span>卫星与轨道实物示意图</span></div>
+    <div class="vscale" id="vScale"></div>
+    <div class="figure"><svg id="svgSat" viewBox="0 0 680 320" width="100%" role="img" aria-label="卫星参量随轨道半径变化"></svg></div>
+<div class="figcap"><b>FIG.06</b><span>卫星参量随轨道半径变化</span></div>
+    <div class="metrics">
+      <div class="metric"><div class="lab">环绕速度 v = √(GM/r)</div><div class="val info" id="mV4">—</div></div>
+      <div class="metric"><div class="lab">周期 T（min）</div><div class="val ok" id="mT4">—</div></div>
+      <div class="metric"><div class="lab">向心加速度 a</div><div class="val vio" id="mA4">—</div></div>
+      <div class="metric"><div class="lab">角速度 ω</div><div class="val amber" id="mW4">—</div></div>
+    </div>
+    <table class="cmp">
+      <tr><th>发射速度 v<sub>发</sub></th><th>轨道命运</th></tr>
+      <tr><td class="hl">= 7.9 km/s</td><td>绕地球匀速圆周（近地圆轨道速度（绕地圆轨道的最大值） = 理想近地入轨的最低水平发射速率）</td></tr>
+      <tr><td class="hl">7.9 &lt; v &lt; 11.2</td><td>绕地球椭圆轨道</td></tr>
+      <tr><td class="hl">11.2 ≤ v &lt; 16.7</td><td>挣脱地球，绕太阳椭圆</td></tr>
+      <tr><td class="hl">≥ 16.7</td><td>速度和方向合适时可逃离太阳系</td></tr>
+    </table>
+    <div class="key">第一宇宙速度双推导：①"万有引力提供向心力" GMm/R<sup>²</sup> = mv<sup>²</sup>/R → v = √(GM/R) = √(gR) = 7.9 km/s；②"重力提供向心力" mg = mv<sup>²</sup>/R → 同样得 v = √(gR)。r 越大 v 越小、T 越大——<b>"高轨低速长周期"</b>六个字全概括。定量记牢：<b>r 变为 4 倍 → v 变为 1/2、T 变为 8 倍、a 变为 1/16</b>（因为 v ∝ r<sup>-1/2</sup>、T ∝ r<sup>3/2</sup>、a ∝ r<sup>-2</sup>）。</div>
+  </div>
+
+  <!-- ============ 考点五 ============ -->
+<div class="concl"><span class="lab">一句话结论</span><p>高轨低速长周期：v ∝ r<sup>−1/2</sup>、a ∝ r<sup>−2</sup>、T ∝ r<sup>3/2</sup>。7.9 km/s 是近地圆轨道速度（绕地圆轨道的最大值）、理想近地入轨的最低水平发射速率，二者不能混用。</p></div>
+</section>
+</section>
+<section class="sec structure-theme" id="t3" data-structure="theme">
+<header class="sec-head structure-theme-head"><div class="sec-tag">THEME 03 · 应用</div><h2>③ 卫星变轨与轨道比较</h2><p class="sec-lead">先看点火瞬间速度怎样改变，再比较不同轨道上的速度、周期与受力。</p></header>
+<section class="subsec" id="m5"><header class="sec-head"><h3><span class="six-num">考点五</span>卫星变轨全过程</h3></header>
+<p class="intro">卫星在近地点 <b>A</b> 加速，进入椭圆轨道Ⅱ。在远地点 <b>B</b> 再次加速，进入高圆轨道Ⅲ。</p>
+  <div class="card">
+    <div class="ctls six-tools"><label class="ctl six-control" for="sRr5"><span class="six-label">高低轨道半径之比 <i>r</i><sub>3</sub>/<i>r</i><sub>1</sub></span><span id="vRr5">2.2</span><input type="range" id="sRr5" min="1.6" max="2.8" step="0.1" value="2.2"></label>
+      <div class="six-actions"><button id="bOrb" class="pri">播放变轨全过程</button>
+    </div></div>
+    <div class="figure"><svg id="svgOrb" viewBox="0 0 680 430" width="100%" role="img" aria-label="卫星变轨动画"></svg></div>
+<div class="figcap"><b>FIG.07</b><span>卫星变轨动画</span></div>
+    <div class="phase" id="phOrb">点"播放变轨全过程"，观察两次点火加速</div>
+    <div class="metrics">
+      <div class="metric"><div class="lab">当前速率（v<sub>1</sub> 归一）</div><div class="val info" id="mV5">—</div></div>
+      <div class="metric"><div class="lab">速度排序</div><div class="val ok" id="mSort5">v<sub>A</sub> &gt; v<sub>1</sub> &gt; v<sub>3</sub> &gt; v<sub>B</sub></div></div>
+      <div class="metric"><div class="lab">机械能 E<sub>1</sub>&lt;E<sub>2</sub>&lt;E<sub>3</sub></div><div class="val vio">每次点火注入能量</div></div>
+    </div>
+    <div class="sol" data-wb-ans="skip"><b>变轨三句话</b>：①加速 → 需要的向心力变大 → 万有引力"不够拉" → 离心（反之减速近心）；②同一点无论在哪条轨道，只受万有引力 → <b>加速度相同</b>（a = GM/r<sup>2</sup> 只看位置）；③同一点速度：点火后 &gt; 点火前；同一轨道机械能守恒，轨道越高机械能越大。</div>
+    <div class="key">本讲以地球静止卫星为例（下列数值按实际轨道近似，一般地球同步卫星仅要求周期同步）。静止卫星的条件：定轨道平面（赤道正上方）、定周期（约 23 h 56 min）、定高度（h ≈ 35786 km，r ≈ 42164 km ≈ 6.6R）、定线速度（≈ 3.07 km/s）、定角速度（= 地球自转 7.29×10<sup>⁻⁵</sup> rad/s）、定向心加速度（≈ 0.224 m/s<sup>²</sup>）。</div>
+  </div>
+
+  <!-- ============ 考点六 ============ -->
+<div class="concl"><span class="lab">一句话结论</span><p>加速做离心、减速做近心；两次点火都在相切处，同一位置速度突变而加速度（引力）连续。</p></div>
+</section>
+<section class="subsec" id="m6"><header class="sec-head"><h3><span class="six-num">考点六</span>近地卫星 / 地球静止卫星 / 赤道上物体</h3></header>
+<p class="intro">两颗卫星所需的向心力由万有引力提供。赤道上的物体则由万有引力与支持力的合力提供向心力。</p>
+  <div class="card">
+    <div class="figure"><svg id="svg3b" viewBox="0 0 680 430" width="100%" role="img" aria-label="三种轨道与卫星比较"></svg></div>
+<div class="figcap"><b>FIG.08</b><span>三种轨道与卫星比较</span></div>
+    <div class="grid3" style="margin-top:14px;">
+      <div class="mini">
+        <div class="figure"><svg id="svgFa" viewBox="0 0 200 210" width="100%" role="img" aria-label="近地卫星受力分析"></svg></div>
+<div class="figcap"><b>FIG.09</b><span>近地卫星受力分析</span></div>
+        <div class="cap"><b>a 近地卫星</b>：只受万有引力（无支持力、无其他力）→ <b>F<sub>引</sub> 全部充当向心力</b>：GMm/r<sub>1</sub><sup>2</sup> = ma<sub>1</sub>，完全失重。</div>
+      </div>
+      <div class="mini">
+        <div class="figure"><svg id="svgFb" viewBox="0 0 200 210" width="100%" role="img" aria-label="地球静止卫星受力分析"></svg></div>
+<div class="figcap"><b>FIG.10</b><span>地球静止卫星受力分析</span></div>
+        <div class="cap"><b>b 地球静止卫星</b>：同样只受万有引力 → <b>F<sub>引</sub> 全部充当向心力</b>：GMm/r<sub>2</sub><sup>2</sup> = mω<sub>2</sub><sup>2</sup>r<sub>2</sub>，ω<sub>2</sub> 等于地球自转角速度。</div>
+      </div>
+      <div class="mini">
+        <div class="figure"><svg id="svgFc" viewBox="0 0 200 210" width="100%" role="img" aria-label="赤道物体受力分析"></svg></div>
+<div class="figcap"><b>FIG.11</b><span>赤道物体受力分析</span></div>
+        <div class="cap"><b>c 赤道物体</b>：受万有引力 F<sub>引</sub>（向下）与地面支持力 N（向上）→ <b>F<sub>引</sub> = N + F<sub>向</sub></b>，而 N = mg 就是"表观重力"。真实 F<sub>向</sub> 只有 F<sub>引</sub> 的 0.35%，图中已放大。</div>
+      </div>
+    </div>
+    <table class="cmp">
+      <tr><th></th><th>a 近地卫星 r<sub>1</sub>≈R</th><th>b 地球静止卫星 r<sub>2</sub>=6.6R</th><th>c 赤道物体 r<sub>3</sub>=R</th></tr>
+      <tr><th>向心力来源</th><td>万有引力（全部）</td><td>万有引力（全部）</td><td>引力的小分力</td></tr>
+      <tr><th>角速度</th><td class="hl">ω<sub>1</sub> 最大</td><td>ω<sub>2</sub></td><td>ω<sub>3</sub> = ω<sub>2</sub>（同步）</td></tr>
+      <tr><th>线速度</th><td class="hl">v<sub>1</sub> = 7.9 km/s</td><td>v<sub>2</sub> = 3.07 km/s</td><td>v<sub>3</sub> = 0.465 km/s</td></tr>
+      <tr><th>向心加速度</th><td class="hl">a<sub>1</sub> = g ≈ 9.8</td><td>a<sub>2</sub> ≈ 0.224 m/s<sup>2</sup></td><td>a<sub>3</sub> ≈ 0.034 m/s<sup>2</sup></td></tr>
+    </table>
+    <div class="metrics">
+      <div class="metric"><div class="lab">角速度排序</div><div class="val ok">ω<sub>1</sub> &gt; ω<sub>2</sub> = ω<sub>3</sub></div></div>
+      <div class="metric"><div class="lab">线速度排序</div><div class="val info">v<sub>1</sub> &gt; v<sub>2</sub> &gt; v<sub>3</sub></div></div>
+      <div class="metric"><div class="lab">向心加速度排序</div><div class="val vio">a<sub>1</sub> &gt; a<sub>2</sub> &gt; a<sub>3</sub></div></div>
+    </div>
+    <div class="pit">先判断谁提供向心力。卫星 a、b 只受万有引力，可用 GMm/r<sup>2</sup> = mω<sup>2</sup>r 比较。赤道物体 c 由万有引力和支持力的合力提供向心力。b、c 随地球同步转动，<b>ω<sub>2</sub> = ω<sub>3</sub></b>。由 v = ωr 可知，半径较大的 b 线速度更大。</div>
+  </div>
+
+  <!-- ============ 真题演练 ============ -->
+<div class="concl"><span class="lab">一句话结论</span><p>a、b 全部靠万有引力，c 只用到引力的一小部分；b 与 c 同角速度但半径不同，向心加速度不同，比较向心力还需质量，公式不能照搬。</p></div>
+</section>
+</section>
+<section class="sec structure-theme" id="t4" data-structure="theme">
+<header class="sec-head structure-theme-head"><div class="sec-tag">THEME 04 · 辨析</div><h2>④ 易错辨析</h2><p class="sec-lead">从半径、速度、参考系和受力条件入手，检查下面八种常见判断。</p></header>
+<section class="subsec" id="m8">
+<div class="card">
+    <div class="pit">① <b>R 与 r 不分</b>：密度公式里 R 是中心天体半径，轨道公式里 r 是卫星轨道半径，只有"贴地飞行"才 r≈R。</div>
+    <div class="pit">② <b>发射速度 ≠ 环绕速度</b>：7.9 km/s 既是理想近地入轨的最低水平发射速率也是近地圆轨道速度（绕地圆轨道的最大值）；"越大越难发、越大转越慢"说的是两个不同的 v。</div>
+    <div class="pit">③ <b>地球静止卫星的高度能任选吗？</b>必须沿赤道上空的圆轨道顺行，周期约为 23 h 56 min，高度约为 35 786 km。一般地球同步卫星可有倾角或偏心率，周期只确定半长轴。</div>
+    <div class="pit">④ <b>变轨点加速度</b>：同一点只受万有引力，加速度与在哪条轨道无关；变化的是速度和机械能。</div>
+    <div class="pit">⑤ <b>赤道物体当卫星算</b>：下标 2 指地球静止卫星，3 指赤道物体。两者向心力来源不同，ω<sub>2</sub>=ω<sub>3</sub> 但 v<sub>2</sub>&gt;v<sub>3</sub>、a<sub>2</sub>&gt;a<sub>3</sub>，比较前先归类。</div>
+    <div class="pit">⑥ <b>开普勒 k 乱跨系统</b>：k 只与中心天体有关，地月系与日心系的 k 不能混用。</div>
+    <div class="pit">⑦ <b>同步轨道处 g 的倍数记成 0.23 倍</b>：g′/g = (6400/42400)<sup>2</sup> = 2.3%，即 <b>0.023 倍</b>；同步轨道的向心加速度 a<sub>2</sub> = 0.224 m/s<sup>2</sup> 也常被误记成 0.23 m/s<sup>2</sup>——两者数值巧合相近，但一个无量纲一个带单位，考场上按公式现算最稳。</div>
+    <div class="pit">⑧ <b>F<sub>向</sub> 画成竖直向下</b>：向心力必须<b>垂直指向地轴</b>；赤道上 F<sub>向</sub> 才与引力共线。答题画图时方向错=整图错。</div>
+  </div>
+
+  <p class="foot">配套教案：第6讲 万有引力与航天（学生版） · 动画与计算均在本地运行</p>
+<div class="concl"><span class="lab">一句话结论</span><p>先认中心天体与轨道半径，再判向心力来源，最后选公式；方向错则整图错。</p></div>
+</section>
+</section>
+<section class="sec structure-practice" id="m7">
+<header class="sec-head">
+<div class="sec-tag">THEME 05 · 例题</div>
+<h2>⑤ 广东高考真题（2022–2025）</h2><p class="sec-lead">以下为四道真题的条件摘录与解题提示，完整题目和选项见教案。</p></header>
+<div class="card structure-guide"><b>例题引导</b><p>先辨认中心天体和运动过程。以第一题为例，怎样用近日点和远日点的距离估算小行星的公转周期？</p></div>
+<div class="q">
+    <span class="tag" style="background:#0F6E56;">2025 广东 · 开普勒定律</span>
+    <p><b>小行星：</b>近日点、远日点距太阳分别约为日地距离的 5 倍和 7 倍。</p>
+    <details class="wb-det hero-hint"><summary>显示答案与解析</summary><div class="ex"><div class="hint">切口：a = (5+7)/2 = 6 倍日地距离 → T = 6<span hidden aria-hidden="true">^</span><sup>1.5</sup> ≈ 14.7 年（排除"约 6 年"陷阱：a<sup>³</sup> 才是 216，别开方错）。远日点→近日点：r 减小 → 引力增大、速度增大；近日点加速度 a = GM/r<sup>²</sup>，与地球比用 r 比。</div></div></details>
+  </div>
+  <div class="q">
+    <span class="tag" style="background:#534AB7;">2024 广东 · 多过程 + 瞬时问题</span>
+    <p><b>背罩分离（多选）：</b>探测器及其保护背罩通过弹性轻绳连接降落伞，接近某行星表面时以 60 m/s <b>竖直匀速</b>下落；此时启动"背罩分离"，探测器与背罩断开，背罩仍与降落伞相连。已知探测器 M = 1000 kg、背罩 m = 50 kg，行星质量、半径分别为地球的 1/10 和 1/2，地球表面 g 取 10 m/s<sup>²</sup>。忽略探测器和背罩受到的大气阻力，降落伞仍受空气阻力。</p>
+    <details class="wb-det hero-hint"><summary>显示答案与解析</summary><div class="ex"><div class="hint">切口（答案 AC）：①g′ = g·(M′/M)/(R′/R)<sup>²</sup> = 10×0.1/0.25 = <b>4 m/s<sup>²</sup></b>；②分离前整体匀速 → 弹性绳弹力 F = (M+m)g′ = 4200 N；③分离瞬间<b>弹性绳弹力不突变</b>，背罩合力 = 4200 − 50×4 = 4000 N → a = <b>80 m/s<sup>²</sup></b>（向上）；④分离瞬间探测器只受重力 → P = Mg′v = 1000×4×60 = <b>240 kW</b>（不是 30 kW）；⑤第一宇宙速度 v = √(g′R′) ≈ 3.6 km/s ≠ 7.9 km/s。<b>完整动画 + 隔离受力分析见配套例题课件《2024 广东高考 · 背罩分离多过程问题》。</b></div></div></details>
+  </div>
+  <div class="q">
+    <span class="tag" style="background:#185FA5;">2023 广东 · T–r 法</span>
+    <p><b>凌星法：</b>行星 P 绕恒星 Q 匀速圆周，亮度变化周期 = P 的公转周期，已知 Q 的质量与 G。</p>
+    <details class="wb-det hero-hint"><summary>显示答案与解析</summary><div class="ex"><div class="hint">切口：完全就是 T–r 法的公式代换——GMm/r<sup>²</sup> = m·4π<sup>²</sup>r/T<sup>²</sup>，四个选项分别解出 T、r、ω、a，全是 r 与 T 的表达式，把 M、G 代进去逐个核对量纲。</div></div></details>
+  </div>
+  <div class="q">
+    <span class="tag" style="background:#993C1D;">2022 广东 · 开普勒第三定律</span>
+    <p><b>祝融号休眠：</b>火星与地球的冬季都是各自公转周期的 1/4，火星冬季时长约为地球的 1.88 倍。</p>
+    <details class="wb-det hero-hint"><summary>显示答案与解析</summary><div class="ex"><div class="hint">切口：T火/T地 = 1.88 → 由 a<sup>³</sup>/T<sup>²</sup> = k（同一中心天体太阳）得 a火 = a地 × 1.88<span hidden aria-hidden="true">^</span><sup><span hidden aria-hidden="true">(</span>2/3<span hidden aria-hidden="true">)</span></sup> ≈ 1.52 倍 → 轨道半径更大 → 线速度、角速度、加速度都更小。</div></div></details>
+  </div>
+
+  <!-- ============ 易错清单 ============ -->
+</section>
+<section class="sec" id="sum" data-structure="summary">
+<header class="sec-head"><div class="sec-tag">Summary · 带走一页</div><h2>万有引力与航天 · 一页带走</h2><p class="sec-lead">先定中心天体与轨道半径，再判向心力由谁提供，最后选公式；所有比较都回到同一个 GM。</p></header>
+<div class="sum-wrap"><div class="sum-fig"><div class="path"><div class="path-step"><h4>① 认中心天体</h4><p>球对称、忽略自转时，表面重力与圆轨道运动可独立确定 GM。</p><span class="fx"><math><mi>G</mi><mi>M</mi><mo>=</mo><mi>g</mi><msup><mi>R</mi><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>4</mn><msup><mi>π</mi><mrow><mn>2</mn></mrow></msup><msup><mi>r</mi><mrow><mn>3</mn></mrow></msup><mo>/</mo><msup><mi>T</mi><mrow><mn>2</mn></mrow></msup></math></span></div><div class="path-step"><h4>② 判向心力来源</h4><p>卫星靠万有引力；赤道物体只用到引力的一小部分，其余表现为重力。</p><span class="fx"><math><msub><mi>F</mi><mtext>引</mtext></msub><mo>=</mo><mi>m</mi><mi>g</mi><mo>+</mo><msub><mi>F</mi><mtext>向</mtext></msub><mtext>（矢量）</mtext></math></span></div><div class="path-step"><h4>③ 选公式</h4><p>圆轨道用 v = √(GM/r)，忽略自转时表面用 g = GM/R<sup>2</sup>；变轨只看相切点的速度突变。</p><span class="fx"><math><mtext>地球圆轨道</mtext><mi>v</mi><mo>≈</mo><mn>7.92</mn><mo>/</mo><msqrt><mrow><mi>r</mi><mo>/</mo><mi>R</mi></mrow></msqrt><mspace width="0.3em"/><mtext>km/s</mtext></math></span></div><div class="path-step"><h4>④ 时间只看周期</h4><p>开普勒第三定律 a<sup>3</sup>/T<sup>2</sup> = k；同一中心天体、环绕物质量可忽略时，比较公转周期可比较半长轴。</p><span class="fx"><math><mi>T</mi><mo>∝</mo><msup><mi>a</mi><mrow><mn>3</mn><mo>/</mo><mn>2</mn></mrow></msup></math></span></div></div></div><div class="take"><div class="take-item"><i>01</i><p><b>约 7.9 km/s</b> 是近地圆轨道速度（绕地圆轨道的最大值）、理想近地入轨的最低水平发射速率，别混用。</p></div><div class="take-item"><i>02</i><p><b>高轨低速长周期</b>：r 越大 v、ω、a 越小，T 越大。</p></div><div class="take-item"><i>03</i><p><b>地球静止卫星与赤道物体</b>同 ω 不同 r，向心加速度不同，比较向心力还需质量。</p></div><div class="take-item"><i>04</i><p><b>加速离心、减速近心</b>；变轨点引力加速度连续，理想脉冲下速度突变。</p></div></div></div>
+</section>
+<details class="sec other-note" id="notes">
+<summary><div class="sec-head"><div class="sec-tag">06 · Notes</div><h2>⑥ 说明</h2><p class="sec-lead">使用、打印、来源与交互说明（默认收起，点击展开）。</p></div></summary>
+<div class="card"><table class="tbl"><tr><th>项目</th><th>说明</th></tr><tr><th>本讲结构</th><td>封面 + 考点一至考点六 + 广东高考真题演练（4 题，2022–2025）+ 易错清单 + 总结；保留原有题量与讲义内容，未增删原题。</td></tr><tr><th>答案与打印</th><td>4 道真题卡以思路提示（切口）呈现，完整原卷选项与答案见教案原文；4 条提示默认折叠，右下角「全部显示」可一键展开、再点「全部收起」，计数显示为「答案 n / 4」。浏览器打印保留全部图形与文字。</td></tr><tr><th>来源与校订</th><td>原件为 WPS 历史版改版前课件；构建入口 cfg06.py；科学表述按 science/6.json 与题源校订登记在构建时校订。</td></tr><tr><th>交互与公式</th><td>12 个滑块与配套按钮，覆盖开普勒定律、重力与自转、质量密度、宇宙速度、变轨与三星比较；公式与上下标用 MathML/真上下标，支持深浅主题与字号切换。</td></tr></table></div>
+</details>
+</main>
+<footer class="foot">
+  <div>第 6 讲 · 万有引力与航天 · 单文件离线课件</div>
+  <div><a href="index.html">⌂ 返回课件目录</a> · 真题卡给思路提示；完整原卷见教案原文</div>
+</footer>
+<script>
+(function(){
+'use strict';
+var G=6.67e-11, PI=Math.PI;
+function $(id){return document.getElementById(id);}
+/* ---------- 考点一：开普勒 ---------- */
+/* 同一椭圆轨道上放两个环绕物，相位差 π：一个在近日点附近、一个在远日点附近。
+   相等时间 Δt 内扫过的两块扇形面积严格相等（S = ½·ΔM·ab），但形状迥异。 */
+var KA=124,KCX=374,KCY=168;                 /* 半长轴 / 太阳的 x,y（太阳在焦点上） */
+var kec={play:false,E:0.5,M0:0,n:12,sA:0,sB:0};
+function keplerPos(a,e,M){var E=M,i;for(i=0;i<8;i++){E-=(E-e*Math.sin(E)-M)/(1-e*Math.cos(E));}
+var b=a*Math.sqrt(1-e*e);return{x:a*(Math.cos(E)-e),y:b*Math.sin(E),r:Math.hypot(a*(Math.cos(E)-e),b*Math.sin(E))};}
+function kepArc(a,e,M1,M0,cnt){var o=[],i;for(i=0;i<=cnt;i++)o.push(keplerPos(a,e,M1+(M0-M1)*i/cnt));return o;}
+function kepPath(cx,cy,pts){var d='M'+cx.toFixed(1)+','+cy.toFixed(1),i;
+for(i=0;i<pts.length;i++)d+=' L'+(cx+pts[i].x).toFixed(1)+','+(cy+pts[i].y).toFixed(1);return d+' Z';}
+function kepTan(a,e,M){var p1=keplerPos(a,e,M-0.02),p2=keplerPos(a,e,M+0.02);
+var dx=p2.x-p1.x,dy=p2.y-p1.y,m=Math.hypot(dx,dy)||1;return{x:dx/m,y:dy/m};}
+function kepArrow(x1,y1,x2,y2,c,wd,who){
+var dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy);if(L<0.6)return '';
+var ux=dx/L,uy=dy/L,px=-uy,py=ux;
+var hl=Math.min(9,Math.max(2.4,L*0.32)),hw=Math.min(4.2,Math.max(1.3,hl*0.46));
+var bx=x2-ux*hl,by=y2-uy*hl;
+var s='';
+s+='<line data-kep-arrow="'+who+'" x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+bx.toFixed(1)+'" y2="'+by.toFixed(1)+'" stroke="'+c+'" stroke-width="'+(wd||2.4)+'" stroke-linecap="butt"/>';
+s+='<polygon data-kep-head="'+who+'" points="'+x2.toFixed(1)+','+y2.toFixed(1)+' '+(bx+px*hw).toFixed(1)+','+(by+py*hw).toFixed(1)+' '+(bx-px*hw).toFixed(1)+','+(by-py*hw).toFixed(1)+'" fill="'+c+'"/>';
+return s;
+}
+function drawKep(){
+var a=KA,cx=KCX,cy=KCY,e=kec.E,b=a*Math.sqrt(1-e*e),dW=2*PI/kec.n;
+kec.sA=0.5*dW*a*b;kec.sB=kec.sA;            /* 精确值 S = ½·ΔM·ab，与起点无关，故两块恒相等 */
+var MA=kec.M0,MB=kec.M0+PI;
+var gA=kepArc(a,e,MA-dW,MA,48),gB=kepArc(a,e,MB-dW,MB,48);
+var pA=keplerPos(a,e,MA),pB=keplerPos(a,e,MB);
+var PAx=cx+pA.x,PAy=cy+pA.y,PBx=cx+pB.x,PBy=cy+pB.y;
+var tA=kepTan(a,e,MA),tB=kepTan(a,e,MB);
+var rp=a*(1-e),ra=a*(1+e);
+var fA=Math.sqrt(Math.max(0,2*a/pA.r-1)),fB=Math.sqrt(Math.max(0,2*a/pB.r-1));
+var fMax=Math.sqrt((1+e)/Math.max(1e-6,1-e)),LMAX=38;
+var LA=LMAX*fA/fMax,LB=LMAX*fB/fMax;
+var s='';
+/* 轨道椭圆 + 长轴 */
+s+='<ellipse cx="'+(cx-a*e).toFixed(1)+'" cy="'+cy+'" rx="'+a+'" ry="'+b.toFixed(1)+'" fill="none" stroke="#B4B2A9" stroke-width="1.2"/>';
+s+='<line x1="'+(cx-ra).toFixed(1)+'" y1="'+cy+'" x2="'+(cx+rp).toFixed(1)+'" y2="'+cy+'" stroke="#E6E4DC" stroke-width="1"/>';
+/* 两块等面积扇形（一蓝一橙，同一 Δt） */
+s+='<path d="'+kepPath(cx,cy,gA)+'" fill="rgba(24,95,165,0.20)" stroke="#185FA5" stroke-width="0.9" stroke-opacity="0.55"/>';
+s+='<path d="'+kepPath(cx,cy,gB)+'" fill="rgba(217,119,6,0.22)" stroke="#D97706" stroke-width="0.9" stroke-opacity="0.55"/>';
+/* 两条半径线 */
+s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+PAx.toFixed(1)+'" y2="'+PAy.toFixed(1)+'" stroke="#185FA5" stroke-width="1.2" stroke-dasharray="5 4"/>';
+s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+PBx.toFixed(1)+'" y2="'+PBy.toFixed(1)+'" stroke="#D97706" stroke-width="1.2" stroke-dasharray="5 4"/>';
+/* 太阳（在焦点上）*/
+s+='<circle cx="'+cx+'" cy="'+cy+'" r="13" fill="#FDE7C3"/><circle cx="'+cx+'" cy="'+cy+'" r="8.5" fill="#F0A32F"/>';
+s+='<text x="'+(cx+10)+'" y="'+(cy-34)+'" font-size="12" fill="#854F0B" text-anchor="end" stroke="#fff" stroke-width="3.2" paint-order="stroke">太阳（椭圆的焦点）</text>';
+/* 空焦点：让人看清"太阳只在其中一个焦点上" */
+if(e>0.03){
+s+='<circle cx="'+(cx-2*a*e).toFixed(1)+'" cy="'+cy+'" r="3" fill="none" stroke="#9C9A92" stroke-width="1.2"/>';
+s+='<text x="'+(cx-2*a*e).toFixed(1)+'" y="'+(cy+18)+'" font-size="11" fill="#9C9A92" text-anchor="middle" stroke="#fff" stroke-width="3.2" paint-order="stroke">空焦点</text>';
+}
+/* 近日点 / 远日点：标签放在椭圆外侧上方，避开两个扇形 */
+s+='<circle cx="'+(cx+rp).toFixed(1)+'" cy="'+cy+'" r="2.6" fill="#5F5E5A"/>';
+s+='<text x="'+(cx+rp+8).toFixed(1)+'" y="'+(cy-28)+'" font-size="11" fill="#5F5E5A" stroke="#fff" stroke-width="3.2" paint-order="stroke">'+(e>1e-9?'近日点 r₁':'r₁ = a')+'</text>';
+s+='<circle cx="'+(cx-ra).toFixed(1)+'" cy="'+cy+'" r="2.6" fill="#5F5E5A"/>';
+s+='<text x="'+(cx-ra-8).toFixed(1)+'" y="'+(cy-28)+'" font-size="11" fill="#5F5E5A" text-anchor="end" stroke="#fff" stroke-width="3.2" paint-order="stroke">'+(e>1e-9?'远日点 r₂':'r₂ = a')+'</text>';
+/* 两个环绕物 + 切向速度箭头（长度与速率成正比，颜色与物体一致）*/
+s+='<circle data-kep-body="A" cx="'+PAx.toFixed(1)+'" cy="'+PAy.toFixed(1)+'" r="2.8" fill="#185FA5" stroke="#fff" stroke-width="1.2"/>';
+s+='<circle data-kep-body="B" cx="'+PBx.toFixed(1)+'" cy="'+PBy.toFixed(1)+'" r="2.8" fill="#D97706" stroke="#fff" stroke-width="1.2"/>';
+s+=kepArrow(PAx,PAy,PAx+tA.x*LA,PAy+tA.y*LA,'#185FA5',2.4,'A');
+s+=kepArrow(PBx,PBy,PBx+tB.x*LB,PBy+tB.y*LB,'#D97706',2.4,'B');
+/* 图例 */
+s+='<rect x="20" y="14" width="15" height="11" fill="rgba(24,95,165,0.30)" stroke="#185FA5" stroke-width="0.9"/>';
+s+='<text x="41" y="24" font-size="12" fill="#185FA5">甲 扫过的面积</text>';
+s+='<rect x="163" y="14" width="15" height="11" fill="rgba(217,119,6,0.32)" stroke="#D97706" stroke-width="0.9"/>';
+s+='<text x="184" y="24" font-size="12" fill="#D97706">乙 扫过的面积</text>';
+/* 底部结论 */
+s+='<text x="20" y="326" font-size="12.5" fill="#0F6E56">相同 Δt = T/'+kec.n+' 内：S甲 = S乙 = '+kec.sA.toFixed(0)+' 单位²，各占椭圆总面积的 '+(100*kec.sA/(PI*a*b)).toFixed(1)+'%。</text>';
+var foot2 = e<1e-9
+? 'e = 0（圆轨道）：两扇形全等，两处速率相等；箭头长度 ∝ 速率，v甲∶v乙 = 1.00。'
+: 'e = '+e.toFixed(2)+'：两扇形面积相等，形状不同；箭头长度 ∝ 速率，v近∶v远 = r₂∶r₁ = '+(ra/rp).toFixed(2)+'。';
+s+='<text x="20" y="348" font-size="12.5" fill="#5F5E5A">'+foot2+'</text>';
+s+='<text x="652" y="24" font-size="12" fill="#5F5E5A" text-anchor="end">色块为过去 Δt 扫过的区域　箭头为当前速度 v</text>';
+$('svgKep').innerHTML=s;
+}
+function stepKep(){
+if(!kec.play)return;
+kec.M0+=0.010;if(kec.M0>2*PI)kec.M0-=2*PI;
+drawKep();
+requestAnimationFrame(stepKep);
+}
+function updKepStats(){
+var a=KA,e=kec.E;
+var rp=a*(1-e),ra=a*(1+e);
+$('mRp').textContent=rp.toFixed(0)+' 单位';
+$('mRa').textContent=ra.toFixed(0)+' 单位';
+$('mVr').textContent=(e>1e-9?(ra/rp).toFixed(2):'1.00')+' ∶ 1'+(e>1e-9?'':'（圆）');
+$('mDt').textContent='T/'+kec.n;
+$('mSr').textContent='1.000（甲 = 乙）';
+$('mS').textContent=kec.sA.toFixed(0)+' 单位²';
+}
+$('sEcc').addEventListener('input',function(){kec.E=+this.value;$('vEcc').textContent=kec.E.toFixed(2);drawKep();updKepStats();});
+$('sDt').addEventListener('input',function(){kec.n=+this.value;$('vDt').textContent='T/'+kec.n;drawKep();updKepStats();});
+$('bKep').addEventListener('click',function(){kec.play=!kec.play;this.textContent=kec.play?'暂停':'播放 / 暂停';if(kec.play)requestAnimationFrame(stepKep);});
+$('bKepR').addEventListener('click',function(){kec.M0=0;kec.play=false;$('bKep').textContent='播放 / 暂停';drawKep();updKepStats();});
+drawKep();updKepStats();
+/* 第三定律 */
+var k3={a2r:1.6,t:0,play:true};
+$('sA2').addEventListener('input',function(){k3.a2r=+this.value;$('vA2').textContent=k3.a2r.toFixed(2);drawK3();updK3();});
+function drawK3(){
+var cx=340,cy=150,a1=56,a2=a1*k3.a2r;
+var s='<circle data-k3-sun="1" cx="'+cx+'" cy="'+cy+'" r="14" fill="#F0A32F"/><text x="'+cx+'" y="'+(cy+34)+'" font-size="12" fill="#854F0B" text-anchor="middle">太阳</text>';
+s+='<rect x="14" y="14" width="190" height="74" rx="10" fill="var(--surface-2,#F7F6F2)" stroke="var(--line-soft,#D8D6D0)" stroke-width="1"/>';
+s+='<text x="26" y="32" font-size="12" fill="var(--muted,#5F5E5A)">图例（内轨虚线 · 外轨实线）</text>';
+s+='<circle cx="29" cy="48" r="4.5" fill="#185FA5"/><text x="41" y="52" font-size="12" fill="#185FA5">a₁ 行星 · 半径 a₁</text>';
+s+='<circle cx="29" cy="68" r="4.5" fill="#534AB7"/><text x="41" y="72" font-size="12" fill="#534AB7">a₂ 行星 · 半径 a₂ = '+k3.a2r.toFixed(2)+' a₁</text>';
+s+='<circle data-k3-orbit="1" cx="'+cx+'" cy="'+cy+'" r="'+a1+'" fill="none" stroke="#B4B2A9" stroke-width="1" stroke-dasharray="4 3"/>';
+s+='<circle data-k3-orbit="2" cx="'+cx+'" cy="'+cy+'" r="'+a2+'" fill="none" stroke="#B4B2A9" stroke-width="1"/>';
+var th1=k3.t*2*PI/1,th2=k3.t*2*PI/Math.pow(k3.a2r,1.5);
+var x1=cx+a1*Math.cos(th1),y1=cy+a1*Math.sin(th1),x2=cx+a2*Math.cos(th2),y2=cy+a2*Math.sin(th2);
+s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+x1+'" y2="'+y1+'" stroke="#B4B2A9" stroke-width="0.7"/>';
+s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+x2+'" y2="'+y2+'" stroke="#B4B2A9" stroke-width="0.7"/>';
+s+='<circle data-k3-planet="1" cx="'+x1+'" cy="'+y1+'" r="4.5" fill="#185FA5"/>';
+s+='<circle data-k3-planet="2" cx="'+x2+'" cy="'+y2+'" r="4.5" fill="#534AB7"/>';
+$('svgK3').innerHTML=s;
+}
+function updK3(){var r=Math.pow(k3.a2r,1.5);$('mTr').textContent=r.toFixed(3)+' ∶ 1';$('mK2').textContent=(Math.pow(k3.a2r,3)/(r*r)).toFixed(2);}
+(function loopK3(){k3.t+=0.008;drawK3();updK3();requestAnimationFrame(loopK3);})();
+/* ---------- 考点二 ---------- */
+/* ---------- 考点二：万有引力与重力的矢量合成 ---------- */
+var EX=60,WR=0.00346;               /* WR = ω²R/(GM/R²)：赤道处 F向/F引 */
+function arw(x1,y1,x2,y2,c,wd,lab,lx,ly){
+var dx=x2-x1,dy=y2-y1,m=Math.hypot(dx,dy);
+if(m<0.4)return '';
+var ux=dx/m,uy=dy/m,px=-uy,py=ux;
+var s='<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+(x2-ux*7).toFixed(1)+'" y2="'+(y2-uy*7).toFixed(1)+'" stroke="'+c+'" stroke-width="'+(wd||2.6)+'" stroke-linecap="round"/>';
+s+='<polygon points="'+x2.toFixed(1)+','+y2.toFixed(1)+' '+(x2-ux*11+px*5).toFixed(1)+','+(y2-uy*11+py*5).toFixed(1)+' '+(x2-ux*11-px*5).toFixed(1)+','+(y2-uy*11-py*5).toFixed(1)+'" fill="'+c+'"/>';
+if(lab)s+='<text x="'+lx.toFixed(1)+'" y="'+ly.toFixed(1)+'" font-size="13" fill="'+c+'" text-anchor="middle">'+lab+'</text>';
+return s;
+}
+function setLat(v){$('sLat').value=v;drawGrav(v);}
+$('sLat').addEventListener('input',function(){drawGrav(+this.value);});
+$('sExag').addEventListener('input',function(){EX=+this.value;$('vExag').textContent=EX+'×';drawGrav(+$('sLat').value);});
+$('bLatEQ').addEventListener('click',function(){setLat(0);});
+$('bLat45').addEventListener('click',function(){setLat(45);});
+$('bLatPOLE').addEventListener('click',function(){setLat(90);});
+function drawGrav(latDeg){
+$('vLat').textContent=latDeg+'°';
+var cx=330,cy=245,R=138;
+var phi=latDeg*PI/180,cph=Math.cos(phi),sph=Math.sin(phi);
+var P={x:cx+R*cph,y:cy-R*sph};
+var ux=(cx-P.x)/R,uy=(cy-P.y)/R;          /* 物体→地心 单位矢量 */
+var Lr=128;                                /* F引 图示长度 */
+var Ftx=P.x+ux*Lr,Fty=P.y+uy*Lr;
+var uc=P.x>=cx?-1:1;                       /* 指向地轴（水平） */
+var Lc=Lr*WR*cph*EX;                       /* F向 图示长度（放大 EX 倍） */
+var Ctx=P.x+uc*Lc,Cty=P.y;
+var Mtx=Ftx-uc*Lc,Mty=Fty;                 /* mg = F引 − F向 */
+var s='';
+s+='<text x="24" y="30" font-size="12" fill="#5F5E5A">纬度 φ = '+latDeg+'°　｜　图中 F向 已放大 '+EX+' 倍（真实只有 F引 的 '+(WR*cph*100).toFixed(3)+'%）</text>';
+s+='<line x1="24" y1="44" x2="44" y2="44" stroke="#A32D2D" stroke-width="3"/><text x="50" y="48" font-size="12" fill="#A32D2D">F引 万有引力</text>';
+s+='<line x1="164" y1="44" x2="184" y2="44" stroke="#0F6E56" stroke-width="3"/><text x="190" y="48" font-size="12" fill="#0F6E56">mg 重力（竖直向下）</text>';
+s+='<line x1="360" y1="44" x2="380" y2="44" stroke="#D97706" stroke-width="3"/><text x="386" y="48" font-size="12" fill="#D97706">F向 向心力（垂直指向地轴）</text>';
+/* 自转轴 */
+s+='<line x1="'+cx+'" y1="104" x2="'+cx+'" y2="'+(cy+R+22)+'" stroke="#B4B2A9" stroke-width="1" stroke-dasharray="7 5"/>';
+s+='<text x="'+(cx+8)+'" y="98" font-size="11" fill="#888780">自转轴</text>';
+/* 地球 */
+s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="#E6F1FB" stroke="#5F5E5A" stroke-width="1.5"/>';
+s+='<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+R+'" ry="'+(R*0.3).toFixed(1)+'" fill="none" stroke="#B4B2A9" stroke-width="1" stroke-dasharray="4 3"/>';
+s+='<circle cx="'+cx+'" cy="'+cy+'" r="3" fill="#5F5E5A"/>';
+s+='<text x="'+(cx-42)+'" y="'+(cy+30)+'" font-size="12" fill="#5F5E5A" text-anchor="end">地心 O</text>';
+s+='<text x="'+(cx+R*0.62)+'" y="'+(cy+R*0.3+16)+'" font-size="12" fill="#888780">赤道</text>';
+if(cph>0.03)s+='<ellipse cx="'+cx+'" cy="'+(cy-R*sph).toFixed(1)+'" rx="'+(R*cph).toFixed(1)+'" ry="'+(R*cph*0.3).toFixed(1)+'" fill="none" stroke="#689BC5" stroke-width="0.95" stroke-dasharray="3 3"/>';
+s+='<line x1="'+cx+'" x2="'+cx+'" y1="'+(cy-R)+'" y2="'+(cy+R)+'" stroke="#8294AA" stroke-width="0.9" stroke-dasharray="6 5"/>';
+/* 半径（= F引 所在直线） */
+s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+P.x.toFixed(1)+'" y2="'+P.y.toFixed(1)+'" stroke="#C9C7BE" stroke-width="1" stroke-dasharray="3 3"/>';
+/* 平行四边形辅助线 */
+s+='<line x1="'+Mtx.toFixed(1)+'" y1="'+Mty.toFixed(1)+'" x2="'+Ftx.toFixed(1)+'" y2="'+Fty.toFixed(1)+'" stroke="#D97706" stroke-width="1" stroke-dasharray="4 3"/>';
+s+='<line x1="'+Ctx.toFixed(1)+'" y1="'+Cty.toFixed(1)+'" x2="'+Ftx.toFixed(1)+'" y2="'+Fty.toFixed(1)+'" stroke="#0F6E56" stroke-width="1" stroke-dasharray="4 3"/>';
+/* 竖直方向延长线（mg 方向） */
+var mm=Math.hypot(Mtx-P.x,Mty-P.y)||1,mux=(Mtx-P.x)/mm,muy=(Mty-P.y)/mm;
+s+='<line x1="'+P.x.toFixed(1)+'" y1="'+P.y.toFixed(1)+'" x2="'+(P.x+mux*(mm+30)).toFixed(1)+'" y2="'+(P.y+muy*(mm+30)).toFixed(1)+'" stroke="#888780" stroke-width="0.9" stroke-dasharray="2 4"/>';
+
+/* 三个矢量 */
+s+=arw(P.x,P.y,Ftx,Fty,'#A32D2D',2.8,'F引',cx-36,cy-15);
+s+=arw(P.x,P.y,Ctx,Cty,'#D97706',2.6,null,0,0);
+s+='<text x="'+(Ctx+uc*10).toFixed(1)+'" y="'+(Cty-14).toFixed(1)+'" font-size="12" fill="#D97706" text-anchor="'+(uc<0?'end':'start')+'">'+(Lc>6?'F向':'F向≈0')+'</text>';
+if(Lc>1.5)s+=arw(P.x,P.y,Mtx,Mty,'#0F6E56',2.6,'mg',Mtx+12, Mty+16);
+if(cph<1e-10)s+='<text x="'+(P.x+22)+'" y="'+(P.y+22)+'" font-size="12" fill="#0F6E56">F引 与 mg 完全重合（F向=0）</text>';
+s+='<circle cx="'+P.x.toFixed(1)+'" cy="'+P.y.toFixed(1)+'" r="6" fill="#2C2C2A"/>';
+/* 真实比例示意 */
+s+='<text x="24" y="410" font-size="12" fill="#5F5E5A">真实比例（不放大）：F引 画 100 px，此时 F向 只有 '+(100*WR*cph).toFixed(2)+' px，万有引力与重力的箭头几乎重合，F引 ≈ mg。</text>';
+s+='<text x="24" y="430" font-size="12" fill="#B45309">注意：把 F向 放大后按平行四边形作图，mg 的图示方向和长度也会变化——这是放大造成的，真实比值见下方数据卡。</text>';
+s+='<line x1="24" y1="452" x2="124" y2="452" stroke="#A32D2D" stroke-width="3"/>';
+s+='<line x1="124" y1="446" x2="124" y2="458" stroke="#A32D2D" stroke-width="2"/>';
+s+='<text x="132" y="456" font-size="12" fill="#A32D2D">F引</text>';
+s+='<circle cx="24" cy="452" r="2" fill="#D97706"/>';
+s+='<text x="200" y="456" font-size="11" fill="#D97706">左端橙点表示 F向（'+(100*WR*cph).toFixed(2)+' px）</text>';
+$('svgGrav').innerHTML=s.replace(/F([向引])/g,'F<tspan baseline-shift="-18%" font-size="78%">$1</tspan>');
+var c2=cph*cph;
+$('mFc').textContent=(WR*cph*100).toFixed(3)+'%';
+$('mMg').textContent=Math.sqrt(1-2*WR*c2+WR*WR*c2).toFixed(5);
+$('mAng').textContent=(Math.atan(WR*cph*sph/(1-WR*c2))*180/PI).toFixed(3)+'°';
+$('mFcVal').textContent=(0.0339*cph).toFixed(4)+' m/s²';
+}
+drawGrav(30);
+/* ---------- 考点二续：g 随高度衰减 ---------- */
+function gAt(hkm){return 9.8*Math.pow(6400/(6400+hkm),2);}
+function setH(v){var el=$('sH');el.value=v;el.dispatchEvent(new Event('input'));}
+$('sH').addEventListener('input',function(){var h=+this.value;$('vH').textContent=h;var g=gAt(h);
+$('mGh').textContent=g.toFixed(g<1?3:2)+' m/s²';
+$('mGr').textContent=(g/9.8*100).toFixed((g/9.8)<0.1?2:1)+'%';
+$('mGrx').textContent=(g/9.8).toFixed(4)+' 倍';drawGh(h,g);});
+$('bISS').addEventListener('click',function(){setH(400);});
+$('bSyncH').addEventListener('click',function(){setH(36000);});
+function drawGh(h,g){
+var cx=95,gy=205,W=520,H=155;
+var s='';
+for(var i=0;i<=4;i++){var t=i/4,yy=gy-t*H;
+s+='<line x1="'+cx+'" y1="'+yy.toFixed(1)+'" x2="'+(cx+W)+'" y2="'+yy.toFixed(1)+'" stroke="#E7E5DD" stroke-width="1"/>';
+s+='<text x="'+(cx-8)+'" y="'+(yy+4).toFixed(1)+'" font-size="11" fill="#888780" text-anchor="end">'+(t*100).toFixed(0)+'%</text>';}
+for(var x=0;x<=W;x+=2){var hv=x/W*40000,gv=Math.pow(6400/(6400+hv),2);
+s+='<rect x="'+(cx+x-1)+'" y="'+(gy-gv*H).toFixed(1)+'" width="2" height="'+(gv*H).toFixed(1)+'" fill="#B4D2EC"/>';}
+s+='<line x1="'+cx+'" y1="'+(gy-H)+'" x2="'+cx+'" y2="'+gy+'" stroke="#5F5E5A" stroke-width="1.5"/>';
+s+='<line x1="'+cx+'" y1="'+gy+'" x2="'+(cx+W)+'" y2="'+gy+'" stroke="#5F5E5A" stroke-width="1.5"/>';
+s+='<text x="'+(cx+W/2)+'" y="'+(gy+30)+'" font-size="12" fill="#5F5E5A" text-anchor="middle">高度 h（km）0 → 40000　｜　纵轴 = g′/g</text>';
+var scx=cx+36000/40000*W,scy=gy-gAt(36000)/9.8*H;
+s+='<line x1="'+scx.toFixed(1)+'" y1="'+(gy-H-8)+'" x2="'+scx.toFixed(1)+'" y2="'+gy+'" stroke="#0F6E56" stroke-width="1" stroke-dasharray="5 4"/>';
+s+='<text x="'+(scx-6).toFixed(1)+'" y="'+(gy-H-12)+'" font-size="12" fill="#0F6E56" text-anchor="end">静止轨道约 36000 km（g′/g ≈ 2.28%）</text>';
+s+='<circle cx="'+scx.toFixed(1)+'" cy="'+scy.toFixed(1)+'" r="4" fill="#0F6E56"/>';
+s+='<text x="'+(scx-12).toFixed(1)+'" y="'+(scy-24).toFixed(1)+'" font-size="12" fill="#0F6E56" text-anchor="end">g′ ≈ '+gAt(36000).toFixed(3)+' m/s²</text>';
+var icx=cx+400/40000*W;
+s+='<line x1="'+icx.toFixed(1)+'" y1="'+(gy-H-8)+'" x2="'+icx.toFixed(1)+'" y2="'+gy+'" stroke="#854F0B" stroke-width="1" stroke-dasharray="5 4"/>';
+s+='<text x="'+(icx+7).toFixed(1)+'" y="'+(gy-H-12)+'" font-size="12" fill="#854F0B">空间站 400 km（8.7 m/s²）</text>';
+var px=cx+h/40000*W,py=gy-g/9.8*H;
+s+='<line x1="'+px.toFixed(1)+'" y1="'+py.toFixed(1)+'" x2="'+px.toFixed(1)+'" y2="'+gy+'" stroke="#185FA5" stroke-width="1" stroke-dasharray="4 3"/>';
+s+='<circle cx="'+px.toFixed(1)+'" cy="'+py.toFixed(1)+'" r="6" fill="#185FA5"/>';
+s+='<text x="660" y="18" font-size="12" fill="#185FA5" text-anchor="end">g′ = '+g.toFixed(g<0.1?3:2)+' m/s²</text>';
+s+='<circle cx="'+cx+'" cy="'+gy+'" r="0" fill="none"/>';
+$('svgGh').innerHTML=s;
+}
+drawGh(0,9.8);
+/* ---------- 考点三 ---------- */
+/* 预设天体：g、R 取实测值；环绕卫星取**真实存在的那一颗**，名称一并给出，r、T 都是实测轨道参数。
+   两条路各自独立算 M，比值一列用来互验（应当≈1）。 */
+var RR_MIN=1500,RR_MAX=1600000,TT_MIN=60,TT_MAX=42000;   /* r：1500 km ~ 160 万 km；T：1 h ~ 29 d */
+var pinR=null,pinT=null;                                 /* 预设代入的精确值（滑块是粗刻度，存不下） */
+function logMap(v,lo,hi){return lo*Math.pow(hi/lo,v/1000);}
+function logInv(x,lo,hi){var v=Math.round(1000*Math.log(x/lo)/Math.log(hi/lo));return v<0?0:(v>1000?1000:v);}
+function effR(){return pinR!==null?pinR:Math.round(logMap(+$('sRr').value,RR_MIN,RR_MAX));}
+function effT(){return pinT!==null?pinT:logMap(+$('sT').value,TT_MIN,TT_MAX);}
+function sep(n){var t=String(Math.round(n)),o='',c=0;for(var i=t.length-1;i>=0;i--){o=t.charAt(i)+o;c++;if(c%3===0&&i>0){o=','+o;}}return o;}
+function fmtT(T){return T<120?T.toFixed(1)+' min':(T<1440?(T/60).toFixed(2)+' h':(T/1440).toFixed(2)+' d');}
+function updGR(){var g=+$('sG').value,R=+$('sR').value*1000;
+$('vG').textContent=(+g.toFixed(2)).toString();$('vR').textContent=$('sR').value;
+var M=g*R*R/G,rho=3*g/(4*PI*G*R),v=Math.sqrt(g*R);
+$('mMgr').textContent=sci(M)+' kg';$('mRhoGr').textContent=(rho/1000).toFixed(2)+'×10³ kg/m³';$('mV1gr').textContent=(v/1000).toFixed(2)+' km/s';}
+function updTR(){var r=effR(),Tm=effT(),T=Tm*60,R=+$('sR').value;
+$('vRr').textContent=sep(r)+' km';$('vT').textContent=fmtT(Tm);
+var M=4*PI*PI*r*r*r*1e9/(G*T*T),rho=3*M/(4*PI*R*R*R*1e9),v=2*PI*r*1000/T;
+$('mMtr').textContent=sci(M)+' kg';
+$('rUsed').textContent=sep(R);
+$('mRhoTr').textContent=(rho/1000).toFixed(2)+'×10³ kg/m³';
+$('mVtr').textContent=(v/1000).toFixed(2)+' km/s';
+$('rOverR').textContent=(r/R).toFixed(2);
+var Mg=+$('sG').value*R*R*1e6/G,ratio=Mg>0?M/Mg:0;
+$('mRatio').textContent=ratio>0?((ratio>=0.1&&ratio<10)?ratio.toFixed(3):sci(ratio)):'—';
+$('mRatio').className='val '+((ratio>0.9&&ratio<1.1)?'ok':'vio');}
+var PL=[
+ {k:'earth',  n:'地球', bid:'bPlEarth',  g:9.80, R:6400,  smax:12000, sat:'月球',          ty:'天然卫星',   sr:384400,  st:27.3217*1440},
+ {k:'moon',   n:'月球', bid:'bPlMoon',   g:1.62, R:1740,  smax:5000,  sat:'嫦娥一号',      ty:'人造探测器', sr:1940,    st:127},
+ {k:'mercury',n:'水星', bid:'bPlMercury',g:3.70, R:2440,  smax:5000,  sat:'信使号',        ty:'人造探测器', sr:10137,   st:720},
+ {k:'venus',  n:'金星', bid:'bPlVenus',  g:8.87, R:6050,  smax:12000, sat:'麦哲伦号',      ty:'人造探测器', sr:6410,    st:94},
+ {k:'mars',   n:'火星', bid:'bPlMars',   g:3.71, R:3390,  smax:6000,  sat:'火卫一', ty:'天然卫星',   sr:9378,    st:0.31891023*1440},
+ {k:'jupiter',n:'木星', bid:'bPlJupiter',g:24.79,R:69910, smax:75000, sat:'木卫一', ty:'天然卫星',   sr:421800,  st:1.769*1440},
+ {k:'saturn', n:'土星', bid:'bPlSaturn', g:10.44,R:58230, smax:65000, sat:'土卫六', ty:'天然卫星',   sr:1221850, st:15.94*1440}
+];
+var REALM={earth:5.97e24,moon:7.35e22,mercury:3.30e23,venus:4.87e24,mars:6.42e23,jupiter:1.90e27,saturn:5.68e26};
+function satM(p){var T=p.st*60;return 4*PI*PI*p.sr*p.sr*p.sr*1e9/(G*T*T);}
+function grM(p){return p.g*p.R*p.R*1e6/G;}
+function setPlanet(k){
+  var p=null;
+  for(var a=0;a<PL.length;a++){if(PL[a].k===k){p=PL[a];}}
+  if(!p){return;}
+  $('sG').value=p.g;
+  $('sR').max=p.smax; $('sR').value=p.R;
+  pinR=p.sr; $('sRr').value=String(logInv(p.sr,RR_MIN,RR_MAX));
+  pinT=p.st; $('sT').value=String(logInv(p.st,TT_MIN,TT_MAX));
+  $('satName').textContent=p.sat;
+  $('satTy').textContent='（'+p.ty+'）';
+  $('satDim').textContent='｜ r = '+sep(p.sr)+' km ｜ T = '+fmtT(p.st);
+  updGR(); updTR();
+  for(var b=0;b<PL.length;b++){$(PL[b].bid).className='pl'+(PL[b].k===k?' on':'');}
+}
+$('sG').addEventListener('input',function(){updGR();updTR();});
+$('sR').addEventListener('input',function(){updGR();updTR();});
+$('sRr').addEventListener('input',function(){pinR=null;updTR();});
+$('sT').addEventListener('input',function(){pinT=null;updTR();});
+for(var _pi=0;_pi<PL.length;_pi++){
+  (function(pp){$(pp.bid).addEventListener('click',function(){setPlanet(pp.k);});})(PL[_pi]);
+}
+/* 两张表与计算器共用同一份公式、同一份数据，绝不手写数值 */
+(function(){
+  var h='',h2='';
+  for(var i=0;i<PL.length;i++){
+    var p=PL[i],Rm=p.R*1000,Mg=grM(p),rho=3*p.g/(4*PI*G*Rm);
+    h+='<tr><td><b>'+p.n+'</b></td><td>'+p.g.toFixed(2)+'</td><td>'+sep(p.R)+'</td><td class="hl">'+sci(Mg)+'</td><td>'+rho.toFixed(0)+'</td><td>'+sci(REALM[p.k])+'</td></tr>';
+    var Mtr=satM(p);
+    h2+='<tr><td><b>'+p.n+'</b></td><td>'+p.sat+(p.ty==='人造探测器'?' ★':'')+'</td><td>'+sep(p.sr)+'</td><td>'+fmtT(p.st)+'</td><td>'+(p.sr/p.R).toFixed(2)+'</td><td class="hl">'+sci(Mtr)+'</td><td>'+(Mtr/Mg).toFixed(3)+'</td></tr>';
+  }
+  $('tblPlBody').innerHTML=h;
+  $('tblSatBody').innerHTML=h2;
+})();
+setPlanet('earth');
+$('bGR').addEventListener('click',function(){this.className='pri';$('bTr').className='';$('boxGR').style.display='';$('boxTr').style.display='none';});
+$('bTr').addEventListener('click',function(){this.className='pri';$('bGR').className='';$('boxTr').style.display='';$('boxGR').style.display='none';});
+/* ---------- 考点四 ---------- */
+function sci(x){var e=Math.floor(Math.log10(Math.abs(x)));var mt=x/Math.pow(10,e);var sup='⁰¹²³⁴⁵⁶⁷⁸⁹';var es=(e<0?'⁻':'')+String(Math.abs(e)).split('').map(function(c){return sup[+c];}).join('');return mt.toFixed(2)+'×10'+es;}
+var V1K=Math.sqrt(9.8*6400000)/1000, T1MIN=2*PI*6400/(60*V1K);   /* 第一宇宙速度 km/s（课件自洽口径：g=9.8、R=6400，即 GM=gR²） */
+$('sR4').addEventListener('input',function(){var rr=+this.value;$('vR4').textContent=rr.toFixed(2);
+var v=V1K/Math.sqrt(rr),T=T1MIN*Math.pow(rr,1.5),a=9.8/(rr*rr),w=v/(rr*6400);
+$('mV4').textContent=v.toFixed(2)+' km/s';$('mT4').textContent=T<600?T.toFixed(0)+' min':(T/60).toFixed(1)+' h';
+$('mA4').textContent=a.toFixed(a<1?3:2)+' m/s²';$('mW4').textContent=sci(w)+' rad/s';
+drawSat(rr,v/V1K,T/T1MIN,1/(rr*rr));drawSatArt(rr);});
+function setR4(v){var el=$('sR4');el.value=v;el.dispatchEvent(new Event('input'));}
+$('bRlow').addEventListener('click',function(){setR4(1);});
+$('bRgeo').addEventListener('click',function(){setR4(6.61);});
+$('bRhi').addEventListener('click',function(){setR4(8);});
+/* ---------- 考点四：卫星实物示意图 ---------- */
+var sa={ang:-0.35,EX:200,EY:196,RE:46};
+function satSprite(x,y,sc,rot){
+var s='<g transform="translate('+x.toFixed(1)+','+y.toFixed(1)+') scale('+sc+') rotate('+rot.toFixed(1)+')">';
+s+='<rect x="-40" y="-9" width="26" height="18" rx="1.5" fill="url(#paneG)" stroke="#3C3489" stroke-width="1"/>';
+s+='<rect x="14" y="-9" width="26" height="18" rx="1.5" fill="url(#paneG)" stroke="#3C3489" stroke-width="1"/>';
+for(var i=1;i<4;i++){s+='<line x1="'+(-40+i*6.5).toFixed(1)+'" y1="-9" x2="'+(-40+i*6.5).toFixed(1)+'" y2="9" stroke="#8FA6D8" stroke-width="0.6"/>';}
+for(var j=1;j<3;j++){s+='<line x1="14" y1="'+(-9+j*6).toFixed(1)+'" x2="40" y2="'+(-9+j*6).toFixed(1)+'" stroke="#8FA6D8" stroke-width="0.6"/>';}
+s+='<line x1="-14" y1="0" x2="-7" y2="0" stroke="#5F5E5A" stroke-width="1.8"/><line x1="7" y1="0" x2="14" y2="0" stroke="#5F5E5A" stroke-width="1.8"/>';
+s+='<rect x="-8" y="-9" width="16" height="18" rx="2.5" fill="#C9CBD3" stroke="#3C3489" stroke-width="1"/>';
+s+='<rect x="-6" y="-7" width="12" height="6" rx="1" fill="#F0C060" stroke="#B8860B" stroke-width="0.6"/>';
+s+='<line x1="0" y1="-9" x2="0" y2="-16" stroke="#5F5E5A" stroke-width="1"/>';
+s+='<path d="M-5 -16 A5 5 0 0 0 5 -16" fill="none" stroke="#5F5E5A" stroke-width="1.2"/>';
+s+='<circle cx="0" cy="-16" r="1.4" fill="#A32D2D"/>';
+s+='</g>';return s;
+}
+function artOrbPx(rr){return sa.RE+100*(Math.log(rr)/Math.log(8));}
+function drawSatArt(rr){
+var ex=sa.EX,ey=sa.EY,Re=sa.RE,orbPx=artOrbPx(rr);
+var s='<defs>'
++'<radialGradient id="earthG" cx="38%" cy="32%" r="80%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="45%" stop-color="#CFE4F5"/><stop offset="100%" stop-color="#7FA9CE"/></radialGradient>'
++'<radialGradient id="atmoG" cx="50%" cy="50%" r="50%"><stop offset="72%" stop-color="#8CBEE6" stop-opacity="0"/><stop offset="100%" stop-color="#8CBEE6" stop-opacity="0.55"/></radialGradient>'
++'<linearGradient id="paneG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4A6FC0"/><stop offset="100%" stop-color="#22336E"/></linearGradient>'
++'</defs>';
+s+='<rect x="0" y="0" width="680" height="390" fill="#F5F8FC"/>';
+var star=[[12,32],[47,110],[83,58],[131,180],[167,96],[203,240],[251,44],[289,150],[317,286],[349,72],[383,196],[421,122],[457,300],[493,64],[521,164],[559,232],[587,102],[613,270],[647,146],[663,36],[27,262],[301,26],[531,320],[619,48]];
+for(var i=0;i<star.length;i++){s+='<circle cx="'+star[i][0]+'" cy="'+star[i][1]+'" r="'+(i%3?1:1.6)+'" fill="#B9CCE0"/>';}
+s+='<text x="20" y="26" font-size="12.5" fill="#2C2C2A">箭头长度表示速率，轨道间距已压缩</text>';
+s+='<circle cx="'+ex+'" cy="'+ey+'" r="'+orbPx.toFixed(1)+'" fill="none" stroke="#8FB3D6" stroke-width="1" stroke-dasharray="6 5"/>';
+s+='<circle cx="'+ex+'" cy="'+ey+'" r="'+(Re+11)+'" fill="url(#atmoG)"/>';
+s+='<circle cx="'+ex+'" cy="'+ey+'" r="'+Re+'" fill="url(#earthG)" stroke="#5B8DB8" stroke-width="0.8"/>';
+s+='<path d="M'+(ex-30)+' '+(ey-18)+' q14 -11 26 -3 q8 7 -2 15 q-15 10 -25 4 q-8 -8 1 -16 z" fill="#8FC49A" opacity="0.85"/>';
+s+='<path d="M'+(ex+8)+' '+(ey+13)+' q16 -6 24 4 q6 10 -8 14 q-18 4 -20 -8 q-2 -8 4 -10 z" fill="#8FC49A" opacity="0.8"/>';
+s+='<ellipse cx="'+ex+'" cy="'+(ey-Re+7)+'" rx="15" ry="6" fill="#FFFFFF" opacity="0.85"/>';
+s+='<ellipse cx="'+ex+'" cy="'+(ey+Re-6)+'" rx="12" ry="5" fill="#FFFFFF" opacity="0.75"/>';
+s+='<line x1="'+ex+'" y1="'+ey+'" x2="'+ex+'" y2="'+(ey-Re)+'" stroke="#5F5E5A" stroke-width="1" stroke-dasharray="3 3"/>';
+s+='<text x="'+(ex-8)+'" y="'+(ey-Re/2)+'" font-size="12" fill="#5F5E5A" text-anchor="end">R</text>';
+s+='<text x="20" y="372" font-size="12" fill="#5F5E5A" text-anchor="start">地球 R = 6400 km</text>';
+/* 右侧：真实轨道高度标尺 */
+var rx=430,y0=312,y1=68,LG=Math.log10(44800/64);
+function hY(h){return y0-Math.log10(h/64)/LG*(y0-y1);}
+s+='<line x1="'+rx+'" y1="'+(y1-18)+'" x2="'+rx+'" y2="'+y0+'" stroke="#5F5E5A" stroke-width="1.5"/>';
+s+='<text x="'+(rx+10)+'" y="'+(y1-24)+'" font-size="12" fill="#5F5E5A">高度 h（km，正值取对数）</text>';
+s+='<path d="M430 68 L438 61 M430 76.3 L438 78.5 M430 312 l-3 4 6 2 -3 4 v4" fill="none" stroke="#5F5E5A" stroke-width="1"/>';
+var mk=[[64,'64'],[400,'400 空间站'],[2000,'2000'],[6400,'6400'],[20000,'20000'],[36000,'约 36000 静止卫星'],[44800,'44800']];
+for(var k=0;k<mk.length;k++){var yy=hY(mk[k][0]);
+s+='<line x1="'+(rx-5)+'" y1="'+yy.toFixed(1)+'" x2="'+rx+'" y2="'+yy.toFixed(1)+'" stroke="#5F5E5A" stroke-width="1"/>';
+s+='<text x="'+(rx+9)+'" y="'+(yy+(mk[k][0]===44800?-3:6)).toFixed(1)+'" font-size="12" fill="#888780">'+mk[k][1]+'</text>';}
+s+='<text x="'+(rx+10)+'" y="'+(y0+18)+'" font-size="11" fill="#888780" text-anchor="start">地面 0</text>';
+var hNow=(rr-1)*6400,shown=Math.round(hNow)+' km';
+var yNow=hNow<0.5?y0+14:hY(hNow);
+s+='<circle cx="'+rx+'" cy="'+yNow.toFixed(1)+'" r="5" fill="#D85A30"/>';
+s+='<text x="'+(rx-10)+'" y="'+(yNow+5).toFixed(1)+'" font-size="12" fill="#D85A30" text-anchor="end">当前 r = '+rr.toFixed(2)+'R</text>';
+s+='<text x="'+(rx-10)+'" y="'+(yNow+20).toFixed(1)+'" font-size="12" fill="#D85A30" text-anchor="end">h ≈ '+shown+'</text>';
+$('svgSatArt').innerHTML=s+'<g id="satMover"></g>';
+satMover();
+}
+var LV0=50;   /* r = R（近地轨道）时的速度箭头长度，px */
+function satMover(){
+var el=$('satMover');if(!el)return;
+var rr=+$('sR4').value,ex=sa.EX,ey=sa.EY,orbPx=artOrbPx(rr);
+var a=sa.ang,x=ex+orbPx*Math.cos(a),y=ey-orbPx*Math.sin(a);
+var phiR=Math.atan2(y-ey,x-ex)*180/PI;
+/* ★ 速度箭头长度严格正比于 v = 7.9/√r（与右侧读数、下方曲线同一条关系式） */
+var vRel=1/Math.sqrt(rr),Lv=LV0*vRel,vNow=V1K*vRel;   /* v = √(GM/r)，与数据卡同一口径 */
+var s='';
+s+='<line x1="'+ex+'" y1="'+ey+'" x2="'+x.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="#D97706" stroke-width="1" stroke-dasharray="4 3"/>';
+
+var ux=x-ex,uy=y-ey,m=Math.hypot(ux,uy)||1;
+var tx=uy/m,ty=-ux/m;   /* 切向（逆时针） */
+var hx=x+tx*Lv,hy=y+ty*Lv,nx=-ty,ny=tx;
+var hl=Math.min(8,Lv*0.34),hw=Math.min(3.6,Lv*0.19);
+s+=satSprite(x,y,0.74,phiR+90);
+s+='<line x1="'+x.toFixed(1)+'" y1="'+y.toFixed(1)+'" x2="'+(hx-tx*hl*0.85).toFixed(1)+'" y2="'+(hy-ty*hl*0.85).toFixed(1)+'" stroke="#fff" stroke-width="4.5"/>';
+s+='<line x1="'+x.toFixed(1)+'" y1="'+y.toFixed(1)+'" x2="'+(hx-tx*hl*0.85).toFixed(1)+'" y2="'+(hy-ty*hl*0.85).toFixed(1)+'" stroke="#0F6E56" stroke-width="2.4"/>';
+s+='<path d="M'+hx.toFixed(1)+' '+hy.toFixed(1)+' L'+(hx-tx*hl+nx*hw).toFixed(1)+' '+(hy-ty*hl+ny*hw).toFixed(1)+' L'+(hx-tx*hl-nx*hw).toFixed(1)+' '+(hy-ty*hl-ny*hw).toFixed(1)+' Z" fill="#0F6E56" stroke="#fff" stroke-width="1.5" paint-order="stroke"/>';
+s+='<text x="440" y="24" font-size="13" fill="#0F6E56">当前速率 v = '+vNow.toFixed(2)+' km/s</text>';
+
+el.innerHTML=s;
+/* 速度标尺：把"半径倍数"与"速度倍数"放在一起对比 */
+var vs=$('vScale');
+if(vs&&vs._r!==rr){vs._r=rr;
+var h='<div class="vttl">速度标尺 —— 箭头长度严格正比于 v = √(GM/r)：<b>r 变为 4 倍，v 只剩 1/2</b></div>';
+h+='<div class="vrow"><span class="vl">近地轨道 r = R</span><span class="vtrack"><span class="vbar" style="width:100%"></span></span><span class="vn">'+V1K.toFixed(2)+' km/s</span></div>';
+h+='<div class="vrow cur"><span class="vl">当前 r = '+rr.toFixed(2)+' R</span><span class="vtrack"><span class="vbar" style="width:'+(vRel*100).toFixed(1)+'%"></span></span><span class="vn">'+vNow.toFixed(2)+' km/s</span></div>';
+var Tn=T1MIN*Math.pow(rr,1.5);
+h+='<div class="vttl" style="margin:8px 0 0">周期 T ∝ r<sup>1.5</sup>：近地 84.6 min ｜ 当前 <b>'+(Tn<600?Tn.toFixed(0)+' min':(Tn/60).toFixed(1)+' h')+'（'+(Tn/T1MIN).toFixed(1)+' 倍）</b>——动画里转一圈的耗时同样按这个比例放慢。</div>';
+h+='<div class="vttl" style="margin:8px 0 0">配套记忆：r 变为 4 倍 → v 变为 1/2、T 变为 8 倍、a 变为 1/16（高轨低速长周期）。</div>';
+vs.innerHTML=h;}
+}
+var W0=0.024;   /* 轨道Ⅰ（r=R）的角速度基准；ω ∝ r^(-3/2)，半径越大转得越慢 */
+(function loopSat(){sa.ang+=W0/Math.pow(+$('sR4').value,1.5);satMover();requestAnimationFrame(loopSat);})();
+function drawSat(rr,vn,Tn,an){
+var L=60,R=280,cx=L,gy=270,TC=105/Math.pow(8,1.5);   /* T 点标定系数：与 T 曲线同一缩放，别再手写 4.65 */
+var s='';
+function curve(fn,color,ytop){var p='';for(var x=0;x<=R;x+=3){var r=1+x/R*7;var yv=fn(r);var y=gy-yv*ytop;p+=(p?'L':'M')+(cx+x)+' '+y.toFixed(1);}return p;}
+s+='<path d="'+curve(function(r){return 1/Math.sqrt(r);},'',105)+'" fill="none" stroke="#185FA5" stroke-width="2"/>';
+s+='<path d="'+curve(function(r){return Math.pow(r,1.5);},'',105/Math.pow(8,1.5))+'" fill="none" stroke="#0F6E56" stroke-width="2"/>';
+s+='<path d="'+curve(function(r){return 1/(r*r);},'',105)+'" fill="none" stroke="#534AB7" stroke-width="2"/>';
+s+='<line x1="'+cx+'" y1="'+gy+'" x2="'+(cx+R)+'" y2="'+gy+'" stroke="#5F5E5A" stroke-width="1.5"/>';
+s+='<line x1="'+cx+'" y1="'+gy+'" x2="'+cx+'" y2="'+(gy-120)+'" stroke="#5F5E5A" stroke-width="1.5"/>';
+s+='<text x="'+(cx+R/2)+'" y="'+(gy+26)+'" font-size="12" fill="#5F5E5A" text-anchor="middle">轨道半径 r（×R）1 → 8</text>';
+s+='<text x="'+(cx+130)+'" y="'+(gy-115)+'" font-size="12" fill="#185FA5">v（随 r 减）</text>';
+s+='<text x="'+(cx+190)+'" y="'+(gy-30)+'" font-size="12" fill="#0F6E56">T（随 r 增）</text>';
+s+='<text x="'+(cx+60)+'" y="'+(gy-105)+'" font-size="12" fill="#534AB7">a（随 r 陡减）</text>';
+var px=cx+(rr-1)/7*R;
+s+='<line x1="'+px+'" y1="'+gy+'" x2="'+px+'" y2="'+(gy-120)+'" stroke="#888780" stroke-width="1" stroke-dasharray="4 3"/>';
+s+='<circle cx="'+px+'" cy="'+(gy-vn*105)+'" r="5" fill="#185FA5"/>';
+s+='<circle cx="'+px+'" cy="'+(gy-Tn*TC)+'" r="5" fill="#0F6E56"/>';
+s+='<circle cx="'+px+'" cy="'+(gy-an*105)+'" r="5" fill="#534AB7"/>';
+s+='<text x="'+px+'" y="'+(gy+16)+'" font-size="12" fill="#185FA5" text-anchor="middle">r = '+rr.toFixed(2)+'R</text>';
+s+='<text x="'+(cx+R-8)+'" y="'+(gy-130)+'" font-size="11" fill="#888780" text-anchor="end">注：纵轴各自缩放（满量程 105 px），圆点＝当前读数</text>';
+$('svgSat').innerHTML=s;
+}
+$('sR4').dispatchEvent(new Event('input'));
+/* ---------- 考点五 变轨 ---------- */
+var orb={play:false,ph:'idle',ang:0,M:0,flash:0,v:1,r3f:2.2,trail:[]};
+var OV={cx:340,cy:212,R:26};
+var W1=1.4;   /* 轨道Ⅰ角速度基准（rad/s）；其余轨道严格按 ω ∝ a^(-3/2) 缩放 */
+function orbGeom(){var r1=66,r3=66*orb.r3f,a=(r1+r3)/2,e=(r3-r1)/(r3+r1);return{r1:r1,r3:r3,a:a,e:e};}
+function VA(g){return Math.sqrt(Math.max(0.04,2-g.r1/g.a));}
+function VB(g){return Math.sqrt(Math.max(0.04,2*g.r1/g.r3-g.r1/g.a));}
+function VC(g){return Math.sqrt(g.r1/g.r3);}
+function orbPos(g,ph,ang,M){
+if(ph==='f1')return{x:OV.cx+g.r1,y:OV.cy};
+if(ph==='f2')return{x:OV.cx-g.r3,y:OV.cy};
+if(ph==='ell'){var p=keplerPos(g.a,g.e,M);return{x:OV.cx+p.x,y:OV.cy+p.y,r:p.r};}
+var rr=(ph==='c3'||ph==='done')?g.r3:g.r1;
+return{x:OV.cx+rr*Math.cos(ang),y:OV.cy-rr*Math.sin(ang)};
+}
+function orbDir(g,ph,ang,M){
+var p1=orbPos(g,ph,ang,M),p2;
+if(ph==='ell')p2=orbPos(g,'ell',ang,M+0.02);
+else if(ph==='f1')p2=orbPos(g,'ell',ang,0.02);
+else if(ph==='f2')p2=orbPos(g,'ell',ang,Math.PI+0.02);   /* B 点在远地点，速度沿运动方向（向前取点） */
+else p2=orbPos(g,ph,ang-0.02,M);
+var dx=p2.x-p1.x,dy=p2.y-p1.y,m=Math.hypot(dx,dy)||1;return{x:dx/m,y:dy/m};
+}
+function orbReset(){orb.ph='idle';orb.play=false;orb.ang=Math.PI;orb.M=0;orb.flash=0;orb.trail=[];orb.v=1;
+$('bOrb').textContent='播放变轨全过程';$('phOrb').className='phase';$('phOrb').textContent='点"播放变轨全过程"，观察两次点火加速';$('mV5').textContent='—';drawOrb(null);}
+$('sRr5').addEventListener('input',function(){orb.r3f=+this.value;$('vRr5').textContent=orb.r3f.toFixed(1);orbReset();});
+$('bOrb').addEventListener('click',function(){if(orb.play){orb.play=false;this.textContent='继续播放';return;}orb.play=true;this.textContent='暂停';
+if(orb.ph==='done'||orb.ph==='idle'){orb.ph='idle';orb.ang=Math.PI;orb.M=0;orb.flash=0;orb.trail=[];}requestAnimationFrame(stepOrb);});
+function drawOrb(dyn){
+var g=orbGeom(),cx=OV.cx,cy=OV.cy,b=g.a*Math.sqrt(1-g.e*g.e),i;
+var s='<defs><marker id="of" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1L8 5L1 9" fill="none" stroke="#B45309" stroke-width="1.8" stroke-linecap="round"/></marker></defs>';
+s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+OV.R+'" fill="#5B8DB8"/><text x="'+cx+'" y="'+(cy+4)+'" font-size="11" fill="#fff" text-anchor="middle">地球</text>';
+s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+g.r3.toFixed(1)+'" fill="none" stroke="#0F6E56" stroke-width="1.6"/>';
+s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+g.r1.toFixed(1)+'" fill="none" stroke="#185FA5" stroke-width="1.6"/>';
+var pts=[];for(i=0;i<=80;i++){var E=i/80*2*PI;pts.push((cx+g.a*(Math.cos(E)-g.e)).toFixed(1)+','+(cy+b*Math.sin(E)).toFixed(1));}
+s+='<polygon points="'+pts.join(' ')+'" fill="none" stroke="#D97706" stroke-width="1.4" stroke-dasharray="6 4"/>';
+s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+g.r1*0.707).toFixed(1)+'" y2="'+(cy+g.r1*0.707).toFixed(1)+'" stroke="#888780" stroke-width="0.8" stroke-dasharray="3 3"/>';
+s+='<text x="'+(cx+g.r1*0.42).toFixed(1)+'" y="'+(cy+g.r1*0.42+16).toFixed(1)+'" font-size="11" fill="#185FA5">r₁</text>';
+s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx-g.r3*0.707).toFixed(1)+'" y2="'+(cy-g.r3*0.707).toFixed(1)+'" stroke="#888780" stroke-width="0.8" stroke-dasharray="3 3"/>';
+s+='<text x="'+(cx-g.r3*0.42).toFixed(1)+'" y="'+(cy-g.r3*0.42-8).toFixed(1)+'" font-size="11" fill="#0F6E56">r₃</text>';
+var ax=cx+g.r1,ay=cy,bx=cx-g.r3,by=cy;
+var legends=[['#185FA5','Ⅰ  低圆轨道'],['#D97706','Ⅱ  转移椭圆'],['#0F6E56','Ⅲ  高圆轨道']];
+legends.forEach(function(it,i){
+ var y=40+24*i;
+ s+='<line x1="17" x2="43" y1="'+y+'" y2="'+y+'" stroke="'+it[0]+'" stroke-width="2" '+(i===1?'stroke-dasharray="5 3"':'')+'/>';
+ s+='<text x="52" y="'+(y+4)+'" font-size="12" fill="'+it[0]+'">'+it[1]+'</text>';
+});
+s+='<path d="M '+(ax+8)+' '+ay+' H 542 M 129 '+by+' H '+(bx-9)+'" fill="none" stroke="#9F9584" stroke-dasharray="3 4"/>';
+s+='<circle cx="'+ax+'" cy="'+ay+'" r="4.5" fill="#D97706"/><text x="548" y="208" font-size="13" fill="#B45309">A 近地点</text><text x="548" y="228" font-size="12" fill="#5F5E5A">第一次点火加速</text>';
+s+='<circle cx="'+bx+'" cy="'+by+'" r="4.5" fill="#D97706"/><text x="122" y="208" font-size="13" fill="#B45309" text-anchor="end">B 远地点</text><text x="122" y="228" font-size="12" fill="#5F5E5A" text-anchor="end">第二次点火加速</text>';
+if(!dyn){
+s+='<circle cx="'+ax+'" cy="'+ay+'" r="8" fill="#534AB7"/>';
+s+='<text x="548" y="44" font-size="12" fill="#5F5E5A">Ⅰ → Ⅱ → Ⅲ</text>';
+}else{
+if(orb.ph==='ell'&&orb.trail.length>1){s+='<polyline points="'+orb.trail.map(function(q){return q.x.toFixed(1)+','+q.y.toFixed(1);}).join(' ')+'" fill="none" stroke="#D97706" stroke-width="1.2" opacity="0.5"/>';}
+var p=orbPos(g,orb.ph,orb.ang,orb.M),d=orbDir(g,orb.ph,orb.ang,orb.M),k=36;
+var vv=Math.max(0.25,orb.v)*k;
+if(orb.ph==='f1'||orb.ph==='f2'){
+var v0=orb.ph==='f1'?1:VB(g);
+s+='<line x1="'+p.x.toFixed(1)+'" y1="'+p.y.toFixed(1)+'" x2="'+(p.x+d.x*v0*k).toFixed(1)+'" y2="'+(p.y+d.y*v0*k).toFixed(1)+'" stroke="#185FA5" stroke-width="2.2" stroke-dasharray="5 3"/>';
+s+='<text x="540" y="76" font-size="12" fill="#185FA5" text-anchor="start">点火前 '+v0.toFixed(2)+'v₁</text>';
+s+='<line x1="'+(p.x+d.x*v0*k).toFixed(1)+'" y1="'+(p.y+d.y*v0*k).toFixed(1)+'" x2="'+(p.x+d.x*vv).toFixed(1)+'" y2="'+(p.y+d.y*vv).toFixed(1)+'" stroke="#E24B4A" stroke-width="2.6"/>';
+s+='<text x="540" y="102" font-size="12" fill="#E24B4A" text-anchor="start">红色增量 Δv</text>';
+var rr2=10+(0.9-Math.max(0,orb.flash))*62;
+s+='<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="'+rr2.toFixed(1)+'" fill="none" stroke="#E24B4A" stroke-width="1.6" opacity="'+Math.max(0,Math.min(1,orb.flash)).toFixed(2)+'"/>';
+s+='<line x1="'+p.x.toFixed(1)+'" y1="'+p.y.toFixed(1)+'" x2="'+(p.x-d.x*26).toFixed(1)+'" y2="'+(p.y-d.y*26).toFixed(1)+'" stroke="#F0A32F" stroke-width="5" stroke-linecap="round" opacity="0.85"/>';
+}
+s+='<line x1="'+p.x.toFixed(1)+'" y1="'+p.y.toFixed(1)+'" x2="'+(p.x+d.x*vv).toFixed(1)+'" y2="'+(p.y+d.y*vv).toFixed(1)+'" stroke="#B45309" stroke-width="2" marker-end="url(#of)"/>';
+s+='<text x="540" y="48" font-size="13" fill="#B45309" text-anchor="start">v = '+orb.v.toFixed(2)+'v₁</text>';
+s+='<circle cx="'+p.x.toFixed(1)+'" cy="'+p.y.toFixed(1)+'" r="7" fill="'+(orb.flash>0?'#E24B4A':'#534AB7')+'"/>';
+}
+$('svgOrb').innerHTML=s;
+}
+function stepOrb(){
+if(!orb.play)return;
+var g=orbGeom(),dT=0.016,ph=$('phOrb');
+if(orb.flash>0){
+orb.flash-=dT;ph.className='phase run';
+if(orb.ph==='f1')ph.textContent='② A 点（近地点）点火加速：速率由 1.00v₁ 增大到 vA = '+VA(g).toFixed(2)+'v₁（图中蓝色虚线=点火前，红色=点火后）→ 需要的向心力变大、万有引力"不够拉" → 做离心运动进入椭圆Ⅱ';
+else ph.textContent='④ B 点（远地点）再点火加速：速率由 vB = '+VB(g).toFixed(2)+'v₁ 增大到 v₃ = '+VC(g).toFixed(2)+'v₁，这样才能"留"在 r₃ 的圆轨道上（否则会继续沿椭圆回落）';
+if(orb.flash<=0){orb.flash=0;if(orb.ph==='f1'){orb.ph='ell';orb.M=0.001;}else{orb.ph='c3';orb.ang=Math.PI-0.001;}}
+drawOrb({});$('mV5').textContent=orb.v.toFixed(2)+' v₁';requestAnimationFrame(stepOrb);return;
+}
+if(orb.ph==='idle'){orb.ph='c1';orb.ang=Math.PI;orb.trail=[];}
+if(orb.ph==='c1'){
+orb.ang-=dT*W1;orb.v=1;ph.className='phase run';
+ph.textContent='① 圆轨道Ⅰ：匀速圆周运动，v = v₁ = 7.9 km/s（近地圆轨道速度（绕地圆轨道的最大值）），即将经过 A 点';
+if(orb.ang<=0){orb.ang=0;orb.ph='f1';orb.flash=0.9;orb.v=VA(g);}
+}else if(orb.ph==='ell'){
+orb.M+=dT*W1*Math.pow(g.r1/g.a,1.5);   /* dM/dt = 2π/T、T ∝ a^1.5，与轨道Ⅰ同一条规律 */
+var pp=orbPos(g,'ell',orb.ang,orb.M);
+orb.v=Math.sqrt(Math.max(0.04,2*g.r1/pp.r-g.r1/g.a));
+orb.trail.push({x:pp.x,y:pp.y});if(orb.trail.length>200)orb.trail.shift();
+ph.className='phase run';
+ph.textContent='③ 椭圆轨道Ⅱ：近地点快、远地点慢（开普勒第二定律）——当前 v = '+orb.v.toFixed(2)+'v₁，正飞向 B 点';
+if(orb.M>=Math.PI-0.001){orb.M=Math.PI;orb.ph='f2';orb.flash=0.9;orb.v=VC(g);}
+}else if(orb.ph==='c3'){
+orb.ang-=dT*W1*Math.pow(g.r1/g.r3,1.5);orb.v=VC(g);   /* ω ∝ r^(-3/2)，不是 r^(-1/2) */
+if(orb.ang<=0){orb.ang=0;orb.ph='done';orb.play=false;$('bOrb').textContent='再播一遍';ph.className='phase';
+ph.textContent='播放结束：vA > v₁ > v₃ > vB（同一点"点火后 > 点火前"，且圆轨道半径越大速度越小）；A、B 两点的加速度与在哪条轨道无关（a = GM/r² 只看位置）；机械能 E₁ < E₂ < E₃（两次点火注入能量）。';}
+else{ph.className='phase run';ph.textContent='⑤ 圆轨道Ⅲ：匀速圆周运动，v₃ = '+VC(g).toFixed(2)+'v₁——高轨低速长周期（半径大、速度小、周期长）';}
+}
+$('mV5').textContent=orb.v.toFixed(2)+' v₁';
+drawOrb({});requestAnimationFrame(stepOrb);
+}
+drawOrb(null);
+/* ---------- 考点六 三星 ---------- */
+(function draw3b(){
+var cx=240,cy=225,R=92,r1=112,r2=168;
+var s='';
+s+='<text x="24" y="30" font-size="13" fill="#2C2C2A">a（1）近地卫星　 b（2）地球静止卫星　 c（3）赤道物体　｜　赤道面示意图，间距不按比例</text>';
+s+='<circle cx="240" cy="225" r="168" stroke="#0F6E56" stroke-width="1.2" stroke-dasharray="7 4" fill="none"/>';
+s+='<circle cx="240" cy="225" r="112" stroke="#185FA5" stroke-width="1.1" stroke-dasharray="4 4" fill="none"/>';
+s+='<circle cx="240" cy="225" r="92" fill="#E6F1FB" stroke="#5F5E5A" stroke-width="1.5"/>';
+s+='<path d="M240 225 L408 225 M240 225 L172.8 135.4" stroke="#8496AA" stroke-width="1.2" stroke-dasharray="3 3" fill="none"/>';
+s+='<circle cx="240" cy="225" r="3" fill="#56667D"/><text x="232" y="247" font-size="13" fill="#5F5E5A" text-anchor="middle">地球</text>';
+s+='<text x="192" y="212" font-size="12" fill="#185FA5" text-anchor="middle">r₁≈R</text>';
+s+='<text x="381" y="209" font-size="12" fill="#0F6E56" text-anchor="middle">r₂≈6.6R</text>';
+s+='<rect x="166.8" y="129.4" width="12" height="12" rx="2" fill="#185FA5"/>';
+s+='<text x="154" y="130" font-size="14" fill="#185FA5" text-anchor="end">a</text>';
+s+='<circle cx="332" cy="225" r="6" fill="#854F0B"/><text x="325" y="246" font-size="14" fill="#854F0B" text-anchor="end">c</text>';
+s+='<circle cx="408" cy="225" r="7" fill="#0F6E56"/><text x="421" y="230" font-size="14" fill="#0F6E56">b</text>';
+s+='<text x="240" y="418" font-size="12" fill="#5F5E5A" text-anchor="middle">从北极上空俯视，地球外缘为赤道。图中 b 始终在 c 的正上方。</text>';
+/* 右侧说明 */
+s+='<text x="516" y="120" font-size="12" fill="#2C2C2A">向心力由谁提供？</text>';
+s+='<text x="516" y="146" font-size="12" fill="#185FA5">a → 万有引力</text>';
+s+='<text x="516" y="170" font-size="12" fill="#0F6E56">b → 万有引力</text>';
+s+='<text x="516" y="194" font-size="12" fill="#854F0B">c → 引力与支持力的合力</text>';
+s+='<text x="516" y="212" font-size="11" fill="#5F5E5A">（大部分引力被支持力抵消）</text>';
+s+='<text x="516" y="252" font-size="12" fill="#2C2C2A">比较三个物理量</text>';
+s+='<text x="516" y="276" font-size="12" fill="#0F6E56">角速度　ω₁ &gt; ω₂ = ω₃</text>';
+s+='<text x="516" y="298" font-size="12" fill="#185FA5">线速度　v₁ &gt; v₂ &gt; v₃</text>';
+s+='<text x="516" y="320" font-size="12" fill="#534AB7">向心加速度　a₁ &gt; a₂ &gt; a₃</text>';
+s+='<text x="516" y="352" font-size="11" fill="#888780">a、b 只受万有引力</text>';
+s+='<text x="516" y="368" font-size="11" fill="#888780">b、c 的角速度相同</text>';
+s+='<text x="516" y="392" font-size="11" fill="#888780">b 半径更大，线速度更大</text>';
+$('svg3b').innerHTML=s;
+})();
+/* ---------- 考点六 三星受力分析小图 ---------- */
+function miniArrow(x1,y1,x2,y2,c,wd){
+var dx=x2-x1,dy=y2-y1,m=Math.hypot(dx,dy)||1,ux=dx/m,uy=dy/m,px=-uy,py=ux;
+var s='<line x1="'+x1+'" y1="'+y1+'" x2="'+(x2-ux*6).toFixed(1)+'" y2="'+(y2-uy*6).toFixed(1)+'" stroke="'+c+'" stroke-width="'+(wd||2.4)+'" stroke-linecap="round"/>';
+s+='<polygon points="'+x2+','+y2+' '+(x2-ux*11+px*4.5).toFixed(1)+','+(y2-uy*11+py*4.5).toFixed(1)+' '+(x2-ux*11-px*4.5).toFixed(1)+','+(y2-uy*11-py*4.5).toFixed(1)+'" fill="'+c+'"/>';
+return s;}
+(function miniPanels(){
+var s='';
+s+='<text x="100" y="26" font-size="12" fill="#185FA5" text-anchor="middle">a 近地卫星</text>';
+s+='<path d="M16 178 Q100 146 184 178" fill="none" stroke="#B4D2EC" stroke-width="9" stroke-linecap="round"/>';
+s+='<rect x="91" y="86" width="18" height="18" rx="3" fill="#185FA5"/>';
+s+=miniArrow(100,106,100,168,'#A32D2D',2.6);
+s+='<text x="108" y="128" font-size="12" fill="#A32D2D">F引</text>';
+s+='<text x="108" y="144" font-size="12" fill="#A32D2D">= F向</text>';
+s+='<text x="100" y="200" font-size="11" fill="#5F5E5A" text-anchor="middle">无支持力 → 完全失重</text>';
+$('svgFa').innerHTML=s;
+var s2='';
+s2+='<text x="100" y="26" font-size="12" fill="#0F6E56" text-anchor="middle">b 地球静止卫星</text>';
+s2+='<path d="M16 178 Q100 146 184 178" fill="none" stroke="#C7E6DA" stroke-width="9" stroke-linecap="round"/>';
+s2+='<rect x="91" y="86" width="18" height="18" rx="3" fill="#0F6E56"/>';
+s2+=miniArrow(100,106,100,168,'#A32D2D',2.6);
+s2+='<text x="108" y="128" font-size="12" fill="#A32D2D">F引</text>';
+s2+='<text x="108" y="144" font-size="12" fill="#A32D2D">= F向</text>';
+s2+='<text x="100" y="200" font-size="11" fill="#5F5E5A" text-anchor="middle">ω₂ = 地球自转角速度</text>';
+$('svgFb').innerHTML=s2;
+var s3='';
+s3+='<text x="100" y="26" font-size="12" fill="#854F0B" text-anchor="middle">c 赤道物体</text>';
+s3+='<line x1="10" y1="126" x2="90" y2="126" stroke="#5F5E5A" stroke-width="1.5"/>';
+s3+='<line x1="110" y1="126" x2="190" y2="126" stroke="#5F5E5A" stroke-width="1.5"/>';
+for(var i=0;i<5;i++){s3+='<line x1="'+(14+i*18)+'" y1="126" x2="'+(4+i*18)+'" y2="136" stroke="#B4B2A9" stroke-width="1"/>';s3+='<line x1="'+(114+i*18)+'" y1="126" x2="'+(104+i*18)+'" y2="136" stroke="#B4B2A9" stroke-width="1"/>';}
+s3+='<rect x="91" y="102" width="18" height="16" rx="3" fill="#854F0B"/>';
+s3+='<line x1="100" y1="110" x2="100" y2="42" stroke="#A32D2D" stroke-width="1" stroke-dasharray="3 3"/>';
+s3+=miniArrow(100,110,100,178,'#A32D2D',2.6);
+s3+='<text x="108" y="150" font-size="12" fill="#A32D2D">F引</text>';
+s3+=miniArrow(100,110,100,52,'#185FA5',2.6);
+s3+='<text x="108" y="88" font-size="12" fill="#185FA5">N = mg</text>';
+s3+='<line x1="100" y1="52" x2="100" y2="42" stroke="#D97706" stroke-width="4"/>';
+s3+='<text x="110" y="44" font-size="11" fill="#D97706">这段 = F向</text>';
+s3+='<text x="100" y="192" font-size="11" fill="#5F5E5A" text-anchor="middle">F引 = N + F向</text>';
+s3+='<text x="100" y="206" font-size="11" fill="#5F5E5A" text-anchor="middle">真实 F向 仅 F引 的 0.35%（图已放大）</text>';
+$('svgFc').innerHTML=s3;
+})();
+})();
+</script>
+<script id="wb-ans-js">
+(function () {
+  if (window.__wbAnsInit) { return; }
+  window.__wbAnsInit = 1;
+  var blocks = [], bar = null;
+
+  function isInDetails(el) {
+    var p = el.parentNode;
+    while (p && p.nodeType === 1) {
+      if (p.tagName === 'DETAILS') { return true; }
+      p = p.parentNode;
+    }
+    return false;
+  }
+  function mkBtn(t) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'wb-ansbtn';
+    b.appendChild(document.createTextNode(t));
+    b.setAttribute('aria-expanded', 'false');
+    return b;
+  }
+  function setOpen(it, on) {
+    it.open = !!on;
+    if (it.kind === 'det') { it.node.open = it.open; return; }
+    if (it.open) { it.node.classList.add('wb-show'); } else { it.node.classList.remove('wb-show'); }
+    it.btn.textContent = it.open ? '收起答案' : '显示答案';
+    it.btn.setAttribute('aria-expanded', it.open ? 'true' : 'false');
+  }
+  function sync() {
+    if (!bar) { return; }
+    var n = 0, i;
+    for (i = 0; i < blocks.length; i++) { if (blocks[i].open) { n++; } }
+    var c = document.getElementById('wbAnsCnt');
+    var a = document.getElementById('wbAnsAll');
+    if (c) { c.textContent = '答案 ' + n + ' / ' + blocks.length; }
+    if (a) { a.textContent = (blocks.length && n === blocks.length) ? '全部收起' : '全部显示'; }
+  }
+  function wrap(el) {
+    if (!el.parentNode || el.getAttribute('data-wb-ans')) { return; }
+    el.setAttribute('data-wb-ans', 'wrap');
+    var btn = mkBtn('显示答案');
+    el.parentNode.insertBefore(btn, el);
+    el.classList.add('wb-ansbody');
+    var it = { kind: 'wrap', node: el, btn: btn, open: false };
+    btn.addEventListener('click', function () { setOpen(it, !it.open); sync(); });
+    blocks.push(it);
+  }
+  function prepDet(d) {
+    if (d.getAttribute('data-wb-ans')) { return; }
+    // 已带自定义 class 的 details（如第20讲的 .more「选读」块）不是答案，保持原样
+    var cn = d.className || '';
+    if (cn && cn.indexOf('wb-det') < 0) { return; }
+    d.setAttribute('data-wb-ans', 'det');
+    d.classList.add('wb-det');
+    var it = { kind: 'det', node: d, btn: null, open: !!d.open };
+    d.addEventListener('toggle', function () { it.open = d.open; sync(); });
+    blocks.push(it);
+  }
+  function scan() {
+    var i, n, t;
+    n = document.querySelectorAll('div.sol, section.sol, div.ex, div.why, div.ansline');
+    for (i = 0; i < n.length; i++) { if (!isInDetails(n[i])) { wrap(n[i]); } }
+    /* div.key 在多数课件里是「口诀 / 小结」框，不该折；
+       只有整块就是答案的（文本以「答案：」开头）才收进来。 */
+    n = document.querySelectorAll('div.key');
+    for (i = 0; i < n.length; i++) {
+      t = (n[i].textContent || '').replace(/^[\s\u3000]+/, '');
+      if (/^\u7b54\u6848\s*[\uff1a:]/.test(t) && !isInDetails(n[i])) { wrap(n[i]); }
+    }
+    n = document.querySelectorAll('details');
+    for (i = 0; i < n.length; i++) { prepDet(n[i]); }
+    if (!bar && blocks.length) {
+      bar = document.createElement('div');
+      bar.id = 'wbAnsBar';
+      var c = document.createElement('span'); c.id = 'wbAnsCnt';
+      var a = document.createElement('button'); a.id = 'wbAnsAll'; a.type = 'button';
+      bar.appendChild(c); bar.appendChild(a);
+      document.body.appendChild(bar);
+      a.addEventListener('click', function () {
+        var i, on = 0;
+        for (i = 0; i < blocks.length; i++) { if (blocks[i].open) { on++; } }
+        var target = !(blocks.length && on === blocks.length);
+        for (i = 0; i < blocks.length; i++) { setOpen(blocks[i], target); }
+        sync();
+      });
+      bar.classList.add('wb-on');
+    }
+    sync();
+  }
+  window.wbAnsScan = scan;
+  function boot() { scan(); }
+  /* 本脚本就放在 body 结束标签之前，此时 body 已可访问 —— 直接先跑一次，
+     再挂 DOMContentLoaded 兜底（scan 幂等，跑两次无副作用）。
+     ※ 注释里刻意不写 body 结束标签的字面量：将来若有脚本按该字面量定位插入点，
+       会误插到这行注释里，导致注入的代码被注释吞掉（2026-10-02 踩过）。 */
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+    if (document.body) { boot(); }
+  } else { boot(); }
+})();
+</script>
+
+
+<script>
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  var btn = document.getElementById('themeBtn');
+  var KEY = 'wb-courseware-theme';
+  function setTheme(t) {
+    var dark = (t === 'dark');
+    root.setAttribute('data-theme', dark ? 'dark' : 'light');
+    if (btn) btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+    try { localStorage.setItem(KEY, dark ? 'dark' : 'light'); } catch (e) {}
+  }
+  if (btn) btn.addEventListener('click', function () {
+    setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+  var prog = document.getElementById('navProg');
+  function onScroll() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var y = window.pageYOffset || h.scrollTop || 0;
+    if (prog) prog.style.width = (max > 0 ? (y / max * 100) : 0).toFixed(2) + '%';
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+  var links = [].slice.call(document.querySelectorAll('.nav-links a'));
+  var map = {};
+  links.forEach(function (a) {
+    var id = (a.getAttribute('href') || '').replace('#', '');
+    var el = id && document.getElementById(id);
+    if (el) map[id] = a;
+  });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (a) { a.classList.remove('active'); });
+        if (map[e.target.id]) map[e.target.id].classList.add('active');
+      });
+    }, { rootMargin: '-44% 0px -50% 0px' });
+    Object.keys(map).forEach(function (id) { io.observe(document.getElementById(id)); });
+  }
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce && 'IntersectionObserver' in window) {
+    var ro = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
+    [].slice.call(document.querySelectorAll('.card, .q, .sec-head, .concl, .take-item, .path-step')).forEach(function (el) {
+      el.classList.add('reveal'); ro.observe(el);
+    });
+  }
+  var hero = document.getElementById('heroSvg');
+  var paths = hero ? [].slice.call(hero.querySelectorAll('path[data-orbit]')) : [];
+  var dots = hero ? [].slice.call(hero.querySelectorAll('circle[data-dot]')) : [];
+  if (hero && !reduce && paths.length && paths.length === dots.length) {
+    var lens = paths.map(function (p) { return p.getTotalLength(); });
+    var t0 = null, DUR = 5600;
+    var frame = function (now) {
+      if (t0 === null) t0 = now;
+      var t = ((now - t0) % DUR) / DUR;
+      var e = t < 0.10 ? 0 : (t > 0.90 ? 1 : (t - 0.10) / 0.80);
+      e = e < 0 ? 0 : (e > 1 ? 1 : e);
+      var fade = (e <= 0.001 || e >= 0.999) ? 0.3 : 1;
+      for (var i = 0; i < paths.length; i++) {
+        var pt = paths[i].getPointAtLength(lens[i] * e);
+        var d = dots[i];
+        if (!d) continue;
+        d.setAttribute('cx', pt.x.toFixed(1));
+        d.setAttribute('cy', pt.y.toFixed(1));
+        d.setAttribute('opacity', fade);
+      }
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  }
+})();
+</script>
+
+<script id="other-formula-runtime">
+(function(){
+  'use strict';
+  if(window.__otherMathFix)return; window.__otherMathFix=true;
+  var SUB={'₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9','ₐ':'a','ₑ':'e','ₒ':'o','ₓ':'x','ₕ':'h','ₖ':'k','ₗ':'l','ₘ':'m','ₙ':'n','ₚ':'p','ₛ':'s','ₜ':'t'};
+  var SUP={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'−','⁺':'+'};
+  var NS='http://www.w3.org/2000/svg';
+  var SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,CODE:1,PRE:1,MATH:1,NOSCRIPT:1};
+  function hasMark(s){
+    if(!s)return false;
+    return /[A-Za-z0-9\u0391-\u03c9][_^]|[\u00b2\u00b3\u2070-\u209f]/.test(s);
+  }
+  function split(s){
+    var out=[],buf='',i=0,n=s.length,prev='';
+    function pushText(){ if(buf){out.push({k:'t',s:buf});buf='';} }
+    function baseBefore(){ return i>0 && /[A-Za-z0-9\u0391-\u03c9\u4e00-\u9fff]/.test(s.charAt(i-1)); }
+    while(i<n){
+      var ch=s.charAt(i), map=SUB[ch]?SUB:(SUP[ch]?SUP:null);
+      if(map){
+        pushText(); var k=(SUB[ch]?'sub':'sup'), j=i, v='';
+        while(j<n && (SUB[s.charAt(j)]||SUP[s.charAt(j)])){
+          var t=SUB[s.charAt(j)]||SUP[s.charAt(j)]; v+=t; j++;
+        }
+        out.push({k:k,s:v.replace(/-/g,'−')}); i=j; continue;
+      }
+      if((ch==='_'||ch==='^') && baseBefore()){
+        var kind=(ch==='_'?'sub':'sup'), rest=s.slice(i+1), m=null;
+        if(ch==='^') m=rest.match(/^\(([^()<>]+)\)/)||rest.match(/^([0-9]+(?:\.[0-9]+)?)/);
+        else m=rest.match(/^([A-Za-z0-9]+)/);
+        if(m){ pushText(); out.push({k:kind,s:m[1].replace(/-/g,'−')}); i+=1+m[0].length; continue; }
+      }
+      buf+=ch; i++;
+    }
+    pushText(); return out;
+  }
+  function fixText(node, svg){
+    var s=node.nodeValue;
+    if(!hasMark(s)) return;
+    var parts=split(s), p=node.parentNode;
+    if(!p||!parts.length) return;
+    if(parts.length===1 && parts[0].k==='t') return;
+    var frag=document.createDocumentFragment(), j;
+    for(j=0;j<parts.length;j++){
+      var part=parts[j];
+      if(part.k==='t'){ frag.appendChild(document.createTextNode(part.s)); continue; }
+      var el;
+      if(svg){
+        el=document.createElementNS(NS,'tspan');
+        el.setAttribute('baseline-shift', part.k==='sup'?'super':'sub');
+        el.setAttribute('font-size','100%');
+      } else {
+        el=document.createElement(part.k);
+      }
+      el.appendChild(document.createTextNode(part.s));
+      frag.appendChild(el);
+    }
+    p.replaceChild(frag,node);
+  }
+  function inSvg(node){
+    var p=node.parentNode;
+    while(p&&p.nodeType===1){
+      if(p.tagName&&p.tagName.toLowerCase()==='svg') return true;
+      p=p.parentNode;
+    }
+    return false;
+  }
+  function walk(node, svg){
+    if(!node) return;
+    if(node.nodeType===3){ fixText(node, svg); return; }
+    if(node.nodeType!==1) return;
+    var tag=(node.tagName||'').toUpperCase();
+    if(SKIP[tag]) return;
+    var isSvg=svg || tag==='SVG';
+    for(var c=node.firstChild;c;){ var nxt=c.nextSibling; walk(c,isSvg); c=nxt; }
+  }
+  function init(){
+    walk(document.body,false);
+    if(!window.MutationObserver) return;
+    var ob=new MutationObserver(function(muts){
+      for(var i=0;i<muts.length;i++){
+        var m=muts[i];
+        if(m.type==='childList'){
+          for(var j=0;j<m.addedNodes.length;j++){
+            var nd=m.addedNodes[j];
+            if(nd.nodeType===3) fixText(nd, inSvg(nd));
+            else if(nd.nodeType===1) walk(nd, inSvg(nd));
+          }
+        } else if(m.type==='characterData' && m.target.nodeType===3){
+          fixText(m.target, inSvg(m.target));
+        }
+      }
+    });
+    ob.observe(document.body,{childList:true,subtree:true,characterData:true});
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init,{once:true});
+  else init();
+})();
+</script>
+<script id="orbit6-hero">
+(function () {
+  'use strict';
+  var svg = document.getElementById('heroOrbitSvg');
+  if (!svg || window.__orbit6) { return; }
+  var a = 188, b = 108, cx = 270, cy = 200;
+  var e = Math.sqrt(1 - (b * b) / (a * a));
+  var f = Math.sqrt(a * a - b * b);
+  var fx = cx - f;
+  var dot = document.getElementById('heroBody');
+  var ray = document.getElementById('heroRay');
+  var current = Math.PI; /* 静态/减动默认停在远日点，位于正确轨道上 */
+  function posAt(M) {
+    var E = M, i;
+    for (i = 0; i < 12; i++) { E -= (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E)); }
+    return { x: fx - a * (Math.cos(E) - e), y: cy + b * Math.sin(E), E: E };
+  }
+  function place(M) {
+    M = ((M % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+    var p = posAt(M);
+    if (dot) {
+      dot.setAttribute('cx', p.x.toFixed(2));
+      dot.setAttribute('cy', p.y.toFixed(2));
+      dot.setAttribute('opacity', '1');
+    }
+    if (ray) {
+      ray.setAttribute('x2', p.x.toFixed(2));
+      ray.setAttribute('y2', p.y.toFixed(2));
+    }
+    svg.setAttribute('data-mean-anomaly', M.toFixed(4));
+    current = M;
+    return p;
+  }
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  window.__orbit6 = {
+    a: a, b: b, cx: cx, cy: cy, e: e, focusX: fx,
+    periX: fx - a * (1 - e), aphX: fx + a * (1 + e),
+    deltaM: 2 * Math.PI / 12, reduced: !!reduce,
+    posAt: posAt, place: place, getM: function () { return current; },
+    sweptArea: function (M1, M2) { return 0.5 * a * b * Math.abs(M2 - M1); }
+  };
+  if (reduce) {
+    place(Math.PI);
+    svg.setAttribute('data-motion', 'reduced');
+    return;
+  }
+  svg.setAttribute('data-motion', 'running');
+  var T = 12000;
+  var start = null;
+  function frame(now) {
+    if (start === null) { start = now; }
+    var M = (((now - start) % T) / T) * 2 * Math.PI;
+    place(M);
+    requestAnimationFrame(frame);
+  }
+  place(0); /* 从近日点启动，立即可见近快远慢 */
+  requestAnimationFrame(frame);
+})();
+</script>
+<!-- WBKIT:START:SCRIPT -->
+<script id="wbk-runtime">
+/* WorkBuddy Courseware UI Kit v1.0 · 零依赖、零请求、幂等初始化。 */
+(function(){
+  'use strict';
+  if(window.__wbkInit)return; window.__wbkInit=true;
+  var root=document.documentElement;
+  function ready(fn){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fn,{once:true});else fn();}
+  ready(function(){
+    root.classList.add('wbk-enhanced');
+    var main=document.querySelector('main.doc')||document.querySelector('main')||document.querySelector('.wrap');
+    if(main&&!main.id)main.id='wbk-main';
+    var toast=document.getElementById('wbkToast'),toastTimer;
+    function say(text){if(!toast)return;toast.textContent=text;toast.classList.add('wbk-show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){toast.classList.remove('wbk-show');},1500);}
+    function bindFontButton(host,before){
+      if(!host||document.getElementById('wbkFont'))return;
+      var font=document.createElement('button');font.id='wbkFont';font.type='button';font.className='wbk-nav-btn';
+      font.textContent='Aa';font.title='切换正文字号：标准 / 大 / 特大';font.setAttribute('aria-label','切换正文字号');font.setAttribute('aria-live','polite');
+      host.insertBefore(font,before||null);
+      var sizes=['standard','large','xlarge'],labels=['标准字号','大字号','特大字号'];
+      var saved='standard';try{saved=localStorage.getItem('wbk-font')||'standard';}catch(e){}
+      if(sizes.indexOf(saved)<0)saved='standard';
+      function applySize(size,notify){if(size==='standard')root.removeAttribute('data-wbk-font');else root.setAttribute('data-wbk-font',size);
+        font.setAttribute('data-size',size);font.title='当前'+labels[sizes.indexOf(size)]+'，点击切换';if(notify)say(labels[sizes.indexOf(size)]);
+        try{localStorage.setItem('wbk-font',size);}catch(e){}}
+      applySize(saved,false);font.addEventListener('click',function(){var next=sizes[(sizes.indexOf(font.getAttribute('data-size')||'standard')+1)%sizes.length];applySize(next,true);});
+    }
+    var actions=document.querySelector('.nav-act');
+    if(actions){
+      bindFontButton(actions,actions.firstChild);
+    }else{
+      /* 专题页没有 nav-act 时仍提供 Aa 字号工具，放在左下角固定工具区。 */
+      var tools=document.querySelector('.wbk-float-tools');
+      if(!tools){tools=document.createElement('div');tools.className='wbk-float-tools';document.body.appendChild(tools);}
+      bindFontButton(tools,null);
+    }
+    if(actions&&!document.getElementById('wbkMenu')){
+      var links=document.querySelector('.nav-links');
+      if(links){
+        var wrap=document.createElement('div');wrap.className='wbk-menu-wrap';
+        var menu=document.createElement('button');menu.id='wbkMenu';menu.type='button';menu.className='wbk-nav-btn';menu.textContent='章节';
+        menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-controls','wbkToc');
+        var toc=document.createElement('nav');toc.id='wbkToc';toc.className='wbk-toc';toc.setAttribute('aria-label','移动端章节导航');toc.hidden=true;
+        Array.prototype.forEach.call(links.querySelectorAll('a[href^="#"]'),function(a){var n=a.cloneNode(true);n.removeAttribute('class');n.setAttribute('data-wbk-target',a.getAttribute('href').slice(1));toc.appendChild(n);});
+        wrap.appendChild(menu);wrap.appendChild(toc);actions.insertBefore(wrap,actions.firstChild);
+        function close(){toc.hidden=true;menu.setAttribute('aria-expanded','false');}
+        menu.addEventListener('click',function(){var open=toc.hidden;toc.hidden=!open;menu.setAttribute('aria-expanded',String(open));});
+        toc.addEventListener('click',function(e){if(e.target.closest('a'))close();});
+        document.addEventListener('click',function(e){if(!wrap.contains(e.target))close();});
+        document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!toc.hidden){close();menu.focus();}});
+        function syncToc(){var current=links.querySelector('a.active');Array.prototype.forEach.call(toc.querySelectorAll('a'),function(a){a.classList.toggle('active',!!current&&a.getAttribute('data-wbk-target')===current.getAttribute('href').slice(1));});}
+        new MutationObserver(syncToc).observe(links,{subtree:true,attributes:true,attributeFilter:['class']});syncToc();
+      }
+    }
+    var top=document.getElementById('wbkTop');
+    if(top)top.addEventListener('click',function(){window.scrollTo({top:0,behavior:(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)?'auto':'smooth'});});
+    var progress=document.querySelector('.nav-prog');
+    if(progress){progress.setAttribute('role','progressbar');progress.setAttribute('aria-label','阅读进度');progress.setAttribute('aria-valuemin','0');progress.setAttribute('aria-valuemax','100');}
+    var ticking=false;
+    function onScroll(){if(ticking)return;ticking=true;requestAnimationFrame(function(){var y=window.pageYOffset||root.scrollTop||0;
+      if(top)top.hidden=y<600;if(progress){var max=root.scrollHeight-root.clientHeight;var value=max>0?Math.min(100,Math.max(0,y/max*100)):0;progress.setAttribute('aria-valuenow',value.toFixed(0));}
+      ticking=false;});}
+    window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll,{passive:true});onScroll();
+    /* 长独立公式获得可聚焦的横向滚动容器；短公式保持居中，无 JS 数学依赖。
+       后续动态载入的 math[display="block"] 由观察器补包裹，主题切换由 CSS 令牌自动生效。 */
+    function wrapBlockMath(){
+      Array.prototype.forEach.call(document.querySelectorAll('math[display="block"]'),function(math,index){
+        if(math.parentElement&&math.parentElement.classList.contains('wbk-formula'))return;
+        var box=document.createElement('span');box.className='wbk-formula';box.tabIndex=0;box.setAttribute('role','region');
+        box.setAttribute('aria-label','独立公式 '+(index+1)+'，窄屏可横向滚动');math.parentNode.insertBefore(box,math);box.appendChild(math);
+      });
+    }
+    wrapBlockMath();
+    if(window.MutationObserver&&document.body){
+      var pending=false;
+      function scheduleWrap(){if(pending)return;pending=true;var raf=window.requestAnimationFrame||function(fn){return setTimeout(fn,16);};raf(function(){pending=false;wrapBlockMath();});}
+      var wrapObserver=new MutationObserver(function(mutations){
+        for(var i=0;i<mutations.length;i++){
+          var m=mutations[i];
+          if(m.type==='attributes'||(m.addedNodes&&m.addedNodes.length)){scheduleWrap();return;}
+        }
+      });
+      wrapObserver.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['display']});
+    }
+    /* URL 仅用于本地验收截图，不发起请求：?theme=dark、?answers=open。 */
+    try{var params=new URLSearchParams(location.search);
+      if(params.get('theme')==='dark'&&document.getElementById('themeBtn')){root.setAttribute('data-theme','dark');var themeBtn=document.getElementById('themeBtn');if(themeBtn)themeBtn.setAttribute('aria-label','切换到浅色模式');}
+      if(params.get('answers')==='open'){document.querySelectorAll('details:not(.note-fold):not(.other-note)').forEach(function(d){d.open=true;});var all=document.getElementById('wbAnsAll');if(all)all.textContent='全部收起';}
+    }catch(e){}
+  });
+})();
+</script>
+<!-- WBKIT:END:SCRIPT -->
+</body>
+</html>
