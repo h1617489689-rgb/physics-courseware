@@ -3,7 +3,9 @@
 <head><script>try{if(localStorage.getItem('wb-courseware-theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>运动的描述 · 可视化课件 · Lemin Huang</title>
+<meta name="author" content="Lemin Huang">
+<meta name="creator" content="Lemin Huang">
+<title>运动的描述 · 可视化课件</title>
 <style>
   body { margin: 0; padding: 24px 16px 48px; background: var(--tc-FAFAF8, #FAFAF8); color: var(--tc-2C2C2A, #2C2C2A);
     font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; line-height: 1.7; }
@@ -488,32 +490,79 @@ html[data-theme="dark"] svg text[paint-order="stroke"] tspan{stroke:var(--wbk-tc
 }
 </style>
 <!-- WBKIT:END -->
-<meta name="author" content="Lemin Huang">
-<style>
-.course-credit {
-  display:inline-block; white-space:nowrap; vertical-align:baseline;
-  font:italic 500 15px/1.15 Georgia, "Times New Roman", serif;
-  letter-spacing:.018em; color:inherit; border-inline-start:1px solid currentColor;
-  padding-inline-start:10px; margin-inline-start:12px;
+
+<style id="wbk-t10-patch-style">
+:root{--wbk-t10-scale:1}
+html[data-wbk-font="large"]{--wbk-t10-scale:1.09375}
+html[data-wbk-font="xlarge"]{--wbk-t10-scale:1.1875}
+html.wbk-topic{--wbk-font-sans:var(--sans,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif)}
+html.wbk-topic body{font-family:var(--wbk-font-sans);font-size:var(--wbk-fs-body);line-height:var(--wbk-lh-body);overflow-x:hidden}
+html.wbk-topic .wrap{max-width:1160px;width:min(100%,1160px);box-sizing:border-box;padding-inline:24px}
+html.wbk-topic h1,html.wbk-topic h2,html.wbk-topic h3{font-family:var(--wbk-font-sans);text-wrap:balance}
+html.wbk-topic .lead,html.wbk-topic .src,html.wbk-topic .q,html.wbk-topic .bar,html.wbk-topic .sw,html.wbk-topic .note,html.wbk-topic .steps,html.wbk-topic .wbk-t10-assumption,html.wbk-topic .wbk-t10-check,html.wbk-topic .wbk-t10-check-table{font-size:calc(1em * var(--wbk-t10-scale))}
+html.wbk-topic .card{box-sizing:border-box;max-width:100%;overflow:hidden;border-radius:16px;padding:24px;margin-bottom:28px;box-shadow:0 1px 2px rgba(var(--tc-shadow-rgb,0,0,0),.05),0 8px 20px -12px rgba(var(--tc-shadow-rgb,0,0,0),.18)}
+html.wbk-topic .q,html.wbk-topic .note,html.wbk-topic .src,html.wbk-topic .wbk-t10-assumption{line-height:1.85;overflow-wrap:anywhere;word-break:normal}
+html.wbk-topic table{max-width:100%}html.wbk-topic .card > table{table-layout:fixed}
+html.wbk-topic th,html.wbk-topic td{overflow-wrap:anywhere;word-break:break-word;line-height:1.65}
+html.wbk-topic td.c-act{vertical-align:middle}
+html.wbk-topic td.c-act button{white-space:normal;min-height:34px}
+html.wbk-topic .wbk-t10-assumption{margin:0 0 16px;padding:12px 16px;border-left:4px solid var(--tc-185FA5,#185FA5);border-radius:0 10px 10px 0;background:var(--tc-F4F3EF,#F4F3EF);color:var(--tc-3A3833,#3A3833)}
+html.wbk-topic .wbk-t10-assumption b{color:var(--tc-185FA5,#185FA5)}
+html.wbk-topic .wbk-t10-formula{display:block;max-width:100%;margin:14px 0;padding:12px 16px;overflow-x:auto;overflow-y:hidden;border:1px solid var(--wbk-formula-line);border-radius:9px;background:var(--wbk-formula-bg)}
+html.wbk-topic .wbk-t10-formula math[display="block"]{display:block math;margin:0 auto;text-align:center;line-height:1.8;white-space:nowrap}
+html.wbk-topic .wbk-t10-check{margin-top:18px;padding:16px;border:1px solid var(--tc-E4E2DC,#E4E2DC);border-radius:12px;background:var(--tc-FDFDFC,#FDFDFC)}
+html.wbk-topic .wbk-t10-check-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+html.wbk-topic .wbk-t10-check h3{margin:0;color:var(--tc-534AB7,#534AB7);font-size:calc(16px * var(--wbk-t10-scale))}
+html.wbk-topic .wbk-t10-check-intro{margin:8px 0 10px;color:var(--tc-55534E,#55534E);line-height:1.75}
+html.wbk-topic .wbk-t10-check-actions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+html.wbk-topic .wbk-t10-check-table{width:100%;border-collapse:collapse;table-layout:fixed}
+html.wbk-topic .wbk-t10-check-table th:nth-child(1){width:18%}
+html.wbk-topic .wbk-t10-check-table th:nth-child(2){width:28%}
+html.wbk-topic .wbk-t10-check-table th:nth-child(3){width:40%}
+html.wbk-topic .wbk-t10-check-table th:nth-child(4){width:14%}
+html.wbk-topic .wbk-t10-check-table button{padding:5px 9px;min-height:34px;white-space:normal}
+html.wbk-topic .wbk-t10-footer{margin:38px 0 10px;text-align:center;color:var(--tc-7A7872,#7A7872);font-size:calc(12px * var(--wbk-t10-scale));line-height:1.7}
+html.wbk-topic svg{width:100%;height:auto;max-width:100%;font-family:var(--wbk-font-sans)}
+html.wbk-topic svg text,html.wbk-topic svg tspan{font-family:var(--wbk-font-sans)!important;font-size:14px!important}
+html.wbk-topic .rows{align-items:stretch}
+html.wbk-topic .kpi{box-sizing:border-box;min-width:0;overflow-wrap:anywhere;line-height:1.6}
+html.wbk-topic .kpi .v{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media (max-width:760px){
+  html.wbk-topic .wrap{padding-inline:14px}
+  html.wbk-topic .card{padding:16px}
+  html.wbk-topic .card{overflow-x:visible}
+  html.wbk-topic .card table{min-width:0;table-layout:fixed}
+  html.wbk-topic .wbk-t10-check-table{min-width:0}
+  html.wbk-topic .wbk-t10-check{overflow-x:visible}
 }
-.hero .hero-eyebrow {flex-wrap:wrap}
-.hero-eyebrow .course-credit {margin-inline-start:0; font-size:14px}
+@media (max-width:560px){
+  html.wbk-topic svg text,html.wbk-topic svg tspan{font-size:16px!important}
+  html.wbk-topic .card{padding:14px}
+  html.wbk-topic .wbk-t10-check-actions button,html.wbk-topic .wbk-t10-check-table button{min-height:44px;padding-inline:4px}
+  html.wbk-topic td.c-act button{padding-inline:3px}
+}
+@media print{
+  html.wbk-topic .card{box-shadow:none;overflow:visible}
+  html.wbk-topic .wbk-t10-check{break-inside:avoid;page-break-inside:avoid}
+  html.wbk-topic .wbk-t10-check-actions,html.wbk-topic .wbk-t10-check-table button{display:none!important}
+  html.wbk-topic svg text,html.wbk-topic svg tspan{font-size:11.5pt!important}
+}
 </style>
-</head>
+<style>h2[id^=part]{scroll-margin-top:84px}</style></head>
 <body>
 <!-- WBKit shell：apply 脚本注入 body 起点；交互按钮由 shell.js 幂等创建。 -->
 <a class="wbk-skip" href="#wbk-main">跳至正文</a>
 <button class="wbk-top" id="wbkTop" type="button" aria-label="返回页首" title="返回页首" hidden>↑<span>顶部</span></button>
 <div class="wbk-toast" id="wbkToast" role="status" aria-live="polite" aria-atomic="true"></div>
 <button id="themeBtn" type="button" aria-label="切换到深色模式" title="切换深色 / 浅色">深色</button>
-<a href="index.html" style="position:fixed;top:12px;right:12px;z-index:999;background:var(--tc-534AB7, #534AB7);color:var(--tc-FFFFFF, #fff);padding:7px 14px;border-radius:999px;font-size:13px;text-decoration:none;box-shadow:0 2px 8px rgba(var(--tc-shadow-rgb,0,0,0),.18);">⌂ 返回目录</a>
+<a href="index.html#return-first-1" style="position:fixed;top:12px;right:12px;z-index:999;background:var(--tc-534AB7, #534AB7);color:var(--tc-FFFFFF, #fff);padding:7px 14px;border-radius:999px;font-size:13px;text-decoration:none;box-shadow:0 2px 8px rgba(var(--tc-shadow-rgb,0,0,0),.18);" data-home="true">← 课件目录</a>
 
 <div class="wrap" id="wbk-main">
-  <h1>运动的描述 · 可视化课件<span class="course-credit" aria-label="课件制作 Lemin Huang">Lemin Huang</span></h1>
+  <h1>运动的描述 · 可视化课件</h1>
   <p class="lead">先判一张表，再看一道题：平均值为什么有两个、正方向怎么影响符号</p>
 
   <section class="card">
-    <h2>一、概念判断表（26 条）</h2>
+    <h2 id="part1" >一、概念判断表（26 条）</h2>
     <p class="src">覆盖三份东莞高一月考真题的概念考点：质点与参考系 · 时间与时刻 · 位移与路程 · 速度与速率 · 加速度与速度的关系 · 矢量与物理方法</p>
     <div class="bar">
       <button id="btnAll">全部揭示</button>
@@ -565,9 +614,11 @@ html[data-theme="dark"] svg text[paint-order="stroke"] tspan{stroke:var(--wbk-tc
   </section>
 
   <section class="card">
-    <h2>二、平均速率 vs 平均速度：一道题里两个“平均”</h2>
+    <h2 id="part2" >二、平均速率 vs 平均速度：一道题里两个“平均”</h2>
     <p class="src">题源：广东东莞高级中学 2025—2026 学年高一第一次教学质量检查 Q18</p>
-    <p class="q">把弹性小球以 10 <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><mi mathvariant="normal">s</mi></mrow></mrow></math> 的速度从距地面 2 m 的 A 点竖直向下抛出，小球落地后竖直向上反弹，经过距地面 1.6 m 高的 B 点时速率 6 <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><mi mathvariant="normal">s</mi></mrow></mrow></math>，从 A 到 B 共用时 0.4 s。求：① 平均速率　② 平均速度　③ 速度变化量　④ 平均加速度。</p>
+    <p class="q">把弹性小球以 10 <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><mi mathvariant="normal">s</mi></mrow></mrow></math> 的速度从距地面 2 m 的 A 点竖直向下抛出，小球落地后竖直向上反弹，经过距地面 1.6 m 高的 B 点速率为 6 <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><mi mathvariant="normal">s</mi></mrow></mrow></math>，从 A 到 B 共用时 0.4 s。求：① 平均速率　② 平均速度　③ 速度变化量　④ 平均加速度。</p>
+    <div class="wbk-t10-assumption"><b>计算前提</b>　只使用题目给出的 A、B 两端状态和 A→地面→B 的总用时 0.4 s。碰撞接触时长与自由落体分段用时未给出，所以只计算整段平均量，不从动画进度推断瞬时加速度。图中的箭头表示运动方向，数值旁明确区分“大小”和“带符号分量”。</div>
+    <div class="wbk-t10-formula"><math display="block" aria-label="平均加速度等于速度变化量除以时间"><mrow><mi>a</mi><mo>=</mo><mfrac><mrow><mi>Δv</mi></mrow><mrow><mi>Δt</mi></mrow></mfrac></mrow></math></div>
     <div class="sw">
       <span>规定正方向：</span>
       <button id="dirDown" class="on">向下为正</button>
@@ -575,7 +626,7 @@ html[data-theme="dark"] svg text[paint-order="stroke"] tspan{stroke:var(--wbk-tc
       <span class="cnt" id="dirTip">当前：向下为正</span>
     </div>
     <div class="bar"><button id="btnRun">播放</button><button id="btnReset">重播</button></div>
-    <p class="note">动画仅示意经过的位置和方向。题目给出总用时，未给出接触过程，不能从播放进度读取瞬时速度或碰撞时间。</p><svg id="svgBall" viewBox="0 0 680 400" width="100%" role="img" aria-label="弹性小球竖直往返过程与两个平均值的对照"></svg>
+    <p class="note">动画仅示意经过的位置和方向。题目给出总用时，未给出接触过程，不能从播放进度读取瞬时速度或碰撞时间。</p><svg id="svgBall" viewBox="0 0 760 420" width="100%" role="img" aria-label="弹性小球竖直往返过程与两个平均值的对照"></svg>
     <div class="rows">
       <div class="kpi"><span class="k">路程（与正方向无关）</span><span class="v" id="kPath">—</span></div>
       <div class="kpi"><span class="k">位移</span><span class="v" id="kDisp">—</span></div>
@@ -585,8 +636,20 @@ html[data-theme="dark"] svg text[paint-order="stroke"] tspan{stroke:var(--wbk-tc
       <div class="kpi hot"><span class="k"><math><mrow><mrow><mtext>平均加速度 </mtext><mi>a</mi><mo>=</mo><mfrac><mi>Δv</mi><mi>t</mi></mfrac></mrow></mrow></math></span><span class="v" id="kAcc">—</span></div>
     </div>
     <ol class="steps" id="steps"></ol>
+    <div class="wbk-t10-check" id="signCheck">
+      <div class="wbk-t10-check-head"><h3>正方向代入检查（逐条揭示）</h3><span class="cnt" id="checkCount">已核 0 / 4</span></div>
+      <p class="wbk-t10-check-intro">每一步都先写带符号分量，再与“大小 + 方向”核对。切换正方向后，已揭示行会同步更新。</p>
+      <div class="wbk-t10-check-actions"><button id="checkNext" type="button">逐条揭示</button><button id="checkAll" type="button">全部揭示</button><button id="checkNone" type="button">全部收起</button></div>
+      <table class="wbk-t10-check-table"><thead><tr><th>步骤</th><th>当前带符号值</th><th>检查说明</th><th>操作</th></tr></thead><tbody>
+        <tr><td>1. A 点初速度</td><td id="checkVal0">—</td><td id="checkWhy0">—</td><td><button class="wbk-t10-check-btn" data-check-index="0" type="button">揭示</button></td></tr>
+        <tr><td>2. B 点末速度</td><td id="checkVal1">—</td><td id="checkWhy1">—</td><td><button class="wbk-t10-check-btn" data-check-index="1" type="button">揭示</button></td></tr>
+        <tr><td>3. 速度变化量</td><td id="checkVal2">—</td><td id="checkWhy2">—</td><td><button class="wbk-t10-check-btn" data-check-index="2" type="button">揭示</button></td></tr>
+        <tr><td>4. 平均加速度</td><td id="checkVal3">—</td><td id="checkWhy3">—</td><td><button class="wbk-t10-check-btn" data-check-index="3" type="button">揭示</button></td></tr>
+      </tbody></table>
+    </div>
     <p class="note">点一下右上角的正方向切换：<b>符号会变、物理结论不变</b>——<math><mrow><mrow><mi>Δv</mi></mrow></mrow></math> 与平均加速度永远指向竖直向上，因为它们描述的是“速度从向下 10 变成向上 6”这个事实，与你怎么规定正方向无关。</p>
   </section>
+  <footer class="wbk-t10-footer" data-author="Lemin Huang">运动的描述 · 可视化课件　作者：Lemin Huang</footer>
 </div>
 
 <script>
@@ -679,80 +742,174 @@ function bCalc() {
 
 function bDraw() {
   var c = bCalc(), s = '';
-  var yTop = 70, yBot = 330;
-  var H = 2.4;                                  /* 画布容纳的最大高度（m） */
+  if (window.innerWidth && window.innerWidth <= 560) { bDrawNarrow(c); return; }
+  $('svgBall').setAttribute('viewBox', '0 0 760 420');
+  var yTop = 76, yBot = 348;
+  var H = 2.4;
   var Y = function (h) { return yBot - (h / H) * (yBot - yTop); };
-  /* 地面与刻度 */
-  s += '<text x="40" y="30" font-size="13" fill="#55534E">竖直过程示意（高度按比例，虚线每 0.4 m）</text>';
+  var glyph = function (value, digits) { return (value >= 0 ? '+' : '−') + f(Math.abs(value), digits); };
+  var yA = Y(PB.h1), yB = Y(PB.h2), yGround = Y(0);
+  s += '<defs>';
+  s += '<marker id="t10ArrowRed" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#A32D2D"/></marker>';
+  s += '<marker id="t10ArrowOrange" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#D97706"/></marker>';
+  s += '<marker id="t10ArrowBlue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#185FA5"/></marker>';
+  s += '</defs>';
+  s += '<text x="40" y="28" font-size="13" fill="#55534E">竖直过程示意（高度单位：m；箭头表示方向）</text>';
   for (var hm = 0; hm <= H + 1e-9; hm += 0.4) {
     var yy = Y(hm);
-    s += '<line x1="60" y1="' + yy + '" x2="300" y2="' + yy + '" stroke="#F1EFE8" stroke-width="0.5"/>';
+    s += '<line x1="60" y1="' + yy + '" x2="350" y2="' + yy + '" stroke="#F1EFE8" stroke-width="0.5"/>';
     s += '<text x="56" y="' + (yy + 4) + '" font-size="12" fill="#8A8882" text-anchor="end">' + f(hm, 1) + '</text>';
   }
-  s += '<line x1="60" y1="' + Y(0) + '" x2="300" y2="' + Y(0) + '" stroke="#5F5E5A" stroke-width="2"/>';
-  s += '<text x="304" y="' + (Y(0) + 4) + '" font-size="12" fill="#5F5E5A">地面</text>';
-  /* A 点、B 点 */
-  s += '<line x1="150" y1="' + Y(PB.h1) + '" x2="164" y2="' + Y(PB.h1) + '" stroke="#534AB7" stroke-width="1.5"/>';
-  s += '<text x="168" y="' + (Y(PB.h1) + 4) + '" font-size="12" fill="#534AB7">A 点（' + f(PB.h1, 1) + ' m，v = ' + f(PB.v1, 1) + ' m/s 向下）</text>';
-  s += '<line x1="150" y1="' + Y(PB.h2) + '" x2="164" y2="' + Y(PB.h2) + '" stroke="#0F6E56" stroke-width="1.5"/>';
-  s += '<text x="168" y="' + (Y(PB.h2) + 4) + '" font-size="12" fill="#0F6E56">B 点（' + f(PB.h2, 1) + ' m，v = ' + f(PB.v2, 1) + ' m/s 向上）</text>';
-  /* 位移矢量（A → B，竖直向下 0.4 m） */
-  var yA = Y(PB.h1), yB = Y(PB.h2);
-  s += '<line x1="120" y1="' + yA + '" x2="120" y2="' + yB + '" stroke="#185FA5" stroke-width="3"/>';
-  s += '<path d="M114 ' + (yB - 7) + ' L120 ' + yB + ' L126 ' + (yB - 7) + '" fill="none" stroke="#185FA5" stroke-width="2"/>';
-  s += '<text x="108" y="' + ((yA + yB) / 2) + '" font-size="12" fill="#185FA5" text-anchor="end">位移 ' + f(c.dispMag, 2) + ' m 向下</text>';
-  /* 路程两条腿 */
-  s += '<line x1="150" y1="' + yA + '" x2="150" y2="' + Y(0) + '" stroke="#A32D2D" stroke-width="1.5" stroke-dasharray="4 3"/>';
-  s += '<line x1="150" y1="' + Y(0) + '" x2="150" y2="' + yB + '" stroke="#D97706" stroke-width="1.5" stroke-dasharray="4 3"/>';
-  s += '<text x="152" y="' + (Y(0) - 6) + '" font-size="12" fill="#A32D2D">下落 ' + f(PB.h1, 1) + ' m</text>';
-  s += '<text x="152" y="' + (Y(0) + 16) + '" font-size="12" fill="#D97706">反弹 ' + f(PB.h2, 1) + ' m</text>';
-  /* 小球当前位置：0 → 0.45 下落，0.45 → 1 上升 */
+  s += '<line x1="60" y1="' + yGround + '" x2="350" y2="' + yGround + '" stroke="#5F5E5A" stroke-width="2"/>';
+  s += '<text x="304" y="' + (yGround + 4) + '" font-size="12" fill="#5F5E5A">地面</text>';
+  s += '<line x1="148" y1="' + yA + '" x2="164" y2="' + yA + '" stroke="#534AB7" stroke-width="1.5"/>';
+  s += '<text x="205" y="' + (yA - 8) + '" font-size="12" fill="#534AB7">A 点：高度 ' + f(PB.h1, 1) + ' m</text>';
+  s += '<text x="205" y="' + (yA + 12) + '" font-size="12" fill="#534AB7">v_A = ' + f(PB.v1, 1) + ' m/s，向下</text>';
+  s += '<line x1="148" y1="' + yB + '" x2="164" y2="' + yB + '" stroke="#0F6E56" stroke-width="1.5"/>';
+  s += '<text x="205" y="' + (yB - 8) + '" font-size="12" fill="#0F6E56">B 点：高度 ' + f(PB.h2, 1) + ' m</text>';
+  s += '<text x="205" y="' + (yB + 12) + '" font-size="12" fill="#0F6E56">v_B = ' + f(PB.v2, 1) + ' m/s，向上</text>';
+  s += '<line x1="102" y1="' + yA + '" x2="102" y2="' + yB + '" stroke="#185FA5" stroke-width="3" marker-end="url(#t10ArrowBlue)"/>';
+  s += '<text text-anchor="middle" x="62" y="382" font-size="12" fill="#185FA5" >位移大小</text>';
+  s += '<text text-anchor="middle" x="62" y="405" font-size="12" fill="#185FA5" >' + f(c.dispMag, 2) + ' m，向下</text>';
+  s += '<line x1="132" y1="' + yA + '" x2="132" y2="' + yGround + '" stroke="#A32D2D" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#t10ArrowRed)"/>';
+  s += '<line x1="180" y1="' + yGround + '" x2="180" y2="' + yB + '" stroke="#D97706" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#t10ArrowOrange)"/>';
+  s += '<text x="138" y="' + (yGround - 7) + '" font-size="12" fill="#A32D2D">下落路径 ' + f(PB.h1, 1) + ' m</text>';
+  s += '<text x="186" y="' + (yGround + 18) + '" font-size="12" fill="#D97706">反弹路径 ' + f(PB.h2, 1) + ' m</text>';
   var frac = Math.max(0, Math.min(1, PB.tA / PB.t));
-  var hNow = frac <= 0.45
-    ? PB.h1 * (1 - frac / 0.45)
-    : PB.h2 * ((frac - 0.45) / 0.55);
-  s += '<circle cx="150" cy="' + Y(hNow) + '" r="9" fill="#F7C1C1" stroke="#A32D2D" stroke-width="1"/>';
-  s += '<text x="150" y="' + (Y(hNow) - 16) + '" font-size="12" fill="#A32D2D" text-anchor="middle" paint-order="stroke" stroke="#FAFAF8" stroke-width="3">h = ' + f(hNow, 2) + ' m</text>';
+  var hNow = frac <= 0.45 ? PB.h1 * (1 - frac / 0.45) : PB.h2 * ((frac - 0.45) / 0.55);
+  s += '<circle cx="148" cy="' + Y(hNow) + '" r="9" fill="#F7C1C1" stroke="#A32D2D" stroke-width="1"/>';
+  s += '<text text-anchor="middle" x="190" y="54" font-size="12" fill="#A32D2D"  paint-order="stroke" stroke="#FAFAF8" stroke-width="3">当前位置 h = ' + f(hNow, 2) + ' m</text>';
 
-  /* 右侧：两个平均值的对照条 */
-  var bx = 400, bw = 240, by0 = 150;
-  s += '<text x="' + bx + '" y="30" font-size="13" fill="#55534E">两个“平均”对照（同一段时间 0.4 s）</text>';
-  s += '<text x="' + bx + '" y="' + (by0 - 34) + '" font-size="12" fill="#185FA5">平均速率＝路程 / t</text>';
+  var bx = 420, bw = 220, by0 = 78;
+  s += '<text x="' + bx + '" y="28" font-size="13" fill="#55534E">平均量对照（总时间 t = 0.4 s）</text>';
+  s += '<text x="' + bx + '" y="' + (by0 - 8) + '" font-size="12" fill="#185FA5">平均速率 = 路程 / t = ' + f(c.rate, 2) + ' m/s</text>';
   var rateW = Math.min(bw, (c.rate / 12) * bw);
-  s += '<rect x="' + bx + '" y="' + (by0 - 24) + '" width="' + rateW + '" height="20" fill="rgba(24,95,165,.18)" stroke="#185FA5" stroke-width="0.5"/>';
-  s += '<text x="' + (bx + rateW + 8) + '" y="' + (by0 - 9) + '" font-size="12" fill="#185FA5">' + f(c.rate, 2) + ' m/s</text>';
-  s += '<text x="' + bx + '" y="' + (by0 + 34) + '" font-size="12" fill="#0F6E56">平均速度＝位移 / t</text>';
+  s += '<rect x="' + bx + '" y="' + by0 + '" width="' + rateW + '" height="20" fill="rgba(24,95,165,.18)" stroke="#185FA5" stroke-width="0.5"/>';
+  s += '<text x="' + bx + '" y="' + (by0 + 38) + '" font-size="12" fill="#185FA5">标量大小：' + f(c.rate, 2) + ' m/s</text>';
+  s += '<text x="' + bx + '" y="' + (by0 + 78) + '" font-size="12" fill="#0F6E56">平均速度大小 = 位移大小 / t = ' + f(c.vel, 2) + ' m/s</text>';
   var velW = Math.min(bw, (c.vel / 12) * bw);
-  s += '<rect x="' + bx + '" y="' + (by0 + 44) + '" width="' + Math.max(2, velW) + '" height="20" fill="rgba(15,110,86,.18)" stroke="#0F6E56" stroke-width="0.5"/>';
-  s += '<text x="' + (bx + Math.max(2, velW) + 8) + '" y="' + (by0 + 59) + '" font-size="12" fill="#0F6E56">' + f(c.vel, 2) + ' m/s</text>';
-  s += '<line x1="' + bx + '" y1="' + (by0 - 4) + '" x2="' + (bx + bw) + '" y2="' + (by0 - 4) + '" stroke="#E4E2DC" stroke-width="0.5"/>';
-  s += '<text x="' + bx + '" y="' + (by0 + 110) + '" font-size="12" fill="#534AB7">路程 ' + f(c.path, 2) + ' m（两条腿相加）</text>';
-  s += '<text x="' + bx + '" y="' + (by0 + 132) + '" font-size="12" fill="#534AB7">位移 ' + f(c.dispMag, 2) + ' m（只看首末位置）</text>';
-  s += '<text x="' + bx + '" y="' + (by0 + 162) + '" font-size="12" fill="#534AB7">时间相同，差别只来自路程与位移</text>';
-  s += '<text x="' + bx + '" y="' + (by0 + 192) + '" font-size="12" fill="#A32D2D">Δv = ' + f(c.dv, 1) + ' m/s，方向竖直向上</text>';
-  s += '<text x="' + bx + '" y="' + (by0 + 214) + '" font-size="12" fill="#A32D2D">a = Δv / t = ' + f(c.acc, 1) + ' m/s²，竖直向上</text>';
-
+  s += '<rect x="' + bx + '" y="' + (by0 + 86) + '" width="' + Math.max(2, velW) + '" height="20" fill="rgba(15,110,86,.18)" stroke="#0F6E56" stroke-width="0.5"/>';
+  s += '<text x="' + bx + '" y="' + (by0 + 124) + '" font-size="12" fill="#0F6E56">方向：竖直向下；带符号平均速度 = ' + glyph(c.velSigned, 2) + ' m/s</text>';
+  s += '<line x1="' + bx + '" y1="' + (by0 + 143) + '" x2="' + (bx + bw) + '" y2="' + (by0 + 143) + '" stroke="#E4E2DC" stroke-width="0.5"/>';
+  s += '<text x="' + bx + '" y="' + (by0 + 168) + '" font-size="12" fill="#534AB7">位移大小 = ' + f(c.dispMag, 2) + ' m；带符号分量 Δx = ' + glyph(c.dispSigned, 2) + ' m</text>';
+  s += '<text x="' + bx + '" y="' + (by0 + 198) + '" font-size="12" fill="#A32D2D">Δv 大小 = ' + f(c.dv, 1) + ' m/s，方向竖直向上</text>';
+  s += '<text x="' + bx + '" y="' + (by0 + 220) + '" font-size="12" fill="#A32D2D">带符号分量 Δv = ' + glyph(c.dvSigned, 1) + ' m/s</text>';
+  s += '<text x="' + bx + '" y="' + (by0 + 250) + '" font-size="12" fill="#A32D2D">平均加速度大小 = ' + f(c.acc, 1) + ' m/s²，方向竖直向上</text>';
+  s += '<text x="' + bx + '" y="' + (by0 + 287) + '" font-size="12" fill="#A32D2D">平均加速度分量 a = ' + glyph(c.accSigned, 1) + ' m/s²</text>';
   $('svgBall').innerHTML = s;
 
-  var dirTxt = PB.sign > 0 ? '（取向下为正，代入 −）' : '（取向上为正，代入 +）';
-  $('kPath').textContent = f(c.path, 2) + ' m';
-  $('kDisp').textContent = f(c.dispMag, 2) + ' m 竖直向下　带符号 ' + (c.dispSigned > 0 ? '+' : '−') + f(Math.abs(c.dispSigned), 2) + ' m';
+  $('kPath').textContent = f(c.path, 2) + ' m（标量）';
+  $('kDisp').textContent = f(c.dispMag, 2) + ' m 竖直向下；带符号分量 ' + glyph(c.dispSigned, 2) + ' m';
   $('kRate').textContent = f(c.rate, 2) + ' m/s（标量，无方向）';
-  $('kVel').textContent = f(c.vel, 2) + ' m/s 竖直向下　带符号 ' + (c.velSigned > 0 ? '+' : '−') + f(Math.abs(c.velSigned), 2) + ' m/s';
-  $('kDv').textContent = f(c.dv, 2) + ' m/s 竖直向上　带符号 ' + (c.dvSigned > 0 ? '+' : '−') + f(Math.abs(c.dvSigned), 2) + ' m/s';
-  $('kAcc').textContent = f(c.acc, 2) + ' m/s² 竖直向上　带符号 ' + (c.accSigned > 0 ? '+' : '−') + f(Math.abs(c.accSigned), 2) + ' m/s²';
+  $('kVel').textContent = f(c.vel, 2) + ' m/s 竖直向下；带符号分量 ' + glyph(c.velSigned, 2) + ' m/s';
+  $('kDv').textContent = f(c.dv, 2) + ' m/s 竖直向上；带符号分量 ' + glyph(c.dvSigned, 2) + ' m/s';
+  $('kAcc').textContent = f(c.acc, 2) + ' m/s² 竖直向上；带符号分量 ' + glyph(c.accSigned, 2) + ' m/s²';
   $('dirTip').textContent = '当前：' + (PB.sign > 0 ? '向下为正' : '向上为正');
   $('dirDown').className = PB.sign > 0 ? 'on' : '';
   $('dirUp').className = PB.sign < 0 ? 'on' : '';
-
+  var vA = PB.sign * PB.v1, vB = -PB.sign * PB.v2;
   var li = '';
-  li += '<li>① 路程 = ' + f(PB.h1, 1) + ' + ' + f(PB.h2, 1) + ' = ' + f(c.path, 2) + ' m，平均速率 = ' + f(c.path, 2) + ' ÷ ' + f(PB.t, 1) + ' = <b>' + f(c.rate, 2) + ' m/s</b>。</li>';
-  li += '<li>② 位移只看首末位置：从 ' + f(PB.h1, 1) + ' m 处到 ' + f(PB.h2, 1) + ' m 处，位移 ' + f(c.dispMag, 2) + ' m、方向竖直向下，平均速度 = <b>' + f(c.vel, 2) + ' m/s，方向竖直向下</b>。</li>';
-  li += '<li>③ 取'+(PB.sign>0?'向下':'向上')+'为正：Δv = （'+(PB.sign>0?'−':'+')+ f(PB.v2, 1) + '）−（'+(PB.sign>0?'+':'−') + f(PB.v1, 1) + '）= <b>' + (c.dvSigned > 0 ? '+' : '−') + f(c.dv, 2) + ' m/s</b>，即 ' + f(c.dv, 2) + ' m/s、方向竖直向上。</li>';
-  li += '<li>④ 平均加速度 = Δv / t = <b>' + (c.accSigned > 0 ? '+' : '−') + f(c.acc, 2) + ' m/s²</b>，即 ' + f(c.acc, 2) + ' m/s²、方向竖直向上。</li>';
-  li += '<li>换一个正方向再点一次：<b>带符号的值全部反号，但“大小 + 方向”的结论一个字都不变。</b></li>';
+  li += '<li>① 路程 = ' + f(PB.h1, 1) + ' + ' + f(PB.h2, 1) + ' = ' + f(c.path, 2) + ' m；平均速率 = ' + f(c.path, 2) + ' ÷ ' + f(PB.t, 1) + ' = <b>' + f(c.rate, 2) + ' m/s</b>，这是大小。</li>';
+  li += '<li>② 位移大小 = ' + f(c.dispMag, 2) + ' m，方向竖直向下；带符号分量 Δx = <b>' + glyph(c.dispSigned, 2) + ' m</b>；平均速度大小 = <b>' + f(c.vel, 2) + ' m/s</b>。</li>';
+  li += '<li>③ v_A = ' + glyph(vA, 1) + ' m/s，v_B = ' + glyph(vB, 1) + ' m/s，所以 Δv = v_B − v_A = <b>' + glyph(c.dvSigned, 1) + ' m/s</b>；大小为 ' + f(c.dv, 1) + ' m/s，方向竖直向上。</li>';
+  li += '<li>④ 平均加速度的带符号分量 = Δv / t = <b>' + glyph(c.accSigned, 1) + ' m/s²</b>；大小为 ' + f(c.acc, 1) + ' m/s²，方向竖直向上。</li>';
+  li += '<li>切换正方向后，带符号分量全部反号，路程、平均速率以及“大小 + 方向”的物理结论保持不变。</li>';
   $('steps').innerHTML = li;
+  updateSignCheck(c);
 }
+
+function bDrawNarrow(c) {
+  var s = '', glyph = function (value, digits) { return (value >= 0 ? '+' : '−') + f(Math.abs(value), digits); };
+  var yA = 100, yB = 150, yGround = 350, bx = 20, bw = 250, by = 446;
+  $('svgBall').setAttribute('viewBox', '0 0 390 760');
+  s += '<defs>';
+  s += '<marker id="t10NarrowRed" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#A32D2D"/></marker>';
+  s += '<marker id="t10NarrowOrange" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#D97706"/></marker>';
+  s += '<marker id="t10NarrowBlue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#185FA5"/></marker>';
+  s += '</defs>';
+  s += '<text x="16" y="28" font-size="18" fill="#55534E">竖直过程示意（单位：m）</text>';
+  for (var hm = 0; hm <= 2.4 + 1e-9; hm += 0.4) {
+    var yy = yGround - hm * 104;
+    s += '<line x1="78" y1="' + yy + '" x2="156" y2="' + yy + '" stroke="#F1EFE8" stroke-width="1"/>';
+    s += '<text x="68" y="' + (yy + 5) + '" font-size="16" fill="#8A8882" text-anchor="end">' + f(hm, 1) + '</text>';
+  }
+  s += '<line x1="78" y1="' + yGround + '" x2="156" y2="' + yGround + '" stroke="#5F5E5A" stroke-width="2"/>';
+  s += '<text x="164" y="' + (yGround + 5) + '" font-size="16" fill="#5F5E5A">地面</text>';
+  s += '<line x1="112" y1="' + yA + '" x2="145" y2="' + yA + '" stroke="#534AB7" stroke-width="2"/>';
+  s += '<text x="168" y="92" font-size="16" fill="#534AB7">A 点：2.0 m</text>';
+  s += '<text x="168" y="114" font-size="16" fill="#534AB7">v_A = 10.0 m/s，向下</text>';
+  s += '<line x1="112" y1="' + yB + '" x2="145" y2="' + yB + '" stroke="#0F6E56" stroke-width="2"/>';
+  s += '<text x="168" y="142" font-size="16" fill="#0F6E56">B 点：1.6 m</text>';
+  s += '<text x="168" y="164" font-size="16" fill="#0F6E56">v_B = 6.0 m/s，向上</text>';
+  s += '<line x1="58" y1="' + yA + '" x2="58" y2="' + yB + '" stroke="#185FA5" stroke-width="3" marker-end="url(#t10NarrowBlue)"/>';
+  s += '<text x="20" y="' + ((yA + yB) / 2 - 8) + '" font-size="16" fill="#185FA5">位移大小</text>';
+  s += '<text x="20" y="' + ((yA + yB) / 2 + 14) + '" font-size="16" fill="#185FA5">' + f(c.dispMag, 2) + ' m，向下</text>';
+  s += '<line x1="100" y1="' + yA + '" x2="100" y2="' + yGround + '" stroke="#A32D2D" stroke-width="3" stroke-dasharray="7 4" marker-end="url(#t10NarrowRed)"/>';
+  s += '<line x1="140" y1="' + yGround + '" x2="140" y2="' + yB + '" stroke="#D97706" stroke-width="3" stroke-dasharray="7 4" marker-end="url(#t10NarrowOrange)"/>';
+  s += '<text x="106" y="' + (yGround - 10) + '" font-size="16" fill="#A32D2D">下落 2.0 m</text>';
+  s += '<text x="146" y="' + (yGround + 25) + '" font-size="16" fill="#D97706">反弹 1.6 m</text>';
+  var frac = Math.max(0, Math.min(1, PB.tA / PB.t));
+  var hNow = frac <= 0.45 ? PB.h1 * (1 - frac / 0.45) : PB.h2 * ((frac - 0.45) / 0.55);
+  s += '<circle cx="124" cy="' + (yGround - hNow * 104) + '" r="10" fill="#F7C1C1" stroke="#A32D2D" stroke-width="2"/>';
+  s += '<text x="124" y="' + (yGround - hNow * 104 - 18) + '" font-size="16" fill="#A32D2D" text-anchor="middle">h = ' + f(hNow, 2) + ' m</text>';
+  s += '<text x="' + bx + '" y="410" font-size="18" fill="#55534E">平均量对照（t = 0.4 s）</text>';
+  s += '<text x="' + bx + '" y="435" font-size="16" fill="#185FA5">平均速率 = ' + f(c.rate, 2) + ' m/s</text>';
+  s += '<rect x="' + bx + '" y="' + by + '" width="' + Math.min(bw, c.rate / 12 * bw) + '" height="22" fill="rgba(24,95,165,.18)" stroke="#185FA5"/>';
+  s += '<text x="' + bx + '" y="486" font-size="16" fill="#185FA5">路程 / t，标量大小</text>';
+  s += '<text x="' + bx + '" y="520" font-size="16" fill="#0F6E56">平均速度大小 = ' + f(c.vel, 2) + ' m/s</text>';
+  s += '<rect x="' + bx + '" y="528" width="' + Math.max(3, c.vel / 12 * bw) + '" height="22" fill="rgba(15,110,86,.18)" stroke="#0F6E56"/>';
+  s += '<text x="' + bx + '" y="574" font-size="16" fill="#534AB7">带符号 Δx = ' + glyph(c.dispSigned, 2) + ' m</text>';
+  s += '<text x="' + bx + '" y="604" font-size="16" fill="#A32D2D">Δv 大小 = ' + f(c.dv, 1) + ' m/s，向上</text>';
+  s += '<text x="' + bx + '" y="628" font-size="16" fill="#A32D2D">带符号 Δv = ' + glyph(c.dvSigned, 1) + ' m/s</text>';
+  s += '<text x="' + bx + '" y="658" font-size="16" fill="#A32D2D">平均加速度大小 = ' + f(c.acc, 1) + ' m/s²，向上</text>';
+  s += '<text x="' + bx + '" y="682" font-size="16" fill="#A32D2D">带符号 a = ' + glyph(c.accSigned, 1) + ' m/s²</text>';
+  s += '<text x="' + bx + '" y="724" font-size="16" fill="#534AB7">路程 = ' + f(c.path, 2) + ' m；平均速率不随正方向改变</text>';
+  $('svgBall').innerHTML = s;
+  $('kPath').textContent = f(c.path, 2) + ' m（标量）';
+  $('kDisp').textContent = f(c.dispMag, 2) + ' m 竖直向下；带符号分量 ' + glyph(c.dispSigned, 2) + ' m';
+  $('kRate').textContent = f(c.rate, 2) + ' m/s（标量，无方向）';
+  $('kVel').textContent = f(c.vel, 2) + ' m/s 竖直向下；带符号分量 ' + glyph(c.velSigned, 2) + ' m/s';
+  $('kDv').textContent = f(c.dv, 2) + ' m/s 竖直向上；带符号分量 ' + glyph(c.dvSigned, 2) + ' m/s';
+  $('kAcc').textContent = f(c.acc, 2) + ' m/s² 竖直向上；带符号分量 ' + glyph(c.accSigned, 2) + ' m/s²';
+  $('dirTip').textContent = '当前：' + (PB.sign > 0 ? '向下为正' : '向上为正');
+  $('dirDown').className = PB.sign > 0 ? 'on' : '';
+  $('dirUp').className = PB.sign < 0 ? 'on' : '';
+  $('svgBall').setAttribute('aria-label', '窄屏弹性小球竖直往返过程与平均量对照');
+  updateSignCheck(c);
+}
+
+
+var signRevealed = [false, false, false, false];
+function updateSignCheck(c) {
+  var values = [
+    'v_A = ' + signedText(PB.sign * PB.v1, 1) + ' m/s',
+    'v_B = ' + signedText(-PB.sign * PB.v2, 1) + ' m/s',
+    'Δv = v_B − v_A = ' + signedText(c.dvSigned, 1) + ' m/s',
+    'a = Δv / 0.4 s = ' + signedText(c.accSigned, 1) + ' m/s²'
+  ];
+  var reasons = [
+    'A 点向下运动，按当前正方向写入符号。',
+    'B 点向上运动，按当前正方向写入符号。',
+    '末速度减初速度，向下为正得到 −16 m/s，向上为正得到 +16 m/s。',
+    '平均加速度与 Δv 同号，数值为 Δv ÷ 0.4 s。'
+  ];
+  var shown = 0;
+  for (var i = 0; i < 4; i++) {
+    var value = $('checkVal' + i), why = $('checkWhy' + i), btn = document.querySelector('[data-check-index="' + i + '"]');
+    if (signRevealed[i]) {
+      value.textContent = values[i];
+      why.textContent = reasons[i];
+      shown++;
+      if (btn) btn.textContent = '已揭示';
+    } else {
+      value.textContent = '—';
+      why.textContent = '—';
+      if (btn) btn.textContent = '揭示';
+    }
+  }
+  $('checkCount').textContent = '已核 ' + shown + ' / 4';
+}
+function signedText(value, digits) { return (value >= 0 ? '+' : '−') + f(Math.abs(value), digits); }
 
 var last = 0;
 function tick(now) {
@@ -784,6 +941,16 @@ function boot() {
     bDraw();
   });
   $('btnReset').addEventListener('click', function () { PB.tA = 0; PB.playing = true; $('btnRun').textContent = '暂停'; bDraw(); });
+  Array.prototype.forEach.call(document.querySelectorAll('.wbk-t10-check-btn'), function (button) {
+    button.addEventListener('click', function () { var index = +button.getAttribute('data-check-index'); signRevealed[index] = true; updateSignCheck(bCalc()); });
+  });
+  $('checkNext').addEventListener('click', function () {
+    for (var ci = 0; ci < signRevealed.length; ci++) { if (!signRevealed[ci]) { signRevealed[ci] = true; break; } }
+    updateSignCheck(bCalc());
+  });
+  $('checkAll').addEventListener('click', function () { for (var ci = 0; ci < signRevealed.length; ci++) signRevealed[ci] = true; updateSignCheck(bCalc()); });
+  $('checkNone').addEventListener('click', function () { for (var ci = 0; ci < signRevealed.length; ci++) signRevealed[ci] = false; updateSignCheck(bCalc()); });
+  window.addEventListener('resize', bDraw);
   updCount();
   bDraw();
   requestAnimationFrame(tick);

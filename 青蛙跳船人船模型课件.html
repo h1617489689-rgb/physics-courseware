@@ -30,7 +30,8 @@ function topicSetReadout(id, value, keepUnit) {
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>青蛙跳船 · 人船模型题解可视化课件 · Lemin Huang</title>
+<meta name="author" content="Lemin Huang">
+<title>青蛙跳船 · 人船模型题解可视化课件</title>
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; padding: 2rem 1rem 4rem; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: var(--tc-FAFAF8, #FAFAF8); color: var(--tc-2C2C2A, #2C2C2A); font-size: 14px; line-height: 1.6; }
@@ -562,47 +563,50 @@ html[data-theme="dark"] svg text[paint-order="stroke"] tspan{stroke:var(--wbk-tc
 }
 </style>
 <!-- WBKIT:END -->
-<meta name="author" content="Lemin Huang">
-<style>
-.course-credit {
-  display:inline-block; white-space:nowrap; vertical-align:baseline;
-  font:italic 500 15px/1.15 Georgia, "Times New Roman", serif;
-  letter-spacing:.018em; color:inherit; border-inline-start:1px solid currentColor;
-  padding-inline-start:10px; margin-inline-start:12px;
-}
-.hero .hero-eyebrow {flex-wrap:wrap}
-.hero-eyebrow .course-credit {margin-inline-start:0; font-size:14px}
+
+<style id="t08-patch-css">
+  body{font-size:var(--wbk-fs-body,16px);line-height:1.85;overflow-x:hidden}
+  .wrap{max-width:940px} h1{text-wrap:balance}
+  .sub,.intro,.model-note,.card,.sol,.key,.pit,.verdict{overflow-wrap:anywhere}
+  .model-note{margin:0 0 16px;padding:10px 14px;border:1px solid var(--line-soft,rgba(0,0,0,.12));border-radius:9px;background:var(--surface-2,#F1EFE8);color:var(--ink-2,#3B3934);font-size:13px}
+  .ctls{gap:8px;margin:0 0 10px;align-items:stretch}.ctl{min-width:225px;flex:1 1 225px;gap:7px}.ctl-actions{display:flex;flex:2 1 440px;flex-wrap:wrap;gap:7px;align-items:center}.ctl-actions button{min-height:44px;padding:6px 11px;white-space:nowrap}input[type=range]{width:min(100%,220px);min-height:36px}
+  .card,.metric{min-width:0}.metrics{grid-template-columns:repeat(auto-fit,minmax(165px,1fr))}.metric .val{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .svg-scroll{max-width:100%;overflow-x:auto;overflow-y:hidden;padding-bottom:2px}.svg-scroll>svg{display:block;width:680px;min-width:680px;max-width:none;height:auto;overflow:visible}.svg-scroll>svg text{font-family:"Times New Roman","Microsoft YaHei","PingFang SC",serif!important}
+  @media(min-width:621px){.svg-scroll>svg{margin:0 auto}}
+  math[display="block"]{display:block math}.wbk-formula{max-width:100%}
+  @media print{.ctls,#themeBtn,.wbk-float-tools,a[href*="physics-courseware"]{display:none!important}}
+  @media(max-width:620px){body{padding:1.25rem .75rem 3rem}.wrap{max-width:100%}.card{padding:1rem}.ctls,.ctl-actions{display:grid;grid-template-columns:1fr}.ctl,.ctl-actions{min-width:0;width:100%}.ctl-actions button{width:100%}input[type=range]{width:100%}.metrics{grid-template-columns:1fr 1fr}}
+  @media(max-width:390px){.metrics{grid-template-columns:1fr}.metric .val{font-size:17px}}
 </style>
-</head>
+<style>h2[id^=part]{scroll-margin-top:84px}</style></head>
 <body>
 <!-- WBKit shell：apply 脚本注入 body 起点；交互按钮由 shell.js 幂等创建。 -->
 <a class="wbk-skip" href="#wbk-main">跳至正文</a>
 <button class="wbk-top" id="wbkTop" type="button" aria-label="返回页首" title="返回页首" hidden>↑<span>顶部</span></button>
 <div class="wbk-toast" id="wbkToast" role="status" aria-live="polite" aria-atomic="true"></div>
 <button id="themeBtn" type="button" aria-label="切换到深色模式" title="切换深色 / 浅色">深色</button>
-<a href="index.html" style="position:fixed;top:12px;right:12px;z-index:999;background:var(--tc-534AB7, #534AB7);color:var(--tc-FFFFFF, #fff);padding:7px 14px;border-radius:999px;font-size:13px;text-decoration:none;box-shadow:0 2px 8px rgba(var(--tc-shadow-rgb,0,0,0),.18);">⌂ 返回目录</a>
+<a href="index.html#return-topics-2" style="position:fixed;top:12px;right:12px;z-index:999;background:var(--tc-534AB7, #534AB7);color:var(--tc-FFFFFF, #fff);padding:7px 14px;border-radius:999px;font-size:13px;text-decoration:none;box-shadow:0 2px 8px rgba(var(--tc-shadow-rgb,0,0,0),.18);" data-home="true">← 课件目录</a>
 <div class="wrap" id="wbk-main">
-  <h1>青蛙跳船 · 人船模型题解<span class="course-credit" aria-label="课件制作 Lemin Huang">Lemin Huang</span></h1>
+  <h1>青蛙跳船 · 人船模型题解</h1>
   <p class="sub">原题重现 ｜ 交互场景模拟 ｜ 双问详解 ｜ 模型提炼与变式</p>
+  <p class="model-note"><b>模型前提</b>：系统取“青蛙+木板”，初始整体静止，水平方向外力合力为 0，故水平动量守恒；青蛙起跳初始竖直速度为 0，竖直落水时间只由支架高度和重力决定。</p>
 
-  <h2>一、原题重现</h2>
+  <h2 id="part1" >一、原题重现</h2>
   <div class="card">
     <p style="margin:0 0 8px;">在平静的水面上漂浮着一块质量 <b>M = 150 g</b> 的带有支架的木板，木板左边的支架上静静地蹲着一只质量 <b>m = 50 g</b> 的青蛙，支架高 <b>h = 20 cm</b>，支架右方的水平木板长 <b>s = 120 cm</b>。突然青蛙向右水平跳出。水的阻力不计，g 取 10 <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><msup><mi mathvariant="normal">s</mi><mn>2</mn></msup></mrow></mrow></math>。</p>
     <p style="margin:0;"><b>(1)</b> 如果青蛙相对地面跳出的初速度是 <b>0.3 <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><mi mathvariant="normal">s</mi></mrow></mrow></math></b>，则木板后退的速度是多大？<br><b>(2)</b> 如果青蛙水平跳出后<b>恰好入水</b>，则相对地面跳出的初速度至少为多少？</p>
     <div class="pit" style="margin-top:10px;">审题三要素：①"水的阻力不计" → 水平方向动量守恒；②"相对地面"的速度 → 不用换参考系；③"恰好入水" → 落点正好是木板右端边缘，这是临界条件。</div>
   </div>
 
-  <h2>二、场景模拟：调跳出速度，看落在哪里</h2>
+  <h2 id="part2" >二、场景模拟：调跳出速度，看落在哪里</h2>
   <p class="intro">青蛙落水时间由支架高度锁定：<math><mrow><mrow><mi>t</mi><mo>=</mo><msqrt><mfrac><mrow><mn>2</mn><mi>h</mi></mrow><mi>g</mi></mfrac></msqrt><mo>=</mo><mn>0.2</mn><mi mathvariant="normal">s</mi></mrow></mrow></math>，与跳出速度无关。拖动 <math><mrow><msub><mi>v</mi><mn>1</mn></msub></mrow></math>，木板同步后退，青蛙沿抛物线飞行——落点在木板右端的左边（落板上）还是右边（入水），一眼可见。</p>
   <div class="card">
     <div class="ctls">
-      <label class="ctl">跳出速度 <math><mrow><msub><mi>v</mi><mn>1</mn></msub></mrow></math> = <b id="bv">4.5</b> <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><mi mathvariant="normal">s</mi></mrow></mrow></math><input type="range" id="sv" min="0.3" max="8" step="0.1" value="4.5"></label>
-      <button id="bP03">设为第(1)问：0.3</button>
-      <button id="bP45">设为第(2)问：4.5</button>
-      <button id="bPlay">慢放动画</button>
+      <label class="ctl"><span>跳出速度 <math><mrow><msub><mi>v</mi><mn>1</mn></msub></mrow></math> = <b id="bv">4.5</b> <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><mi mathvariant="normal">s</mi></mrow></mrow></math></span><input type="range" id="sv" min="0.3" max="8" step="0.1" value="4.5" aria-label="调节青蛙相对地面跳出速度"></label>
+      <div class="ctl-actions" role="group" aria-label="场景控制"><button id="bP03" type="button">第(1)问：v₁ = 0.3 m/s</button><button id="bP45" type="button">临界状态：v₁ = 4.5 m/s</button><button id="bPlay" type="button">慢放</button><button id="bPause" type="button">暂停</button><button id="bReplay" type="button">重播</button></div>
     </div>
-    <svg id="svg1" viewBox="0 0 680 400" width="100%" role="img" aria-label="青蛙跳船场景模拟"></svg>
-    <div id="vBox" class="verdict v-edge">临界状态：恰好落在木板右端入水。</div>
+    <div class="svg-scroll"><svg id="svg1" viewBox="0 0 680 504" role="img" aria-label="青蛙跳船场景模拟"></svg></div>
+    <div id="vBox" class="verdict v-edge" aria-live="polite">临界状态：恰好落在木板右端入水。</div>
     <div class="grid metrics">
       <div class="metric"><div class="lab">飞行时间 <math><mrow><mrow><mi>t</mi><mo>=</mo><msqrt><mfrac><mrow><mn>2</mn><mi>h</mi></mrow><mi>g</mi></mfrac></msqrt></mrow></mrow></math></div><div class="val">0.20 s</div></div>
       <div class="metric"><div class="lab">蛙对地水平位移 <math><mrow><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><msub><mi>v</mi><mn>1</mn></msub><mi>t</mi></mrow></mrow></math></div><div class="val info" id="mX1">0.90 m</div></div>
@@ -612,13 +616,13 @@ html[data-theme="dark"] svg text[paint-order="stroke"] tspan{stroke:var(--wbk-tc
     </div>
   </div>
 
-  <h2>三、两问详解</h2>
+  <h2 id="part3" >三、两问详解</h2>
   <div class="card">
     <div class="sol"><b>第(1)问</b>：以水平向右为正方向，系统水平动量守恒（初动量为零）：
-    <div class="math" style="margin:6px 0;"><math><mrow><mrow><mrow><mi>m</mi><msub><mi>v</mi><mn>1</mn></msub><mo>−</mo><mi>M</mi><msub><mi>v</mi><mn>2</mn></msub></mrow><mo>=</mo><mn>0</mn><mo>→</mo><msub><mi>v</mi><mn>2</mn></msub><mo>=</mo><mrow><mfrac><mi>m</mi><mi>M</mi></mfrac><msub><mi>v</mi><mn>1</mn></msub></mrow><mo>=</mo><mrow><mfrac><mn>50</mn><mn>150</mn></mfrac><mo>×</mo><mn>0.3</mn></mrow><mo>=</mo></mrow></mrow></math> <b>0.1 <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><mi mathvariant="normal">s</mi></mrow></mrow></math></b></div>
+    <div class="math" style="margin:6px 0;"><math display="block"><mrow><mrow><mrow><mi>m</mi><msub><mi>v</mi><mn>1</mn></msub><mo>−</mo><mi>M</mi><msub><mi>v</mi><mn>2</mn></msub></mrow><mo>=</mo><mn>0</mn><mo>→</mo><msub><mi>v</mi><mn>2</mn></msub><mo>=</mo><mrow><mfrac><mi>m</mi><mi>M</mi></mfrac><msub><mi>v</mi><mn>1</mn></msub></mrow><mo>=</mo><mrow><mfrac><mn>50</mn><mn>150</mn></mfrac><mo>×</mo><mn>0.3</mn></mrow><mo>=</mo></mrow></mrow></math> <b>0.1 <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><mi mathvariant="normal">s</mi></mrow></mrow></math></b></div>
     注意 <math><mrow><msub><mi>v</mi><mn>1</mn></msub></mrow></math> 是<b>对地</b>速度，所以一步就出来了，飞行中木板向左，速率为青蛙水平分速度大小的三分之一。</div>
     <div class="sol"><b>第(2)问</b>："恰好入水"= 青蛙落地瞬间，蛙与木板右端正好相遇。
-    <div class="math" style="margin:6px 0;">竖直方向：<math><mrow><mrow><mi>t</mi><mo>=</mo><msqrt><mfrac><mrow><mn>2</mn><mi>h</mi></mrow><mi>g</mi></mfrac></msqrt></mrow></mrow></math> = √(0.04) = 0.2 s<br>
+    <div class="math" style="margin:6px 0;">竖直方向：<math><mrow><mrow><mi>t</mi><mo>=</mo><msqrt><mfrac><mrow><mn>2</mn><mi>h</mi></mrow><mi>g</mi></mfrac></msqrt></mrow></mrow></math> = <math><mrow><msqrt><mfrac><mn>4</mn><mn>100</mn></mfrac></msqrt></mrow></math> = 0.2 s<br>
     水平方向（动量守恒两边同乘 t，变成位移关系）：<math><mrow><mrow><mrow><mi>m</mi><mo>·</mo><msub><mi>x</mi><mn>1</mn></msub></mrow><mo>=</mo><mrow><mi>M</mi><mo>·</mo><msub><mi>x</mi><mn>2</mn></msub></mrow><mo>，</mo><mtext>且 </mtext><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mi>s</mi><mo>=</mo><mn>1.2</mn><mi mathvariant="normal">m</mi></mrow></mrow></math><br>
     解得 <math><mrow><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><mrow><mfrac><mi>M</mi><mrow><mi>m</mi><mo>+</mo><mi>M</mi></mrow></mfrac><mo>·</mo><mi>s</mi></mrow><mo>=</mo><mn>0.9</mn><mi mathvariant="normal">m</mi><mo>，</mo><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mn>0.3</mn><mi mathvariant="normal">m</mi></mrow></mrow></math><br>
     <math><mrow><mrow><msub><msub><mi>v</mi><mn>1</mn></msub><mtext>min</mtext></msub><mo>=</mo><mfrac><msub><mi>x</mi><mn>1</mn></msub><mi>t</mi></mfrac><mo>=</mo><mfrac><mn>0.9</mn><mn>0.2</mn></mfrac><mo>=</mo></mrow></mrow></math> <b>4.5 <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><mi mathvariant="normal">s</mi></mrow></mrow></math></b></div>
@@ -626,82 +630,78 @@ html[data-theme="dark"] svg text[paint-order="stroke"] tspan{stroke:var(--wbk-tc
     <div class="pit">易错点：列成 <math><mrow><mrow><mi>s</mi><mo>=</mo><msub><mi>v</mi><mn>1</mn></msub><mi>t</mi></mrow></mrow></math>（忘了木板在退）→ 得 <math><mrow><mrow><msub><mi>v</mi><mn>1</mn></msub><mo>=</mo><mn>6</mn><mi mathvariant="normal">m</mi><mo>/</mo><mi mathvariant="normal">s</mi></mrow></mrow></math>，错。木板不是静止的，相对位移 s 要由"蛙的位移 + 板的位移"共同分摊。</div>
   </div>
 
-  <h2>四、模型提炼：位移比关系</h2>
+  <h2 id="part4" >四、模型提炼：位移比关系</h2>
   <p class="intro">把第(2)问的方程"两边乘 t"这一步看透，就得到了人船模型的灵魂——<b>速度关系升级为位移关系</b>：</p>
   <div class="card">
-    <svg id="svg2" viewBox="0 0 680 130" width="100%" role="img" aria-label="人船模型位移比"></svg>
+    <div class="svg-scroll"><svg id="svg2" viewBox="0 0 680 170" role="img" aria-label="人船模型位移比"></svg></div>
     <div class="key"><b>人船模型三件套</b>：① 系统初始静止，某方向动量守恒：m<math><mrow><msub><mi>v</mi><mn>1</mn></msub></mrow></math> = M<math><mrow><msub><mi>v</mi><mn>2</mn></msub></mrow></math>；<br>② 对同一时间段把各瞬间的位移增量累加（匀速时可直接乘 t）：m·<math><mrow><msub><mi>x</mi><mn>1</mn></msub></mrow></math> = M·<math><mrow><msub><mi>x</mi><mn>2</mn></msub></mrow></math>（位移与质量成<b>反比</b>）；<br>③ 几何约束：<math><mrow><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mi>L</mi></mrow></mrow></math>（相对距离）。<br>
     本题：<math><mrow><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>:</mo><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mi>M</mi><mo>:</mo><mi>m</mi><mo>=</mo><mn>3</mn><mo>:</mo><mn>1</mn></mrow></mrow></math>，所以蛙分得 <math><mrow><mrow><mrow><mfrac><mn>3</mn><mn>4</mn></mfrac><mo>×</mo><mn>1.2</mn><mi mathvariant="normal">m</mi></mrow><mo>=</mo><mn>0.9</mn><mi mathvariant="normal">m</mi></mrow></mrow></math>。</div>
     <div class="pit">变式提醒（玩具蛙桌面版）：若青蛙蹲在<b>小车中点</b>的支架上跳向桌面，几何约束变为 <math><mrow><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mfrac><mi>L</mi><mn>2</mn></mfrac></mrow></mrow></math>，其余完全一样——换汤不换药，只有约束方程在变。</div>
   </div>
 
-  <p class="foot">青蛙跳船题解课件 · 配合《动量守恒定律课件》人船模型模块使用</p>
+  <p class="foot">青蛙跳船题解课件 · 配合《动量守恒定律课件》人船模型模块使用 · Lemin Huang</p>
 </div>
 
-<script>
-(function(){
-const g=i=>document.getElementById(i);
-const M=0.15,m=0.05,h=0.2,sg=10,T=0.2,S=1.2,SC=180,WY=320,XL0=200;
-let raf=null,t0=null,dur=1300;
-function draw(p){
-const v=+g('sv').value;
-const x1=v*T*p,x2=(m/M)*v*T*p;
-const topY=WY-h*SC;
-const bL=XL0-x2*SC,bR=XL0+(S-x2)*SC;
-const fx=XL0+v*(T*p)*SC,fy=topY+0.5*sg*(T*p)*(T*p)*SC;
-let d='<defs><marker id="a6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#888780" stroke-width="1.5" stroke-linecap="round"/></marker><marker id="aB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#185FA5" stroke-width="1.5" stroke-linecap="round"/></marker><marker id="aR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#A32D2D" stroke-width="1.5" stroke-linecap="round"/></marker></defs>';
-d+='<rect x="20" y="'+WY+'" width="640" height="26" fill="#E6F1FB"/>';
-d+='<line x1="20" y1="'+WY+'" x2="660" y2="'+WY+'" stroke="#85B7EB" stroke-width="1.5"/>';
-d+='<rect x="'+(XL0)+'" y="'+(WY-6)+'" width="'+(S*SC)+'" height="8" fill="none" stroke="#B4B2A9" stroke-width="0.5" stroke-dasharray="4 3"/>';
-d+='<rect x="'+bL+'" y="'+(WY-6)+'" width="'+(S*SC)+'" height="8" rx="3" fill="#B4B2A9" stroke="#5F5E5A" stroke-width="0.5"/>';
-d+='<rect x="'+bL+'" y="'+topY+'" width="10" height="'+(WY-6-topY)+'" fill="#888780"/>';
-let tp='';
-for(let i=0;i<=40;i++){const tt=T*p*i/40;tp+=(i?'L':'M')+(XL0+v*tt*SC)+','+(topY+0.5*sg*tt*tt*SC)+' ';}
-d+='<path d="'+tp+'" fill="none" stroke="#185FA5" stroke-width="1.5" stroke-dasharray="5 4"/>';
-d+='<circle cx="'+(XL0)+'" cy="'+topY+'" r="7" fill="#534AB7"/>';
-d+='<circle cx="'+fx+'" cy="'+Math.min(fy,WY-4)+'" r="7" fill="#534AB7" stroke="#3C3489" stroke-width="1"/>';
-d+='<line x1="'+bR+'" y1="'+(topY-30)+'" x2="'+bR+'" y2="'+WY+'" stroke="#A32D2D" stroke-width="1.5" stroke-dasharray="5 4"/>';
-d+='<text x="'+(bR)+'" y="'+(topY-38)+'" font-size="12" fill="#791F1F" text-anchor="middle">木板右端（现位置）</text>';
-d+='<line x1="'+XL0+'" y1="'+(WY+52)+'" x2="'+(XL0+x1*SC)+'" y2="'+(WY+52)+'" stroke="#185FA5" stroke-width="2" marker-end="url(#aB)"/>';
-d+='<text x="'+(XL0+x1*SC/2)+'" y="'+(WY+70)+'" font-size="12" fill="#0C447C" text-anchor="middle">蛙位移 x₁ = '+x1.toFixed(2)+' m</text>';
-d+='<line x1="'+XL0+'" y1="'+(WY+14)+'" x2="'+bL+'" y2="'+(WY+14)+'" stroke="#A32D2D" stroke-width="2" marker-end="url(#aR)"/>';
-d+='<text x="'+(bL-8)+'" y="'+(WY+32)+'" font-size="12" fill="#791F1F" text-anchor="end">板退 x₂ = '+x2.toFixed(2)+' m</text>';
-d+='<text x="40" y="'+(topY-10)+'" font-size="12" fill="#5F5E5A">支架高 h = 0.2 m → 决定飞行时间 t = 0.2 s</text>';
-g('svg1').innerHTML=d;
-}
-function info(){
-const v=+g('sv').value;
-const x1=v*T,x2=(m/M)*v*T,rel=x1+x2;
-g('bv').textContent=v.toFixed(1);
-g('mX1').textContent=x1.toFixed(2)+' m';g('mX2').textContent=x2.toFixed(2)+' m';
-g('mRel').textContent=rel.toFixed(2)+' m';topicSetReadout('mV2', ((m/M)*v).toFixed(2), true);
-const vb=g('vBox');
-if(Math.abs(rel-S)<1e-9){vb.className='verdict v-edge';vb.textContent='临界状态：相对位移恰好 1.2 m，青蛙擦着木板右端入水——这正是第(2)问。';}
-else if(rel<1.2){vb.className='verdict v-on';vb.textContent='落在木板上：相对位移 '+rel.toFixed(2)+' m < s = 1.2 m，距木板右端还差 '+(1.2-rel).toFixed(2)+' m。';}
-else{vb.className='verdict v-off';vb.textContent='落入水中：相对位移 '+rel.toFixed(2)+' m > s = 1.2 m，飞出木板右端 '+(rel-1.2).toFixed(2)+' m。';}
-}
-function upd(){if(raf)cancelAnimationFrame(raf),raf=null;draw(1);info();}
-function play(){
-if(raf)cancelAnimationFrame(raf);
-t0=null;
-function fr(ts){if(!t0)t0=ts;const p=Math.min((ts-t0)/dur,1);draw(p);if(p<1){raf=requestAnimationFrame(fr);}else{raf=null;info();}}
-raf=requestAnimationFrame(fr);
-}
-g('sv').addEventListener('input',upd);
-g('bP03').addEventListener('click',()=>{g('sv').value=0.3;upd();});
-g('bP45').addEventListener('click',()=>{g('sv').value=4.5;upd();});
-g('bPlay').addEventListener('click',play);
-upd();
-})();
-(function(){
-let s='<rect x="40" y="18" width="450" height="34" rx="6" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>';
-s+='<text x="265" y="40" font-size="13" fill="#0C447C" text-anchor="middle">蛙的位移 x₁ = M/(m+M) × s = 0.9 m（占 3/4）</text>';
-s+='<rect x="490" y="18" width="150" height="34" rx="6" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>';
-s+='<text x="565" y="40" font-size="13" fill="#791F1F" text-anchor="middle">板 x₂ = 0.3 m</text>';
-s+='<text x="40" y="86" font-size="13" fill="#2C2C2A">位移比 = 质量反比：x₁ : x₂ = M : m = 150 : 50 = 3 : 1，总相对位移 s = 1.2 m 按 3:1 分摊。</text>';
-s+='<text x="40" y="112" font-size="12" fill="#5F5E5A">轻的一方分到的位移大——青蛙越轻、木板越重，达到同样相对位移所需的蛙对地水平位移越大。</text>';
-document.getElementById('svg2').innerHTML=s;
-})();
+<script id="t08-physics-js">
+(function () {
+  'use strict';
+  var M=.15,m=.05,h=.20,g=10,S=1.20,T=Math.sqrt(2*h/g),ratio=m/M,VCRIT=S/(T*(1+ratio));
+  var SC=180,WY=318,XL0=210,TOP=WY-h*SC,DUR=1400,raf=null,progress=1,playing=false,startAt=0;
+  function q(id){return document.getElementById(id);}
+  function f(n){return Number(n).toFixed(2);}
+  function marker(id,c){return '<marker id="'+id+'" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="'+c+'" stroke-width="1.5" stroke-linecap="round"/></marker>';}
+  function ruler(x1,x2,y,c,mid,label){var lo=Math.min(x1,x2),hi=Math.max(x1,x2),t='',i,x;if(hi-lo<.01)return '<text x="30" y="'+(y-10)+'" font-size="13" fill="'+c+'">'+label+'</text>';for(i=0;i<=4;i++){x=lo+(hi-lo)*i/4;t+='<line x1="'+x+'" y1="'+(y-5)+'" x2="'+x+'" y2="'+(y+5)+'" stroke="'+c+'" stroke-width="1"/>';}return '<line x1="'+x1+'" y1="'+y+'" x2="'+x2+'" y2="'+y+'" stroke="'+c+'" stroke-width="2" marker-end="url(#'+mid+')"/>'+t+'<text x="30" y="'+(y-10)+'" font-size="13" fill="'+c+'">'+label+'</text>';}
+  function draw(p){
+    var v=q('sv')?Number(q('sv').value):VCRIT,x1=v*T*p,x2=ratio*v*T*p,fx=XL0+x1*SC,bL=XL0-x2*SC,bR=bL+S*SC,fy=TOP+.5*g*Math.pow(T*p,2)*SC,path='',i,tt,d;
+    p=Math.max(0,Math.min(1,Number(p)||0));
+    for(i=0;i<=48;i++){tt=T*p*i/48;path+=(i?'L':'M')+(XL0+v*tt*SC)+','+(TOP+.5*g*tt*tt*SC)+' ';}
+    d='<defs>'+marker('t08b','#185FA5')+marker('t08r','#A32D2D')+marker('t08p','#534AB7')+'</defs>';
+    d+='<rect x="18" y="10" width="416" height="95" rx="8" fill="#FFFFFF" fill-opacity=".94" stroke="#E2DFD6"/>';
+    d+='<text x="30" y="29" font-size="14" font-weight="600" fill="#2C2C2A">标记说明</text>';
+    d+='<circle cx="40" cy="50" r="7" fill="none" stroke="#534AB7" stroke-width="2"/><text x="54" y="55" font-size="13" fill="#2C2C2A">空心点：起跳点 / 原支架 O₀</text>';
+    d+='<circle cx="258" cy="50" r="7" fill="#534AB7"/><text x="272" y="55" font-size="13" fill="#2C2C2A">实心点：运动中青蛙</text>';
+    d+='<text x="30" y="87" font-size="13" fill="#5F5E5A">蓝、红尺对地，紫尺以木板为参考系</text>';
+    d+='<rect x="20" y="'+WY+'" width="640" height="34" fill="#E6F1FB"/><line x1="20" y1="'+WY+'" x2="660" y2="'+WY+'" stroke="#85B7EB" stroke-width="1.5"/>';
+    d+='<rect x="'+XL0+'" y="'+(WY-6)+'" width="'+(S*SC)+'" height="8" fill="none" stroke="#B4B2A9" stroke-width="1" stroke-dasharray="5 4"/>';
+    d+='<rect x="'+bL+'" y="'+(WY-6)+'" width="'+(S*SC)+'" height="8" rx="3" fill="#B4B2A9" stroke="#5F5E5A" stroke-width="1"/><rect x="'+bL+'" y="'+TOP+'" width="10" height="'+(WY-6-TOP)+'" fill="#888780"/>';
+    d+='<line x1="'+XL0+'" y1="'+(TOP-16)+'" x2="'+XL0+'" y2="'+(WY+2)+'" stroke="#888780" stroke-width="1.5" stroke-dasharray="4 4"/>';
+    d+='<line x1="'+bL+'" y1="'+(TOP-16)+'" x2="'+bL+'" y2="'+(WY+2)+'" stroke="#A32D2D" stroke-width="1.5" stroke-dasharray="4 4"/>';
+    d+='<text x="'+(XL0+7)+'" y="'+(TOP-22)+'" font-size="13" fill="#5F5E5A">原支架 O₀</text><text x="'+(bL-8)+'" y="'+(TOP-22)+'" font-size="13" text-anchor="end" fill="#A32D2D">支架 Oₜ</text>';
+    d+='<path d="'+path+'" fill="none" stroke="#185FA5" stroke-width="2" stroke-dasharray="6 4"/><circle cx="'+XL0+'" cy="'+TOP+'" r="8" fill="none" stroke="#534AB7" stroke-width="2"/><circle cx="'+fx+'" cy="'+fy+'" r="8" fill="#534AB7" stroke="#3C3489" stroke-width="1.5"/>';
+    d+='<line x1="'+bR+'" y1="'+(TOP-34)+'" x2="'+bR+'" y2="'+WY+'" stroke="#A32D2D" stroke-width="1.5" stroke-dasharray="6 4"/>';
+    d+='<line x1="'+(XL0+28)+'" y1="'+(TOP-55)+'" x2="'+(XL0+92)+'" y2="'+(TOP-55)+'" stroke="#185FA5" stroke-width="2" marker-end="url(#t08b)"/><text x="'+(XL0+98)+'" y="'+(TOP-50)+'" font-size="13" fill="#185FA5">青蛙向右</text>';
+    d+='<line x1="'+(bL+92)+'" y1="'+(TOP-78)+'" x2="'+(bL+28)+'" y2="'+(TOP-78)+'" stroke="#A32D2D" stroke-width="2" marker-end="url(#t08r)"/><text x="'+(bL+98)+'" y="'+(TOP-73)+'" font-size="13" fill="#A32D2D">木板向左</text>';
+    d+='<text x="40" y="'+(TOP-114)+'" font-size="13" fill="#5F5E5A">h = 0.20 m，飞行时间 t = '+f(T)+' s；水平方向无外力合力</text>';
+    d+=ruler(XL0,fx,374,'#185FA5','t08b','地面参考系：蛙对地位移 x₁ = '+f(x1)+' m');
+    d+=ruler(XL0,bL,420,'#A32D2D','t08r','地面参考系：木板后退 x₂ = '+f(x2)+' m');
+    d+=ruler(bL,fx,463,'#534AB7','t08p','木板参考系：蛙相对板的位移 x₁ + x₂ = '+f(x1+x2)+' m');
+    d+='<text x="40" y="490" font-size="13" fill="#5F5E5A">虚线矩形为木板原位置，实线矩形为运动后位置</text>';
+    q('svg1').innerHTML=d;
+  }
+  function info(){
+    var v=q('sv')?Number(q('sv').value):VCRIT,x1=v*T,x2=ratio*v*T,rel=x1+x2;
+    if(q('bv'))q('bv').textContent=v.toFixed(1);if(q('mX1'))q('mX1').textContent=f(x1)+' m';if(q('mX2'))q('mX2').textContent=f(x2)+' m';if(q('mRel'))q('mRel').textContent=f(rel)+' m';
+    if(window.topicSetReadout&&q('mV2'))topicSetReadout('mV2',(ratio*v).toFixed(2),true);
+    if(q('sv')){q('sv').setAttribute('aria-valuenow',String(v));q('sv').setAttribute('aria-valuetext',v.toFixed(1)+' m/s');}
+    var vb=q('vBox');if(!vb)return;
+    if(Math.abs(rel-S)<1e-6){vb.className='verdict v-edge';vb.textContent='临界状态：相对位移恰好为 1.20 m，青蛙擦着木板右端入水。';}
+    else if(rel<S){vb.className='verdict v-on';vb.textContent='落在木板上：相对位移 '+f(rel)+' m < s = 1.20 m，距右端还差 '+f(S-rel)+' m。';}
+    else{vb.className='verdict v-off';vb.textContent='落入水中：相对位移 '+f(rel)+' m > s = 1.20 m，越过右端 '+f(rel-S)+' m。';}
+  }
+  function stop(){if(raf)cancelAnimationFrame(raf);raf=null;playing=false;}
+  function update(){stop();progress=1;draw(progress);info();}
+  function frame(now){if(!playing)return;progress=Math.min(1,(now-startAt)/DUR);draw(progress);if(progress<1)raf=requestAnimationFrame(frame);else{playing=false;raf=null;info();}}
+  function start(reset){if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){update();return;}if(raf)cancelAnimationFrame(raf);if(reset||progress>=1)progress=0;playing=true;startAt=performance.now()-progress*DUR;raf=requestAnimationFrame(frame);}
+  function replay(){stop();progress=0;draw(0);info();}
+  function setV(v){if(q('sv'))q('sv').value=v;update();}
+  window.T08_MODEL={M:M,m:m,h:h,g:g,S:S,T:T,vCrit:VCRIT,calc:function(v){var x1=v*T,x2=ratio*v*T;return{v1:v,v2:ratio*v,x1:x1,x2:x2,relative:x1+x2,centerOfMassShift:(m*x1-M*x2)/(M+m)};}};
+  if(q('sv'))q('sv').addEventListener('input',update);if(q('bP03'))q('bP03').addEventListener('click',function(){setV(.3);});if(q('bP45'))q('bP45').addEventListener('click',function(){setV(VCRIT.toFixed(1));});if(q('bPlay'))q('bPlay').addEventListener('click',function(){start(false);});if(q('bPause'))q('bPause').addEventListener('click',stop);if(q('bReplay'))q('bReplay').addEventListener('click',replay);update();
+}());
+(function(){var svg=document.getElementById('svg2');if(!svg)return;var s='';
+s+='<rect x="28" y="16" width="300" height="42" rx="8" fill="#E6F1FB" stroke="#185FA5"/><text x="178" y="42" font-size="14" fill="#0C447C" text-anchor="middle">蛙：x₁ = 0.90 m（3/4）</text>';
+s+='<rect x="352" y="16" width="300" height="42" rx="8" fill="#FCEBEB" stroke="#A32D2D"/><text x="502" y="42" font-size="14" fill="#791F1F" text-anchor="middle">木板：x₂ = 0.30 m（1/4）</text>';
+s+='<text x="34" y="88" font-size="14" fill="#2C2C2A">位移比：x₁ : x₂ = M : m = 150 : 50 = 3 : 1</text><text x="34" y="114" font-size="14" fill="#2C2C2A">几何约束：x₁ + x₂ = s = 1.20 m</text>';
+s+='<text x="34" y="142" font-size="13" fill="#5F5E5A">轻的一方分到的位移较大，两段对地位移大小的和等于蛙相对板的位移。</text><text x="34" y="162" font-size="13" fill="#5F5E5A">系统初始静止，水平方向动量守恒，质心水平位移 Δx<sub>CM</sub> = 0。</text>';svg.innerHTML=s;}());
 </script>
 <script id="wb-ans-js">
 (function () {
@@ -793,7 +793,7 @@ document.getElementById('svg2').innerHTML=s;
     }
     sync();
   }
-  window.wbAnsScan = scan;
+  window.wbAnsScan = scan; window.wbAnsSetAll = function (on) { for (var i = 0; i < blocks.length; i++) { setOpen(blocks[i], on); } sync(); };
   function boot() { scan(); }
   /* 本脚本就放在 body 结束标签之前，此时 body 已可访问 —— 直接先跑一次，
      再挂 DOMContentLoaded 兜底（scan 幂等，跑两次无副作用）。
@@ -964,8 +964,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     }
     /* URL 仅用于本地验收截图，不发起请求：?theme=dark、?answers=open。 */
     try{var params=new URLSearchParams(location.search);
-      if(params.get('theme')==='dark'&&document.getElementById('themeBtn')){root.setAttribute('data-theme','dark');var themeBtn=document.getElementById('themeBtn');if(themeBtn)themeBtn.setAttribute('aria-label','切换到浅色模式');}
-      if(params.get('answers')==='open'){document.querySelectorAll('details:not(.note-fold):not(.other-note)').forEach(function(d){d.open=true;});var all=document.getElementById('wbAnsAll');if(all)all.textContent='全部收起';}
+      if(params.get('theme')==='dark'&&document.getElementById('themeBtn')){root.setAttribute('data-theme','dark');var themeBtn=document.getElementById('themeBtn');if(themeBtn){themeBtn.textContent='浅色';themeBtn.setAttribute('aria-label','切换到浅色模式');}}
+      if(params.get('answers')==='open'){if(window.wbAnsSetAll)window.wbAnsSetAll(true);document.querySelectorAll('details:not(.note-fold):not(.other-note)').forEach(function(d){d.open=true;});}
     }catch(e){}
   });
 })();

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN" class="wbk-topic">
-<head><script>try{if(localStorage.getItem('wb-courseware-theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}</script><script id="topic-readout-helper">
+<head>
+<!-- T12_PATCH: pursuit-and-meeting v1 --><script>try{if(localStorage.getItem('wb-courseware-theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}</script><script id="topic-readout-helper">
 function topicSetReadout(id, value, keepUnit) {
   var el = document.getElementById(id);
   if (!el) return;
@@ -30,7 +31,8 @@ function topicSetReadout(id, value, keepUnit) {
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>追及相遇 · 可视化课件 · Lemin Huang</title>
+<meta name="author" content="Lemin Huang">
+<title>追及相遇 · 可视化课件</title>
 <style>
   body {
     margin: 0;
@@ -176,6 +178,47 @@ html[data-theme="dark"] [stroke="#9FE1CB"]{stroke:var(--tc-9FE1CB)!important}
 html[data-theme="dark"] [fill="#B4B2A9"]{fill:var(--tc-B4B2A9)!important}
 html[data-theme="dark"] [stroke="#B4B2A9"]{stroke:var(--tc-B4B2A9)!important}
 }
+</style>
+<style id="t12-layout-patch">
+<style id="t12-layout-patch">
+/* T12 layout patch: prevent narrow cards, controls and SVG labels from colliding. */
+.wrap{max-width:960px;width:min(100%,960px);box-sizing:border-box}
+body,button,input,select,textarea{font-family:var(--wbk-font-sans,"Microsoft YaHei","PingFang SC",sans-serif)}
+.btns button{min-height:38px}
+.btns button:focus-visible{outline:3px solid var(--wbk-focus,#185FA5);outline-offset:3px}
+.card{box-sizing:border-box;overflow:visible}
+.card,.q,.note,.src,.lead,.formula,.kpi,.wb-ansbody{overflow-wrap:anywhere}
+.q{line-height:1.78}
+.formula{box-sizing:border-box;max-width:100%;overflow-x:auto;overflow-y:hidden;line-height:1.72}
+.formula math[display="block"]{display:block math;margin:0 auto;max-width:100%;text-align:center}
+.ctrls{align-items:flex-start}
+.ctl{flex:1 1 248px;min-width:0;align-items:flex-start;line-height:1.55}
+.ctl label{white-space:normal;min-width:0}
+.ctl input[type=range]{flex:1 1 132px;min-width:90px;max-width:180px;margin-top:5px}
+.ctl .val{min-width:68px;white-space:nowrap}
+@media (max-width:560px){.btns button{min-height:44px}.ctl input[type=range]{min-height:30px}}
+.rows{align-items:stretch}
+.kpi{min-width:0;box-sizing:border-box}
+svg{width:100%;height:auto;max-width:100%;overflow:visible}
+svg text{font-size:13px}
+svg text[fill="#8A8882"],svg text[fill="#8A8A84"],svg text[fill="#888780"],svg text[fill="#7A7872"]{font-size:12.5px}
+.wbk-footer{margin:10px 0 0;text-align:center;color:var(--muted,#7A7872);font-size:12.5px;line-height:1.6}
+.wb-det{margin:14px 0 2px;padding:0;border:1px solid var(--line,#E4E2DC);border-radius:9px;background:var(--surface-2,#F4F3EF)}
+.wb-det>summary{display:inline-flex;align-items:center;gap:7px;box-sizing:border-box;min-height:38px;padding:7px 12px;cursor:pointer;list-style:none;color:var(--primary-ink,#534AB7);font-size:13px;font-weight:650}
+.wb-det>summary::-webkit-details-marker{display:none}.wb-det>summary::marker{content:""}
+.wb-det>summary::before{content:"▸";font-size:11px;line-height:1}.wb-det[open]>summary::before{transform:rotate(90deg)}
+.wb-det[open]>summary{margin-bottom:2px}.wb-det>summary:focus-visible{outline:2px solid var(--primary,#534AB7);outline-offset:2px}
+.wb-ansbody{padding:2px 12px 11px;color:var(--ink-2,#55534E);font-size:13.5px;line-height:1.8}
+.wb-ansbody p{margin:5px 0}.wb-ansbody .formula{margin:8px 0;background:var(--formula-bg,#F4F3EF)}
+html[data-theme="dark"] .wb-det{background:var(--surface-2,#141D2E);border-color:var(--line-soft,rgba(255,255,255,.12))}
+html[data-theme="dark"] .wb-ansbody{color:var(--ink-2,#C6D2E5)}
+@media (max-width:700px){
+  body{padding-left:12px;padding-right:12px;padding-top:68px}
+  .card{padding:15px 13px 18px}
+  .ctl{flex-basis:100%}.ctl input[type=range]{max-width:none}
+  .kpi{flex:1 1 100%}
+}
+@media print{.wb-det{border-color:#bbb;background:#fff}.wb-det>summary{display:none!important}.wb-ansbody{display:block!important;color:#222}}
 </style>
 <!-- WBKIT:START v1.0.0 · 构建时内联 WBKit UI 与 MathML 排版；零外链 -->
 <meta name="wbk-version" content="1.0.0">
@@ -547,41 +590,30 @@ html[data-theme="dark"] svg text[paint-order="stroke"] tspan{stroke:var(--wbk-tc
 }
 </style>
 <!-- WBKIT:END -->
-<meta name="author" content="Lemin Huang">
-<style>
-.course-credit {
-  display:inline-block; white-space:nowrap; vertical-align:baseline;
-  font:italic 500 15px/1.15 Georgia, "Times New Roman", serif;
-  letter-spacing:.018em; color:inherit; border-inline-start:1px solid currentColor;
-  padding-inline-start:10px; margin-inline-start:12px;
-}
-.hero .hero-eyebrow {flex-wrap:wrap}
-.hero-eyebrow .course-credit {margin-inline-start:0; font-size:14px}
-</style>
-</head>
+<style>h2[id^=part]{scroll-margin-top:84px}</style></head>
 <body>
 <!-- WBKit shell：apply 脚本注入 body 起点；交互按钮由 shell.js 幂等创建。 -->
 <a class="wbk-skip" href="#wbk-main">跳至正文</a>
 <button class="wbk-top" id="wbkTop" type="button" aria-label="返回页首" title="返回页首" hidden>↑<span>顶部</span></button>
 <div class="wbk-toast" id="wbkToast" role="status" aria-live="polite" aria-atomic="true"></div>
 <button id="themeBtn" type="button" aria-label="切换到深色模式" title="切换深色 / 浅色">深色</button>
-<a href="index.html" style="position:fixed;top:12px;right:12px;z-index:999;background:var(--tc-534AB7, #534AB7);color:var(--tc-FFFFFF, #fff);padding:7px 14px;border-radius:999px;font-size:13px;text-decoration:none;box-shadow:0 2px 8px rgba(var(--tc-shadow-rgb,0,0,0),.18);">⌂ 返回目录</a>
+<a href="index.html#return-first-4" style="position:fixed;top:12px;right:12px;z-index:999;background:var(--tc-534AB7, #534AB7);color:var(--tc-FFFFFF, #fff);padding:7px 14px;border-radius:999px;font-size:13px;text-decoration:none;box-shadow:0 2px 8px rgba(var(--tc-shadow-rgb,0,0,0),.18);" data-home="true">← 课件目录</a>
 
-<div class="wrap" id="wbk-main">
-  <h1>追及相遇 · 可视化课件<span class="course-credit" aria-label="课件制作 Lemin Huang">Lemin Huang</span></h1>
+<main class="wrap" id="wbk-main">
+  <h1>追及相遇 · 可视化课件</h1>
   <p class="lead">① 位移关系式 <math><mrow><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><mi>Δx</mi><mo>=</mo><msub><mi>x</mi><mn>2</mn></msub></mrow></mrow></math>　② 速度相等只是极值的候选条件，还要看起终点、分段点与首次接触</p>
 
   <section class="card">
-    <h2>模块一 · 小汽车制动追大货车</h2>
+    <h2 id="part1" >模块一 · 小汽车制动追大货车</h2>
     <p class="src">题源：东莞中学松山湖学校 2025—2026 学年高一第一次段考 Q17(3)</p>
     <p class="q">小汽车以 <math><mrow><mrow><msub><mi>v</mi><mn>1</mn></msub><mo>=</mo><mn>20</mn><mi mathvariant="normal">m</mi><mo>/</mo><mi mathvariant="normal">s</mi></mrow></mrow></math> 行驶，紧急制动后经 5 s 停下（即制动加速度大小 <math><mrow><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>=</mo><mn>4</mn><mi mathvariant="normal">m</mi><mo>/</mo><msup><mi mathvariant="normal">s</mi><mn>2</mn></msup></mrow></mrow></math>）；前方 <math><mrow><mrow><msub><mi>s</mi><mn>0</mn></msub><mo>=</mo><mn>20</mn><mi mathvariant="normal">m</mi></mrow></mrow></math> 处有一大货车正以 <math><mrow><mrow><msub><mi>v</mi><mn>2</mn></msub><mo>=</mo><mn>8</mn><mi mathvariant="normal">m</mi><mo>/</mo><mi mathvariant="normal">s</mi></mrow></mrow></math> 同向匀速行驶。该路段只能通过一辆车，问两车会不会相撞？若不会，何时相距最近、最近距离是多少？</p>
     <p class="src" style="margin-top:-4px">下面四个滑块可以改这组数据 —— 改了就变成新的题：题干里的数值只对应默认（原题）情形。</p>
-    <div class="formula"><math><mrow><mrow><mi>Δs</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msub><mi>s</mi><mn>0</mn></msub><mo>+</mo><msub><mi>v</mi><mn>2</mn></msub><mi>t</mi><mo>−</mo><mrow><mo>(</mo><msub><mi>v</mi><mn>1</mn></msub><mi>t</mi><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msub><mi>a</mi><mn>1</mn></msub><msup><mi>t</mi><mn>2</mn></msup><mo>)</mo></mrow><mo>→</mo><mi>Δs</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msub><mi>a</mi><mn>1</mn></msub><msup><mi>t</mi><mn>2</mn></msup><mo>+</mo><mrow><mo>(</mo><msub><mi>v</mi><mn>2</mn></msub><mo>−</mo><msub><mi>v</mi><mn>1</mn></msub><mo>)</mo></mrow><mi>t</mi><mo>+</mo><msub><mi>s</mi><mn>0</mn></msub></mrow></mrow></math>，仅适用于制动且尚未碰撞的阶段。若 <math><mrow><msub><mi>v</mi><mn>1</mn></msub></mrow></math> > <math><mrow><msub><mi>v</mi><mn>2</mn></msub></mrow></math>，先比较相对速度降至零与首次接触的时刻</div>
+    <div class="formula"><math display="block"><mrow><mrow><mi>Δs</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msub><mi>s</mi><mn>0</mn></msub><mo>+</mo><msub><mi>v</mi><mn>2</mn></msub><mi>t</mi><mo>−</mo><mrow><mo>(</mo><msub><mi>v</mi><mn>1</mn></msub><mi>t</mi><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msub><mi>a</mi><mn>1</mn></msub><msup><mi>t</mi><mn>2</mn></msup><mo>)</mo></mrow><mo>→</mo><mi>Δs</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msub><mi>a</mi><mn>1</mn></msub><msup><mi>t</mi><mn>2</mn></msup><mo>+</mo><mrow><mo>(</mo><msub><mi>v</mi><mn>2</mn></msub><mo>−</mo><msub><mi>v</mi><mn>1</mn></msub><mo>)</mo></mrow><mi>t</mi><mo>+</mo><msub><mi>s</mi><mn>0</mn></msub></mrow></mrow></math>，仅适用于制动且尚未碰撞的阶段。若 <math><mrow><msub><mi>v</mi><mn>1</mn></msub></mrow></math> > <math><mrow><msub><mi>v</mi><mn>2</mn></msub></mrow></math>，先比较相对速度降至零与首次接触的时刻</div>
     <div class="ctrls">
-      <div class="ctl"><label>小汽车初速度 <math><mrow><msub><mi>v</mi><mn>1</mn></msub></mrow></math></label><input type="range" id="sA1" min="10" max="30" step="0.5" value="20" data-dig="1"><span class="val" id="sA1V">20.0 <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><mi mathvariant="normal">s</mi></mrow></mrow></math></span></div>
-      <div class="ctl"><label>制动加速度 <math><mrow><msub><mi>a</mi><mn>1</mn></msub></mrow></math></label><input type="range" id="sA2" min="2" max="8" step="0.1" value="4" data-dig="1"><span class="val" id="sA2V">4.0 <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><msup><mi mathvariant="normal">s</mi><mn>2</mn></msup></mrow></mrow></math></span></div>
-      <div class="ctl"><label>大货车速度 <math><mrow><msub><mi>v</mi><mn>2</mn></msub></mrow></math></label><input type="range" id="sA3" min="0" max="16" step="0.5" value="8" data-dig="1"><span class="val" id="sA3V">8.0 <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><mi mathvariant="normal">s</mi></mrow></mrow></math></span></div>
-      <div class="ctl"><label>初始间距 <math><mrow><msub><mi>s</mi><mn>0</mn></msub></mrow></math></label><input type="range" id="sA4" min="4" max="40" step="1" value="20" data-dig="0"><span class="val" id="sA4V">20 m</span></div>
+      <div class="ctl"><label for="sA1">小汽车初速度 <math><mrow><msub><mi>v</mi><mn>1</mn></msub></mrow></math></label><input type="range" id="sA1" min="10" max="30" step="0.5" value="20" data-dig="1"><span class="val" id="sA1V">20.0 <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><mi mathvariant="normal">s</mi></mrow></mrow></math></span></div>
+      <div class="ctl"><label for="sA2">制动加速度 <math><mrow><msub><mi>a</mi><mn>1</mn></msub></mrow></math></label><input type="range" id="sA2" min="2" max="8" step="0.1" value="4" data-dig="1"><span class="val" id="sA2V">4.0 <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><msup><mi mathvariant="normal">s</mi><mn>2</mn></msup></mrow></mrow></math></span></div>
+      <div class="ctl"><label for="sA3">大货车速度 <math><mrow><msub><mi>v</mi><mn>2</mn></msub></mrow></math></label><input type="range" id="sA3" min="0" max="16" step="0.5" value="8" data-dig="1"><span class="val" id="sA3V">8.0 <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><mi mathvariant="normal">s</mi></mrow></mrow></math></span></div>
+      <div class="ctl"><label for="sA4">初始间距 <math><mrow><msub><mi>s</mi><mn>0</mn></msub></mrow></math></label><input type="range" id="sA4" min="4" max="40" step="1" value="20" data-dig="0"><span class="val" id="sA4V">20 m</span></div>
     </div>
     <div class="btns">
       <button id="btnAPlay">播放</button>
@@ -594,24 +626,32 @@ html[data-theme="dark"] svg text[paint-order="stroke"] tspan{stroke:var(--wbk-tc
       <div class="kpi"><span class="k">最近距离</span><span class="v" id="kA3">—</span></div>
       <div class="kpi" id="kA4box"><span class="k">结论</span><span class="v" id="kA4">—</span></div>
     </div>
-    <p class="note">拖动 <b><math><mrow><msub><mi>s</mi><mn>0</mn></msub></mrow></math></b> 看判据如何变化。<math><mrow><msub><mi>v</mi><mn>1</mn></msub></mrow></math> ≤ <math><mrow><msub><mi>v</mi><mn>2</mn></msub></mrow></math> 时不会追上。<math><mrow><msub><mi>v</mi><mn>1</mn></msub></mrow></math> > <math><mrow><msub><mi>v</mi><mn>2</mn></msub></mrow></math> 时，临界值 <math><mrow><mrow><msub><mi>s</mi><mn>0</mn></msub><mo>=</mo><mfrac><msup><mrow><mo>(</mo><msub><mi>v</mi><mn>1</mn></msub><mo>−</mo><msub><mi>v</mi><mn>2</mn></msub><mo>)</mo></mrow><mn>2</mn></msup><mrow><mn>2</mn><msub><mi>a</mi><mn>1</mn></msub></mrow></mfrac></mrow></mrow></math>，小于它就相撞，等于它恰好接触，大于它不相撞。</p>
+    <details class="wb-det">
+      <summary>显示答案与解析</summary>
+      <div class="wb-ansbody">
+        <p>默认数据下，制动阶段的相对间距为 <math display="block"><mrow><mrow><mi>Δs</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><msub><mi>a</mi><mn>1</mn></msub><msup><mi>t</mi><mn>2</mn></msup><mo>+</mo><mrow><mo>(</mo><msub><mi>v</mi><mn>2</mn></msub><mo>−</mo><msub><mi>v</mi><mn>1</mn></msub><mo>)</mo></mrow><mi>t</mi><mo>+</mo><msub><mi>s</mi><mn>0</mn></msub></mrow></mrow></math>。速度相等时刻是候选极值点，还需和起点、停车点及首次接触逐一比较。</p>
+        <p>默认值 <b>v₁=20 m/s、v₂=8 m/s、a₁=4 m/s²、s₀=20 m</b> 给出 <b>t=3.00 s、最小间距 2.00 m</b>，因此不会相撞。临界间距为 <b>(v₁−v₂)²/(2a₁)=18 m</b>。滑块改变后，以图中的动态读数为准。</p>
+      </div>
+    </details>
+    <p class="note"><b>物理前提：</b>两车视为质点，货车保持匀速，小汽车只在制动阶段按给定加速度运动；车头与车尾首次接触即停止绘图并判定接触。拖动 <b><math><mrow><msub><mi>s</mi><mn>0</mn></msub></mrow></math></b> 看判据如何变化。<math><mrow><msub><mi>v</mi><mn>1</mn></msub></mrow></math> ≤ <math><mrow><msub><mi>v</mi><mn>2</mn></msub></mrow></math> 时不会追上。<math><mrow><msub><mi>v</mi><mn>1</mn></msub></mrow></math> > <math><mrow><msub><mi>v</mi><mn>2</mn></msub></mrow></math> 时，临界值 <math><mrow><mrow><msub><mi>s</mi><mn>0</mn></msub><mo>=</mo><mfrac><msup><mrow><mo>(</mo><msub><mi>v</mi><mn>1</mn></msub><mo>−</mo><msub><mi>v</mi><mn>2</mn></msub><mo>)</mo></mrow><mn>2</mn></msup><mrow><mn>2</mn><msub><mi>a</mi><mn>1</mn></msub></mrow></mfrac></mrow></mrow></math>，小于它就相撞，等于它恰好接触，大于它不相撞。</p>
   </section>
 
   <section class="card">
-    <h2>模块二 · 足球与运动员（有最大速度限制）</h2>
+    <h2 id="part2" >模块二 · 足球与运动员（有最大速度限制）</h2>
     <p class="src">题源：广东东莞高级中学 2025—2026 学年高一第一次教学质量检查 Q15</p>
     <p class="q">足球以 12 <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><mi mathvariant="normal">s</mi></mrow></mrow></math> 被踢出后做匀减速直线运动，加速度大小 2 <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><msup><mi mathvariant="normal">s</mi><mn>2</mn></msup></mrow></mrow></math>；同一时刻运动员由静止匀加速追赶，加速度 3 <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><msup><mi mathvariant="normal">s</mi><mn>2</mn></msup></mrow></mrow></math>，能达到的最大速度 9 <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><mi mathvariant="normal">s</mi></mrow></mrow></math>，此后只能维持这个速度 4.0 s。判断运动员能否在足球停下来之前追上它。</p>
-    <div class="formula">足球：<math><mrow><mrow><mi>v</mi><mo>=</mo><mn>12</mn><mo>−</mo><mn>2</mn><mi>t</mi></mrow></mrow></math>，6 s 停下，总位移 36 m　｜　运动员：先加速 3 s 走 13.5 m，再以 9 <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><mi mathvariant="normal">s</mi></mrow></mrow></math> 匀速，6 s 累计 40.5 m</div>
+    <div class="formula">足球速度方程：<math display="block"><mrow><mrow><mi>v</mi><mo>=</mo><mn>12</mn><mo>−</mo><mn>2</mn><mi>t</mi></mrow></mrow></math>，6 s 停下，总位移 36 m　｜　运动员：先加速 3 s 走 13.5 m，再以 9 <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><mi mathvariant="normal">s</mi></mrow></mrow></math> 匀速 3 s（到 t=6 s），累计 40.5 m</div>
+    <p class="src" style="margin-top:-4px">公式栏数值仅对应默认参数；滑块改变后，以图表和读数为准。</p>
     <div class="ctrls">
-      <div class="ctl"><label>足球初速度</label><input type="range" id="sB1" min="8" max="16" step="0.5" value="12" data-dig="1"><span class="val" id="sB1V">12.0 <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><mi mathvariant="normal">s</mi></mrow></mrow></math></span></div>
-      <div class="ctl"><label>足球加速度</label><input type="range" id="sB2" min="1" max="4" step="0.1" value="2" data-dig="1"><span class="val" id="sB2V">2.0 <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><msup><mi mathvariant="normal">s</mi><mn>2</mn></msup></mrow></mrow></math></span></div>
-      <div class="ctl"><label>运动员加速度</label><input type="range" id="sB3" min="1.5" max="5" step="0.1" value="3" data-dig="1"><span class="val" id="sB3V">3.0 <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><msup><mi mathvariant="normal">s</mi><mn>2</mn></msup></mrow></mrow></math></span></div>
+      <div class="ctl"><label for="sB1">足球初速度</label><input type="range" id="sB1" min="8" max="16" step="0.5" value="12" data-dig="1"><span class="val" id="sB1V">12.0 <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><mi mathvariant="normal">s</mi></mrow></mrow></math></span></div>
+      <div class="ctl"><label for="sB2">足球加速度</label><input type="range" id="sB2" min="1" max="4" step="0.1" value="2" data-dig="1"><span class="val" id="sB2V">2.0 <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><msup><mi mathvariant="normal">s</mi><mn>2</mn></msup></mrow></mrow></math></span></div>
+      <div class="ctl"><label for="sB3">运动员加速度</label><input type="range" id="sB3" min="1.5" max="5" step="0.1" value="3" data-dig="1"><span class="val" id="sB3V">3.0 <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><msup><mi mathvariant="normal">s</mi><mn>2</mn></msup></mrow></mrow></math></span></div>
     </div>
     <div class="btns">
       <button id="btnBPlay">播放</button>
       <button id="btnBReset">重播</button>
     </div>
-    <svg id="svgB" viewBox="0 0 680 690" width="100%" role="img" aria-label="足球与运动员的位移轴、位移时间图与速度时间图"></svg>
+    <svg id="svgB" viewBox="0 0 680 817" width="100%" role="img" aria-label="足球与运动员的位移轴、位移时间图与速度时间图"></svg>
     <div class="rows">
       <div class="kpi"><span class="k">足球停止时刻 / 位移</span><span class="v" id="kB1">—</span></div>
       <div class="kpi"><span class="k">运动员达最大速度</span><span class="v" id="kB2">—</span></div>
@@ -619,10 +659,18 @@ html[data-theme="dark"] svg text[paint-order="stroke"] tspan{stroke:var(--wbk-tc
       <div class="kpi" id="kB5box"><span class="k">追上前或已知时段内的最大间距</span><span class="v" id="kB5">—</span></div>
       <div class="kpi" id="kB4box"><span class="k">结论</span><span class="v" id="kB4">—</span></div>
     </div>
-    <p class="note">两张图要看的是同一件事：<b>本题 x–t 曲线在分段点位置和斜率均连续，变化的是加速度</b>——足球在 <math><mrow><msub><mi>t</mi><mn>1</mn></msub></mrow></math> 停下，v–t 上速度归零、x–t 上曲线转平；运动员在 <math><mrow><msub><mi>t</mi><mn>2</mn></msub></mrow></math> 达到最大速度，v–t 上转成水平线、x–t 上转为直线。
+    <details class="wb-det">
+      <summary>显示答案与解析</summary>
+      <div class="wb-ansbody">
+        <p>足球停止时刻为 <b>t₁=v₀/a</b>，运动员达到最大速度的时刻为 <b>t₂=vₘ/aₚ</b>。先比较分段点，再在首次追上前比较速度相等处和时间端点。</p>
+        <p>默认数据下，足球 6.00 s 停止并走过 36.00 m，运动员 3.00 s 达到 9.00 m/s，随后在已知时段内继续运动。动态读数给出首次追上时刻、位置以及已知时段内的最大间距。</p>
+      </div>
+    </details>
+    <p class="note"><b>物理前提：</b>两者同一时刻从同一起点出发，足球按给定匀减速直到停下，运动员达到最大速度后只在题目给出的 4.0 s 内保持匀速；超过该时段的运动不作外推。两张图要看的是同一件事：<b>本题 x–t 曲线在分段点位置和斜率均连续，变化的是加速度</b>——足球在 <math><mrow><msub><mi>t</mi><mn>1</mn></msub></mrow></math> 停下，v–t 上速度归零、x–t 上曲线转平；运动员在 <math><mrow><msub><mi>t</mi><mn>2</mn></msub></mrow></math> 达到最大速度，v–t 上转成水平线、x–t 上转为直线。
     从出发起到首次追上为止，比较两者速度可判断间距增减。若已知时间内尚未等速，最大间距取在端点。追上后的曲线按各自继续运动绘制，运动员达到极速 4 s 后的运动未知。</p>
   </section>
-</div>
+  <footer class="wbk-footer">作者：Lemin Huang</footer>
+</main>
 
 <script>
 "use strict";
@@ -664,7 +712,7 @@ function aSolve() {
   if (te <= ts) { tMin = te; minGap = 0.5 * a1 * te * te + (v2 - v1) * te + s0; }
   else { tMin = ts; minGap = 0.5 * a1 * ts * ts + (v2 - v1) * ts + s0; }
   /* 恰好临界：Δs_min 数学上为 0，两车车头↔车尾刚好挨上 —— 是"相遇/接触"，不是"撞上" */
-  if (Math.abs(minGap) < 1e-9) return { verdict: 'touch', tMin: tMin, minGap: 0, hitT: null };
+  if (Math.abs(minGap) < 1e-9) return { verdict: 'touch', tMin: tMin, minGap: 0, hitT: tMin };
   if (minGap <= 0) {
     /* 更小的根：½a₁t² + (v₂−v₁)t + s₀ = 0 */
     var D = (v2 - v1) * (v2 - v1) - 2 * a1 * s0;
@@ -755,10 +803,10 @@ function aDraw() {
   s2 += '<path d="' + d1 + '" fill="none" stroke="#185FA5" stroke-width="1.8"/>';
   s2 += '<text x="' + (TX(A.T) + 8 - 60) + '" y="' + (PX(aTruckX(A.T)) - 8) + '" font-size="12" fill="#5F5E5A">大货车</text>';
   s2 += '<text x="' + (TX(A.T) + 8 - 60) + '" y="' + (PX(aCarX(A.T)) + 16) + '" font-size="12" fill="#185FA5">小汽车</text>';
-  var tEq = s.tMin;
-  if (tEq > 0 && tEq < A.T) {
+  var tEq = (s.verdict === 'safe' || s.verdict === 'touch') && A.v1 > A.v2 ? aTEq() : null;
+  if (tEq !== null && tEq > 0 && tEq < A.T + 1e-9) {
     s2 += '<line x1="' + TX(tEq) + '" y1="' + PX(aTruckX(tEq)) + '" x2="' + TX(tEq) + '" y2="' + py0 + '" stroke="#D97706" stroke-width="1" stroke-dasharray="4 3"/>';
-    s2 += '<text x="' + (TX(tEq) + 4) + '" y="' + (py0 - 6) + '" font-size="12" fill="#D97706">v 相等 t=' + f(tEq, 1) + ' s</text>';
+    s2 += '<text x="' + (TX(tEq) + 4) + '" y="' + (py0 - 6) + '" font-size="12" fill="#D97706">v 相等 t=' + f(tEq, 1) + ' s，v=' + f(A.v2, 1) + ' m/s</text>';
   }
   s2 += '<circle cx="' + TX(A.t) + '" cy="' + PX(aCarX(A.t)) + '" r="4" fill="#185FA5"/>';
   s2 += '<circle cx="' + TX(A.t) + '" cy="' + PX(aTruckX(A.t)) + '" r="4" fill="#5F5E5A"/>';
@@ -787,7 +835,7 @@ function aDraw() {
   s2 += '<path d="' + dg + '" fill="none" stroke="#534AB7" stroke-width="2"/>';
   if (s.tMin > 0 && s.tMin <= A.T) {
     s2 += '<circle cx="' + TX(s.tMin) + '" cy="' + GY(Math.max(0, s.minGap)) + '" r="4.5" fill="' + (s.verdict === 'safe' ? '#0F6E56' : '#A32D2D') + '"/>';
-    s2 += '<text x="' + (TX(s.tMin) + 8) + '" y="' + (GY(Math.max(0, s.minGap)) - 8) + '" font-size="12" fill="' + (s.verdict === 'safe' ? '#0F6E56' : '#A32D2D') + '" paint-order="stroke" stroke="#FAFAF8" stroke-width="3">最近 ' + f(s.minGap, 2) + ' m</text>';
+    s2 += '<text text-anchor="start" x="300" y="396" font-size="12" fill="' + (s.verdict === 'safe' ? '#0F6E56' : '#A32D2D') + '" paint-order="stroke" stroke="#FAFAF8" stroke-width="3">最近 ' + f(s.minGap, 2) + ' m</text>';
   }
   s2 += '<circle cx="' + TX(A.t) + '" cy="' + GY(aGap(A.t)) + '" r="4" fill="#534AB7"/>';
   s2 += '<text x="' + px0 + '" y="' + (gy0 + 34) + '" font-size="12" fill="#8A8882">间距最小值须比较初始位置、速度相等处和端点。发生碰撞时图线截至首次接触。</text>';
@@ -877,11 +925,13 @@ function bDraw() {
   var px0 = 84, px1 = 616, py0 = 390, py1 = 215;
   var xMax = Math.max(20, Math.ceil(Math.max(bBallX(B.T), bAthX(B.T)) / 10) * 10);
   var pStepB = xMax / 5;
-  s2 += '<text x="40" y="178" font-size="13" fill="#55534E">① 位移—时间图（x–t）：两曲线各自平滑衔接，斜率等于速度</text>';
+  s2 += '<text text-anchor="start" x="42" y="156" font-size="13" fill="#55534E">① 位置—时间图　交点表示同一时刻同一位置</text>';
   var TX = function (t) { return px0 + (t / B.T) * (px1 - px0); };
   var PX = function (x) { return py0 - (Math.min(x, xMax) / xMax) * (py0 - py1); };
   s2 += '<line x1="' + px0 + '" y1="' + py0 + '" x2="' + px1 + '" y2="' + py0 + '" stroke="#D8D6D0" stroke-width="1"/>';
   s2 += '<line x1="' + px0 + '" y1="' + py0 + '" x2="' + px0 + '" y2="' + (py1 - 14) + '" stroke="#D8D6D0" stroke-width="1"/>';
+  s2 += '<text x="' + (px0 - 8) + '" y="' + (py1 - 22) + '" font-size="13" fill="#55534E" text-anchor="end">位移 x / m</text>';
+
   for (var pi = 0; pi <= 5; pi++) {
     var pv = pi * pStepB;
     var ly = PX(pv);
@@ -907,21 +957,24 @@ function bDraw() {
 
   /* 折点 1：足球停下（速度归零，曲线转平） */
   var tb = bStopT();
+  var ta = bTa();
+  var eventClose = Math.abs(tb - ta) < Math.max(1, B.T * 0.12);
   if (tb <= B.T) {
+    var ballLabelY = PX(bBallX(tb)) + (eventClose ? 30 : 18);
     s2 += '<line x1="' + TX(tb) + '" y1="' + PX(bBallX(tb)) + '" x2="' + TX(tb) + '" y2="' + py0 + '" stroke="#A32D2D" stroke-width="1" stroke-dasharray="4 3"/>';
     s2 += '<circle cx="' + TX(tb) + '" cy="' + PX(bBallX(tb)) + '" r="4.5" fill="#fff" stroke="#A32D2D" stroke-width="1.5"/>';
-    s2 += '<text x="' + (TX(tb) - 10) + '" y="' + (PX(bBallX(tb)) + 18) + '" font-size="12" fill="#A32D2D" text-anchor="end" paint-order="stroke" stroke="#FAFAF8" stroke-width="3">折点① 足球停下 t=' + f(tb, 2) + ' s</text>';
+    s2 += '<text text-anchor="start" x="136" y="197" font-size="12" fill="#A32D2D"  paint-order="stroke" stroke="#FAFAF8" stroke-width="3">分段点① 足球停下 t=' + f(tb, 2) + ' s</text>';
   }
   /* 折点 2：运动员达最大速度（加速段结束、转为匀速） */
-  var ta = bTa();
   if (ta <= B.T) {
+    var athleteLabelY = PX(bAthX(ta)) - (eventClose ? 30 : 10);
     s2 += '<line x1="' + TX(ta) + '" y1="' + PX(bAthX(ta)) + '" x2="' + TX(ta) + '" y2="' + py0 + '" stroke="#0F6E56" stroke-width="1" stroke-dasharray="4 3"/>';
     s2 += '<circle cx="' + TX(ta) + '" cy="' + PX(bAthX(ta)) + '" r="4.5" fill="#fff" stroke="#0F6E56" stroke-width="1.5"/>';
-    s2 += '<text x="' + (TX(ta) - 8) + '" y="' + (PX(bAthX(ta)) - 10) + '" font-size="12" fill="#0F6E56" text-anchor="end" paint-order="stroke" stroke="#FAFAF8" stroke-width="3">折点② 达最大速度 t=' + f(ta, 2) + ' s</text>';
+    s2 += '<text text-anchor="start" x="390" y="197" font-size="12" fill="#0F6E56"  paint-order="stroke" stroke="#FAFAF8" stroke-width="3">分段点② 达最大速度 t=' + f(ta, 2) + ' s</text>';
   }
   if (r.tHit !== null && r.tHit <= B.T) {
     s2 += '<circle cx="' + TX(r.tHit) + '" cy="' + PX(bAthX(r.tHit)) + '" r="4.5" fill="#534AB7"/>';
-    s2 += '<text x="' + (TX(r.tHit) + 8) + '" y="' + (PX(bAthX(r.tHit)) - 10) + '" font-size="12" fill="#534AB7" paint-order="stroke" stroke="#FAFAF8" stroke-width="3">追上 t=' + f(r.tHit, 2) + ' s</text>';
+    s2 += '<text text-anchor="start" x="399" y="155" font-size="12" fill="#534AB7" paint-order="stroke" stroke="#FAFAF8" stroke-width="3">追上 t=' + f(r.tHit, 2) + ' s</text>';
   }
   s2 += '<circle cx="' + TX(B.t) + '" cy="' + PX(bBallX(B.t)) + '" r="4" fill="#A32D2D"/>';
   s2 += '<circle cx="' + TX(B.t) + '" cy="' + PX(bAthX(B.t)) + '" r="4" fill="#0F6E56"/>';
@@ -929,13 +982,15 @@ function bDraw() {
   s2 += '<text x="' + px1 + '" y="' + (py0 + 36) + '" font-size="13" fill="#55534E" text-anchor="end">时间 t / s</text>';
 
   /* ---------- 面板3：速度—时间图 ---------- */
-  var qx0 = 84, qx1 = 616, qy0 = 600, qy1 = 470;
+  var qx0 = 84, qx1 = 616, qy0 = 649, qy1 = 514;
   var vTop = Math.max(10, Math.ceil(Math.max(B.vb, B.vm) / 5) * 5);
   var QX = function (t) { return qx0 + (t / B.T) * (qx1 - qx0); };
   var VY = function (v) { return qy0 - (v / vTop) * (qy0 - qy1); };
-  s2 += '<text x="40" y="448" font-size="13" fill="#55534E">② 速度—时间图（v–t）：交点对应追上前相对速度变号</text>';
+  s2 += '<text text-anchor="start" x="42" y="469" font-size="13" fill="#55534E">② 速度—时间图　比较交点两侧的速度，判断间距变化</text>';
   s2 += '<line x1="' + qx0 + '" y1="' + qy0 + '" x2="' + qx1 + '" y2="' + qy0 + '" stroke="#D8D6D0" stroke-width="1"/>';
   s2 += '<line x1="' + qx0 + '" y1="' + qy0 + '" x2="' + qx0 + '" y2="' + (qy1 - 14) + '" stroke="#D8D6D0" stroke-width="1"/>';
+  s2 += '<text x="' + (qx0 - 8) + '" y="' + (qy1 - 22) + '" font-size="13" fill="#55534E" text-anchor="end">速度 v / (m/s)</text>';
+
   for (var vi = 1; vi <= 4; vi++) {
     var vv2 = vTop * vi / 4, vy = VY(vv2);
     s2 += '<line x1="' + qx0 + '" y1="' + vy + '" x2="' + qx1 + '" y2="' + vy + '" stroke="#EFEEE9" stroke-width="0.5"/>';
@@ -956,28 +1011,30 @@ if(tb<B.T)s2+='<line x1="'+QX(tb)+'" x2="'+QX(B.T)+'" y1="'+VY(0)+'" y2="'+VY(0)
   if (holdEnd < B.T) s2 += '<line x1="' + QX(holdEnd) + '" y1="' + VY(B.vm) + '" x2="' + QX(B.T) + '" y2="' + VY(B.vm) + '" stroke="#0F6E56" stroke-width="2" stroke-dasharray="4 3"/>';
   /* 折点 */
   if (tb <= B.T) {
+    var ballVLabelY = VY(0) - (eventClose ? 30 : 8);
     s2 += '<line x1="' + QX(tb) + '" y1="' + VY(0) + '" x2="' + QX(tb) + '" y2="' + qy1 + '" stroke="#A32D2D" stroke-width="1" stroke-dasharray="4 3"/>';
     s2 += '<circle cx="' + QX(tb) + '" cy="' + VY(0) + '" r="4.5" fill="#fff" stroke="#A32D2D" stroke-width="1.5"/>';
-    s2 += '<text x="' + (QX(tb) - 12) + '" y="' + (VY(0) - 8) + '" font-size="12" fill="#A32D2D" text-anchor="end" paint-order="stroke" stroke="#FAFAF8" stroke-width="3">折点① 足球停下 t=' + f(tb, 2) + ' s</text>';
+    s2 += '<text text-anchor="start" x="82" y="722" font-size="12" fill="#A32D2D"  paint-order="stroke" stroke="#FAFAF8" stroke-width="3">分段点① 足球停下 t=' + f(tb, 2) + ' s</text>';
   }
   if (ta <= B.T) {
+    var athleteVLabelY = VY(B.vm) - (eventClose ? 48 : 9);
     s2 += '<circle cx="' + QX(ta) + '" cy="' + VY(B.vm) + '" r="4.5" fill="#fff" stroke="#0F6E56" stroke-width="1.5"/>';
-    s2 += '<text x="' + (QX(ta) + 8) + '" y="' + (VY(B.vm) - 9) + '" font-size="12" fill="#0F6E56" paint-order="stroke" stroke="#FAFAF8" stroke-width="3">折点② 达最大速度 ' + f(B.vm, 1) + ' m/s</text>';
+    s2 += '<text text-anchor="start" x="363" y="722" font-size="12" fill="#0F6E56" paint-order="stroke" stroke="#FAFAF8" stroke-width="3">分段点② 达最大速度 ' + f(B.vm, 1) + ' m/s</text>';
   }
   if (veq) {
     s2 += '<line x1="' + QX(veq.t) + '" y1="' + VY(veq.v) + '" x2="' + QX(veq.t) + '" y2="' + qy0 + '" stroke="#534AB7" stroke-width="1" stroke-dasharray="3 3"/>';
     s2 += '<circle cx="' + QX(veq.t) + '" cy="' + VY(veq.v) + '" r="4.5" fill="#534AB7"/>';
-    s2 += '<text x="' + (QX(veq.t) - 8) + '" y="' + (VY(veq.v) + 18) + '" font-size="12" fill="#534AB7" text-anchor="end" paint-order="stroke" stroke="#FAFAF8" stroke-width="3">速度相等 t=' + f(veq.t, 2) + ' s，v=' + f(veq.v, 1) + '</text>';
+    s2 += '<text text-anchor="start" x="82" y="758" font-size="12" fill="#534AB7"  paint-order="stroke" stroke="#FAFAF8" stroke-width="3">速度相等 t=' + f(veq.t, 2) + ' s，v=' + f(veq.v, 1) + ' m/s</text>';
   }
   if (r.tHit !== null && r.tHit <= B.T) {
     s2 += '<line x1="' + QX(r.tHit) + '" y1="' + qy0 + '" x2="' + QX(r.tHit) + '" y2="' + (qy1 + 12) + '" stroke="#534AB7" stroke-width="1" stroke-dasharray="3 3"/>';
-    s2 += '<text x="' + (QX(r.tHit) + 4) + '" y="' + (qy1 + 10) + '" font-size="12" fill="#534AB7">追上 ' + f(r.tHit, 2) + ' s</text>';
+    s2 += '<text text-anchor="start" x="363" y="758" font-size="12" fill="#534AB7">追上 t=' + f(r.tHit, 2) + ' s，x=' + f(bAthX(r.tHit), 1) + ' m</text>';
   }
   s2 += '<circle cx="' + QX(B.t) + '" cy="' + VY(bBallV(B.t)) + '" r="4" fill="#A32D2D"/>';
   s2 += '<circle cx="' + QX(B.t) + '" cy="' + VY(bAthV(B.t)) + '" r="4" fill="#0F6E56"/>';
-  s2 += '<text x="' + qx0 + '" y="' + (qy0 + 36) + '" font-size="12" fill="#534AB7">t = ' + f(B.t, 2) + ' s　v足=' + f(bBallV(B.t), 1) + '　v员=' + f(bAthV(B.t), 1) + '</text>';
+  s2 += '<text x="' + qx0 + '" y="' + (qy0 + 36) + '" font-size="12" fill="#534AB7">t = ' + f(B.t, 2) + ' s　v足=' + f(bBallV(B.t), 1) + ' m/s　v员=' + f(bAthV(B.t), 1) + ' m/s' + '</text>';
   s2 += '<text x="' + qx1 + '" y="' + (qy0 + 36) + '" font-size="13" fill="#55534E" text-anchor="end">时间 t / s</text>';
-  s2 += '<text x="40" y="' + (qy0 + 66) + '" font-size="12" fill="#8A8882">足球是一条降到零的直线；运动员是「斜线 + 水平线」，两线交点即速度相等处</text>';
+  s2 += '<text x="40" y="' + (qy0 + 148) + '" font-size="12" fill="#8A8882">足球是「下降直线 + 停下后的零速水平段」；运动员是「斜线 + 水平线」，两线交点即速度相等处</text>';
 
   $('svgB').innerHTML = s2;
 
@@ -1208,7 +1265,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     }
     /* URL 仅用于本地验收截图，不发起请求：?theme=dark、?answers=open。 */
     try{var params=new URLSearchParams(location.search);
-      if(params.get('theme')==='dark'&&document.getElementById('themeBtn')){root.setAttribute('data-theme','dark');var themeBtn=document.getElementById('themeBtn');if(themeBtn)themeBtn.setAttribute('aria-label','切换到浅色模式');}
+      if(params.get('theme')==='dark'&&document.getElementById('themeBtn')){root.setAttribute('data-theme','dark');var themeBtn=document.getElementById('themeBtn');if(themeBtn){themeBtn.textContent='浅色';themeBtn.setAttribute('aria-label','切换到浅色模式');}}
       if(params.get('answers')==='open'){document.querySelectorAll('details:not(.note-fold):not(.other-note)').forEach(function(d){d.open=true;});var all=document.getElementById('wbAnsAll');if(all)all.textContent='全部收起';}
     }catch(e){}
   });

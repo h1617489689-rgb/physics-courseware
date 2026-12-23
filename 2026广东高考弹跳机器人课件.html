@@ -29,8 +29,9 @@ function topicSetReadout(id, value, keepUnit) {
 }
 </script>
 <meta charset="UTF-8">
+<meta name="author" content="Lemin Huang">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>2026广东高考 · 弹跳机器人摆锤挡板模型可视化课件 · Lemin Huang</title>
+<title>2026广东高考 · 弹跳机器人摆锤挡板模型可视化课件</title>
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; padding: 2rem 1rem 4rem; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: var(--tc-FAFAF8, #FAFAF8); color: var(--tc-2C2C2A, #2C2C2A); font-size: 14px; line-height: 1.6; }
@@ -564,45 +565,62 @@ html[data-theme="dark"] svg text[paint-order="stroke"] tspan{stroke:var(--wbk-tc
 }
 </style>
 <!-- WBKIT:END -->
-<meta name="author" content="Lemin Huang">
-<style>
-.course-credit {
-  display:inline-block; white-space:nowrap; vertical-align:baseline;
-  font:italic 500 15px/1.15 Georgia, "Times New Roman", serif;
-  letter-spacing:.018em; color:inherit; border-inline-start:1px solid currentColor;
-  padding-inline-start:10px; margin-inline-start:12px;
+
+<style id="t02-patch-css">
+/* T02 layout patch: preserve the WBKit 16 / 17.5 / 19 px font cycle. */
+.wbk-topic .wrap{width:min(100%,860px);max-width:860px;}
+.wbk-topic .card,.wbk-topic .sol,.wbk-topic .key,.wbk-topic .pit,.wbk-topic .phase,
+.wbk-topic .intro,.wbk-topic p{overflow-wrap:anywhere;word-break:break-word;}
+.wbk-topic .card{overflow:visible;}
+.wbk-topic .ctls{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px 14px;align-items:end;}
+.wbk-topic .ctl{min-width:0;max-width:100%;line-height:1.5;}
+.wbk-topic .ctl input[type=range]{width:100%;min-width:0;}
+.wbk-topic .ctls button{min-height:38px;min-width:0;white-space:normal;}
+.t02-observation{margin:10px 0 4px;padding:10px 12px;border-left:4px solid var(--tc-185FA5,#185FA5);border-radius:0 8px 8px 0;background:var(--tc-E6F1FB,#E6F1FB);font-size:13px;line-height:1.75;overflow-wrap:anywhere;}
+.t02-observation math{font-size:1em;}
+#svg1{display:block;width:100%;height:auto;max-width:100%;overflow:visible;}
+#svg1 text{font-family:"Microsoft YaHei","PingFang SC","Times New Roman",serif;font-size:12px!important;}
+#svg1 .viz-title{font-size:12px!important;font-weight:500;}
+#svg1 .viz-label{font-size:11.5px!important;}
+#svg1 .viz-legend{font-size:11px!important;}
+#svg1 .viz-ground{font-size:11.5px!important;font-weight:500;}
+#svg1 .viz-overlap{font-size:11.5px!important;font-weight:600;}
+@media (max-width:560px){
+  .wbk-topic .ctls{grid-template-columns:1fr 1fr;gap:10px;}
+  .wbk-topic .ctls button{min-height:42px;}
+  .t02-observation{font-size:12.5px;}
 }
-.hero .hero-eyebrow {flex-wrap:wrap}
-.hero-eyebrow .course-credit {margin-inline-start:0; font-size:14px}
+@media (max-width:390px){.wbk-topic .ctls{grid-template-columns:1fr;}}
+@media print{.t02-observation{background:transparent;border-color:#185FA5;}.wbk-topic .ctls{display:none!important;}}
 </style>
-</head>
+<style>h2[id^=part]{scroll-margin-top:84px}</style></head>
 <body>
 <!-- WBKit shell：apply 脚本注入 body 起点；交互按钮由 shell.js 幂等创建。 -->
 <a class="wbk-skip" href="#wbk-main">跳至正文</a>
 <button class="wbk-top" id="wbkTop" type="button" aria-label="返回页首" title="返回页首" hidden>↑<span>顶部</span></button>
 <div class="wbk-toast" id="wbkToast" role="status" aria-live="polite" aria-atomic="true"></div>
 <button id="themeBtn" type="button" aria-label="切换到深色模式" title="切换深色 / 浅色">深色</button>
-<a href="index.html" style="position:fixed;top:12px;right:12px;z-index:999;background:var(--tc-534AB7, #534AB7);color:var(--tc-FFFFFF, #fff);padding:7px 14px;border-radius:999px;font-size:13px;text-decoration:none;box-shadow:0 2px 8px rgba(var(--tc-shadow-rgb,0,0,0),.18);">⌂ 返回目录</a>
+<a href="index.html#return-topics-5" style="position:fixed;top:12px;right:12px;z-index:999;background:var(--tc-534AB7, #534AB7);color:var(--tc-FFFFFF, #fff);padding:7px 14px;border-radius:999px;font-size:13px;text-decoration:none;box-shadow:0 2px 8px rgba(var(--tc-shadow-rgb,0,0,0),.18);" data-home="true">← 课件目录</a>
 <div class="wrap" id="wbk-main">
-  <h1>2026 广东高考 · 弹跳机器人（摆锤挡板模型）<span class="course-credit" aria-label="课件制作 Lemin Huang">Lemin Huang</span></h1>
+  <h1>2026 广东高考 · 弹跳机器人（摆锤挡板模型）</h1>
   <p class="sub">双摆锤反向上摆 → 撞挡板共速 → 整体竖直上抛 → 落地外壳骤停、摆锤分离，四段拆解</p>
 
-  <h2>一、原题重现（2026 · 广东高考）</h2>
+  <h2 id="part1" >一、原题重现（2026 · 广东高考）</h2>
   <div class="card">
-    <p style="margin:0 0 8px;">如图是一种弹跳机器人跳跃原理的示意图。水平横轴过球心 O 点与外壳固定，外壳上的两挡板位于过 O 点的水平线上。两质量均为 <b>m = 1 kg</b> 的摆锤，由长均为 <b>R = 0.4 m</b> 的不可伸长轻绳悬挂于轴上的 O 点。初始时刻，两摆锤同时以水平初速度 <b><math><mrow><msub><mi>v</mi><mn>0</mn></msub></mrow></math> = 4 <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><mi mathvariant="normal">s</mi></mrow></mrow></math></b> 从最低点向相反方向摆动，直至与两挡板发生碰撞。碰撞时间极短，随后带动外壳以共同速度竖直向上运动。机器人到达最高点后落回地面瞬间，外壳立即静止，两摆锤速度不变，与挡板分离，继续向下运动。已知机器人（含摆锤）总质量 <b>M = 4 kg</b>，g 取 10 <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><msup><mi mathvariant="normal">s</mi><mn>2</mn></msup></mrow></mrow></math>，忽略空气阻力，摆锤可视为质点。求：</p>
+    <p style="margin:0 0 8px;">如图是一种弹跳机器人跳跃原理的示意图。本页下方全过程动画沿用该正面观察面。水平横轴过球心 O 点与外壳固定，外壳上的两挡板位于过 O 点的水平线上。两质量均为 <b>m = 1 kg</b> 的摆锤，由长均为 <b>R = 0.4 m</b> 的不可伸长轻绳悬挂于轴上的 O 点。初始时刻，两摆锤同时以水平初速度 <b><math><mrow><msub><mi>v</mi><mn>0</mn></msub></mrow></math> = 4 <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><mi mathvariant="normal">s</mi></mrow></mrow></math></b> 从最低点向相反方向摆动，直至与两挡板发生碰撞。碰撞时间极短，随后带动外壳以共同速度竖直向上运动。机器人到达最高点后落回地面瞬间，外壳立即静止，两摆锤速度不变，与挡板分离，继续向下运动。已知机器人（含摆锤）总质量 <b>M = 4 kg</b>，g 取 10 <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><msup><mi mathvariant="normal">s</mi><mn>2</mn></msup></mrow></mrow></math>，忽略空气阻力，摆锤可视为质点。求：</p>
     <p style="margin:0;"><b>(1)</b> 摆锤与挡板碰撞后瞬间，机器人的动能 <math><msub><mi>E</mi><mi>k</mi></msub></math>；<br><b>(2)</b> 机器人外壳上升的最大高度 h；<br><b>(3)</b> 从摆锤开始运动到第一次外壳达静止过程中的机械能损失 <math><mrow><mrow><mi>Δ</mi><mi>E</mi></mrow></mrow></math>。</p>
     <div class="key" style="margin-top:10px;">审题三抓手：①上摆过程<b>只有重力做功，机械能守恒</b>（不能用动量）；②碰撞瞬间内力 ≫ 重力，且两摆锤在挡板处速度均<b>竖直向上</b>——系统动量守恒；③落地瞬间"外壳立即静止"意味着<b>外壳的动能一次性损失</b>，摆锤速度不变继续下摆——全过程损失 = 碰撞损失 + 落地损失。</div>
   </div>
 
-  <h2>二、全过程模拟</h2>
-  <p class="intro">已按原题参数预置。可分段播放：阶段一外壳固定在初始位置、摆锤从最低点沿壳壁做圆周运动；阶段二~四各自从该阶段的初始状态开始。也可点"播放全过程"连续演示。默认 16 倍慢放，可用滑块调节。</p>
+  <h2 id="part2" >二、全过程模拟</h2>
+  <p class="intro">已按原题参数预置。可分段播放：阶段一外壳底缘与地面接触、轴心 O 固定，左右摆锤从最低点沿壳壁反向摆升；阶段二挡板与摆锤在 O 等高处短时接触；阶段三外壳离地并与摆锤共同上抛；阶段四外壳底缘再次接触地面后立即静止，摆锤保持瞬时速度并与挡板分离。也可点"播放全过程"连续演示。默认 16× 慢放，滑块数值越大播放越慢。</p>
   <div class="card">
     <div class="ctls">
       <label class="ctl">初速度 <math><mrow><msub><mi>v</mi><mn>0</mn></msub></mrow></math> = <b id="bv0">4.0</b> <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><mi mathvariant="normal">s</mi></mrow></mrow></math><input type="range" id="sv0" min="2.5" max="8" step="0.5" value="4"></label>
       <label class="ctl">摆锤质量 m = <b id="bm">1.0</b> kg<input type="range" id="sm" min="0.5" max="2" step="0.5" value="1"></label>
       <label class="ctl">总质量 M = <b id="bM">4.0</b> kg<input type="range" id="sM" min="3" max="8" step="0.5" value="4"></label>
       <label class="ctl">绳长 R = <b id="bR">0.40</b> m<input type="range" id="sR" min="0.3" max="0.6" step="0.05" value="0.4"></label>
-      <label class="ctl">慢放倍数 = <b id="bp">16</b>×<input type="range" id="sp" min="4" max="30" step="2" value="16"></label>
+      <label class="ctl">慢放倍率（越大越慢） <b id="bp">16</b>×<input type="range" id="sp" min="4" max="30" step="2" value="16" aria-label="慢放倍率，数值越大播放越慢"></label>
       <button id="bStd">恢复原题参数</button>
       <button id="bP1">阶段一 · 摆升</button>
       <button id="bP2">阶段二 · 碰撞</button>
@@ -610,7 +628,10 @@ html[data-theme="dark"] svg text[paint-order="stroke"] tspan{stroke:var(--wbk-tc
       <button id="bP4">阶段四 · 分离下摆</button>
       <button id="bAll">播放全过程</button>
     </div>
-    <div id="phBox" class="phase">四阶段：①双摆锤克服重力反向摆升 ②挡板处碰撞共速 ③整体竖直上抛-回落 ④外壳骤停，摆锤分离下摆</div>
+    <div id="phBox" class="phase" role="status" aria-live="polite">四阶段：①双摆锤克服重力反向摆升 ②挡板处碰撞共速 ③整体竖直上抛-回落 ④外壳骤停，摆锤分离下摆</div>
+<div class="t02-observation" role="note">
+      <b>观察面与接触条件</b>　图示采用机器人正面观察面，左右摆锤在同一平面内反向运动。最低点时两摆锤的正面投影重合，摆锤仍在壳体内部且高于地面；摆锤按质点处理，只有外壳底缘接触地面。轴心 <math><mi>O</mi></math> 是支承点，挡板与 <math><mi>O</mi></math> 等高。外壳半径只用于示意比例，不参与物理计算。外壳底缘接触地面时取 <math><mi>y</mi><mo>=</mo><mn>0</mn></math>，腾空阶段底缘离开地面。
+    </div>
     <svg id="svg1" viewBox="0 0 680 460" width="100%" role="img" aria-label="弹跳机器人全过程模拟"></svg>
     <div class="grid metrics">
       <div class="metric"><div class="lab">碰挡板前摆锤速度 v</div><div class="val info" id="mV">2.83 <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><mi mathvariant="normal">s</mi></mrow></mrow></math></div></div>
@@ -622,7 +643,7 @@ html[data-theme="dark"] svg text[paint-order="stroke"] tspan{stroke:var(--wbk-tc
     </div>
   </div>
 
-  <h2>三、四阶段拆解</h2>
+  <h2 id="part3" >三、四阶段拆解</h2>
   <div class="card">
   <svg viewBox="0 0 680 210" width="100%" role="img" aria-label="四阶段流程图">
     <rect x="14" y="30" width="150" height="120" rx="12" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
@@ -655,30 +676,30 @@ html[data-theme="dark"] svg text[paint-order="stroke"] tspan{stroke:var(--wbk-tc
   </svg>
   </div>
 
-  <h2>四、分问详解（按原题参数，动画位移按画面缩放）</h2>
+  <h2 id="part4" >四、分问详解（按原题参数，动画位移按画面缩放）</h2>
   <div class="card">
     <div class="sol"><b>(1) 碰撞后机器人的动能。</b>先看单摆上摆（机械能守恒，以最低点为零势能面）：
-    <div class="math" style="margin:6px 0;"><math><mrow><mrow><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>m</mi><msup><msub><mi>v</mi><mn>0</mn></msub><mn>2</mn></msup><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup><mo>+</mo><mi>m</mi><mi>g</mi><mi>R</mi></mrow></mrow></mrow></math> → <math><mrow><mrow><mi>v</mi><mo>=</mo><msqrt><mrow><msup><msub><mi>v</mi><mn>0</mn></msub><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>g</mi><mi>R</mi></mrow></msqrt></mrow></mrow></math> = <math><mrow><mrow><msqrt><mrow><mn>16</mn><mo>−</mo><mn>8</mn></mrow></msqrt></mrow></mrow></math> = <math><mrow><mrow><mn>2</mn><msqrt><mn>2</mn></msqrt><mi mathvariant="normal">m</mi><mo>/</mo><mi mathvariant="normal">s</mi></mrow></mrow></math></div>
+    <div class="math" style="margin:6px 0;"><math display="block"><mrow><mrow><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>m</mi><msup><msub><mi>v</mi><mn>0</mn></msub><mn>2</mn></msup><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup><mo>+</mo><mi>m</mi><mi>g</mi><mi>R</mi></mrow></mrow></mrow></math> → <math><mrow><mrow><mi>v</mi><mo>=</mo><msqrt><mrow><msup><msub><mi>v</mi><mn>0</mn></msub><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>g</mi><mi>R</mi></mrow></msqrt></mrow></mrow></math> = <math><mrow><mrow><msqrt><mrow><mn>16</mn><mo>−</mo><mn>8</mn></mrow></msqrt></mrow></mrow></math> = <math><mrow><mrow><mn>2</mn><msqrt><mn>2</mn></msqrt><mi mathvariant="normal">m</mi><mo>/</mo><mi mathvariant="normal">s</mi></mrow></mrow></math></div>
     关键：摆锤到达挡板（水平位置）时，速度沿圆弧切线方向，即<b>竖直向上</b>。碰撞时间极短，内力 ≫ 重力，系统动量守恒（两摆锤速度同向，可直接代数相加）：
-    <div class="math" style="margin:6px 0;"><math><mrow><mrow><mn>2</mn><mi>m</mi><mi>v</mi><mo>=</mo><mi>M</mi><msub><mi>v</mi><mn>1</mn></msub><mo>→</mo><msub><mi>v</mi><mn>1</mn></msub><mo>=</mo><mfrac><mrow><mn>2</mn><mo>×</mo><mn>1</mn><mo>×</mo><mn>2</mn><msqrt><mn>2</mn></msqrt></mrow><mn>4</mn></mfrac><mo>=</mo><msqrt><mn>2</mn></msqrt><mi mathvariant="normal">m</mi><mo>/</mo><mi mathvariant="normal">s</mi></mrow></mrow></math><br><math><msub><mi>E</mi><mi>k</mi></msub></math> = <math><mrow><mrow><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>M</mi><msup><msub><mi>v</mi><mn>1</mn></msub><mn>2</mn></msup></mrow></mrow></mrow></math> = <math><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></math>×4×2 = <b>4 J</b></div></div>
+    <div class="math" style="margin:6px 0;"><math display="block"><mrow><mrow><mn>2</mn><mi>m</mi><mi>v</mi><mo>=</mo><mi>M</mi><msub><mi>v</mi><mn>1</mn></msub><mo>→</mo><msub><mi>v</mi><mn>1</mn></msub><mo>=</mo><mfrac><mrow><mn>2</mn><mo>×</mo><mn>1</mn><mo>×</mo><mn>2</mn><msqrt><mn>2</mn></msqrt></mrow><mn>4</mn></mfrac><mo>=</mo><msqrt><mn>2</mn></msqrt><mi mathvariant="normal">m</mi><mo>/</mo><mi mathvariant="normal">s</mi></mrow></mrow></math><br><math><msub><mi>E</mi><mi>k</mi></msub></math> = <math><mrow><mrow><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>M</mi><msup><msub><mi>v</mi><mn>1</mn></msub><mn>2</mn></msup></mrow></mrow></mrow></math> = <math><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></math>×4×2 = <b>4 J</b></div></div>
     <div class="sol"><b>(2) 外壳上升的最大高度。</b>整体竖直上抛，只受重力：
-    <div class="math" style="margin:6px 0;"><math><mrow><mrow><mi>h</mi><mo>=</mo><mfrac><msup><msub><mi>v</mi><mn>1</mn></msub><mn>2</mn></msup><mrow><mn>2</mn><mi>g</mi></mrow></mfrac><mo>=</mo><mfrac><mn>2</mn><mn>20</mn></mfrac><mo>=</mo></mrow></mrow></math> <b>0.1 m</b></div></div>
+    <div class="math" style="margin:6px 0;"><math display="block"><mrow><mrow><mi>h</mi><mo>=</mo><mfrac><msup><msub><mi>v</mi><mn>1</mn></msub><mn>2</mn></msup><mrow><mn>2</mn><mi>g</mi></mrow></mfrac><mo>=</mo><mfrac><mn>2</mn><mn>20</mn></mfrac><mo>=</mo></mrow></mrow></math> <b>0.1 m</b></div></div>
     <div class="sol"><b>(3) 全过程机械能损失。</b>方法一（首尾作差）：初态只有双摆动能（最低点为零势能面）：<math><mrow><msub><mi>E</mi><mn>0</mn></msub></mrow></math> = <math><mrow><mrow><mrow><mn>2</mn><mo>×</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>m</mi><msup><msub><mi>v</mi><mn>0</mn></msub><mn>2</mn></msup></mrow><mo>=</mo><mn>16</mn><mi mathvariant="normal">J</mi></mrow></mrow></math>。末态取外壳刚落地静止的瞬间。两摆锤仍在轴的高度，速度向下，大小为 <math><mrow><msub><mi>v</mi><mn>1</mn></msub></mrow></math>。外壳前后等高，摆锤的机械能为 <math><mrow><mrow><mrow><mi>m</mi><msup><msub><mi>v</mi><mn>1</mn></msub><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>m</mi><mi>g</mi><mi>R</mi></mrow></mrow></mrow></math> = 2 J + 8 J = 10 J。其后下摆仅供延伸观察。
-    <div class="math" style="margin:6px 0;"><math><mrow><mrow><mi>ΔE</mi><mo>=</mo><mn>16</mn><mo>−</mo><mn>10</mn><mo>=</mo></mrow></mrow></math> <b>6 J</b></div>
+    <div class="math" style="margin:6px 0;"><math display="block"><mrow><mrow><mi>ΔE</mi><mo>=</mo><mn>16</mn><mo>−</mo><mn>10</mn><mo>=</mo></mrow></mrow></math> <b>6 J</b></div>
     方法二（分段算损失）：碰撞损失 = <math><mrow><mrow><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>·</mo><mn>2</mn><mi>m</mi><msup><mi>v</mi><mn>2</mn></msup><mo>−</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>M</mi><msup><msub><mi>v</mi><mn>1</mn></msub><mn>2</mn></msup></mrow></mrow></mrow></math> = 8 − 4 = 4 J；落地损失 = <math><mrow><mrow><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>M</mi><msup><msub><mi>v</mi><mn>1</mn></msub><mn>2</mn></msup></mrow></mrow></mrow></math> − <math><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></math>·2m·<math><mrow><msubsup><mi>v</mi><mn>1</mn><mn>2</mn></msubsup></mrow></math> = <math><mrow><mrow><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>(</mo><mi>M</mi><mo>−</mo><mn>2</mn><mi>m</mi><mo>)</mo><msup><msub><mi>v</mi><mn>1</mn></msub><mn>2</mn></msup></mrow></mrow></mrow></math> = 2 J；合计 6 J ✓ 两种方法互相验证。</div>
     <div class="key">为什么挡板处速度是竖直向上的？摆锤做圆周运动，速度沿切线——在水平位置（与 O 等高）切线恰好竖直。这一步判断错了，动量守恒式里就不能把 2mv 直接写在一起，整题崩盘。</div>
   </div>
 
-  <h2>五、易错点与检验</h2>
+  <h2 id="part5" >五、易错点与检验</h2>
   <div class="card">
     <div class="pit">上摆阶段用动量守恒：摆锤受绳的拉力和重力，单摆系统合外力不为零，<b>动量不守恒</b>——只有机械能守恒可用。"守恒"与"损失"的分界线是碰撞和落地两个瞬间。</div>
-    <div class="pit">动量守恒式写成 2mv = (M−2m)<math><mrow><msub><mi>v</mi><mn>1</mn></msub></mrow></math>：碰后共速的是<b>整个机器人</b>（外壳 + 两摆锤），右边质量是总质量 M，不是外壳质量 M−2m。外壳质量只在算落地损失时才单独出现。</div>
+    <div class="pit">碰撞阶段的正确动量守恒式是 <math><mrow><mn>2</mn><mi>m</mi><mi>v</mi><mo>=</mo><mi>M</mi><msub><mi>v</mi><mn>1</mn></msub></mrow></math>：碰后共速的是<b>整个机器人</b>（外壳 + 两摆锤）。外壳质量 <math><mrow><mi>M</mi><mo>−</mo><mn>2</mn><mi>m</mi></mrow></math> 只在计算落地损失时单独出现。</div>
     <div class="pit">第(3)问漏掉落地损失：题目里"外壳立即静止"六个字就是提示<b>外壳动能全部损失</b>（这里 2 J）。只算碰撞损失得 4 J 是最常见的半对答案。</div>
     <div class="pit">认为摆锤落到最低点速度就是 <math><mrow><msub><mi>v</mi><mn>1</mn></msub></mrow></math>：分离后下摆过程重力继续做正功，最低点速度 <math><mrow><mrow><msub><mi>v</mi><mn>2</mn></msub><mo>=</mo><msqrt><mrow><msup><msub><mi>v</mi><mn>1</mn></msub><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>g</mi><mi>R</mi></mrow></msqrt></mrow></mrow></math> = <math><mrow><mrow><msqrt><mn>10</mn></msqrt></mrow></mrow></math> &gt; <math><mrow><msub><mi>v</mi><mn>1</mn></msub></mrow></math>——机械能守恒，不是速度不变。</div>
     <div class="key">结果合理性检验：v = 2√2 &lt; <math><mrow><msub><mi>v</mi><mn>0</mn></msub></mrow></math> ✓（上摆要克服重力）；<math><mrow><msub><mi>v</mi><mn>1</mn></msub></mrow></math> = √2 &lt; v ✓（完全非弹性碰撞必损失动能）；h = 0.1 m &gt; 0 ✓（确实跳起来了）；<math><mrow><mrow><mi>Δ</mi><mi>E</mi></mrow></mrow></math> = 6 J 恰等于两处损失之和 ✓。考场上两句话检验，稳。</div>
   </div>
 
-  <p class="foot">2026 广东高考 · 弹跳机器人（摆锤挡板模型） · 动画与计算均在本地运行</p>
+  <p class="foot">2026 广东高考 · 弹跳机器人（摆锤挡板模型） · 动画与计算均在本地运行 · 作者 Lemin Huang</p>
 </div>
 
 <script>
@@ -708,40 +729,51 @@ return {ok,v,vc,Ek,h,dE,shell};
 }
 function draw(dyn){
 const c=calc();
-const R=P.R*SC,gy=428;
+const gy=428;
+ const liftScale=Math.min(1,(350-2*Math.max(P.R*SC+24,108))/Math.max(1,c.h*SC));
+const ropePx=P.R*SC,shellPx=Math.max(ropePx+24,108);
 const dyPix=(dyn&&dyn.dyPix)||0;
-const oy=gy-R-dyPix;
+const oy=gy-shellPx-dyPix;
 const flash=dyn&&dyn.flash,th=dyn?dyn.th:0;
-let s='<defs><marker id="a9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round"/></marker></defs>';
+const atGround=dyPix<=0.5,atLowest=Math.abs(th)<0.04,atBoard=Math.abs(th-HP)<0.04;
+let s='<defs><marker id="a9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round"/></marker><clipPath id="aboveGround"><rect x="0" y="0" width="680" height="'+gy+'"/></clipPath></defs>';
 s+='<line x1="130" y1="'+gy+'" x2="550" y2="'+gy+'" stroke="#5F5E5A" stroke-width="2"/>';
+s+='<text class="viz-ground" x="558" y="'+(gy-7)+'" fill="#5F5E5A">地面</text>';
+s+='<text class="viz-ground" x="340" y="'+(gy+20)+'" fill="#5F5E5A" text-anchor="middle">'+(atGround?'外壳底缘：接触地面':'外壳：离开地面')+'</text>';
 for(let x=142;x<550;x+=20){s+='<line x1="'+x+'" y1="'+gy+'" x2="'+(x-9)+'" y2="'+(gy+10)+'" stroke="#B4B2A9" stroke-width="1"/>';}
-s+='<circle cx="340" cy="'+oy+'" r="'+R+'" fill="#EDEBE4" stroke="'+(flash?'#E24B4A':'#5F5E5A')+'" stroke-width="1.5"/>';
-s+='<path d="M340 '+(oy+R)+' A'+R+' '+R+' 0 0 1 '+(340-R)+' '+oy+'" fill="none" stroke="#E8B58C" stroke-width="1.5" stroke-dasharray="4 4"/>';
-s+='<path d="M340 '+(oy+R)+' A'+R+' '+R+' 0 0 0 '+(340+R)+' '+oy+'" fill="none" stroke="#E8B58C" stroke-width="1.5" stroke-dasharray="4 4"/>';
-s+='<rect x="317" y="'+(oy-R-20)+'" width="46" height="17" rx="4" fill="#B4B2A9" stroke="#5F5E5A" stroke-width="1"/>';
-s+='<circle cx="331" cy="'+(oy-R-11.5)+'" r="2.5" fill="#5F5E5A"/><circle cx="349" cy="'+(oy-R-11.5)+'" r="2.5" fill="#5F5E5A"/>';
-s+='<line x1="'+(340-R)+'" y1="'+(oy-10)+'" x2="'+(340-R)+'" y2="'+(oy+10)+'" stroke="#A32D2D" stroke-width="4" stroke-linecap="round"/>';
-s+='<line x1="'+(340+R)+'" y1="'+(oy-10)+'" x2="'+(340+R)+'" y2="'+(oy+10)+'" stroke="#A32D2D" stroke-width="4" stroke-linecap="round"/>';
-const blx=340-R*Math.sin(th),brx=340+R*Math.sin(th),by=oy+R*Math.cos(th);
+s+='<circle cx="340" cy="'+oy+'" r="'+shellPx+'" fill="#EDEBE4" stroke="'+(flash?'#E24B4A':'#5F5E5A')+'" stroke-width="1.5"/>';
+s+='<path d="M340 '+(oy+ropePx)+' A'+ropePx+' '+ropePx+' 0 0 1 '+(340-ropePx)+' '+oy+'" fill="none" stroke="#E8B58C" stroke-width="1.5" stroke-dasharray="4 4"/>';
+s+='<path d="M340 '+(oy+ropePx)+' A'+ropePx+' '+ropePx+' 0 0 0 '+(340+ropePx)+' '+oy+'" fill="none" stroke="#E8B58C" stroke-width="1.5" stroke-dasharray="4 4"/>';
+s+='<rect x="317" y="'+(oy-shellPx-20)+'" width="46" height="17" rx="4" fill="#B4B2A9" stroke="#5F5E5A" stroke-width="1"/>';
+s+='<circle cx="331" cy="'+(oy-shellPx-11.5)+'" r="2.5" fill="#5F5E5A"/><circle cx="349" cy="'+(oy-shellPx-11.5)+'" r="2.5" fill="#5F5E5A"/>';
+s+='<line x1="'+(340-shellPx+16)+'" y1="'+(oy-9)+'" x2="'+(340-ropePx+8)+'" y2="'+(oy-9)+'" stroke="#A32D2D" stroke-width="4" stroke-linecap="round"/>';
+s+='<line x1="'+(340+ropePx-8)+'" y1="'+(oy-9)+'" x2="'+(340+shellPx-16)+'" y2="'+(oy-9)+'" stroke="#A32D2D" stroke-width="4" stroke-linecap="round"/>';
+const blx=340-ropePx*Math.sin(th),brx=340+ropePx*Math.sin(th),by=oy+ropePx*Math.cos(th);
 s+='<line x1="340" y1="'+oy+'" x2="'+blx+'" y2="'+by+'" stroke="#5F5E5A" stroke-width="1"/>';
 s+='<line x1="340" y1="'+oy+'" x2="'+brx+'" y2="'+by+'" stroke="#5F5E5A" stroke-width="1"/>';
 s+='<circle cx="340" cy="'+oy+'" r="2.5" fill="#888780"/>';
-s+='<circle cx="'+blx+'" cy="'+by+'" r="9" fill="#E2834A" stroke="#A32D2D" stroke-width="1.5"/>';
-s+='<circle cx="'+brx+'" cy="'+by+'" r="9" fill="#E2834A" stroke="#A32D2D" stroke-width="1.5"/>';
+s+='<text class="viz-label" x="364" y="'+(oy-10)+'" fill="#5F5E5A">支承点</text>';
+s+='<circle cx="'+blx+'" cy="'+by+'" r="9" fill="#E2834A" stroke="#A32D2D" stroke-width="1.5" clip-path="url(#aboveGround)"/>';
+s+='<circle cx="'+brx+'" cy="'+by+'" r="9" fill="#E2834A" stroke="#A32D2D" stroke-width="1.5" clip-path="url(#aboveGround)"/>';
 s+='<text x="350" y="'+(oy-8)+'" font-size="13" fill="#2C2C2A">O</text>';
-const ly1=Math.round(oy-R*0.55);
-s+='<text x="196" y="'+(ly1+4)+'" font-size="13" fill="#5F5E5A" text-anchor="end">外壳</text>';
-s+='<line x1="200" y1="'+ly1+'" x2="'+(340-Math.round(R*0.83))+'" y2="'+ly1+'" stroke="#888780" stroke-width="1"/>';
-s+='<text x="196" y="'+(oy-10)+'" font-size="13" fill="#5F5E5A" text-anchor="end">挡板</text>';
-s+='<line x1="200" y1="'+(oy-14)+'" x2="'+(340-R-3)+'" y2="'+(oy-8)+'" stroke="#888780" stroke-width="1"/>';
-s+='<text x="200" y="'+(by+4)+'" font-size="13" fill="#5F5E5A" text-anchor="end">摆锤</text>';
+const ly1=Math.round(oy-shellPx*0.55);
+s+='<text class="viz-label" x="196" y="'+(ly1+4)+'" fill="#5F5E5A" text-anchor="end">壳体</text>';
+s+='<line x1="200" y1="'+ly1+'" x2="'+(340-Math.round(shellPx*0.83))+'" y2="'+ly1+'" stroke="#888780" stroke-width="1"/>';
+s+='<text class="viz-label" x="196" y="'+(oy-10)+'" fill="#5F5E5A" text-anchor="end">挡板（与 O 等高）</text>';
+s+='<line x1="200" y1="'+(oy-20)+'" x2="'+(340-ropePx-4)+'" y2="'+(oy-9)+'" stroke="#888780" stroke-width="1"/>';
 s+='<line x1="204" y1="'+by+'" x2="'+(blx-11)+'" y2="'+by+'" stroke="#888780" stroke-width="1"/>';
-if(!dyn){s+='<text x="470" y="80" font-size="13" fill="#5F5E5A" text-anchor="middle">点上方阶段按钮分段播放，或"播放全过程"</text>';}
-if(dyn&&dyn.phase===1){s+='<text x="470" y="80" font-size="14" fill="#0C447C" text-anchor="middle" font-weight="500">阶段一：双摆反向摆升，机械能守恒 v² = v₀² − 2gR(1−cosθ)</text>';}
-if(dyn&&dyn.phase===2){s+='<text x="470" y="80" font-size="14" fill="#A32D2D" text-anchor="middle" font-weight="500">碰撞瞬间：2mv = Mv₁，动能损失，机器人获得向上共速</text>';}
-if(dyn&&dyn.phase===3){s+='<text x="470" y="80" font-size="14" fill="#085041" text-anchor="middle" font-weight="500">阶段三：整体竖直上抛，h = v₁²/2g = '+c.h.toFixed(2)+' m</text>';}
-if(dyn&&dyn.phase===4){s+='<text x="470" y="80" font-size="14" fill="#534AB7" text-anchor="middle" font-weight="500">落地：外壳立即静止（动能全损），摆锤速度不变、分离</text>';}
-if(dyn&&dyn.phase===5){s+='<text x="470" y="80" font-size="14" fill="#3C3489" text-anchor="middle" font-weight="500">阶段四：摆锤分离下摆（机械能守恒），外壳保持静止</text>';}
+if(atLowest){s+='<text class="viz-overlap" x="470" y="'+(gy-22)+'" fill="#A32D2D" text-anchor="middle">最低点：左右摆锤投影重合</text>';}
+else if(atBoard){s+='<text class="viz-label" x="470" y="'+(gy-38)+'" fill="#A32D2D" text-anchor="middle">挡板接触：摆锤与 O 等高</text>';}
+s+='<text class="viz-legend" x="600" y="112" fill="#5F5E5A" text-anchor="middle">正面观察面：左右摆锤同平面</text>';
+s+='<text class="viz-legend" x="600" y="130" fill="#5F5E5A" text-anchor="middle">橙点摆锤，虚线为两条轨迹</text>';
+if(c.ok){s+='<text x="27" y="62" font-size="14" fill="#0C447C">碰后共速 '+c.vc.toFixed(2)+' m/s</text><text x="27" y="88" font-size="14" fill="#085041">上升高度 '+c.h.toFixed(3)+' m</text>'}
+ if(dyn&&dyn.phase===3&&liftScale<1)s+='<text x="28" y="114" fill="#854F0B" font-size="13">上升距离压缩显示</text>';
+ if(!dyn){s+='<text class="viz-title" x="340" y="29" fill="#5F5E5A" text-anchor="middle">点上方阶段按钮分段播放，或"播放全过程"</text>';}
+if(dyn&&dyn.phase===1){s+='<text class="viz-title" x="340" y="29" fill="#0C447C" text-anchor="middle" font-weight="500">阶段一：双摆反向摆升，机械能守恒 v² = v₀² − 2gR(1−cosθ)</text>';}
+if(dyn&&dyn.phase===2){s+='<text class="viz-title" x="340" y="29" fill="#A32D2D" text-anchor="middle" font-weight="500">碰撞瞬间：挡板下侧接触，2mv = Mv₁；忽略地面冲量，碰后立即离地</text>';}
+if(dyn&&dyn.phase===3){s+='<text class="viz-title" x="340" y="29" fill="#085041" text-anchor="middle" font-weight="500">阶段三：整体竖直上抛，h = v₁²/2g = '+c.h.toFixed(2)+' m</text>';}
+if(dyn&&dyn.phase===4){s+='<text class="viz-title" x="340" y="29" fill="#534AB7" text-anchor="middle" font-weight="500">落地：外壳立即静止（动能全损），摆锤保持瞬时速度并与水平挡板分离</text>';}
+if(dyn&&dyn.phase===5){s+='<text class="viz-title" x="340" y="29" fill="#3C3489" text-anchor="middle" font-weight="500">阶段四：摆锤分离下摆（机械能守恒），外壳保持静止</text>';}
 g('svg1').innerHTML=s;
 }
 function stop(){if(anim){cancelAnimationFrame(anim);anim=null;}}
@@ -749,7 +781,7 @@ function start(st){
 stop();
 const c=calc();
 if(!c.ok){g('phBox').className='phase run';g('phBox').textContent=c.shell<=0.001?'外壳质量 M − 2m = '+c.shell.toFixed(1)+' kg ≤ 0，需 M > 2m；当前无法起跳。':(Math.abs(P.v0*P.v0-2*G*P.R)<1e-9?'v₀² = 2gR，摆锤恰到挡板且速度为零；当前无法起跳。':'v₀² < 2gR，摆锤到不了挡板；当前无法起跳。');return;}
-const vc=c.vc,k=Math.min(1,100/Math.max(20,c.h*SC)),SLOW=+g('sp').value||16,F1=900,F2=900;
+const vc=c.vc,k=Math.min(1,(350-2*Math.max(P.R*SC+24,108))/Math.max(1,c.h*SC)),SLOW=+g('sp').value||16,F1=900,F2=900;
 let last=null,phase,th=0,tau=0,flashT=0;
 if(st===0||st===1){phase='up';th=0;}
 else if(st===2){phase='f1';th=HP;}
@@ -762,14 +794,14 @@ const dt=Math.min(50,ts-last);last=ts;
 const sdt=dt/1000/SLOW;
 if(phase==='up'){
 for(let i=0;i<6;i++){const w=Math.sqrt(Math.max(0,P.v0*P.v0-2*G*P.R*(1-Math.cos(th))))/P.R;th+=w*sdt/6;}
-g('phBox').className='phase run';g('phBox').textContent='阶段一：外壳固定在初始位置，双摆锤从最低点沿壳壁做圆周运动（机械能守恒）';
+g('phBox').className='phase run';g('phBox').textContent='阶段一：外壳固定在初始位置，θ 从最低点竖直向下量起，双摆锤沿壳壁反向摆升（机械能守恒）';
 if(th>=HP){th=HP;draw({phase:1,th:HP});
 if(st===1){fin('阶段一结束：摆锤抵达挡板，速度 v = √(v₀²−2gR) = '+c.v.toFixed(2)+' m/s，方向竖直向上。');return;}
 phase='f1';flashT=0;
 }else{draw({phase:1,th:th});}
 }else if(phase==='f1'){
 flashT+=dt;
-g('phBox').className='phase run';g('phBox').textContent='阶段二：挡板碰撞，2mv = Mv₁ → v₁ = '+vc.toFixed(2)+' m/s，E_k = ½Mv₁² = '+(0.5*P.M*vc*vc).toFixed(1)+' J';
+g('phBox').className='phase run';g('phBox').textContent='阶段二：挡板下侧碰撞，2mv = Mv₁；碰后立即离地，v₁ = '+vc.toFixed(2)+' m/s，E_k = ½Mv₁² = '+(0.5*P.M*vc*vc).toFixed(1)+' J';
 draw({phase:2,th:HP,flash:true});
 if(flashT>F1){
 if(st===2){fin('阶段二结束：整体获得向上共速 v₁ = '+vc.toFixed(2)+' m/s，机器人动能 E_k = '+(0.5*P.M*vc*vc).toFixed(1)+' J。');return;}
@@ -800,7 +832,7 @@ anim=requestAnimationFrame(fr);
 anim=requestAnimationFrame(fr);
 }
 ['sv0','sm','sM','sR'].forEach(id=>g(id).addEventListener('input',()=>{stop();draw(null);g("phBox").textContent="参数已更新。需 M > 2m 且 v₀² > 2gR 才能碰撞起跳。";}));
-g('sp').addEventListener('input',()=>{g('bp').textContent=g('sp').value;stop();});
+g('sp').addEventListener('input',()=>{g('bp').textContent=g('sp').value;stop();g('phBox').className='phase';g('phBox').textContent='慢放倍率已更新，当前动画已暂停；请重新选择阶段播放。';});
 g('bStd').addEventListener('click',()=>{stop();g('sv0').value=4;g('sm').value=1;g('sM').value=4;g('sR').value=0.4;g('sp').value=16;g('bp').textContent='16';g('phBox').className='phase';g('phBox').textContent='四阶段：①双摆锤克服重力反向摆升 ②挡板处碰撞共速 ③整体竖直上抛-回落 ④外壳骤停，摆锤分离下摆';draw(null);});
 g('bP1').addEventListener('click',()=>start(1));
 g('bP2').addEventListener('click',()=>start(2));

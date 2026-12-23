@@ -3,7 +3,8 @@
 <head><script>try{if(localStorage.getItem('wb-courseware-theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>2024 广东高考 · 背罩分离多过程问题 · Lemin Huang</title>
+<meta name="author" content="Lemin Huang">
+<title>2024 广东高考 · 背罩分离多过程问题</title>
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; padding: 2rem 1rem 4rem; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: var(--tc-FAFAF8, #FAFAF8); color: var(--tc-2C2C2A, #2C2C2A); font-size: 14px; line-height: 1.6; }
@@ -568,30 +569,57 @@ html[data-theme="dark"] svg text[paint-order="stroke"] tspan{stroke:var(--wbk-tc
 }
 </style>
 <!-- WBKIT:END -->
-<meta name="author" content="Lemin Huang">
-<style>
-.course-credit {
-  display:inline-block; white-space:nowrap; vertical-align:baseline;
-  font:italic 500 15px/1.15 Georgia, "Times New Roman", serif;
-  letter-spacing:.018em; color:inherit; border-inline-start:1px solid currentColor;
-  padding-inline-start:10px; margin-inline-start:12px;
+<style id="t01-patch-css">
+/* T01：保持课件结构，统一文字伸缩、卡片收缩与 SVG 标注留白。 */
+:root{--t01-fs:16px;--wbk-font-sans:var(--sans,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif);--wbk-font-math:"Cambria Math","Latin Modern Math","STIX Two Math","Times New Roman",serif}
+html[data-wbk-font="large"]{--t01-fs:17.5px}
+html[data-wbk-font="xlarge"]{--t01-fs:19px}
+body,button,input,select,textarea{font-family:var(--wbk-font-sans)!important;font-size:var(--t01-fs)}
+body{line-height:1.72}
+.wrap{max-width:980px;width:min(100%,980px);margin:0 auto;padding-inline:4px;box-sizing:border-box}
+.card,.q,.opt,.sol,.key,.pit,.metric,.mini{min-width:0;overflow-wrap:anywhere}
+.q p,.opt,.opt .fx,.sol,.key,.pit,.mini .cap{word-break:normal;overflow-wrap:anywhere}
+.opt .fx{display:block;max-width:100%;line-height:1.75}
+.metrics{grid-template-columns:repeat(auto-fit,minmax(158px,1fr));align-items:stretch}
+.metric{display:flex;flex-direction:column;justify-content:space-between}
+.metric .lab{min-height:2.55em;line-height:1.45}
+.metric .val,.ctl>span{white-space:nowrap;font-variant-numeric:tabular-nums}
+.grid2{align-items:start}
+.mini{overflow:visible}
+.mini svg{display:block;width:100%;height:auto;min-height:300px;overflow:visible}
+svg text{font-family:var(--wbk-font-sans);dominant-baseline:auto}
+math{font-family:var(--wbk-font-math)}
+html[data-theme="dark"] [fill="#FFFFFF"]{fill:var(--tc-FFFFFF,#0F1726)!important}
+html[data-theme="dark"] [stroke="#D8DCE6"]{stroke:var(--tc-E2DFD6,#263247)!important}
+html[data-theme="dark"] [fill="#FFF8E8"]{fill:#2A2514!important}
+.wbk-formula{max-width:100%;overflow-x:auto;overflow-y:hidden}
+.wbk-formula math[display="block"]{display:block math;min-width:max-content}
+.t01-legend{font-size:12px;line-height:1.45}
+@media (min-width:1200px){.wrap{max-width:1060px;width:min(100%,1060px)}}
+@media (max-width:700px){
+  body{padding-inline:.6rem}
+  .wrap{width:100%;padding-inline:0}
+  .card{padding:1rem}
+  .grid2{grid-template-columns:1fr}
+  .ctls{gap:10px}
+  label.ctl{min-width:140px}
 }
-.hero .hero-eyebrow {flex-wrap:wrap}
-.hero-eyebrow .course-credit {margin-inline-start:0; font-size:14px}
+label.ctl{white-space:nowrap}
+@media (prefers-reduced-motion:reduce){svg *{animation:none!important}}
 </style>
-</head>
+<style>h2[id^=part]{scroll-margin-top:84px}</style></head>
 <body>
 <!-- WBKit shell：apply 脚本注入 body 起点；交互按钮由 shell.js 幂等创建。 -->
 <a class="wbk-skip" href="#wbk-main">跳至正文</a>
 <button class="wbk-top" id="wbkTop" type="button" aria-label="返回页首" title="返回页首" hidden>↑<span>顶部</span></button>
 <div class="wbk-toast" id="wbkToast" role="status" aria-live="polite" aria-atomic="true"></div>
 <button id="themeBtn" type="button" aria-label="切换到深色模式" title="切换深色 / 浅色">深色</button>
-<a href="index.html" style="position:fixed;top:12px;right:12px;z-index:999;background:var(--tc-534AB7, #534AB7);color:var(--tc-FFFFFF, #fff);padding:7px 14px;border-radius:999px;font-size:13px;text-decoration:none;box-shadow:0 2px 8px rgba(var(--tc-shadow-rgb,0,0,0),.18);">⌂ 返回目录</a>
+<a href="index.html#return-topics-4" style="position:fixed;top:12px;right:12px;z-index:999;background:var(--tc-534AB7, #534AB7);color:var(--tc-FFFFFF, #fff);padding:7px 14px;border-radius:999px;font-size:13px;text-decoration:none;box-shadow:0 2px 8px rgba(var(--tc-shadow-rgb,0,0,0),.18);" data-home="true">← 课件目录</a>
 <div class="wrap" id="wbk-main">
-  <h1>2024 广东高考 · 背罩分离多过程问题<span class="course-credit" aria-label="课件制作 Lemin Huang">Lemin Huang</span></h1>
+  <h1>2024 广东高考 · 背罩分离多过程问题</h1>
   <p class="sub">多过程 + 瞬时问题 · 分阶段受力动画 + 隔离法分析 + 逐选项详解</p>
 
-  <h2>一、原题重现</h2>
+  <h2 id="part1" >一、原题重现</h2>
   <div class="card">
     <div class="q">
       <p>（2024 · 广东 · 多选第 9 题）如图所示，探测器及其保护背罩通过弹性轻绳连接降落伞。在接近某行星表面时以 <b>60 <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><mi mathvariant="normal">s</mi></mrow></mrow></math></b> 的速度<b>竖直匀速下落</b>。此时启动"背罩分离"，探测器与背罩<b>断开连接</b>，背罩与降落伞保持连接。已知探测器质量为 <b>1000 kg</b>，背罩质量为 <b>50 kg</b>，该行星的质量和半径分别为地球的 <b><math><mrow><mrow><mfrac><mn>1</mn><mn>10</mn></mfrac></mrow></mrow></math></b> 和 <b><math><mrow><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow></mrow></math></b>。地球表面重力加速度大小取 <b>g = 10 <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><msup><mi mathvariant="normal">s</mi><mn>2</mn></msup></mrow></mrow></math></b>。忽略大气对探测器和背罩的阻力。下列说法正确的有（　　）</p>
@@ -603,13 +631,13 @@ html[data-theme="dark"] svg text[paint-order="stroke"] tspan{stroke:var(--wbk-tc
     <div class="key">答案：<b>AC</b>（见第四节逐选项详解）</div>
     <p class="intro" style="margin:12px 0 0;">审题三抓手：</p>
     <div class="sol">
-      ① <b>"竖直匀速下落"</b> → 分离前整个系统合力为零，弹性绳的弹力 = 探测器与背罩的总重力；<br>
-      ② <b>"弹性轻绳"</b> → 弹力由形变决定，<b>不能突变</b>，这是全题"瞬时"的题眼（若换成剪断的绳子，就是另一道题）；<br>
+      ① <b>"竖直匀速下落"</b> → 分离前探测器与背罩整体合力为零，弹性绳的弹力 = 探测器与背罩的总重力；<br>
+      ② <b>"弹性轻绳"</b> → 弹力由形变决定，<b>不能突变</b>，这是全题"瞬时"的题眼（连接降落伞的弹性绳仍保持连接，断开的是探测器与背罩）；<br>
       ③ <b>"断开连接"</b> → 分离后必须<b>分别</b>重新受力：背罩仍受绳拉力 + 自身重力，探测器只受重力。
     </div>
   </div>
 
-  <h2>二、全过程动画（参数可调）</h2>
+  <h2 id="part2" >二、全过程动画（参数可调）</h2>
   <p class="intro">已按原题参数预置。可点"播放全过程"，也可单独播放某一个阶段——每个阶段都从该阶段自己的初始状态开始。</p>
   <div class="card">
     <div class="ctls">
@@ -636,26 +664,34 @@ html[data-theme="dark"] svg text[paint-order="stroke"] tspan{stroke:var(--wbk-tc
       <div class="metric"><div class="lab">探测器重力功率 <math><mrow><mrow><mi>P</mi><mo>=</mo><mrow><mi>M</mi><mi>g′</mi><mi>v</mi></mrow></mrow></mrow></math></div><div class="val vio" id="mP">—</div></div>
       <div class="metric"><div class="lab">行星第一宇宙速度 <math><mrow><mrow><msqrt><mrow><mi>g′</mi><mi>R′</mi></mrow></msqrt></mrow></mrow></math></div><div class="val info" id="mV">—</div></div>
     </div>
+    <div class="sol t01-derivation"><b>原题参数下的分离瞬间列式</b>
+      <span class="wbk-formula" tabindex="0" role="region" aria-label="背罩分离瞬间的牛顿第二定律列式"><math display="block">
+        <mrow><mi>a</mi><mo>=</mo><mfrac><mrow><mi>F</mi><mo>−</mo><mi>m</mi><msup><mi>g</mi><mo>′</mo></msup></mrow><mi>m</mi></mfrac><mo>=</mo><mfrac><mrow><mn>4200</mn><mo>−</mo><mn>200</mn></mrow><mn>50</mn></mfrac><mo>=</mo><mn>80</mn><mspace width="0.3em"/><mfrac><mi mathvariant="normal">m</mi><msup><mi mathvariant="normal">s</mi><mn>2</mn></msup></mfrac></mrow>
+      </math></span>
+      <span class="wbk-formula" tabindex="0" role="region" aria-label="探测器分离瞬间的重力加速度列式"><math display="block">
+        <mrow><mi>a</mi><mo>=</mo><msup><mi>g</mi><mo>′</mo></msup><mo>=</mo><mn>4</mn><mspace width="0.3em"/><mfrac><mi mathvariant="normal">m</mi><msup><mi mathvariant="normal">s</mi><mn>2</mn></msup></mfrac><mo>↓</mo></mrow>
+      </math></span>
+    </div>
     <div class="sol"><b>原题参数下，分离瞬间为什么这么算？</b>弹性轻绳的弹力由形变决定，而形变不能在一瞬间改变 → <b>分离瞬间弹力仍是 4200 N</b>。此时背罩"少背"了 1000 kg 的探测器，但绳还在拉它 4200 N，自身重力只剩 200 N，于是合力 4000 N 向上，<math><mrow><mrow><mi>a</mi><mo>=</mo><mfrac><mn>4000</mn><mn>50</mn></mfrac><mo>=</mo></mrow></mrow></math> <b>80 <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><msup><mi mathvariant="normal">s</mi><mn>2</mn></msup></mrow></mrow></math></b>。探测器则因支持力突然消失，只受重力，<math><mrow><mrow><mi>a</mi><mo>=</mo><mi>g′</mi><mo>=</mo></mrow></mrow></math> <b>4 <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><msup><mi mathvariant="normal">s</mi><mn>2</mn></msup></mrow></mrow></math></b> 向下。</div>
   </div>
 
-  <h2>三、受力分析（隔离法）</h2>
+  <h2 id="part3" >三、受力分析（隔离法）</h2>
   <p class="intro">左：分离前（探测器与背罩一起匀速）｜右：分离瞬间（弹力不变，受力突变）。</p>
   <div class="card">
     <div class="grid2">
       <div class="mini">
-        <svg id="svgBefore" viewBox="0 0 330 300" width="100%" role="img" aria-label="分离前受力分析"></svg>
-        <div class="cap"><b>分离前</b>（整体匀速，合力为零）：对整体 <math><mrow><mrow><mi>F</mi><mo>=</mo><mrow><mo>(</mo><mi>M</mi><mo>+</mo><mi>m</mi><mo>)</mo><mi>g′</mi></mrow></mrow></mrow></math> = 4200 N；对探测器，重力 <math><mrow><mrow><mrow><mi>M</mi><mi>g′</mi></mrow><mo>=</mo><mn>4000</mn><mi mathvariant="normal">N</mi></mrow></mrow></math> 与背罩的支持力 N = 4000 N 平衡。</div>
+        <svg id="svgBefore" viewBox="0 0 380 340" width="100%" role="img" aria-label="分离前受力分析"></svg>
+        <div class="cap" id="capBefore"><b>分离前</b>（探测器与背罩整体匀速，合力为零）：绳张力 F = (M + m)g′，背罩对探测器的作用力 N = Mg′。数值随参数卡更新。</div>
       </div>
       <div class="mini">
-        <svg id="svgAfter" viewBox="0 0 330 300" width="100%" role="img" aria-label="分离瞬间受力分析"></svg>
-        <div class="cap"><b>分离瞬间</b>：背罩受 <math><mrow><mrow><mi>F</mi><mo>=</mo><mn>4200</mn><mi mathvariant="normal">N</mi></mrow></mrow></math>（向上）与 <math><mrow><mrow><mrow><mi>m</mi><mi>g′</mi></mrow><mo>=</mo><mn>200</mn><mi mathvariant="normal">N</mi></mrow></mrow></math>（向下）→ 合力 4000 N 向上，a = 80 <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><msup><mi mathvariant="normal">s</mi><mn>2</mn></msup></mrow></mrow></math>；探测器只受 <math><mrow><mrow><mrow><mi>M</mi><mi>g′</mi></mrow><mo>=</mo><mn>4000</mn><mi mathvariant="normal">N</mi></mrow></mrow></math> → <math><mrow><mrow><mi>a</mi><mo>=</mo><mi>g′</mi><mo>=</mo></mrow></mrow></math> 4 <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><msup><mi mathvariant="normal">s</mi><mn>2</mn></msup></mrow></mrow></math>。</div>
+        <svg id="svgAfter" viewBox="0 0 380 340" width="100%" role="img" aria-label="分离瞬间受力分析"></svg>
+        <div class="cap" id="capAfter"><b>分离瞬间</b>：弹性绳与背罩保持连接，F 不突变；背罩受 F 向上与 mg′ 向下，探测器只受 Mg′ 向下。数值随参数卡更新。</div>
       </div>
     </div>
     <div class="key">隔离法口诀：<b>"先整体求外力，再隔离求内力；瞬时问题盯弹力，弹簧弹性绳不突变。"</b></div>
   </div>
 
-  <h2>四、逐选项详解</h2>
+  <h2 id="part4" >四、逐选项详解</h2>
   <div class="card">
     <div class="opt t"><span class="mark">A ✓</span>　该行星表面的重力加速度大小为 4 <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><msup><mi mathvariant="normal">s</mi><mn>2</mn></msup></mrow></mrow></math>
       <span class="fx">g′ = <math><mrow><mrow><mfrac><mrow><mi>G</mi><mi>M′</mi></mrow><msup><mi>R′</mi><mn>2</mn></msup></mfrac></mrow></mrow></math> = <math><mrow><mrow><mrow><mi>g</mi><mo>·</mo><mfrac><mrow><mi>M′</mi></mrow><mi>M</mi></mfrac><mo>/</mo><msup><mrow><mfrac><mi>R′</mi><mi>R</mi></mfrac></mrow><mn>2</mn></msup></mrow></mrow></mrow></math> = 10 × <math><mrow><mrow><mrow><mfrac><mn>1</mn><mn>10</mn></mfrac><mo>÷</mo><msup><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac></mrow><mn>2</mn></msup></mrow></mrow></mrow></math> = <math><mrow><mrow><mrow><mn>10</mn><mo>×</mo><mfrac><mn>0.1</mn><mn>0.25</mn></mfrac></mrow></mrow></mrow></math> = <b>4 <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><msup><mi mathvariant="normal">s</mi><mn>2</mn></msup></mrow></mrow></math></b>。注意两个比值要<b>同时</b>代入：g 与 M 成正比、与 <math><mrow><msup><mrow><mi>R</mi></mrow><mn>2</mn></msup></mrow></math> 成反比。</span>
@@ -671,7 +707,7 @@ html[data-theme="dark"] svg text[paint-order="stroke"] tspan{stroke:var(--wbk-tc
     </div>
   </div>
 
-  <h2>五、多过程 + 瞬时问题四步法</h2>
+  <h2 id="part5" >五、多过程 + 瞬时问题四步法</h2>
   <div class="card">
     <div class="sol">① <b>分段</b>：分离前（整体匀速）→ 分离瞬间（受力突变）→ 分离后（各自运动）；<br>
       ② <b>选对象</b>：求外力用整体，求相互作用用隔离；<br>
@@ -680,7 +716,7 @@ html[data-theme="dark"] svg text[paint-order="stroke"] tspan{stroke:var(--wbk-tc
     <div class="key">题型识别：题干出现"剪断""断开""突然""瞬间" + 弹簧/绳/杆 → 立刻分两段写：先判断连接是否保留、形变量是否连续，再按新受力求瞬时加速度。</div>
   </div>
 
-  <h2>六、易错点</h2>
+  <h2 id="part6" >六、易错点</h2>
   <div class="card">
     <div class="pit">① <b>把"分离瞬间"的绳弹力当成 0</b>：得 <math><mrow><mrow><mi>a</mi><mo>=</mo><mi>g′</mi><mo>=</mo></mrow></mrow></math> 4 <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><msup><mi mathvariant="normal">s</mi><mn>2</mn></msup></mrow></mrow></math>（错）。弹性绳弹力由形变决定，不可能瞬间消失。</div>
     <div class="pit">② <b>把弹力当成背罩自己的重力</b>：以为"少背了探测器"绳力就变成 200 N，得 a = 0（错）。绳力仍是 4200 N。</div>
@@ -690,7 +726,7 @@ html[data-theme="dark"] svg text[paint-order="stroke"] tspan{stroke:var(--wbk-tc
     <div class="pit">⑥ <b>第一宇宙速度照抄 7.9 <math><mrow><mrow><mi mathvariant="normal">km</mi><mo>/</mo><mi mathvariant="normal">s</mi></mrow></mrow></math></b>：v = √(gR) 与天体自身有关，换星球必须重算。</div>
   </div>
 
-  <p class="foot">2024 广东高考物理第 9 题 · 配套《第6讲 万有引力与航天》· 动画与计算均在本地运行</p>
+  <p class="foot">2024 广东高考物理第 9 题 · 配套《第6讲 万有引力与航天》· 动画与计算均在本地运行 · 作者：Lemin Huang</p>
 </div>
 
 <script>
@@ -715,6 +751,9 @@ $('maS').textContent=c.aS.toFixed(1)+' m/s²';
 $('maL').textContent=c.aL.toFixed(1)+' m/s²';
 $('mP').textContent=(c.PL/1000).toFixed(0)+' kW';
 $('mV').textContent=c.v1.toFixed(2)+' km/s';
+var capBefore=$('capBefore'),capAfter=$('capAfter');
+if(capBefore){capBefore.innerHTML='<b>分离前</b>（探测器与背罩整体匀速，合力为零）：绳张力 F = (M + m)g′ = '+c.F.toFixed(0)+' N；背罩对探测器的作用力 N = Mg′ = '+(P.M*P.g).toFixed(0)+' N。';}
+if(capAfter){capAfter.innerHTML='<b>分离瞬间</b>：弹性绳与背罩保持连接，F = '+c.F.toFixed(0)+' N 不突变；背罩受 F 向上与 mg′ = '+(P.m*P.g).toFixed(0)+' N 向下，探测器只受 Mg′ = '+(P.M*P.g).toFixed(0)+' N 向下。';}
 }
 function onInput(){P.M=+$('sM').value;P.m=+$('sm').value;P.v=+$('sv').value;P.g=+$('sg').value;
 syncLabels();updMetrics();stop();drawScene(null);drawForce();txt("参数已更新。数值卡显示分离瞬间的量，下方详解使用原题参数。",false);}
@@ -744,61 +783,80 @@ var s='<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+(x2-ux*7).toFix
 s+='<polygon points="'+x2.toFixed(1)+','+y2.toFixed(1)+' '+(x2-ux*11+px*5).toFixed(1)+','+(y2-uy*11+py*5).toFixed(1)+' '+(x2-ux*11-px*5).toFixed(1)+','+(y2-uy*11-py*5).toFixed(1)+'" fill="'+c+'"/>';
 return s;
 }
+function scaleSvgFonts(markup){
+var root=document.documentElement,mode=root&&root.getAttribute?root.getAttribute('data-wbk-font'):null;
+var scale=mode==='large'?1.09375:(mode==='xlarge'?1.1875:1);
+return markup.replace(/font-size="([0-9.]+)"/g,function(_,n){return 'font-size="'+(parseFloat(n)*scale).toFixed(2)+'"';});
+}
 function drawScene(dyn){
-var yBase=(dyn&&dyn.y!==undefined)?dyn.y:0;     /* 整体下移 */
-var dS=(dyn&&dyn.dShell)?dyn.dShell:0;          /* 背罩相对位移（正=向下） */
-var dL=(dyn&&dyn.dLand)?dyn.dLand:0;            /* 探测器相对位移（正=向下） */
+var yBase=(dyn&&dyn.y!==undefined)?dyn.y:0;
+var dS=(dyn&&dyn.dShell)?dyn.dShell:0;
+var dL=(dyn&&dyn.dLand)?dyn.dLand:0;
 var sep=!!(dyn&&dyn.sep);
 var yTop=Y0+yBase+dS;
-var yLand=Y0+yBase+34+dL;
-var yChute=Y0-66+yBase+dS*0.3;
+var yLand=Y0+yBase+8+dL+(sep?40:0);
+var yChute=Y0-66+yBase+Math.min(8,dS*0.3);
 var c=calc(),s='';
+var ropeNote=!sep?'弹性绳：保持连接':(dyn&&dyn.force?'分离瞬间，绳拉力不突变':'分离后，绳拉力随形变变化');
+/* 场景底图与固定标题区，标题不压住伞盖或地表。 */
 s+='<rect x="0" y="0" width="680" height="430" fill="#F7FAFD"/>';
-var st=[[36,40],[118,26],[210,54],[300,228],[392,44],[478,28],[560,56],[640,34],[70,96],[600,232],[24,150],[656,178],[170,250],[520,300]];
+s+='<rect x="18" y="12" width="196" height="26" rx="9" fill="#FFFFFF" fill-opacity=".92" stroke="#D8DCE6"/>';
+s+='<text x="30" y="30" font-size="12" font-weight="600" fill="#2C2C2A">背罩分离：全过程示意</text>';
+s+='<rect x="446" y="12" width="216" height="50" rx="9" fill="#FFFFFF" fill-opacity=".94" stroke="#D8DCE6"/>';
+s+='<text x="458" y="30" font-size="11.5" fill="#3C6E9C">研究对象 1：背罩 m = '+P.m+' kg</text>';
+s+='<text x="458" y="48" font-size="11.5" fill="#3C3489">研究对象 2：探测器 M = '+P.M+' kg</text>';
+var st=[[36,86],[118,76],[210,102],[300,214],[392,84],[478,76],[560,104],[640,82],[70,132],[600,218],[24,178],[656,196],[170,236],[520,286]];
 for(var i=0;i<st.length;i++){s+='<circle cx="'+st[i][0]+'" cy="'+st[i][1]+'" r="'+(i%3?1:1.5)+'" fill="#C6D5E6"/>';}
+/* 地表文字放在独立浅色标牌中，避开地表线。 */
 s+='<path d="M20 430 Q340 392 660 430 Z" fill="#E5DFD0"/>';
 s+='<path d="M20 430 Q340 392 660 430" fill="none" stroke="#B9B2A0" stroke-width="1.2"/>';
-s+='<text x="340" y="418" font-size="12" fill="#6B6A64" text-anchor="middle">行星表面（g′ = '+P.g.toFixed(1)+' m/s²）</text>';
+s+='<rect x="24" y="362" width="190" height="24" rx="8" fill="#F7FAFD" fill-opacity=".94" stroke="#D8D2C4"/>';
+s+='<text x="36" y="379" font-size="11.5" fill="#5F5E5A">行星表面 · g′ = '+P.g.toFixed(1)+' m/s²</text>';
 s+='<line x1="80" y1="'+LINE+'" x2="580" y2="'+LINE+'" stroke="#D97706" stroke-width="1" stroke-dasharray="6 5"/>';
-s+='<text x="670" y="'+(LINE+4)+'" font-size="12" fill="#B45309" text-anchor="end">启动「背罩分离」</text>';
-/* 降落伞 */
+s+='<rect x="500" y="'+(LINE-25)+'" width="158" height="22" rx="7" fill="#FFF8E8" fill-opacity=".96" stroke="#D97706" stroke-opacity=".45"/>';
+s+='<text x="579" y="'+(LINE-10)+'" font-size="11" fill="#994B00" text-anchor="middle">分离触发高度</text>';
+/* 降落伞与弹性轻绳，标题固定在场景上方。 */
 s+='<path d="M'+(340-64)+' '+yChute+' A64 44 0 0 1 '+(340+64)+' '+yChute+' Z" fill="#7FA9CE" stroke="#3C6E9C" stroke-width="1.2"/>';
 s+='<path d="M'+(340-64)+' '+yChute+' Q340 '+(yChute-20)+' '+(340+64)+' '+yChute+'" fill="none" stroke="#5B8DB8" stroke-width="1"/>';
 for(var k=-2;k<=2;k++){s+='<line x1="'+(340+k*26)+'" y1="'+yChute+'" x2="340" y2="'+(yChute+34)+'" stroke="#9FB0C0" stroke-width="0.8"/>';}
 s+='<circle cx="340" cy="'+(yChute+34)+'" r="3" fill="#5F5E5A"/>';
-s+='<text x="'+(340+72)+'" y="'+(yChute+6)+'" font-size="12" fill="#3C6E9C">降落伞</text>';
-/* 弹性轻绳 */
+s+='<text x="28" y="74" font-size="11.5" fill="#3C6E9C">降落伞（背罩保持连接）</text>';
 s+='<path d="'+zig(340,yChute+34,340,yTop)+'" fill="none" stroke="#534AB7" stroke-width="1.7"/>';
-if(sep){s+='<text x="'+(340-14)+'" y="'+(yTop-30)+'" font-size="12" fill="#534AB7" text-anchor="end">弹性轻绳（弹力不突变）</text>';}
-/* 背罩 */
+s+='<rect x="28" y="82" width="196" height="22" rx="7" fill="#EEEDFB" fill-opacity=".94" stroke="#534AB7" stroke-opacity=".35"/>';
+s+='<text x="126" y="97" font-size="11" fill="#534AB7" text-anchor="middle">'+ropeNote+'</text>';
+/* 背罩与探测器。分离前画接触/支持，分离后画断开标记。 */
 s+='<path d="M'+(340-38)+' '+(yTop+22)+' Q'+(340-38)+' '+(yTop-6)+' '+(340-16)+' '+(yTop-8)+' L'+(340+16)+' '+(yTop-8)+' Q'+(340+38)+' '+(yTop-6)+' '+(340+38)+' '+(yTop+22)+' Z" fill="'+(sep?'#C9CBD3':'#BFC2CB')+'" stroke="#4A4A48" stroke-width="1.2"/>';
-s+='<text x="'+(340+46)+'" y="'+(yTop+4)+'" font-size="12" fill="#4A4A48">保护背罩 m = '+P.m+' kg</text>';
-if(sep){s+='<text x="'+(340-46)+'" y="'+(yTop+4)+'" font-size="12" fill="#A32D2D" text-anchor="end">✂ 已断开</text>';}
-/* 探测器 */
+s+='<text x="340" y="'+(yTop+10)+'" font-size="11.5" text-anchor="middle" fill="#2C2C2A">背罩</text>';
 s+='<rect x="'+(340-26)+'" y="'+(yLand+14)+'" width="52" height="42" rx="4" fill="#EDE9FB" stroke="#3C3489" stroke-width="1.3"/>';
 s+='<rect x="'+(340-14)+'" y="'+(yLand+24)+'" width="28" height="12" rx="2" fill="#F0C060" stroke="#B8860B" stroke-width="0.7"/>';
 s+='<line x1="'+(340-18)+'" y1="'+(yLand+56)+'" x2="'+(340-30)+'" y2="'+(yLand+72)+'" stroke="#3C3489" stroke-width="1.6"/>';
 s+='<line x1="'+(340+18)+'" y1="'+(yLand+56)+'" x2="'+(340+30)+'" y2="'+(yLand+72)+'" stroke="#3C3489" stroke-width="1.6"/>';
-s+='<text x="'+(340+34)+'" y="'+(yLand+42)+'" font-size="12" fill="#3C3489">探测器 M = '+P.M+' kg</text>';
-/* 速度箭头 */
+s+='<text x="340" y="'+(yLand+42)+'" font-size="11.5" text-anchor="middle" fill="#3C3489">探测器</text>';
+if(!sep){
+  s+=arrow(394,yLand+28,394,yLand-18,'#3C3489',2.2);
+  s+='<text x="416" y="'+(yLand-22)+'" font-size="11" fill="#3C3489">N = '+(P.M*P.g).toFixed(0)+' N ↑</text>';
+  s+='<text x="395" y="'+(yTop+50)+'" font-size="11" fill="#3C3489">接触</text>';
+}else{
+  s+='<line x1="326" y1="'+(yTop+38)+'" x2="354" y2="'+(yTop+66)+'" stroke="#A32D2D" stroke-width="2"/>';
+  s+='<line x1="354" y1="'+(yTop+38)+'" x2="326" y2="'+(yTop+66)+'" stroke="#A32D2D" stroke-width="2"/>';
+  s+='<text x="448" y="'+(yTop+34)+'" font-size="11" fill="#A32D2D">已断开（间隙放大）</text>';
+}
+/* 速度箭头与单位同行。 */
 if(dyn&&dyn.vd){
-if(dyn.vd.land>2){s+=arrow(340,yLand+74,340,yLand+74+dyn.vd.land,'#0F6E56',2.4);
-s+='<text x="'+(340+8)+'" y="'+(yLand+74+dyn.vd.land)+'" font-size="12" fill="#0F6E56">v</text>';}
-if(Math.abs(dyn.vd.shell)>2){var up=dyn.vd.shell<0,L=Math.abs(dyn.vd.shell);
-s+=arrow(340,yTop-16,340,up?yTop-16-L:yTop-16+L,'#854F0B',2.4);
-s+='<text x="'+(340+8)+'" y="'+(yTop-16+(up?-L:L))+'" font-size="12" fill="#854F0B">v</text>';}
+  if(dyn.vd.land>2){s+=arrow(422,yLand+36,422,yLand+36+dyn.vd.land,'#0F6E56',2.4);s+='<text x="432" y="'+(yLand+44+dyn.vd.land)+'" font-size="11" fill="#0F6E56">v ≈ '+(sep?dyn.vd.land*P.v/30:P.v).toFixed(1)+' m/s ↓</text>';}
+  if(Math.abs(dyn.vd.shell)>2){var up=dyn.vd.shell<0,L=Math.abs(dyn.vd.shell);s+=arrow(258,yTop-16,258,up?yTop-16-L:yTop-16+L,'#854F0B',2.4);s+='<text x="235" text-anchor="end" y="'+(yTop+5)+'" font-size="11" fill="#854F0B">v ≈ '+(sep?Math.abs(dyn.vd.shell)*P.v/30:P.v).toFixed(1)+' m/s '+(up?'↑':'↓')+'</text>';}
 }
-/* 受力标注 */
+/* 受力箭头只画在对应研究对象上。 */
 if(dyn&&dyn.force){
-s+=arrow(340,yTop+2,340,yTop-56,'#A32D2D',2.8);
-s+='<text x="'+(340-10)+'" y="'+(yTop-30)+'" font-size="12" fill="#A32D2D" text-anchor="end">F = '+c.F.toFixed(0)+' N</text>';
-s+=arrow(340,yTop+20,340,yTop+46,'#854F0B',2.4);
-s+='<text x="'+(340-10)+'" y="'+(yTop+46)+'" font-size="12" fill="#854F0B" text-anchor="end">mg′ = '+(P.m*P.g).toFixed(0)+' N</text>';
-s+=arrow(340,yLand+42,340,yLand+98,'#A32D2D',2.4);
-s+='<text x="'+(340+10)+'" y="'+(yLand+80)+'" font-size="12" fill="#A32D2D">Mg′ = '+(P.M*P.g).toFixed(0)+' N</text>';
+  s+=arrow(294,yTop+4,294,yTop-50,'#A32D2D',2.8);
+  s+='<text x="286" y="'+(yTop-19)+'" font-size="11" fill="#A32D2D" text-anchor="end">F = '+c.F.toFixed(0)+' N ↑</text>';
+  s+=arrow(390,yTop+10,390,yTop+52,'#854F0B',2.4);
+  s+='<text x="398" y="'+(yTop+66)+'" font-size="11" fill="#854F0B">mg′ = '+(P.m*P.g).toFixed(0)+' N ↓</text>';
+  s+=arrow(294,yLand+28,294,yLand+82,'#A32D2D',2.6);
+  s+='<text x="286" y="'+(yLand+96)+'" font-size="11" fill="#A32D2D" text-anchor="end">Mg′ = '+(P.M*P.g).toFixed(0)+' N ↓</text>';
 }
-if(!dyn){s+='<text x="340" y="30" font-size="13" fill="#5F5E5A" text-anchor="middle">点"播放全过程"：①匀速下落 → ②分离瞬间 → ③分离后演化</text>';}
-$('svg1').innerHTML=s;
+if(!dyn){s+='<text x="340" y="366" font-size="12" fill="#5F5E5A" text-anchor="middle">点击阶段按钮查看分离前、分离瞬间与分离后的运动</text>';}
+$('svg1').innerHTML=scaleSvgFonts(s);
 }
 /* ---------------- 播放控制 ---------------- */
 var anim=null;
@@ -815,7 +873,7 @@ if(mode==='desc'){
 t+=sdt;
 var prog=Math.min(1,t/4.5);
 drawScene({y:(YEND-Y0)*prog,vd:{land:26,shell:26}});
-txt('阶段一：探测器 + 背罩 + 降落伞<b>整体</b>以 v = '+P.v+' m/s 竖直匀速下落（合力为零）：弹性绳弹力 F = (M+m)g′ = '+c.F.toFixed(0)+' N，对探测器 N = Mg′ = '+(P.M*P.g).toFixed(0)+' N',true);
+txt('阶段一：探测器与背罩<b>整体</b>以 v = '+P.v+' m/s 竖直匀速下落（合力为零）；伞绳拉力 F = (M+m)g′ = '+c.F.toFixed(0)+' N，对探测器 N = Mg′ = '+(P.M*P.g).toFixed(0)+' N',true);
 if(prog>=1){if(only){anim=null;return;}mode='flash';flashT=0;last=null;}
 anim=requestAnimationFrame(fr);return;
 }
@@ -851,42 +909,16 @@ $('b3').addEventListener('click',function(){playStage('after');});
 $('bPlay').addEventListener('click',function(){playStage('desc');});
 /* ---------------- 受力分析两图 ---------------- */
 function drawForce(){
-var c=calc(),Mg=(P.M*P.g),mg=(P.m*P.g);
-var s='';
-s+='<text x="165" y="18" font-size="13" fill="#2C2C2A" text-anchor="middle">分离前（整体匀速）</text>';
-s+='<path d="M110 78 Q110 56 130 54 L200 54 Q220 56 220 78 Z" fill="#BFC2CB" stroke="#4A4A48" stroke-width="1.2"/>';
-s+='<rect x="132" y="100" width="56" height="44" rx="4" fill="#EDE9FB" stroke="#3C3489" stroke-width="1.3"/>';
-s+='<line x1="165" y1="52" x2="165" y2="20" stroke="#534AB7" stroke-width="1.6"/>';
-s+=arrow(165,62,165,18,'#A32D2D',2.6);
-s+='<text x="174" y="44" font-size="12" fill="#A32D2D">F = (M+m)g′ = '+c.F.toFixed(0)+' N</text>';
-s+=arrow(240,122,240,156,'#854F0B',2.4);
-s+='<text x="246" y="146" font-size="12" fill="#854F0B">mg′ = '+mg.toFixed(0)+' N</text>';
-s+=arrow(90,122,90,156,'#3C3489',2.4);
-s+='<text x="84" y="146" font-size="12" fill="#3C3489" text-anchor="end">Mg′</text>';
-s+='<line x1="132" y1="96" x2="132" y2="72" stroke="#0F6E56" stroke-width="2" stroke-dasharray="4 3"/>';
-s+='<text x="124" y="86" font-size="12" fill="#0F6E56" text-anchor="end">N</text>';
-s+='<text x="165" y="190" font-size="12" fill="#5F5E5A" text-anchor="middle">对探测器：N = Mg′ = '+Mg.toFixed(0)+' N</text>';
-s+='<text x="165" y="210" font-size="12" fill="#5F5E5A" text-anchor="middle">对整体：F = (M+m)g′ = '+c.F.toFixed(0)+' N</text>';
-s+='<text x="165" y="234" font-size="12" fill="#0F6E56" text-anchor="middle">合力为零 → 以 v 匀速下落</text>';
-s+='<text x="165" y="262" font-size="12" fill="#888780" text-anchor="middle">弹性绳弹力由形变决定</text>';
-s+='<text x="165" y="280" font-size="12" fill="#888780" text-anchor="middle">→ 分离瞬间不突变</text>';
-$('svgBefore').innerHTML=s;
-var s2='';
-s2+='<text x="165" y="18" font-size="13" fill="#2C2C2A" text-anchor="middle">分离瞬间（受力突变）</text>';
-s2+='<path d="M110 78 Q110 56 130 54 L200 54 Q220 56 220 78 Z" fill="#C9CBD3" stroke="#4A4A48" stroke-width="1.2"/>';
-s2+='<text x="228" y="66" font-size="12" fill="#A32D2D">✂ 断开</text>';
-s2+='<rect x="132" y="152" width="56" height="44" rx="4" fill="#EDE9FB" stroke="#3C3489" stroke-width="1.3"/>';
-s2+='<line x1="165" y1="52" x2="165" y2="20" stroke="#534AB7" stroke-width="1.6"/>';
-s2+=arrow(165,62,165,18,'#A32D2D',2.6);
-s2+='<text x="174" y="42" font-size="12" fill="#A32D2D">F = '+c.F.toFixed(0)+' N（不变）</text>';
-s2+=arrow(240,124,240,158,'#854F0B',2.4);
-s2+='<text x="246" y="148" font-size="12" fill="#854F0B">mg′ = '+mg.toFixed(0)+' N</text>';
-s2+=arrow(165,174,165,226,'#A32D2D',2.6);
-s2+='<text x="174" y="200" font-size="12" fill="#A32D2D">Mg′ = '+Mg.toFixed(0)+' N</text>';
-s2+='<text x="165" y="252" font-size="12" fill="#0F6E56" text-anchor="middle">背罩：合力 '+c.net.toFixed(0)+' N 向上 → a = '+c.aS.toFixed(1)+' m/s² ↑</text>';
-s2+='<text x="165" y="274" font-size="12" fill="#A32D2D" text-anchor="middle">探测器：只受重力 → a = g′ = '+c.aL.toFixed(1)+' m/s² ↓</text>';
-$('svgAfter').innerHTML=s2;
+ const c=calc(),M=P.M*P.g,m=P.m*P.g,F=c.F,g='#185FA5',b='#0F6E56',a='#A32D2D'
+ let s=''
+ function txt(x,y,t,col='#2c2c2a'){s+='<text x="'+x+'" y="'+y+'" fill="'+col+'" font-size="14" text-anchor="middle">'+t+'</text>'}
+ function obj(x,t){s+='<rect x="'+(x-45)+'" y="142" width="90" height="38" rx="8" fill="#E6F1FB" stroke="#185FA5"/>';txt(x,166,t,g)}
+ function arrow(x,up,col,t){let y=up?142:180,z=up?86:234,w=up?1:-1;s+='<path d="M'+x+' '+y+'V'+z+'m-5 '+(w*9)+'l5 '+(-w*9)+' l5 '+(w*9)+'" stroke="'+col+'" stroke-width="3" fill="none"/>';txt(x,up?72:257,t,col)}
+ txt(190,28,'分离前　只画整体受到的外力');obj(190,'背罩和探测器');arrow(190,true,b,'绳拉力 F = '+F.toFixed(0)+' N');arrow(190,false,a,'总重力 (M + m)g′ = '+F.toFixed(0)+' N');txt(190,292,'匀速下落，合力为零',g);txt(190,320,'连接处的作用力 N 属于系统内力')
+ $('svgBefore').innerHTML=s;s='';txt(190,28,'分离瞬间　分别画出两个物体的受力')
+ obj(99,'背罩 m');obj(280,'探测器 M');arrow(99,true,b,'F = '+F.toFixed(0)+' N');arrow(99,false,a,'mg′ = '+m.toFixed(0)+' N');arrow(280,false,a,'Mg′ = '+M.toFixed(0)+' N');txt(280,72,'连接已断开，N = 0',g);txt(99,293,'合力向上',b);txt(280,293,'合力向下',a);txt(99,319,'a = '+c.aS.toFixed(1)+' m/s²',b);txt(280,319,'a = '+c.aL.toFixed(1)+' m/s²',a);$('svgAfter').innerHTML=s
 }
+
 /* ---------------- 启动 ---------------- */
 syncLabels();updMetrics();drawScene(null);drawForce();
 })();

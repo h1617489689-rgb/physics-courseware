@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>第20讲 带电粒子在叠加场和交变电磁场中的运动 · 可视化课件 · Lemin Huang</title>
+<title>第20讲 带电粒子在叠加场和交变电磁场中的运动 · 可视化课件 · Lemin Huang</title><meta name="author" content="Lemin Huang">
 <meta name="description" content="高三物理一轮复习第20讲：速度选择器、叠加场中的直线运动、交变磁场中的半圆轨迹、三大复合场仪器，含 7 道原卷例题与运动过程可视化。单文件离线可用。">
 <script>try{if(localStorage.getItem('lec20-theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}</script>
 <style>
@@ -619,6 +619,8 @@ details.sec.note-fold[open] > summary .sec-head{margin-bottom:18px}
 details.sec.note-fold .note-body{padding-top:4px}
 details.sec.note-fold .note-fold-lead{margin:0 0 10px;color:var(--muted);font-size:13px}
 
+
+.byline{font:italic 500 15px/1.25 Georgia,serif;display:inline-block;white-space:nowrap;letter-spacing:.015em;margin-left:12px;padding-left:12px;border-left:1px solid currentColor;text-transform:none}
 </style>
 <style id="fields-svg-font">
 svg text,svg tspan{font-family:"Times New Roman","Cambria Math","Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif!important}
@@ -1222,17 +1224,6 @@ html[data-theme=dark] #wbk-main .figure:has(svg[data-lesson]),html[data-theme=da
 #wbk-main :is(#qa1P,#qa2P,#qa3P) svg tspan[baseline-shift]{letter-spacing:normal}
 
 </style>
-<meta name="author" content="Lemin Huang">
-<style>
-.course-credit {
-  display:inline-block; white-space:nowrap; vertical-align:baseline;
-  font:italic 500 15px/1.15 Georgia, "Times New Roman", serif;
-  letter-spacing:.018em; color:inherit; border-inline-start:1px solid currentColor;
-  padding-inline-start:10px; margin-inline-start:12px;
-}
-.hero .hero-eyebrow {flex-wrap:wrap}
-.hero-eyebrow .course-credit {margin-inline-start:0; font-size:14px}
-</style>
 </head>
 <body>
 <!-- WBKit shell：apply 脚本注入 body 起点；交互按钮由 shell.js 幂等创建。 -->
@@ -1259,7 +1250,7 @@ html[data-theme=dark] #wbk-main .figure:has(svg[data-lesson]),html[data-theme=da
           <circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/>
         </svg>
       </button>
-      <a class="nav-back" href="index.html">⌂ 目录</a>
+      <a class="nav-back" href="index.html#return-senior-20" data-home="true">← 课件目录</a>
     </div>
   </div>
   <div class="nav-prog"><i id="navProg"></i></div>
@@ -1267,7 +1258,7 @@ html[data-theme=dark] #wbk-main .figure:has(svg[data-lesson]),html[data-theme=da
 <main class="doc" id="wbk-main">
 <header class="hero" id="top">
  <div class="hero-copy">
-  <div class="hero-eyebrow">第20讲　·　高三物理一轮复习<span class="course-credit" aria-label="课件制作 Lemin Huang">Lemin Huang</span></div>
+  <div class="hero-eyebrow">第20讲　·　高三物理一轮复习<span class="byline">Lemin Huang</span></div>
   <h1>带电粒子在叠加场<br>和<em>交变电磁场</em>中的运动</h1>
   <p class="hero-lead">同一组电场和磁场中，为什么有的粒子向上偏，有的向下偏，还有的沿直线通过？从入射瞬间的两支力箭头开始判断。</p>
   <div class="chips"><span class="chip">速度选择器</span><span class="chip">交变磁场</span><span class="chip">7 道例题</span></div>
@@ -1453,7 +1444,7 @@ RC 电路 <math><mi>τ</mi><mo>=</mo><mi mathvariant="normal">RC</mi></math>、R
 </main>
 <footer class="foot">
   <div>第 20 讲 · 带电粒子在叠加场和交变电磁场中的运动 · 单文件离线课件</div>
-  <div><a href="index.html">⌂ 返回课件目录</a> · 答案默认折叠，打印前点「全部显示」即教师版</div>
+  <div><a href="index.html#return-senior-20" data-home="true">← 课件目录</a> · 答案默认折叠，打印前点「全部显示」即教师版</div>
 </footer>
 <script>
 
@@ -2396,7 +2387,7 @@ function qa4draw(){
   tlab(o,o.X(-2.32),o.Y(-.12),'俯视图：↑ +y，→ +x',{col:C_T,fs:10,paint:true});
     /* ── 磁场（垂直纸面向里）── */
   for (k = -2.40; k <= 1.95; k += 0.39){
-    for (i = 0.34; i <= 4.12; i += 0.42) if(!((k<-.10 && k>-.89 && Math.abs(i-Q4.Y0)<.16)||(k>1.2 && Math.abs(i-Q4.CY-Q4.R-.16)<.15)||(Math.abs(k+2.15)<.24&&Math.abs(i-TOP-.23)<.28)))tlab(o, o.X(k), o.Y(i), '×', { col: '#CFCBEC', fs: 9.5, anchor: 'middle' });
+    for (i = 0.34; i <= 4.12; i += 0.42) if(!((t<.28 && Math.abs(o.X(k)-o.X(st.x)-15)<18 && Math.abs(o.Y(i)-o.Y(st.y)+10)<13)||(k<-.10 && k>-.89 && Math.abs(i-Q4.Y0)<.16)||(k>1.2 && Math.abs(i-Q4.CY-Q4.R-.16)<.15)||(Math.abs(k+2.15)<.24&&Math.abs(i-TOP-.23)<.28)))tlab(o, o.X(k), o.Y(i), '×', { col: '#CFCBEC', fs: 9.5, anchor: 'middle' });
   }
   tlab(o, o.X(.15), o.Y(4.26), 'B（垂直纸面向里）', { col: '#8E88C9', fs: 10, paint: true });
 

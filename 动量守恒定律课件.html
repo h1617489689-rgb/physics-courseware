@@ -3,7 +3,9 @@
 <head><script>try{if(localStorage.getItem('wb-courseware-theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>动量守恒定律及其应用 · 可视化课件 · Lemin Huang</title>
+<meta name="author" content="Lemin Huang">
+<meta name="description" content="动量守恒定律及其应用的离线可视化课件">
+<title>动量守恒定律及其应用 · 可视化课件</title>
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; padding: 2rem 1rem 4rem; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: var(--tc-FAFAF8, #FAFAF8); color: var(--tc-2C2C2A, #2C2C2A); font-size: 14px; line-height: 1.6; }
@@ -474,30 +476,60 @@ html[data-theme="dark"] svg text[paint-order="stroke"] tspan{stroke:var(--wbk-tc
 }
 </style>
 <!-- WBKIT:END -->
-<meta name="author" content="Lemin Huang">
-<style>
-.course-credit {
-  display:inline-block; white-space:nowrap; vertical-align:baseline;
-  font:italic 500 15px/1.15 Georgia, "Times New Roman", serif;
-  letter-spacing:.018em; color:inherit; border-inline-start:1px solid currentColor;
-  padding-inline-start:10px; margin-inline-start:12px;
+
+<style id="t04-patch-style">
+/* T04 独立补丁：保留原知识结构，处理长文字、卡片边界与窄屏图中文字。 */
+:root{--wbk-font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;--wbk-font-math:"Cambria Math","Latin Modern Math","STIX Two Math","Times New Roman",serif;}
+.wrap{width:min(100%,780px);min-width:0;}
+body,button,input,select,textarea{font-family:var(--wbk-font-sans,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif);}
+svg text{font-family:var(--wbk-font-sans,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif);}
+.card{min-width:0;overflow:hidden;}
+.grid,.metrics,.metric,.ctls,.ctl{min-width:0;}
+.metric{overflow-wrap:anywhere;word-break:break-word;}
+.metric .val{font-variant-numeric:tabular-nums;overflow-wrap:anywhere;}
+.intro,.key,.pit,.t04-erratum,td,th{overflow-wrap:anywhere;word-break:break-word;}
+table{table-layout:fixed;overflow-wrap:anywhere;word-break:break-word;}
+.t04-table3 th:nth-child(1),.t04-table3 td:nth-child(1){width:20%;}
+.t04-table3 th:nth-child(2),.t04-table3 td:nth-child(2){width:40%;}
+.t04-table3 th:nth-child(3),.t04-table3 td:nth-child(3){width:40%;}
+.t04-table4 th:nth-child(1),.t04-table4 td:nth-child(1){width:18%;}
+.t04-table4 th:nth-child(2),.t04-table4 td:nth-child(2){width:18%;}
+.t04-table4 th:nth-child(3),.t04-table4 td:nth-child(3){width:18%;}
+.t04-table4 th:nth-child(4),.t04-table4 td:nth-child(4){width:46%;}
+th,td{vertical-align:top;}
+svg{display:block;max-width:100%;height:auto;}
+#svg5{width:100%;max-width:480px;margin:12px auto 4px;aspect-ratio:320 / 220;}
+input[type=range]{max-width:100%;}
+.t04-erratum{margin-top:12px;border:1px solid var(--tc-D85A30,#D85A30);border-left:4px solid var(--tc-D85A30,#D85A30);border-radius:0 10px 10px 0;background:var(--tc-FAECE7,#FAECE7);padding:12px 14px;}
+.t04-erratum h3{margin:0 0 8px;font-size:15px;font-weight:650;color:var(--tc-D85A30,#D85A30);}
+.t04-erratum p{margin:7px 0;}
+.t04-formula{display:block;min-width:0;margin:10px 0;padding:8px 10px;border:1px solid var(--wbk-formula-line,rgba(75,66,174,.18));border-radius:8px;background:var(--wbk-formula-bg,rgba(75,66,174,.045));overflow-x:auto;overflow-y:hidden;text-align:center;}
+.t04-formula math[display="block"]{display:block math;line-height:1.8;white-space:nowrap;}
+@media (max-width:560px){
+  body{padding-left:10px;padding-right:10px;}
+  .wrap{max-width:100%;}
+  .card{padding:14px 12px;}
+  .ctls{gap:12px;}
+  label.ctl{flex:1 1 142px;}
+  table{font-size:12.5px;}
+  th,td{padding:7px 6px;}
+  #svg5{max-width:320px;}
 }
-.hero .hero-eyebrow {flex-wrap:wrap}
-.hero-eyebrow .course-credit {margin-inline-start:0; font-size:14px}
+@media print{.ctls{display:none!important;}}
 </style>
-</head>
+<style>h2[id^=part]{scroll-margin-top:84px}</style></head>
 <body>
 <!-- WBKit shell：apply 脚本注入 body 起点；交互按钮由 shell.js 幂等创建。 -->
 <a class="wbk-skip" href="#wbk-main">跳至正文</a>
 <button class="wbk-top" id="wbkTop" type="button" aria-label="返回页首" title="返回页首" hidden>↑<span>顶部</span></button>
 <div class="wbk-toast" id="wbkToast" role="status" aria-live="polite" aria-atomic="true"></div>
 <button id="themeBtn" type="button" aria-label="切换到深色模式" title="切换深色 / 浅色">深色</button>
-<a href="index.html" style="position:fixed;top:12px;right:12px;z-index:999;background:var(--tc-534AB7, #534AB7);color:var(--tc-FFFFFF, #fff);padding:7px 14px;border-radius:999px;font-size:13px;text-decoration:none;box-shadow:0 2px 8px rgba(var(--tc-shadow-rgb,0,0,0),.18);">⌂ 返回目录</a>
-<div class="wrap" id="wbk-main">
-  <h1>动量守恒定律及其应用<span class="course-credit" aria-label="课件制作 Lemin Huang">Lemin Huang</span></h1>
+<a href="index.html#return-topics-1" style="position:fixed;top:12px;right:12px;z-index:999;background:var(--tc-534AB7, #534AB7);color:var(--tc-FFFFFF, #fff);padding:7px 14px;border-radius:999px;font-size:13px;text-decoration:none;box-shadow:0 2px 8px rgba(var(--tc-shadow-rgb,0,0,0),.18);" data-home="true">← 课件目录</a>
+<main class="wrap" id="wbk-main">
+  <h1>动量守恒定律及其应用</h1>
   <p class="sub">基本概念 ｜ 守恒条件 ｜ 一维碰撞模拟器 ｜ 反冲与人船模型 ｜ 典型应用</p>
 
-  <h2>一、三个基本概念</h2>
+  <h2 id="part1" >一、三个基本概念</h2>
   <div class="card">
     <div class="grid metrics">
       <div class="metric"><div class="lab">动量（矢量）<math><mrow><mrow><mi>p</mi><mo>=</mo><mi>m</mi><mi>v</mi></mrow></mrow></math></div><div class="val" style="font-size:16px;">非零时方向与 v 相同</div></div>
@@ -507,9 +539,9 @@ html[data-theme="dark"] svg text[paint-order="stroke"] tspan{stroke:var(--wbk-tc
     <div class="key">动量定理的生活版：跳高垫、安全气囊、屈膝落地——都是在 <math><mrow><mrow><mi>Δ</mi><mi>p</mi></mrow></mrow></math> 一定时，<b>延长时间 t 来减小冲击力 F</b>。考试问"为什么缓冲"，就答这句。</div>
   </div>
 
-  <h2>二、守恒条件：什么时候能用？</h2>
+  <h2 id="part2" >二、守恒条件：什么时候能用？</h2>
   <div class="card">
-    <table>
+    <table class="t04-table3">
       <tr><th>情形</th><th>条件</th><th>典型场景</th></tr>
       <tr><td>理想守恒</td><td>系统不受外力，或合外力为零</td><td>冰面上两滑块相撞</td></tr>
       <tr><td>近似守恒</td><td>所考察方向的合外力冲量可忽略</td><td>碰撞、爆炸的瞬间</td></tr>
@@ -519,8 +551,8 @@ html[data-theme="dark"] svg text[paint-order="stroke"] tspan{stroke:var(--wbk-tc
     <div class="pit">易错点：动量守恒 ≠ 动能守恒。仅当系统合外力冲量为零或可忽略时，碰撞前后总动量才相等或近似相等。弹性碰撞还保持总动能不变。</div>
   </div>
 
-  <h2>三、一维碰撞模拟器</h2>
-  <p class="intro">取向右为正，画面随两块的中点移动，数据均相对地面。设定两个滑块的质量和速度，选碰撞类型，点"演示碰撞"看动画。右侧数据卡实时对比碰撞前后的动量与动能——注意绿色卡片：水平方向合外力为零，<b>两种碰撞的总动量均守恒</b>。</p>
+  <h2 id="part3" >三、一维碰撞模拟器</h2>
+  <p class="intro">取向右为正，画面以两块的中点为参考，仅示意间距变化，数据均相对地面。设定两个滑块的质量和速度，选碰撞类型，点"演示碰撞"看动画。右侧数据卡实时对比碰撞前后的动量与动能——注意绿色卡片：水平方向合外力为零，<b>两种碰撞的总动量均守恒</b>。</p>
   <div class="card">
     <div class="ctls">
       <label class="ctl"><math><mrow><msub><mi>m</mi><mn>1</mn></msub></mrow></math> = <b id="bM1">2</b> kg<input type="range" id="sM1" min="1" max="6" step="1" value="2"></label>
@@ -549,26 +581,35 @@ html[data-theme="dark"] svg text[paint-order="stroke"] tspan{stroke:var(--wbk-tc
     <div class="key">弹性碰撞两个"秒杀特例"：① <math><mrow><mrow><msub><mi>m</mi><mn>1</mn></msub><mo>=</mo><msub><mi>m</mi><mn>2</mn></msub></mrow></mrow></math> → <b>交换速度</b>；② <math><mrow><msub><mi>m</mi><mn>2</mn></msub></mrow></math> → ∞（碰墙）→ 原速率弹回。把 <math><mrow><msub><mi>m</mi><mn>1</mn></msub></mrow></math> 拖到和 <math><mrow><msub><mi>m</mi><mn>2</mn></msub></mrow></math> 相等试试，<math><mrow><mrow><msub><mi>v</mi><mn>1</mn></msub><mo>′</mo></mrow></mrow></math> 会直接变成 <math><mrow><msub><mi>v</mi><mn>2</mn></msub></mrow></math> 的原值。</div>
   </div>
 
-  <h2>四、反冲与"人船模型"</h2>
-  <p class="intro">系统总动量为零时，一部分向右动，另一部分必然向左动：<math><mrow><mrow><msub><mi>m</mi><mn>1</mn></msub><msub><mi>d</mi><mn>1</mn></msub><mo>=</mo><msub><mi>m</mi><mn>2</mn></msub><msub><mi>d</mi><mn>2</mn></msub></mrow></mrow></math>（对地位移与质量成反比）。设定人船上走的距离，看船退多少。</p>
+  <h2 id="part4" >四、反冲与"人船模型"</h2>
+  <p class="intro">把<strong>人和船</strong>作为系统，取水平方向向右为正。水面光滑时，水平方向合外力冲量为零；若系统开始时静止，则 <math><mrow><msub><mi>p</mi><mi>x</mi></msub><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mn>0</mn></mrow></math>，整个过程的水平方向总动量保持为零。设人相对船向右走的距离为 <math><mrow><mi>d</mi></mrow></math>，再计算船相对地面后退距离 <math><mrow><mi>s</mi></mrow></math>。这里的“总动量为零”由初始条件和外力冲量共同决定。</p>
   <div class="card">
     <div class="ctls">
       <label class="ctl"><math><mrow><mrow><msub><mi>m</mi><mtext>人</mtext></msub></mrow></mrow></math> = <b id="bP1">60</b> kg<input type="range" id="sP1" min="40" max="100" step="5" value="60"></label>
       <label class="ctl"><math><mrow><mrow><msub><mi>m</mi><mtext>船</mtext></msub></mrow></mrow></math> = <b id="bP2">240</b> kg<input type="range" id="sP2" min="100" max="400" step="10" value="240"></label>
       <label class="ctl">人对船走 d = <b id="bP3">3.0</b> m<input type="range" id="sP3" min="1" max="5" step="0.5" value="3"></label>
     </div>
-    <svg id="svg5" viewBox="0 0 680 250" width="100%" role="img" aria-label="人船模型位移示意"></svg>
+    <svg id="svg5" viewBox="0 0 320 220" width="100%" height="220" role="img" aria-label="人船模型位移示意，水平方向向右为正"></svg>
     <div class="grid metrics">
       <div class="metric"><div class="lab">船后退 s = <math><mrow><mrow><mfrac><mrow><msub><mi>m</mi><mtext>人</mtext></msub><mi>d</mi></mrow><mrow><msub><mi>m</mi><mtext>人</mtext></msub><mo>+</mo><msub><mi>m</mi><mtext>船</mtext></msub></mrow></mfrac></mrow></mrow></math></div><div class="val bad" id="mBoat">0.60 m</div></div>
       <div class="metric"><div class="lab">人对地位移 d − s</div><div class="val info" id="mMan">2.40 m</div></div>
-      <div class="metric"><div class="lab">验算 <math><mrow><mrow><mrow><msub><mi>m</mi><mtext>人</mtext></msub><mo>(</mo><mi>d</mi><mo>−</mo><mi>s</mi><mo>)</mo></mrow><mo>=</mo><msub><mi>m</mi><mtext>船</mtext></msub><mi>s</mi></mrow></mrow></math></div><div class="val ok" id="mChk">144 = 144</div></div>
+      <div class="metric"><div class="lab">验算 <math><mrow><mrow><mrow><msub><mi>m</mi><mtext>人</mtext></msub><mo>(</mo><mi>d</mi><mo>−</mo><mi>s</mi><mo>)</mo></mrow><mo>=</mo><msub><mi>m</mi><mtext>船</mtext></msub><mi>s</mi></mrow></mrow></math>（kg·m）</div><div class="val ok" id="mChk">144.00 kg·m = 144.00 kg·m</div></div>
     </div>
-    <div class="key">人船模型的成立前提：<b>系统初始静止 + 水平方向动量守恒</b>（水面光滑）。所有"水下走船、气球上爬人"的题都是同一个方程。</div>
+    <div class="key">人船模型的成立前提：系统取为“人+船”，水面光滑使水平方向合外力冲量为零；系统初始静止时 <math><mrow><msub><mi>p</mi><mi>x</mi></msub><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mn>0</mn></mrow></math>，才可在该方向使用总动量为零的位移关系。</div>
+
+    <div class="t04-erratum" role="note" aria-label="必要勘误：人船与气球类比的成立条件">
+      <h3>必要勘误 · 人船与气球类比的成立条件</h3>
+      <p><b>先定系统和方向。</b>人船题取“人+船”为系统，选水平方向向右为正，并检查水平方向外力合冲量。一般关系是</p>
+      <div class="t04-formula"><math display="block" aria-label="t时刻的水平总动量等于初始水平总动量加水平外力合冲量"><mrow><msub><mi>p</mi><mi>x</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><msub><mi>p</mi><mi>x</mi></msub><mo>(</mo><mn>0</mn><mo>)</mo><mo>+</mo><msub><mi>I</mi><mrow><mi>ext</mi><mo>,</mo><mi>x</mi></mrow></msub></mrow></math></div>
+      <p>水面光滑且初始静止时，<math><mrow><msub><mi>I</mi><mrow><mi>ext</mi><mo>,</mo><mi>x</mi></mrow></msub><mo>=</mo><mn>0</mn></mrow></math>、<math><mrow><msub><mi>p</mi><mi>x</mi></msub><mo>(</mo><mn>0</mn><mo>)</mo><mo>=</mo><mn>0</mn></mrow></math>，才有 <math><mrow><msub><mi>p</mi><mi>x</mi></msub><mo>(</mo><mi>t</mi><mo>)</mo><mo>=</mo><mn>0</mn></mrow></math>，并可推出当前卡片中的位移关系。</p>
+      <p><b>气球需另行核查。</b>把“气球+人”作为系统时，竖直方向必须检查浮力、重力和阻力的合力。浮力与重力不平衡会产生非零外力合冲量，此时竖直方向总动量会改变，不能直接套用人船的总动量为零方程。水平方向是否守恒仍需单独检查水平方向外力合冲量。</p>
+    </div>
+
   </div>
 
-  <h2>五、典型应用一览</h2>
+  <h2 id="part5" >五、典型应用一览</h2>
   <div class="card">
-    <table>
+    <table class="t04-table4">
       <tr><th>模型</th><th>动量</th><th>动能</th><th>解题要点</th></tr>
       <tr><td>弹性碰撞</td><td>守恒</td><td>守恒</td><td>联立两个守恒方程解 <math><mrow><mrow><msub><mi>v</mi><mn>1</mn></msub><mo>′</mo></mrow></mrow></math><math><mrow><mrow><msub><mi>v</mi><mn>2</mn></msub><mo>′</mo></mrow></mrow></math>；记住等质量交换速度</td></tr>
       <tr><td>完全非弹性碰撞</td><td>守恒</td><td>损失最大</td><td>碰后共速，一个方程搞定：<math><mrow><mrow><mi>v</mi><mo>=</mo><mfrac><mrow><msub><mi>m</mi><mn>1</mn></msub><msub><mi>v</mi><mn>1</mn></msub><mo>+</mo><msub><mi>m</mi><mn>2</mn></msub><msub><mi>v</mi><mn>2</mn></msub></mrow><mrow><msub><mi>m</mi><mn>1</mn></msub><mo>+</mo><msub><mi>m</mi><mn>2</mn></msub></mrow></mfrac></mrow></mrow></math></td></tr>
@@ -579,8 +620,8 @@ html[data-theme="dark"] svg text[paint-order="stroke"] tspan{stroke:var(--wbk-tc
     <div class="pit">易错点：取向右为正，接触后允许反弹。左块不能穿过右块，故 <math><mrow><mrow><msub><mi>v</mi><mn>1</mn></msub><mo>′</mo></mrow></mrow></math> ≤ <math><mrow><mrow><msub><mi>v</mi><mn>2</mn></msub><mo>′</mo></mrow></mrow></math>，粘住时取等号。</div>
   </div>
 
-  <p class="foot">动量守恒定律课件 · 动画与计算均在本地运行</p>
-</div>
+  <p class="foot">动量守恒定律课件 · 动画与计算均在本地运行 · 作者：Lemin Huang</p>
+</main>
 
 <script>
 /* ===== 三、一维碰撞模拟器 ===== */
@@ -632,18 +673,19 @@ const mp=+g('sP1').value,mb=+g('sP2').value,d=+g('sP3').value;
 g('bP1').textContent=mp;g('bP2').textContent=mb;g('bP3').textContent=d.toFixed(1);
 const s=mp*d/(mp+mb),dm=d-s;
 g('mBoat').textContent=s.toFixed(2)+' m';g('mMan').textContent=dm.toFixed(2)+' m';
-g('mChk').textContent=Math.round(mp*dm)+' = '+Math.round(mb*s);
-const sc=34,x0=180,wy=170,bl=200;
+g('mChk').textContent=(mp*dm).toFixed(2)+' kg·m = '+(mb*s).toFixed(2)+' kg·m';
+const sc=215/(d+s),x0=48+s*sc,wy=150,bl=d*sc+40;
 const boatB=x0-s*sc,man0=x0+20,manF=man0+dm*sc;
 let d0='<defs><marker id="ar5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round"/></marker></defs>';
-d0+='<line x1="30" y1="'+wy+'" x2="650" y2="'+wy+'" stroke="#B5D4F4" stroke-width="2"/>';
+d0+='<line x1="8" y1="'+wy+'" x2="312" y2="'+wy+'" stroke="#B5D4F4" stroke-width="2"/>';
+d0+='<rect x="'+x0+'" y="'+(wy-46)+'" width="'+bl+'" height="34" rx="6" fill="none" stroke="#888780" stroke-dasharray="4 4"/><text x="160" y="24" text-anchor="middle" fill="#5F5E5A" font-size="12">虚线为初始船位，向右为正</text>';
 d0+='<rect x="'+boatB+'" y="'+(wy-46)+'" width="'+bl+'" height="34" rx="6" fill="#CECBF6" stroke="#534AB7" stroke-width="1"/>';
 d0+='<circle cx="'+manF+'" cy="'+(wy-58)+'" r="10" fill="#534AB7"/>';
 d0+='<rect x="'+(manF-4)+'" y="'+(wy-48)+'" width="8" height="16" rx="3" fill="#534AB7"/>';
 d0+='<line x1="'+man0+'" y1="'+(wy-84)+'" x2="'+manF+'" y2="'+(wy-84)+'" stroke="#185FA5" stroke-width="2" marker-end="url(#ar5)"/>';
-d0+='<text x="'+((man0+manF)/2)+'" y="'+(wy-94)+'" font-size="12" fill="#0C447C" text-anchor="middle">人对地 d−s = '+dm.toFixed(2)+' m</text>';
+d0+='<text x="'+160+'" y="'+(wy-102)+'" font-size="13" fill="#0C447C" text-anchor="middle">人对地 d−s = '+dm.toFixed(2)+' m</text>';
 d0+='<line x1="'+x0+'" y1="'+(wy+22)+'" x2="'+boatB+'" y2="'+(wy+22)+'" stroke="#A32D2D" stroke-width="2" marker-end="url(#ar5)"/>';
-d0+='<text x="'+((x0+boatB)/2)+'" y="'+(wy+40)+'" font-size="12" fill="#791F1F" text-anchor="middle">船后退 s = '+s.toFixed(2)+' m</text>';
+d0+='<text x="'+160+'" y="'+(wy+42)+'" font-size="13" fill="#791F1F" text-anchor="middle">船后退 s = '+s.toFixed(2)+' m</text>';
 g('svg5').innerHTML=d0;
 }
 ['sP1','sP2','sP3'].forEach(i=>g(i).addEventListener('input',upd));upd();

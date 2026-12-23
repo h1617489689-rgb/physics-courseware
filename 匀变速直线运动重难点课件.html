@@ -30,7 +30,8 @@ function topicSetReadout(id, value, keepUnit) {
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>匀变速直线运动 · 重难点可视化课件 · Lemin Huang</title>
+<meta name="author" content="Lemin Huang">
+<title>匀变速直线运动 · 重难点可视化课件</title>
 <!-- local-offline-topic -->
 <script>
 // 单文件专题用的同一套坐标轴。改变窗口大小仅重画，保留滑块取值。
@@ -52,7 +53,7 @@ function drawTopicCurve(svg, options) {
     return node;
   }
   function label(x, y, text, anchor) {
-    return add('text', {x, y, 'text-anchor':anchor, 'font-size':13, fill:'#394354'}, text);
+    return add('text', {x, y, 'text-anchor':anchor, 'font-size':14, fill:'#394354'}, text);
   }
   label(4, 17, yLabel, 'start');
   label((left + right) / 2, height - 4, xLabel, 'middle');
@@ -64,6 +65,17 @@ function drawTopicCurve(svg, options) {
     label(X(x), bottom + 19, display(x), 'middle');
   }
   add('line', {x1:left, x2:left, y1:top, y2:bottom, stroke:'#667487'});
+  label(left, bottom + 34, 't=0', 'start');
+  const markerSeen = new Set();
+  for (const marker of (options.markers || [])) {
+    const markerX = Math.min(maxX, Math.max(0, marker.x));
+    const markerKey = markerX.toFixed(6);
+    if (markerSeen.has(markerKey)) continue;
+    markerSeen.add(markerKey);
+    const markerPx = X(markerX);
+    add('line', {x1:markerPx, x2:markerPx, y1:top, y2:bottom, stroke:'#8A8882', 'stroke-dasharray':'3 4'});
+    label(markerPx, bottom + 34, marker.label, markerX > maxX * 0.82 ? 'end' : 'middle');
+  }
   if (limits) {
     for (const [i, y] of limits.entries()) {
       add('line', {x1:left, x2:right, y1:Y(y), y2:Y(y), stroke:i ? '#d54a49' : '#888780', 'stroke-dasharray':'5 4'});
@@ -580,32 +592,50 @@ html[data-theme="dark"] svg text[paint-order="stroke"] tspan{stroke:var(--wbk-tc
 }
 </style>
 <!-- WBKIT:END -->
-<meta name="author" content="Lemin Huang">
-<style>
-.course-credit {
-  display:inline-block; white-space:nowrap; vertical-align:baseline;
-  font:italic 500 15px/1.15 Georgia, "Times New Roman", serif;
-  letter-spacing:.018em; color:inherit; border-inline-start:1px solid currentColor;
-  padding-inline-start:10px; margin-inline-start:12px;
+
+<style id="wbk-t09-patch">
+.wbk-topic .wbk-premise-note,
+.wbk-topic .wbk-coordinate-note,
+.wbk-topic .wbk-derivation{margin:12px 0;padding:12px 14px;border:1px solid var(--line-soft,rgba(0,0,0,.12));border-radius:10px;background:var(--surface-2,#F1EFE8);color:var(--ink-2,#3B3934);overflow-wrap:anywhere;}
+.wbk-topic .wbk-premise-note{border-left:4px solid var(--warn,#854F0B);}
+.wbk-topic .wbk-coordinate-note{border-left:4px solid var(--primary,#534AB7);}
+.wbk-topic .wbk-derivation{border-left:4px solid var(--blue,#185FA5);}
+.wbk-topic .wbk-note-title{font-weight:700;margin-bottom:4px;color:var(--primary-ink,#453CA0);}
+.wbk-topic .wbk-coordinate-note p,.wbk-topic .wbk-derivation p{margin:5px 0 0;}
+.wbk-topic .wbk-tag{display:inline-block;padding:1px 7px;margin-right:4px;border-radius:999px;font-size:.9em;line-height:1.5;font-weight:700;}
+.wbk-topic .wbk-tag-red{color:var(--danger,#A32D2D);background:color-mix(in srgb,var(--danger,#A32D2D) 12%,transparent);}
+.wbk-topic .wbk-tag-green{color:var(--ok,#0F6E56);background:color-mix(in srgb,var(--ok,#0F6E56) 12%,transparent);}
+.wbk-topic .card,.wbk-topic .grid,.wbk-topic .metric,.wbk-topic .charts,.wbk-topic .charts>*{min-width:0;}
+.wbk-topic .metric .lab,.wbk-topic .metric .val,.wbk-topic .intro,.wbk-topic .warn{overflow-wrap:anywhere;word-break:normal;}
+.wbk-topic .metric .val{font-variant-numeric:tabular-nums;}
+.wbk-topic svg{max-width:100%;}
+.wbk-topic svg text{font-size:14px;}
+.wbk-topic .wbk-derivation math[display="block"]{display:block math;margin:6px auto;line-height:1.8;text-align:center;}
+@media(max-width:560px){
+  .wbk-topic body{padding-left:12px;padding-right:12px;}
+  .wbk-topic .card{padding:14px 12px;}
+  .wbk-topic .ctls{gap:12px;}
+  .wbk-topic .ctls .ctl{flex:1 1 145px;min-width:0;}
+  .wbk-topic input[type=range]{max-width:100%;}
+  .wbk-topic .diagram-key{font-size:13px;gap:4px 10px;}
 }
-.hero .hero-eyebrow {flex-wrap:wrap}
-.hero-eyebrow .course-credit {margin-inline-start:0; font-size:14px}
 </style>
-</head>
+<style>h2[id^=part]{scroll-margin-top:84px}</style></head>
 <body>
 <!-- WBKit shell：apply 脚本注入 body 起点；交互按钮由 shell.js 幂等创建。 -->
 <a class="wbk-skip" href="#wbk-main">跳至正文</a>
 <button class="wbk-top" id="wbkTop" type="button" aria-label="返回页首" title="返回页首" hidden>↑<span>顶部</span></button>
 <div class="wbk-toast" id="wbkToast" role="status" aria-live="polite" aria-atomic="true"></div>
 <button id="themeBtn" type="button" aria-label="切换到深色模式" title="切换深色 / 浅色">深色</button>
-<a href="index.html" style="display:table;margin:0 auto 16px;background:var(--tc-534AB7, #534AB7);color:var(--tc-FFFFFF, #fff);padding:7px 14px;border-radius:999px;font-size:13px;text-decoration:none;box-shadow:0 2px 8px rgba(var(--tc-shadow-rgb,0,0,0),.18);">⌂ 返回目录</a>
+<a href="index.html#return-first-2" style="display:table;margin:0 auto 16px;background:var(--tc-534AB7, #534AB7);color:var(--tc-FFFFFF, #fff);padding:7px 14px;border-radius:999px;font-size:13px;text-decoration:none;box-shadow:0 2px 8px rgba(var(--tc-shadow-rgb,0,0,0),.18);" data-home="true">← 课件目录</a>
 <div class="wrap" id="wbk-main">
-  <h1>匀变速直线运动 · 重难点可视化课件<span class="course-credit" aria-label="课件制作 Lemin Huang">Lemin Huang</span></h1>
+  <h1>匀变速直线运动 · 重难点可视化课件</h1>
   <p class="sub">刹车问题 ｜ 中间时刻与中间位置瞬时速度 ｜ 逐差法 ｜ 推论总结 —— 拖动滑块实时观察</p>
 
   <!-- ================= 一、刹车问题 ================= -->
-  <h2>一、刹车问题：先判停车，再算位移</h2>
-  <p class="intro">刹车是"有终点"的运动。题目给的时间若超过停车时间，车早已静止，位移必须按 t停 算——试试看"直接代公式"会差多少。</p>
+  <h2 id="part1" >一、刹车问题：先判停车，再算位移</h2>
+  <p class="intro">刹车是"有终点"的运动。题目给的时间若超过停车时间，车早已静止，位移必须按 t停 算。试试看"直接代公式"会差多少。</p>
+<div class="wbk-premise-note" id="brakePremise"><strong>物理前提</strong> 取初速度方向为正，刹车阶段加速度为 <math><msub><mi>a</mi><mi>x</mi></msub><mo>=</mo><mo>−</mo><mi>a</mi></math>。到 <math><msub><mi>t</mi><mtext>停</mtext></msub></math> 时速度降为零，随后保持 <math><mi>v</mi><mo>=</mo><mn>0</mn></math>、位移保持 <math><mi>x</mi><mo>=</mo><msub><mi>x</mi><mtext>停</mtext></msub></math>，图像不延长为反向运动。</div>
   <div class="card">
     <div class="ctls">
       <label class="ctl">初速度 <math><mrow><msub><mi>v</mi><mn>0</mn></msub></mrow></math> = <b id="bV0">20</b> <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><mi mathvariant="normal">s</mi></mrow></mrow></math><input type="range" id="sV0" min="5" max="30" step="1" value="20"></label>
@@ -626,34 +656,36 @@ html[data-theme="dark"] svg text[paint-order="stroke"] tspan{stroke:var(--wbk-tc
   </div>
 
   <!-- ================= 二、中间时刻 vs 中间位置 ================= -->
-  <h2>二、中间时刻 vs 中间位置瞬时速度</h2>
-  <p class="intro">取运动方向为正，以下过程不折返。v–t 图线下的"面积"就是位移。<b style="color:var(--tc-993C1D, #993C1D);">红线</b>平分时间轴得 v(t/2)，<b style="color:var(--tc-0F6E56, #0F6E56);">绿线</b>平分面积（位移）得 v(x/2)。加速时绿线在红线右侧，减速时在左侧，匀速时两线重合。</p>
+  <h2 id="part2" >二、中间时刻 vs 中间位置瞬时速度</h2>
+  <p class="intro">约定原点 <math><mi>x</mi><mo>=</mo><mn>0</mn></math> 在起点，<math><mi>t</mi><mo>=</mo><mn>0</mn></math> 是开始计时的时刻，正方向沿运动方向。纵轴标速度 <math><mi>v</mi></math>，横轴标时间 <math><mi>t</mi></math>。v–t 图线下的面积就是位移。<b style="color:var(--tc-993C1D, #993C1D);">红线</b>平分时间轴得 <math><mi>v</mi><mo>(</mo><mfrac><mi>T</mi><mn>2</mn></mfrac><mo>)</mo></math>，<b style="color:var(--tc-0F6E56, #0F6E56);">绿线</b>平分位移得 <math><mi>v</mi><mo>(</mo><msub><mi>t</mi><mo>*</mo></msub><mo>)</mo></math>。这里的百分比表示到达中间位置所用的时间占总时间的比例。</p>
   <div class="card">
     <div class="ctls">
       <label class="ctl">初速度 <math><mrow><msub><mi>v</mi><mn>0</mn></msub></mrow></math> = <b id="b20">5</b> <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><mi mathvariant="normal">s</mi></mrow></mrow></math><input type="range" id="s20" min="0" max="20" step="1" value="5" style="width:150px"></label>
       <label class="ctl">末速度 v = <b id="b21">25</b> <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><mi mathvariant="normal">s</mi></mrow></mrow></math><input type="range" id="s21" min="1" max="40" step="1" value="25" style="width:150px"></label>
     </div>
-    <svg id="svg2" viewBox="0 0 680 330" width="100%" role="img" aria-label="v-t图中中间时刻与中间位置速度对比"></svg>
-    <div class="diagram-key" id="svg2Key"><span>纵轴 v，横轴 t</span><span class="bad">红线平分时间</span><span class="ok">绿线平分位移</span><span id="halfTime"></span></div>
+    <svg id="svg2" viewBox="0 0 680 362" width="100%" role="img" aria-label="速度时间图，横轴为归一化时间 t/T，标出 t=T/2 与中间位置时刻 t*"></svg>
+    <div class="diagram-key" id="svg2Key"><span>纵轴 <math><mi>v</mi></math>，横轴 <math><mi>t</mi></math></span><span class="bad">红线：<math><mi>t</mi><mo>=</mo><mfrac><mi>T</mi><mn>2</mn></mfrac></math></span><span class="ok">绿线：<math><mi>x</mi><mo>=</mo><mfrac><mi>X</mi><mn>2</mn></mfrac></math></span><span id="halfTime"></span></div>
+<div class="wbk-coordinate-note" id="coordinateNote"><div class="wbk-note-title">坐标与时间读图</div><p><span class="wbk-tag wbk-tag-red">红线</span>平分时间，位置是 <strong><math><mi>t</mi><mo>=</mo><mfrac><mi>T</mi><mn>2</mn></mfrac></math></strong>，占总时间 <strong>50%</strong>。<span class="wbk-tag wbk-tag-green">绿线</span>平分位移，位置是 <strong><math><mi>x</mi><mo>=</mo><mfrac><mi>X</mi><mn>2</mn></mfrac></math></strong>，对应时刻为 <strong id="timeShareText">65.1%</strong> 的总时间。</p><p id="coordinateState">当前示例为加速运动，绿线在红线右侧。</p></div>
     <div class="grid metrics">
       <div class="metric"><div class="lab"><math><mrow><mrow><mi>v</mi><mo>(</mo><mfrac><mi>t</mi><mn>2</mn></mfrac><mo>)</mo><mo>=</mo><mfrac><mrow><msub><mi>v</mi><mn>0</mn></msub><mo>+</mo><mi>v</mi></mrow><mn>2</mn></mfrac></mrow></mrow></math></div><div class="val" style="color:var(--tc-993C1D, #993C1D);" id="m22">15.00 <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><mi mathvariant="normal">s</mi></mrow></mrow></math></div></div>
       <div class="metric"><div class="lab"><math><mrow><mrow><mi>v</mi><mo>(</mo><mfrac><mi>x</mi><mn>2</mn></mfrac><mo>)</mo><mo>=</mo><msqrt><mfrac><mrow><msup><msub><mi>v</mi><mn>0</mn></msub><mn>2</mn></msup><mo>+</mo><msup><mi>v</mi><mn>2</mn></msup></mrow><mn>2</mn></mfrac></msqrt></mrow></mrow></math></div><div class="val" style="color:var(--tc-0F6E56, #0F6E56);" id="m23">18.03 <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><mi mathvariant="normal">s</mi></mrow></mrow></math></div></div>
       <div class="metric"><div class="lab">差值 = v(x/2) − v(t/2)</div><div class="val" id="m24">3.03 <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><mi mathvariant="normal">s</mi></mrow></mrow></math></div></div>
       <div class="metric"><div class="lab">中间位置对应时刻 t*/T</div><div class="val" id="m25">65.1%</div></div>
     </div>
+    <div class="wbk-derivation" aria-label="中间时刻与中间位置的保留推导"><div class="wbk-note-title">保留推导</div><math display="block" aria-label="匀变速位移公式"><mrow><mi>x</mi><mo>=</mo><msub><mi>v</mi><mn>0</mn></msub><mi>t</mi><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mi>a</mi><msup><mi>t</mi><mn>2</mn></msup></mrow></math><p>令 <math><mi>x</mi><mo>=</mo><mfrac><mi>X</mi><mn>2</mn></mfrac></math> 解得 <math><msub><mi>t</mi><mo>*</mo></msub></math>，再用 <math><mi>v</mi><mo>=</mo><msub><mi>v</mi><mn>0</mn></msub><mo>+</mo><mi>a</mi><mi>t</mi></math> 读出中间位置的瞬时速度。</p></div>
   </div>
 
   <!-- ================= 三、逐差法 ================= -->
-  <h2>三、逐差法：让所有数据都参与运算</h2>
-  <p class="intro">六段位移分成"前三段"和"后三段"两组相减，差值恒等于 <math><mrow><mrow><mn>9</mn><mi>a</mi><msup><mi>T</mi><mn>2</mn></msup></mrow></mrow></math>。相比相邻两段相减只用两个数据，逐差法充分利用全部测量值、减小偶然误差。</p>
+  <h2 id="part3" >三、逐差法：让所有数据都参与运算</h2>
+  <p class="intro">六段位移分成"前三段"和"后三段"两组相减，差值恒等于 <math><mrow><mrow><mn>9</mn><mi>a</mi><msup><mi>T</mi><mn>2</mn></msup></mrow></mrow></math>。相邻计数点的时间间隔均为 <math><mi>T</mi></math>，长度统一用 <math><mtext>cm</mtext></math> 显示，计算时换算为米。逐差法充分利用全部测量值、减小偶然误差。</p>
   <div class="card">
     <div class="ctls">
       <label class="ctl"><math><mrow><msub><mi>v</mi><mn>0</mn></msub></mrow></math> = <b id="b30">0.50</b> <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><mi mathvariant="normal">s</mi></mrow></mrow></math><input type="range" id="s30" min="0" max="2" step="0.05" value="0.5" style="width:150px"></label>
       <label class="ctl">a = <b id="b31">2.0</b> <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><msup><mi mathvariant="normal">s</mi><mn>2</mn></msup></mrow></mrow></math><input type="range" id="s31" min="0.5" max="4" step="0.1" value="2" style="width:150px"></label>
       <label class="ctl">计数间隔 T = <b id="b32">0.10</b> s<input type="range" id="s32" min="0.04" max="0.12" step="0.01" value="0.10" style="width:150px"></label>
     </div>
-    <svg id="svg3" viewBox="0 25 680 100" width="100%" role="img" aria-label="打点纸带示意图，六段位移逐差"></svg>
-    <div class="diagram-key" id="svg3Key"><span>从左到右依次为计数点 0 至 6</span><span>相邻两段位移之差为 a<math><mrow><msup><mrow><mi>T</mi></mrow><mn>2</mn></msup></mrow></math></span></div>
+    <svg id="svg3" viewBox="0 0 680 142" width="100%" role="img" aria-label="打点纸带示意图，六段位移逐差"></svg>
+    <div class="diagram-key" id="svg3Key"><span>计数点 0 至 6，段号写在纸带下方</span><span><span style="color:var(--tc-185FA5, #185FA5);">蓝底</span> 前三段 <math><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>x</mi><mn>2</mn></msub><mo>+</mo><msub><mi>x</mi><mn>3</mn></msub></math></span><span><span style="color:var(--tc-0F6E56, #0F6E56);">绿底</span> 后三段 <math><msub><mi>x</mi><mn>4</mn></msub><mo>+</mo><msub><mi>x</mi><mn>5</mn></msub><mo>+</mo><msub><mi>x</mi><mn>6</mn></msub></math></span><span>相邻两段位移之差为 <math><mi>a</mi><msup><mi>T</mi><mn>2</mn></msup></math></span></div>
     <div class="grid seg6" id="segCards"></div>
     <div class="grid metrics">
       <div class="metric"><div class="lab"><math><mrow><msub><mi>x</mi><mn>1</mn></msub></mrow></math>+<math><mrow><msub><mi>x</mi><mn>2</mn></msub></mrow></math>+<math><mrow><msub><mi>x</mi><mn>3</mn></msub></mrow></math>（前组）</div><div class="val" id="m33">24.0 cm</div></div>
@@ -665,17 +697,17 @@ html[data-theme="dark"] svg text[paint-order="stroke"] tspan{stroke:var(--wbk-tc
   </div>
 
   <!-- ================= 四、推论总结 ================= -->
-  <h2>四、推论总结（板书骨架）</h2>
+  <h2 id="part4" >四、推论总结（板书骨架）</h2>
   <p class="intro">整章推论收进一张图，底部附刹车问题的"一判二算"纪律。</p>
   <div class="card">
-  <div class="grid summary"><section class="metric"><b>1. 相邻等时段的位移差</b><br><math><mrow><mrow><mi>Δx</mi><mo>=</mo><msub><mi>x</mi><mn>2</mn></msub><mo>−</mo><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><mi>a</mi><msup><mi>T</mi><mn>2</mn></msup></mrow></mrow></math><br><math><msub><mi>x</mi><mi>m</mi></msub><mo>−</mo><msub><mi>x</mi><mi>n</mi></msub></math> = (m−n)a<math><mrow><msup><mrow><mi>T</mi></mrow><mn>2</mn></msup></mrow></math><br>纸带逐差法、频闪照片的理论基础</section>
-<section class="metric"><b>2. 中间时刻瞬时速度</b><br>v(t/2) = (<math><mrow><msub><mi>v</mi><mn>0</mn></msub></mrow></math> + v)/2<br>= 这段的平均速度 = x/t<br>求瞬时速度首选，打点纸带常用</section>
-<section class="metric"><b>3. 中间位置瞬时速度</b><br>v(x/2) = √((<math><mrow><msubsup><mi>v</mi><mn>0</mn><mn>2</mn></msubsup></mrow></math> + <math><mrow><msup><mrow><mi>v</mi></mrow><mn>2</mn></msup></mrow></math>)/2)<br>无折返、速度非负时 v(x/2) ≥ v(t/2)<br><math><mrow><mrow><msub><mi>v</mi><mn>0</mn></msub><mo>=</mo><mi>v</mi><mtext> 时取等号</mtext></mrow></mrow></math>；加速减速均成立</section>
-<section class="metric"><b>4. 初速度为零的比例关系</b><br>等时位移比 1 : 3 : 5 : 7<br>等位移时间比 1 : (√2−1) : (√3−√2)<br>T、2T、3T 末速度比 1 : 2 : 3</section>
-<section class="metric"><b>刹车问题的解题纪律（一判二算）</b><br>第一步：先求停车时间 <math><mrow><mrow><msub><mi>t</mi><mtext>停</mtext></msub><mo>=</mo><mfrac><msub><mi>v</mi><mn>0</mn></msub><mi>a</mi></mfrac></mrow></mrow></math>，与题给时间比大小<br>第二步：t给 > t停 时位移只能取 <math><mrow><mrow><msub><mi>x</mi><mtext>停</mtext></msub><mo>=</mo><mfrac><msup><msub><mi>v</mi><mn>0</mn></msub><mn>2</mn></msup><mrow><mn>2</mn><mi>a</mi></mrow></mfrac></mrow></mrow></math>，不能继续外推减速式。恰好停车时两式相同</section></div>
+  <div class="grid summary">
+<section class="metric"><b>1. 相邻等时段的位移差</b><br><math><mrow><mi>Δx</mi><mo>=</mo><msub><mi>x</mi><mn>2</mn></msub><mo>−</mo><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><mi>a</mi><msup><mi>T</mi><mn>2</mn></msup></mrow></math><br><math><mrow><msub><mi>x</mi><mi>m</mi></msub><mo>−</mo><msub><mi>x</mi><mi>n</mi></msub><mo>=</mo><mo>(</mo><mi>m</mi><mo>−</mo><mi>n</mi><mo>)</mo><mi>a</mi><msup><mi>T</mi><mn>2</mn></msup></mrow></math><br>纸带逐差法、频闪照片的理论基础</section>
+<section class="metric"><b>2. 中间时刻瞬时速度</b><br><math><mrow><mi>v</mi><mo>(</mo><mfrac><mi>T</mi><mn>2</mn></mfrac><mo>)</mo><mo>=</mo><mfrac><mrow><msub><mi>v</mi><mn>0</mn></msub><mo>+</mo><mi>v</mi></mrow><mn>2</mn></mfrac></mrow></math><br><math><mrow><mo>=</mo><mfrac><mi>X</mi><mi>T</mi></mfrac></mrow></math>，这段的平均速度<br>求瞬时速度首选，打点纸带常用</section>
+<section class="metric"><b>3. 中间位置瞬时速度</b><br><math><mrow><mi>v</mi><mo>(</mo><mfrac><mi>X</mi><mn>2</mn></mfrac><mo>)</mo><mo>=</mo><msqrt><mfrac><mrow><msup><msub><mi>v</mi><mn>0</mn></msub><mn>2</mn></msup><mo>+</mo><msup><mi>v</mi><mn>2</mn></msup></mrow><mn>2</mn></mfrac></msqrt></mrow></math><br>无折返、速度非负时 <math><mrow><mi>v</mi><mo>(</mo><mfrac><mi>X</mi><mn>2</mn></mfrac><mo>)</mo><mo>≥</mo><mi>v</mi><mo>(</mo><mfrac><mi>T</mi><mn>2</mn></mfrac><mo>)</mo></mrow></math><br><math><mrow><msub><mi>v</mi><mn>0</mn></msub><mo>=</mo><mi>v</mi></mrow></math> 时取等号；加速减速均成立</section>
+<section class="metric"><b>4. 初速度为零的比例关系</b><br><math><mrow><mtext>等时位移</mtext><mo>∶</mo><mn>1</mn><mo>∶</mo><mn>3</mn><mo>∶</mo><mn>5</mn><mo>∶</mo><mn>7</mn></mrow></math><br><math><mrow><mtext>等位移时间</mtext><mo>∶</mo><mn>1</mn><mo>∶</mo><mo>(</mo><msqrt><mn>2</mn></msqrt><mo>−</mo><mn>1</mn><mo>)</mo><mo>∶</mo><mo>(</mo><msqrt><mn>3</mn></msqrt><mo>−</mo><msqrt><mn>2</mn></msqrt><mo>)</mo></mrow></math><br><math><mrow><mi>T</mi><mo>、</mo><mn>2</mn><mi>T</mi><mo>、</mo><mn>3</mn><mi>T</mi><mtext>末速度</mtext><mo>∶</mo><mn>1</mn><mo>∶</mo><mn>2</mn><mo>∶</mo><mn>3</mn></mrow></math></section>
+<section class="metric"><b>刹车问题的解题纪律（一判二算）</b><br>第一步：先求停车时间 <math><mrow><mrow><msub><mi>t</mi><mtext>停</mtext></msub><mo>=</mo><mfrac><msub><mi>v</mi><mn>0</mn></msub><mi>a</mi></mfrac></mrow></mrow></math>，与题给时间比大小<br>第二步：t给 &gt; t停 时位移只能取 <math><mrow><mrow><msub><mi>x</mi><mtext>停</mtext></msub><mo>=</mo><mfrac><msup><msub><mi>v</mi><mn>0</mn></msub><mn>2</mn></msup><mrow><mn>2</mn><mi>a</mi></mrow></mfrac></mrow></mrow></math>，不能继续外推减速式。恰好停车时两式相同</section></div>
   </div>
-
-  <p class="foot">匀变速直线运动课件 · 可直接投屏或发给学生 · 单文件离线版</p>
+  <p class="foot">匀变速直线运动课件 · 可直接投屏或发给学生 · 单文件离线版 · 作者 Lemin Huang</p>
 </div>
 
 <script>
@@ -692,7 +724,7 @@ const tu=Math.min(tq,ts);
 g('mX').textContent=(v0*tu-0.5*a*tu*tu).toFixed(1)+' m';
 g('mW').textContent=(v0*tq-0.5*a*tq*tq).toFixed(1)+' m';
 g('warnBox').style.display=tq>ts?'block':'none';
-const timeAxis = {xLabel:'t / s', xUnit:'s', maxX:Math.max(tq, ts) + 1, at:tq, stops:[ts, tq]};
+const timeAxis = {xLabel:'t / s', xUnit:'s', maxX:Math.max(tq, ts) + 1, at:tq, stops:[ts, tq], markers:[{x:ts, label:'t停'},{x:tq, label:'t给'}]};
 drawTopicCurve(g('cVT'), {
   ...timeAxis, yLabel:'v / (m/s)', yUnit:'m/s', maxY:v0, color:'#A32D2D',
   value:t => Math.max(0, v0 - a * t)
@@ -709,6 +741,9 @@ window.addEventListener('resize', upd);
 /* ================= 二、中间时刻 vs 中间位置 ================= */
 (function(){
 const g=i=>document.getElementById(i);
+function svgText(x,y,text,anchor,fill,size){
+  return '<text x="'+x+'" y="'+y+'" text-anchor="'+(anchor||'start')+'" fill="'+(fill||'#394354')+'" font-size="'+(size||14)+'">'+text+'</text>';
+}
 function upd(){
 const v0=+g('s20').value,v=+g('s21').value;
 g('b20').textContent=v0;g('b21').textContent=v;
@@ -717,30 +752,37 @@ let ts;
 if(v===v0){ts=0.5}else{ts=(-v0+Math.sqrt(v0*v0+(v-v0)*(v0+v)/2))/(v-v0)}
 topicSetReadout('m22', vt.toFixed(2), true); topicSetReadout('m23', vx.toFixed(2), true);
 topicSetReadout('m24', d.toFixed(2), true); g('m25').textContent=(ts*100).toFixed(1)+'%';
-const ox=70,oy=275,pw=540,ph=210,vm=Math.max(v0,v)*1.15;
+g('timeShareText').textContent=(ts*100).toFixed(1)+'%';
+const kind=v===v0?'匀速运动':(v>v0?'加速运动':'减速运动');
+const side=v===v0?'两条标线重合':(v>v0?'绿线在红线右侧，达到中间位置需要超过一半的时间':'绿线在红线左侧，达到中间位置用时少于一半');
+g('coordinateState').textContent='当前为'+kind+'。'+side+'。';
+const ox=72,oy=270,pw=530,ph=205,vm=Math.max(v0,v)*1.18;
 const X=t=>ox+t*pw,Y=u=>oy-u/vm*ph;
 let s='<defs><marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round"/></marker></defs>';
 s+='<line x1="'+ox+'" y1="'+oy+'" x2="'+(ox+pw+22)+'" y2="'+oy+'" stroke="#5F5E5A" stroke-width="1" marker-end="url(#ar2)"/>';
 s+='<line x1="'+ox+'" y1="'+oy+'" x2="'+ox+'" y2="'+(oy-ph-18)+'" stroke="#5F5E5A" stroke-width="1" marker-end="url(#ar2)"/>';
-
-
-s+='<polygon points="'+X(0)+','+Y(v0)+' '+X(0)+','+oy+' '+X(1)+','+oy+' '+X(1)+','+Y(v)+'" fill="#E6F1FB"/>';
+s+='<polygon points="'+X(0)+','+Y(v0)+' '+X(0)+','+oy+' '+X(ts)+','+oy+' '+X(ts)+','+Y(vx)+'" fill="#FCEBEB"/>';
+s+='<polygon points="'+X(ts)+','+Y(vx)+' '+X(1)+','+Y(v)+' '+X(1)+','+oy+' '+X(ts)+','+oy+'" fill="#E1F5EE"/>';
 s+='<line x1="'+X(0)+'" y1="'+Y(v0)+'" x2="'+X(1)+'" y2="'+Y(v)+'" stroke="#185FA5" stroke-width="2.5"/>';
 s+='<circle cx="'+X(0)+'" cy="'+Y(v0)+'" r="3.5" fill="#185FA5"/><circle cx="'+X(1)+'" cy="'+Y(v)+'" r="3.5" fill="#185FA5"/>';
-
-
 s+='<line x1="'+X(0.5)+'" y1="'+oy+'" x2="'+X(0.5)+'" y2="'+Y(vt)+'" stroke="#993C1D" stroke-width="1.5" stroke-dasharray="5 4"/>';
 s+='<circle cx="'+X(0.5)+'" cy="'+Y(vt)+'" r="4" fill="#993C1D"/>';
-
-
 s+='<line x1="'+X(ts)+'" y1="'+oy+'" x2="'+X(ts)+'" y2="'+Y(vx)+'" stroke="#0F6E56" stroke-width="1.5" stroke-dasharray="5 4"/>';
 s+='<circle cx="'+X(ts)+'" cy="'+Y(vx)+'" r="4" fill="#0F6E56"/>';
-
-
-
-
+s+='<line x1="'+X(0)+'" y1="'+oy+'" x2="'+X(0)+'" y2="'+(oy+7)+'" stroke="#5F5E5A"/>';
+s+='<line x1="'+X(1)+'" y1="'+oy+'" x2="'+X(1)+'" y2="'+(oy+7)+'" stroke="#5F5E5A"/>';
+s+='<line x1="'+X(0.5)+'" y1="'+oy+'" x2="'+X(0.5)+'" y2="'+(oy+7)+'" stroke="#993C1D"/>';
+s+='<line x1="'+X(ts)+'" y1="'+oy+'" x2="'+X(ts)+'" y2="'+(oy+7)+'" stroke="#0F6E56"/>';
+s+=svgText(16,52,'v / (m·s⁻¹)','start','#394354',14);
+s+=svgText(ox-5,oy+23,'t=0, x=0','end','#394354',13);
+s+=svgText(X(1),oy+23,'t=T','end','#394354',13);
+s+=svgText(X(0)+8,Y(v0)-9,'v₀','start','#185FA5',14);
+s+=svgText(X(1)-8,Y(v)-9,'v','end','#185FA5',14);
+s+=svgText(X(0.5),oy+42,'t=T/2','middle','#993C1D',13);
+s+=svgText(X(ts),oy+75,'t*= '+(ts*100).toFixed(1)+'%T','middle','#0F6E56',13);
+s+=svgText(ox+pw+31,oy+49,'t / T','end','#394354',14);
 g('svg2').innerHTML=s;
-g('halfTime').textContent = v === v0 ? '两线重合，t* = T/2' :
+g('halfTime').textContent = v === v0 ? '两线重合，t*=T/2=50%' :
   (v > v0 ? '绿线在右，t* > T/2' : '绿线在左，t* < T/2');
 }
 ['s20','s21'].forEach(i=>g(i).addEventListener('input',upd));upd();
@@ -755,10 +797,10 @@ g('b30').textContent=v0.toFixed(2);g('b31').textContent=a.toFixed(1);g('b32').te
 const xs=[],ss=[0];let cum=0;
 for(let i=1;i<=6;i++){const x=v0*T+0.5*a*T*T*(2*i-1);xs.push(x);cum+=x;ss.push(cum);}
 const scale=540/cum,ox=70,ty=70,bh=30;
-let s='<rect x="'+ox+'" y="'+(ty-bh/2)+'" width="540" height="'+bh+'" rx="4" fill="#F1EFE8" stroke="#B4B2A9" stroke-width="0.5"/>';
-for(let i=0;i<6;i++){if(i%2===0){s+='<rect x="'+(ox+ss[i]*scale)+'" y="'+(ty-bh/2)+'" width="'+(xs[i]*scale)+'" height="'+bh+'" fill="#E1F5EE"/>';}}
-for(let i=0;i<7;i++){s+='<circle cx="'+(ox+ss[i]*scale)+'" cy="'+ty+'" r="3.5" fill="#085041"/>';
-}
+let s='<title>逐差法六段位移纸带图</title><desc>蓝底为前三段，绿底为后三段，计数点从0到6。</desc><rect x="'+ox+'" y="'+(ty-bh/2)+'" width="540" height="'+bh+'" rx="4" fill="#F1EFE8" stroke="#B4B2A9" stroke-width="0.5"/>';
+for(let i=0;i<6;i++){const groupFill=i<3?'#E6F1FB':'#E1F5EE';s+='<rect x="'+(ox+ss[i]*scale)+'" y="'+(ty-bh/2)+'" width="'+(xs[i]*scale)+'" height="'+bh+'" fill="'+groupFill+'"/>';s+='<text x="'+(ox+(ss[i]+xs[i]/2)*scale)+'" y="121" text-anchor="middle" font-size="12" fill="#394354">x'+(i+1)+'</text>';}
+for(let i=0;i<7;i++){s+='<circle cx="'+(ox+ss[i]*scale)+'" cy="'+ty+'" r="3.5" fill="#085041"/><text x="'+(ox+ss[i]*scale)+'" y="47" text-anchor="middle" font-size="12" fill="#394354">'+i+'</text>';}
+s+='<text x="'+(ox+(ss[0]+ss[3])/2*scale)+'" y="22" text-anchor="middle" font-size="12" fill="#185FA5">前三段</text><text x="'+(ox+(ss[3]+ss[6])/2*scale)+'" y="22" text-anchor="middle" font-size="12" fill="#0F6E56">后三段</text><text x="670" y="47" text-anchor="end" font-size="12" fill="#394354">x / cm</text>';
 for(let i=0;i<6;i++){const x1=ox+ss[i]*scale,x2=ox+ss[i+1]*scale;
 s+='<line x1="'+x1+'" y1="104" x2="'+x2+'" y2="104" stroke="#0F6E56" stroke-width="1.5"/>';
 s+='<line x1="'+x1+'" y1="99" x2="'+x1+'" y2="109" stroke="#0F6E56" stroke-width="1"/>';

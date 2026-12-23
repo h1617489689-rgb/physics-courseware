@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>第6讲 万有引力与航天 · 可视化课件 · Lemin Huang</title>
+<title>第6讲 万有引力与航天 · 可视化课件 · Lemin Huang</title><meta name="author" content="Lemin Huang">
 <meta name="description" content="高三物理一轮复习第6讲：开普勒三定律、万有引力与重力、天体质量与密度、宇宙速度与卫星参量、卫星变轨、三类卫星比较与广东高考真题演练。单文件离线可用。">
 <script>try{if(localStorage.getItem('wb-courseware-theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}</script>
 <style>
@@ -851,6 +851,8 @@ html[data-theme="dark"] .warm {
 }
 
 
+
+.byline{font:italic 500 15px/1.25 Georgia,serif;display:inline-block;white-space:nowrap;letter-spacing:.015em;margin-left:12px;padding-left:12px;border-left:1px solid currentColor;text-transform:none}
 </style>
 <!-- other2:formula-ui -->
 <style id="other-formula-ui">
@@ -1413,17 +1415,6 @@ html[data-theme="dark"] svg text[paint-order="stroke"] tspan{stroke:var(--wbk-tc
 }
 </style>
 <!-- WBKIT:END -->
-<meta name="author" content="Lemin Huang">
-<style>
-.course-credit {
-  display:inline-block; white-space:nowrap; vertical-align:baseline;
-  font:italic 500 15px/1.15 Georgia, "Times New Roman", serif;
-  letter-spacing:.018em; color:inherit; border-inline-start:1px solid currentColor;
-  padding-inline-start:10px; margin-inline-start:12px;
-}
-.hero .hero-eyebrow {flex-wrap:wrap}
-.hero-eyebrow .course-credit {margin-inline-start:0; font-size:14px}
-</style>
 </head>
 <body>
 <!-- WBKit shell：apply 脚本注入 body 起点；交互按钮由 shell.js 幂等创建。 -->
@@ -1453,7 +1444,7 @@ html[data-theme="dark"] svg text[paint-order="stroke"] tspan{stroke:var(--wbk-tc
           <circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/>
         </svg>
       </button>
-      <a class="nav-back" href="index.html">⌂ 目录</a>
+      <a class="nav-back" href="index.html#return-senior-6" data-home="true">← 课件目录</a>
     </div>
   </div>
   <div class="nav-prog"><i id="navProg"></i></div>
@@ -1461,7 +1452,7 @@ html[data-theme="dark"] svg text[paint-order="stroke"] tspan{stroke:var(--wbk-tc
 <main class="doc" id="doc" data-structure="1">
 <header class="hero" id="top">
   <div class="hero-copy">
-    <div class="hero-eyebrow">第6讲　·　高三物理一轮复习<span class="course-credit" aria-label="课件制作 Lemin Huang">Lemin Huang</span></div>
+    <div class="hero-eyebrow">第6讲　·　高三物理一轮复习<span class="byline">Lemin Huang</span></div>
     <h1>万有引力与<em>航天</em></h1>
     <p class="hero-lead">行星为什么近处快、远处慢？卫星怎样从低轨道升到高轨道？从开普勒定律出发，用万有引力解释这些运动。</p>
     <div class="chips">
@@ -1560,7 +1551,7 @@ html[data-theme="dark"] svg text[paint-order="stroke"] tspan{stroke:var(--wbk-tc
       <div class="metric"><div class="lab">g′/g = [R/(R+h)]<sup>2</sup></div><div class="val vio" id="mGr">100%</div></div>
       <div class="metric"><div class="lab">相当于地面的</div><div class="val ok" id="mGrx">1.000 倍</div></div>
     </div>
-    <div class="key">两个推论：①匀质球壳<b>空腔内</b>引力为零；②匀质球体内部距球心 r 处，只由半径 r 的内球提供引力（F = GM′m/r<sup>²</sup>）——挖矿探测、球体内部问题就靠它。</div>
+    <div class="key">两个推论：①匀质球壳<b>空腔内</b>引力为零；②匀质球体内部距球心 r 处，只由半径 r 的内球提供引力（F = GM′m/r<sup>2</sup>）——挖矿探测、球体内部问题就靠它。</div>
   </div>
 
   <!-- ============ 考点三 ============ -->
@@ -1618,7 +1609,7 @@ html[data-theme="dark"] svg text[paint-order="stroke"] tspan{stroke:var(--wbk-tc
       <tbody id="tblSatBody"></tbody>
     </table>
     <div class="vttl" style="margin-top:6px"><b>★ = 人造探测器</b>。注意一件常识：<b>水星和金星没有天然卫星</b>——要“称”它们，只能靠人类送去的探测器：水星用 NASA 的<b>信使号</b>、金星用<b>麦哲伦号</b>；月球那一行用的是中国的<b>嫦娥一号</b>。其余四行都是天然卫星：地球—月球、火星—<b>火卫一（Phobos）</b>、木星—<b>木卫一（Io）</b>、土星—<b>土卫六（Titan）</b>。其中信使号走的是大椭圆（近水点 200 km、远水点 15 193 km），表中 r 取的是<b>半长轴</b>。</div>
-    <div class="key"><b>两条路测的是同一个 M</b>：表① 用表面数据算 gR<sup>²</sup>/G，表② 用卫星数据算 4π<sup>²</sup>r<sup>³</sup>/(GT<sup>²</sup>)。两式本是同一个 GM 的两种写法，所以最后一列应当接近 1.000 —— 这就是<b>互相验证</b>。水星（信使号 1.000）、地球（月球 1.002）、火星（火卫一 1.006）几乎完全吻合；木星、土星偏到 1.05~1.07，是因为它们是气态巨行星，R 只能取赤道半径、自转又极快，g 里混进了自转的离心效应 —— 这种时候反而是<b>卫星数据更可靠</b>。</div>
+    <div class="key"><b>两条路测的是同一个 M</b>：表① 用表面数据算 gR<sup>2</sup>/G，表② 用卫星数据算 4π<sup>2</sup>r<sup>3</sup>/(GT<sup>2</sup>)。两式本是同一个 GM 的两种写法，所以最后一列应当接近 1.000 —— 这就是<b>互相验证</b>。水星（信使号 1.000）、地球（月球 1.002）、火星（火卫一 1.006）几乎完全吻合；木星、土星偏到 1.05~1.07，是因为它们是气态巨行星，R 只能取赤道半径、自转又极快，g 里混进了自转的离心效应 —— 这种时候反而是<b>卫星数据更可靠</b>。</div>
     <div class="pit">易错：①T–r 法算出的是<b>中心天体</b>的质量（卫星自己的质量被约掉）；②密度 V = 4πR<sup>3</sup>/3 里的 R 只能代<b>中心天体半径</b>，ρ = 3π/(GT<sup>2</sup>) 的秒杀式仅在 r ≈ R 时成立；③中心天体半径 R 与卫星轨道半径 r 是两个量，别混；④<b>水星、金星没有天然卫星</b>，这是常识考点。</div>
   </div>
 
@@ -1651,7 +1642,7 @@ html[data-theme="dark"] svg text[paint-order="stroke"] tspan{stroke:var(--wbk-tc
       <tr><td class="hl">11.2 ≤ v &lt; 16.7</td><td>挣脱地球，绕太阳椭圆</td></tr>
       <tr><td class="hl">≥ 16.7</td><td>速度和方向合适时可逃离太阳系</td></tr>
     </table>
-    <div class="key">第一宇宙速度双推导：①"万有引力提供向心力" GMm/R<sup>²</sup> = mv<sup>²</sup>/R → v = √(GM/R) = √(gR) = 7.9 km/s；②"重力提供向心力" mg = mv<sup>²</sup>/R → 同样得 v = √(gR)。r 越大 v 越小、T 越大——<b>"高轨低速长周期"</b>六个字全概括。定量记牢：<b>r 变为 4 倍 → v 变为 1/2、T 变为 8 倍、a 变为 1/16</b>（因为 v ∝ r<sup>-1/2</sup>、T ∝ r<sup>3/2</sup>、a ∝ r<sup>-2</sup>）。</div>
+    <div class="key">第一宇宙速度双推导：①"万有引力提供向心力" GMm/R<sup>2</sup> = mv<sup>2</sup>/R → v = √(GM/R) = √(gR) = 7.9 km/s；②"重力提供向心力" mg = mv<sup>2</sup>/R → 同样得 v = √(gR)。r 越大 v 越小、T 越大——<b>"高轨低速长周期"</b>六个字全概括。定量记牢：<b>r 变为 4 倍 → v 变为 1/2、T 变为 8 倍、a 变为 1/16</b>（因为 v ∝ r<sup>-1/2</sup>、T ∝ r<sup>3/2</sup>、a ∝ r<sup>-2</sup>）。</div>
   </div>
 
   <!-- ============ 考点五 ============ -->
@@ -1675,7 +1666,7 @@ html[data-theme="dark"] svg text[paint-order="stroke"] tspan{stroke:var(--wbk-tc
       <div class="metric"><div class="lab">机械能 E<sub>1</sub>&lt;E<sub>2</sub>&lt;E<sub>3</sub></div><div class="val vio">每次点火注入能量</div></div>
     </div>
     <div class="sol" data-wb-ans="skip"><b>变轨三句话</b>：①加速 → 需要的向心力变大 → 万有引力"不够拉" → 离心（反之减速近心）；②同一点无论在哪条轨道，只受万有引力 → <b>加速度相同</b>（a = GM/r<sup>2</sup> 只看位置）；③同一点速度：点火后 &gt; 点火前；同一轨道机械能守恒，轨道越高机械能越大。</div>
-    <div class="key">本讲以地球静止卫星为例（下列数值按实际轨道近似，一般地球同步卫星仅要求周期同步）。静止卫星的条件：定轨道平面（赤道正上方）、定周期（约 23 h 56 min）、定高度（h ≈ 35786 km，r ≈ 42164 km ≈ 6.6R）、定线速度（≈ 3.07 km/s）、定角速度（= 地球自转 7.29×10<sup>⁻⁵</sup> rad/s）、定向心加速度（≈ 0.224 m/s<sup>²</sup>）。</div>
+    <div class="key">本讲以地球静止卫星为例（下列数值按实际轨道近似，一般地球同步卫星仅要求周期同步）。静止卫星的条件：定轨道平面（赤道正上方）、定周期（约 23 h 56 min）、定高度（h ≈ 35786 km，r ≈ 42164 km ≈ 6.6R）、定线速度（≈ 3.07 km/s）、定角速度（= 地球自转 7.29×10<sup>−5</sup> rad/s）、定向心加速度（≈ 0.224 m/s<sup>2</sup>）。</div>
   </div>
 
   <!-- ============ 考点六 ============ -->
@@ -1700,12 +1691,12 @@ html[data-theme="dark"] svg text[paint-order="stroke"] tspan{stroke:var(--wbk-tc
       <div class="mini">
         <div class="figure"><svg id="svgFc" viewBox="0 0 200 210" width="100%" role="img" aria-label="赤道物体受力分析"></svg></div>
 <div class="figcap"><b>FIG.11</b><span>赤道物体受力分析</span></div>
-        <div class="cap"><b>c 赤道物体</b>：受万有引力 F<sub>引</sub>（向下）与地面支持力 N（向上）→ <b>F<sub>引</sub> = N + F<sub>向</sub></b>，而 N = mg 就是"表观重力"。真实 F<sub>向</sub> 只有 F<sub>引</sub> 的 0.35%，图中已放大。</div>
+        <div class="cap"><b>c 赤道物体</b>：受万有引力 F<sub>引</sub>（向下）与地面支持力 N（向上）→ <b>F<sub>引</sub> = N + F<sub>向</sub></b>，这里的 g 取赤道当地测得的重力加速度，故支持力大小 N = mg。真实 F<sub>向</sub> 只有 F<sub>引</sub> 的 0.35%，图中已放大。</div>
       </div>
     </div>
     <table class="cmp">
       <tr><th></th><th>a 近地卫星 r<sub>1</sub>≈R</th><th>b 地球静止卫星 r<sub>2</sub>=6.6R</th><th>c 赤道物体 r<sub>3</sub>=R</th></tr>
-      <tr><th>向心力来源</th><td>万有引力（全部）</td><td>万有引力（全部）</td><td>引力的小分力</td></tr>
+      <tr><th>向心力来源</th><td>万有引力（全部）</td><td>万有引力（全部）</td><td>引力和支持力的合力</td></tr>
       <tr><th>角速度</th><td class="hl">ω<sub>1</sub> 最大</td><td>ω<sub>2</sub></td><td>ω<sub>3</sub> = ω<sub>2</sub>（同步）</td></tr>
       <tr><th>线速度</th><td class="hl">v<sub>1</sub> = 7.9 km/s</td><td>v<sub>2</sub> = 3.07 km/s</td><td>v<sub>3</sub> = 0.465 km/s</td></tr>
       <tr><th>向心加速度</th><td class="hl">a<sub>1</sub> = g ≈ 9.8</td><td>a<sub>2</sub> ≈ 0.224 m/s<sup>2</sup></td><td>a<sub>3</sub> ≈ 0.034 m/s<sup>2</sup></td></tr>
@@ -1748,38 +1739,38 @@ html[data-theme="dark"] svg text[paint-order="stroke"] tspan{stroke:var(--wbk-tc
 <div class="q">
     <span class="tag" style="background:#0F6E56;">2025 广东 · 开普勒定律</span>
     <p><b>小行星：</b>近日点、远日点距太阳分别约为日地距离的 5 倍和 7 倍。</p>
-    <details class="wb-det hero-hint"><summary>显示答案与解析</summary><div class="ex"><div class="hint">切口：a = (5+7)/2 = 6 倍日地距离 → T = 6<span hidden aria-hidden="true">^</span><sup>1.5</sup> ≈ 14.7 年（排除"约 6 年"陷阱：a<sup>³</sup> 才是 216，别开方错）。远日点→近日点：r 减小 → 引力增大、速度增大；近日点加速度 a = GM/r<sup>²</sup>，与地球比用 r 比。</div></div></details>
+    <details class="wb-det hero-hint"><summary>显示答案与解析</summary><div class="ex"><div class="hint">先求半长轴，再比周期。以日地距离为单位，半长轴为 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mrow><mn>5</mn><mo>+</mo><mn>7</mn></mrow><mrow><mn>2</mn></mrow></mfrac><mo>=</mo><mn>6</mn></mrow></math>。由开普勒第三定律，周期约为 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mn>6</mn><mrow><mn>3</mn><mo>/</mo><mn>2</mn></mrow></msup><mo>≈</mo><mn>14.7</mn></mrow></math> 年。<br>由远日点向近日点运动，太阳引力增大，速率增大。近日点到太阳的距离为日地距离的 5 倍，加速度大小约为地球公转加速度的 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mrow><mn>1</mn></mrow><mrow><mn>25</mn></mrow></mfrac></mrow></math>。</div></div></details>
   </div>
   <div class="q">
     <span class="tag" style="background:#534AB7;">2024 广东 · 多过程 + 瞬时问题</span>
-    <p><b>背罩分离（多选）：</b>探测器及其保护背罩通过弹性轻绳连接降落伞，接近某行星表面时以 60 m/s <b>竖直匀速</b>下落；此时启动"背罩分离"，探测器与背罩断开，背罩仍与降落伞相连。已知探测器 M = 1000 kg、背罩 m = 50 kg，行星质量、半径分别为地球的 1/10 和 1/2，地球表面 g 取 10 m/s<sup>²</sup>。忽略探测器和背罩受到的大气阻力，降落伞仍受空气阻力。</p>
-    <details class="wb-det hero-hint"><summary>显示答案与解析</summary><div class="ex"><div class="hint">切口（答案 AC）：①g′ = g·(M′/M)/(R′/R)<sup>²</sup> = 10×0.1/0.25 = <b>4 m/s<sup>²</sup></b>；②分离前整体匀速 → 弹性绳弹力 F = (M+m)g′ = 4200 N；③分离瞬间<b>弹性绳弹力不突变</b>，背罩合力 = 4200 − 50×4 = 4000 N → a = <b>80 m/s<sup>²</sup></b>（向上）；④分离瞬间探测器只受重力 → P = Mg′v = 1000×4×60 = <b>240 kW</b>（不是 30 kW）；⑤第一宇宙速度 v = √(g′R′) ≈ 3.6 km/s ≠ 7.9 km/s。<b>完整动画 + 隔离受力分析见配套例题课件《2024 广东高考 · 背罩分离多过程问题》。</b></div></div></details>
+    <p><b>背罩分离（多选）：</b>探测器及其保护背罩通过弹性轻绳连接降落伞，接近某行星表面时以 60 m/s <b>竖直匀速</b>下落；此时启动"背罩分离"，探测器与背罩断开，背罩仍与降落伞相连。已知探测器 M = 1000 kg、背罩 m = 50 kg，行星质量、半径分别为地球的 1/10 和 1/2，地球表面 g 取 10 m/s<sup>2</sup>。忽略探测器和背罩受到的大气阻力，降落伞仍受空气阻力。</p>
+    <details class="wb-det hero-hint"><summary>显示答案与解析</summary><div class="ex"><div class="hint">行星质量是地球的十分之一，半径是地球的一半，所以 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>g</mi><mo>′</mo><mo>=</mo><mn>10</mn><mo>×</mo><mfrac><mrow><mn>0.1</mn></mrow><mrow><msup><mn>0.5</mn><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mn>4</mn></mrow></math> m/s²。<br>分离前，绳的拉力为 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo stretchy="false">(</mo><mi>M</mi><mo>+</mo><mi>m</mi><mo stretchy="false">)</mo><mi>g</mi><mo>′</mo><mo>=</mo><mn>4200</mn></mrow></math> N。分离瞬间绳长来不及改变，背罩所受合力向上，大小为 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>4200</mn><mo>−</mo><mn>50</mn><mo>×</mo><mn>4</mn><mo>=</mo><mn>4000</mn></mrow></math> N，加速度大小为 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>80</mn></mrow></math> m/s²。<br>探测器此时仍向下运动，重力的瞬时功率为 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>M</mi><mi>g</mi><mo>′</mo><mi>v</mi><mo>=</mo><mn>240</mn></mrow></math> kW。行星表面的第一宇宙速度约为 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>3.6</mn></mrow></math> km/s。原卷选项为 A、C。</div></div></details>
   </div>
   <div class="q">
     <span class="tag" style="background:#185FA5;">2023 广东 · T–r 法</span>
     <p><b>凌星法：</b>行星 P 绕恒星 Q 匀速圆周，亮度变化周期 = P 的公转周期，已知 Q 的质量与 G。</p>
-    <details class="wb-det hero-hint"><summary>显示答案与解析</summary><div class="ex"><div class="hint">切口：完全就是 T–r 法的公式代换——GMm/r<sup>²</sup> = m·4π<sup>²</sup>r/T<sup>²</sup>，四个选项分别解出 T、r、ω、a，全是 r 与 T 的表达式，把 M、G 代进去逐个核对量纲。</div></div></details>
+    <details class="wb-det hero-hint"><summary>显示答案与解析</summary><div class="ex"><div class="hint">把亮度变化的周期当作公转周期 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>T</mi></mrow></math>。设恒星质量为 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>M</mi></mrow></math>，行星质量为 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>m</mi></mrow></math>，由 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mrow><mi>G</mi><mi>M</mi><mi>m</mi></mrow><mrow><msup><mi>r</mi><mn>2</mn></msup></mrow></mfrac><mo>=</mo><mi>m</mi><mfrac><mrow><mn>4</mn><msup><mi>π</mi><mn>2</mn></msup><mi>r</mi></mrow><mrow><msup><mi>T</mi><mn>2</mn></msup></mrow></mfrac></mrow></math> 得 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>r</mi><mn>3</mn></msup><mo>=</mo><mfrac><mrow><mi>G</mi><mi>M</mi><msup><mi>T</mi><mn>2</mn></msup></mrow><mrow><mn>4</mn><msup><mi>π</mi><mn>2</mn></msup></mrow></mfrac></mrow></math>。求角速度用 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>ω</mi><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mrow><mi>T</mi></mrow></mfrac></mrow></math>，再用 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi><mo>=</mo><msup><mi>ω</mi><mn>2</mn></msup><mi>r</mi></mrow></math> 求向心加速度。</div></div></details>
   </div>
   <div class="q">
     <span class="tag" style="background:#993C1D;">2022 广东 · 开普勒第三定律</span>
     <p><b>祝融号休眠：</b>火星与地球的冬季都是各自公转周期的 1/4，火星冬季时长约为地球的 1.88 倍。</p>
-    <details class="wb-det hero-hint"><summary>显示答案与解析</summary><div class="ex"><div class="hint">切口：T火/T地 = 1.88 → 由 a<sup>³</sup>/T<sup>²</sup> = k（同一中心天体太阳）得 a火 = a地 × 1.88<span hidden aria-hidden="true">^</span><sup><span hidden aria-hidden="true">(</span>2/3<span hidden aria-hidden="true">)</span></sup> ≈ 1.52 倍 → 轨道半径更大 → 线速度、角速度、加速度都更小。</div></div></details>
+    <details class="wb-det hero-hint"><summary>显示答案与解析</summary><div class="ex"><div class="hint">冬季各占公转周期的四分之一，故 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mrow><msub><mi>T</mi><mtext>火</mtext></msub></mrow><mrow><msub><mi>T</mi><mtext>地</mtext></msub></mrow></mfrac><mo>=</mo><mn>1.88</mn></mrow></math>。两颗行星都绕太阳公转，由开普勒第三定律得 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mrow><msub><mi>a</mi><mtext>火</mtext></msub></mrow><mrow><msub><mi>a</mi><mtext>地</mtext></msub></mrow></mfrac><mo>=</mo><msup><mn>1.88</mn><mrow><mn>2</mn><mo>/</mo><mn>3</mn></mrow></msup><mo>≈</mo><mn>1.52</mn></mrow></math>，其中 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi></mrow></math> 表示轨道半长轴。<br>按圆轨道近似，火星的轨道半径较大，线速度、角速度和向心加速度都较小。</div></div></details>
   </div>
 
   <!-- ============ 易错清单 ============ -->
 </section>
 <section class="sec" id="sum" data-structure="summary">
 <header class="sec-head"><div class="sec-tag">Summary · 带走一页</div><h2>万有引力与航天 · 一页带走</h2><p class="sec-lead">先定中心天体与轨道半径，再判向心力由谁提供，最后选公式；所有比较都回到同一个 GM。</p></header>
-<div class="sum-wrap"><div class="sum-fig"><div class="path"><div class="path-step"><h4>① 认中心天体</h4><p>球对称、忽略自转时，表面重力与圆轨道运动可独立确定 GM。</p><span class="fx"><math><mi>G</mi><mi>M</mi><mo>=</mo><mi>g</mi><msup><mi>R</mi><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>4</mn><msup><mi>π</mi><mrow><mn>2</mn></mrow></msup><msup><mi>r</mi><mrow><mn>3</mn></mrow></msup><mo>/</mo><msup><mi>T</mi><mrow><mn>2</mn></mrow></msup></math></span></div><div class="path-step"><h4>② 判向心力来源</h4><p>卫星靠万有引力；赤道物体只用到引力的一小部分，其余表现为重力。</p><span class="fx"><math><msub><mi>F</mi><mtext>引</mtext></msub><mo>=</mo><mi>m</mi><mi>g</mi><mo>+</mo><msub><mi>F</mi><mtext>向</mtext></msub><mtext>（矢量）</mtext></math></span></div><div class="path-step"><h4>③ 选公式</h4><p>圆轨道用 v = √(GM/r)，忽略自转时表面用 g = GM/R<sup>2</sup>；变轨只看相切点的速度突变。</p><span class="fx"><math><mtext>地球圆轨道</mtext><mi>v</mi><mo>≈</mo><mn>7.92</mn><mo>/</mo><msqrt><mrow><mi>r</mi><mo>/</mo><mi>R</mi></mrow></msqrt><mspace width="0.3em"/><mtext>km/s</mtext></math></span></div><div class="path-step"><h4>④ 时间只看周期</h4><p>开普勒第三定律 a<sup>3</sup>/T<sup>2</sup> = k；同一中心天体、环绕物质量可忽略时，比较公转周期可比较半长轴。</p><span class="fx"><math><mi>T</mi><mo>∝</mo><msup><mi>a</mi><mrow><mn>3</mn><mo>/</mo><mn>2</mn></mrow></msup></math></span></div></div></div><div class="take"><div class="take-item"><i>01</i><p><b>约 7.9 km/s</b> 是近地圆轨道速度（绕地圆轨道的最大值）、理想近地入轨的最低水平发射速率，别混用。</p></div><div class="take-item"><i>02</i><p><b>高轨低速长周期</b>：r 越大 v、ω、a 越小，T 越大。</p></div><div class="take-item"><i>03</i><p><b>地球静止卫星与赤道物体</b>同 ω 不同 r，向心加速度不同，比较向心力还需质量。</p></div><div class="take-item"><i>04</i><p><b>加速离心、减速近心</b>；变轨点引力加速度连续，理想脉冲下速度突变。</p></div></div></div>
+<div class="sum-wrap"><div class="sum-fig"><div class="path"><div class="path-step"><h4>① 认中心天体</h4><p>球对称、忽略自转时，表面重力与圆轨道运动可独立确定 GM。</p><span class="fx"><math><mi>G</mi><mi>M</mi><mo>=</mo><mi>g</mi><msup><mi>R</mi><mrow><mn>2</mn></mrow></msup><mo>=</mo><mn>4</mn><msup><mi>π</mi><mrow><mn>2</mn></mrow></msup><msup><mi>r</mi><mrow><mn>3</mn></mrow></msup><mo>/</mo><msup><mi>T</mi><mrow><mn>2</mn></mrow></msup></math></span></div><div class="path-step"><h4>② 判向心力来源</h4><p>卫星靠万有引力；赤道物体的向心力等于引力减去支持力。</p><span class="fx"><math><msub><mi>F</mi><mtext>引</mtext></msub><mo>=</mo><mi>m</mi><mi>g</mi><mo>+</mo><msub><mi>F</mi><mtext>向</mtext></msub><mtext>（矢量）</mtext></math></span></div><div class="path-step"><h4>③ 选公式</h4><p>圆轨道用 v = √(GM/r)，忽略自转时表面用 g = GM/R<sup>2</sup>；变轨只看相切点的速度突变。</p><span class="fx"><math><mtext>地球圆轨道</mtext><mi>v</mi><mo>≈</mo><mn>7.92</mn><mo>/</mo><msqrt><mrow><mi>r</mi><mo>/</mo><mi>R</mi></mrow></msqrt><mspace width="0.3em"/><mtext>km/s</mtext></math></span></div><div class="path-step"><h4>④ 时间只看周期</h4><p>开普勒第三定律 a<sup>3</sup>/T<sup>2</sup> = k；同一中心天体、环绕物质量可忽略时，比较公转周期可比较半长轴。</p><span class="fx"><math><mi>T</mi><mo>∝</mo><msup><mi>a</mi><mrow><mn>3</mn><mo>/</mo><mn>2</mn></mrow></msup></math></span></div></div></div><div class="take"><div class="take-item"><i>01</i><p><b>约 7.9 km/s</b> 是近地圆轨道速度（绕地圆轨道的最大值）、理想近地入轨的最低水平发射速率，别混用。</p></div><div class="take-item"><i>02</i><p><b>高轨低速长周期</b>：r 越大 v、ω、a 越小，T 越大。</p></div><div class="take-item"><i>03</i><p><b>地球静止卫星与赤道物体</b>同 ω 不同 r，向心加速度不同，比较向心力还需质量。</p></div><div class="take-item"><i>04</i><p><b>加速离心、减速近心</b>；变轨点引力加速度连续，理想脉冲下速度突变。</p></div></div></div>
 </section>
 <details class="sec other-note" id="notes">
 <summary><div class="sec-head"><div class="sec-tag">06 · Notes</div><h2>⑥ 说明</h2><p class="sec-lead">使用、打印、来源与交互说明（默认收起，点击展开）。</p></div></summary>
-<div class="card"><table class="tbl"><tr><th>项目</th><th>说明</th></tr><tr><th>本讲结构</th><td>封面 + 考点一至考点六 + 广东高考真题演练（4 题，2022–2025）+ 易错清单 + 总结；保留原有题量与讲义内容，未增删原题。</td></tr><tr><th>答案与打印</th><td>4 道真题卡以思路提示（切口）呈现，完整原卷选项与答案见教案原文；4 条提示默认折叠，右下角「全部显示」可一键展开、再点「全部收起」，计数显示为「答案 n / 4」。浏览器打印保留全部图形与文字。</td></tr><tr><th>来源与校订</th><td>原件为 WPS 历史版改版前课件；构建入口 cfg06.py；科学表述按 science/6.json 与题源校订登记在构建时校订。</td></tr><tr><th>交互与公式</th><td>12 个滑块与配套按钮，覆盖开普勒定律、重力与自转、质量密度、宇宙速度、变轨与三星比较；公式与上下标用 MathML/真上下标，支持深浅主题与字号切换。</td></tr></table></div>
+<div class="card"><table class="tbl"><tr><th>项目</th><th>说明</th></tr><tr><th>本讲结构</th><td>封面 + 考点一至考点六 + 广东高考真题演练（4 题，2022–2025）+ 易错清单 + 总结。</td></tr><tr><th>答案与打印</th><td>4 道真题卡只给解题思路，完整原卷选项与答案见教案原文；4 条提示默认折叠，右下角「全部显示」可一键展开、再点「全部收起」，计数显示为「答案 n / 4」。浏览器打印保留全部图形与文字。</td></tr><tr><th>讲义与读图</th><td>配套讲义《万有引力与航天》。卫星轨道半径从地心量起，轨道高度从地表量起。</td></tr><tr><th>交互与公式</th><td>12 个滑块与配套按钮，覆盖开普勒定律、重力与自转、质量密度、宇宙速度、变轨与三星比较；公式与上下标用 MathML/真上下标，支持深浅主题与字号切换。</td></tr></table></div>
 </details>
 </main>
 <footer class="foot">
   <div>第 6 讲 · 万有引力与航天 · 单文件离线课件</div>
-  <div><a href="index.html">⌂ 返回课件目录</a> · 真题卡给思路提示；完整原卷见教案原文</div>
+  <div><a href="index.html#return-senior-6" data-home="true">← 课件目录</a> · 真题卡给思路提示；完整原卷见教案原文</div>
 </footer>
 <script>
 (function(){
@@ -2198,25 +2189,27 @@ vs.innerHTML=h;}
 var W0=0.024;   /* 轨道Ⅰ（r=R）的角速度基准；ω ∝ r^(-3/2)，半径越大转得越慢 */
 (function loopSat(){sa.ang+=W0/Math.pow(+$('sR4').value,1.5);satMover();requestAnimationFrame(loopSat);})();
 function drawSat(rr,vn,Tn,an){
-var L=60,R=280,cx=L,gy=270,TC=105/Math.pow(8,1.5);   /* T 点标定系数：与 T 曲线同一缩放，别再手写 4.65 */
-var s='';
-function curve(fn,color,ytop){var p='';for(var x=0;x<=R;x+=3){var r=1+x/R*7;var yv=fn(r);var y=gy-yv*ytop;p+=(p?'L':'M')+(cx+x)+' '+y.toFixed(1);}return p;}
-s+='<path d="'+curve(function(r){return 1/Math.sqrt(r);},'',105)+'" fill="none" stroke="#185FA5" stroke-width="2"/>';
-s+='<path d="'+curve(function(r){return Math.pow(r,1.5);},'',105/Math.pow(8,1.5))+'" fill="none" stroke="#0F6E56" stroke-width="2"/>';
-s+='<path d="'+curve(function(r){return 1/(r*r);},'',105)+'" fill="none" stroke="#534AB7" stroke-width="2"/>';
-s+='<line x1="'+cx+'" y1="'+gy+'" x2="'+(cx+R)+'" y2="'+gy+'" stroke="#5F5E5A" stroke-width="1.5"/>';
-s+='<line x1="'+cx+'" y1="'+gy+'" x2="'+cx+'" y2="'+(gy-120)+'" stroke="#5F5E5A" stroke-width="1.5"/>';
-s+='<text x="'+(cx+R/2)+'" y="'+(gy+26)+'" font-size="12" fill="#5F5E5A" text-anchor="middle">轨道半径 r（×R）1 → 8</text>';
-s+='<text x="'+(cx+130)+'" y="'+(gy-115)+'" font-size="12" fill="#185FA5">v（随 r 减）</text>';
-s+='<text x="'+(cx+190)+'" y="'+(gy-30)+'" font-size="12" fill="#0F6E56">T（随 r 增）</text>';
-s+='<text x="'+(cx+60)+'" y="'+(gy-105)+'" font-size="12" fill="#534AB7">a（随 r 陡减）</text>';
-var px=cx+(rr-1)/7*R;
-s+='<line x1="'+px+'" y1="'+gy+'" x2="'+px+'" y2="'+(gy-120)+'" stroke="#888780" stroke-width="1" stroke-dasharray="4 3"/>';
-s+='<circle cx="'+px+'" cy="'+(gy-vn*105)+'" r="5" fill="#185FA5"/>';
-s+='<circle cx="'+px+'" cy="'+(gy-Tn*TC)+'" r="5" fill="#0F6E56"/>';
-s+='<circle cx="'+px+'" cy="'+(gy-an*105)+'" r="5" fill="#534AB7"/>';
-s+='<text x="'+px+'" y="'+(gy+16)+'" font-size="12" fill="#185FA5" text-anchor="middle">r = '+rr.toFixed(2)+'R</text>';
-s+='<text x="'+(cx+R-8)+'" y="'+(gy-130)+'" font-size="11" fill="#888780" text-anchor="end">注：纵轴各自缩放（满量程 105 px），圆点＝当前读数</text>';
+const X=r=>60+(r-1)*55
+const Y=a=>258-194*a
+const curves=[
+ ['v','线速度','半径越大，速度越小','#185FA5',r=>1/Math.sqrt(r),vn,1],
+ ['a','向心加速度','随半径增大而减小得更快','#534AB7',r=>1/(r*r),an,1],
+ ['T','周期','半径越大，周期越长','#0F6E56',r=>Math.pow(r/8,1.5),Tn,Math.pow(8,1.5)]]
+let s='<path d="M60 49V258H450" fill="none" stroke="var(--muted)" stroke-width="1.2"/>'
+s+='<text x="60" y="29" font-size="13" fill="var(--ink)">三条曲线分别按各自的最大值缩放，只比较变化趋势</text>'
+s+='<line x1="'+X(rr)+'" x2="'+X(rr)+'" y1="49" y2="258" stroke="var(--muted)" stroke-dasharray="4 3"/>'
+for(let i=1;i<=8;i++)s+='<text x="'+X(i)+'" y="279" fill="var(--muted)" font-size="13" text-anchor="middle">'+i+'</text>'
+s+='<text x="254" y="304" font-size="13" text-anchor="middle" fill="var(--ink)">轨道半径 r / R</text>'
+s+='<text x="474" y="46" font-size="15" fill="var(--ink)">当前 r = '+rr.toFixed(2)+' R</text>'
+curves.forEach(([name,tag,why,col,fn,num,scale],i)=>{
+ const y=84+i*74, d=Array.from({length:281},(_,k)=>{let r=1+k/40;return(k?'L':'M')+X(r)+' '+Y(fn(r)).toFixed(2)}).join('')
+ s+='<path d="'+d+'" stroke="'+col+'" fill="none" stroke-width="2.3"/>'
+ s+='<circle data-var="'+name+'" cx="'+X(rr)+'" cy="'+Y(num/scale)+'" r="'+(i===0?5:3.5)+'" fill="'+col+'"/>'
+ s+='<line x1="474" x2="493" y1="'+(y-5)+'" y2="'+(y-5)+'" stroke="'+col+'" stroke-width="3"/>'
+ s+='<text x="500" y="'+y+'" fill="'+col+'" font-size="14">'+tag+' '+name+'</text>'
+ s+='<text x="474" y="'+(y+21)+'" fill="var(--ink)" font-size="12">'+why+'</text>'
+ s+='<text x="474" y="'+(y+39)+'" fill="var(--muted)" font-size="12">是 r = R 时的 '+Number(num.toPrecision(3))+' 倍</text>'
+})
 $('svgSat').innerHTML=s;
 }
 $('sR4').dispatchEvent(new Event('input'));

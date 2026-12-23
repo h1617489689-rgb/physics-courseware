@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="zh-CN" class="wbk-topic">
+<html lang="zh-CN" class="wbk-topic" data-font-size="standard">
 <head><script>try{if(localStorage.getItem('wb-courseware-theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>力的合成与分解 · 可视化课件 · Lemin Huang</title>
+<title>力的合成与分解 · 可视化课件</title>
+<meta name="author" content="Lemin Huang">
 <!-- local-offline-topic -->
 <script>
 // 单文件专题用的同一套坐标轴。改变窗口大小仅重画，保留滑块取值。
@@ -553,229 +554,341 @@ html[data-theme="dark"] svg text[paint-order="stroke"] tspan{stroke:var(--wbk-tc
 }
 </style>
 <!-- WBKIT:END -->
-<meta name="author" content="Lemin Huang">
-<style>
-.course-credit {
-  display:inline-block; white-space:nowrap; vertical-align:baseline;
-  font:italic 500 15px/1.15 Georgia, "Times New Roman", serif;
-  letter-spacing:.018em; color:inherit; border-inline-start:1px solid currentColor;
-  padding-inline-start:10px; margin-inline-start:12px;
+
+<style id="wbk-t07-style">
+:root {
+  --wbk-bg: #FAFAF8; --wbk-surface: #FFFFFF; --wbk-surface-2: #F7F6F1;
+  --wbk-ink: #2C2C2A; --wbk-muted: #5F5E5A; --wbk-border: rgba(0,0,0,.16);
+  --wbk-blue: #185FA5; --wbk-green: #0F6E56; --wbk-purple: #534AB7;
+  --wbk-formula: rgba(83,74,183,.045); --wbk-svg-size: 16px;
 }
-.hero .hero-eyebrow {flex-wrap:wrap}
-.hero-eyebrow .course-credit {margin-inline-start:0; font-size:14px}
+html[data-theme="dark"] {
+  --wbk-bg: #18191D; --wbk-surface: #25272E; --wbk-surface-2: #30323A;
+  --wbk-ink: #F4F2ED; --wbk-muted: #B7B6B0; --wbk-border: rgba(255,255,255,.18);
+  --wbk-formula: rgba(167,159,247,.075);
+}
+html[data-font-size="standard"] { font-size: 16px; }
+html[data-font-size="large"] { font-size: 17.5px; }
+html[data-font-size="xlarge"] { font-size: 19px; }
+* { min-width: 0; }
+body { max-width: none; background: var(--wbk-bg); color: var(--wbk-ink); font-size: 1rem; line-height: 1.85; overflow-x: hidden; }
+.wrap { max-width: 1160px; }
+h1 { font-size: 1.8rem; line-height: 1.25; text-wrap: balance; }
+h2 { font-size: 1.25rem; line-height: 1.35; }
+.sub, .intro { color: var(--wbk-muted); font-size: .875rem; }
+.card, .q { background: var(--wbk-surface); border-color: var(--wbk-border); overflow: visible; }
+.metric, .mini { background: var(--wbk-surface-2); overflow-wrap: anywhere; }
+.metric .lab, .foot, .ctls, .sub, .intro { color: var(--wbk-muted); }
+.metric .val { font-variant-numeric: tabular-nums; }
+.ctl-label { display: block; white-space: nowrap; }
+label.ctl { min-height: 66px; }
+label.ctl input[type=range] { min-height: 24px; }
+.key, .pit { line-height: 1.75; overflow-wrap: anywhere; }
+.wbk-toolbar { position: sticky; top: 0; z-index: 1000; display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  max-width: 1160px; margin: -2rem auto 1.5rem; padding: 8px 12px; border: 1px solid var(--wbk-border);
+  border-top: 0; border-radius: 0 0 12px 12px; background: color-mix(in srgb, var(--wbk-surface) 94%, transparent);
+  box-shadow: 0 4px 14px rgba(44,44,42,.08); backdrop-filter: blur(8px); }
+  .wbk-toolbar .wbk-title { margin-right: auto; color: var(--wbk-muted); font-size: .8rem; }
+  .wbk-float-tools { display: none !important; }
+.wbk-toolbar button, .wbk-toolbar a { min-height: 32px; padding: 4px 10px; border: 1px solid var(--wbk-border); border-radius: 999px;
+  background: transparent; color: var(--wbk-ink); font: inherit; font-size: .78rem; line-height: 1.4; text-decoration: none; cursor: pointer; }
+.wbk-toolbar button:hover, .wbk-toolbar a:hover, .wbk-toolbar button[aria-pressed="true"] { background: var(--wbk-purple); border-color: var(--wbk-purple); color: #fff; }
+.wbk-toolbar button:focus-visible, .wbk-toolbar a:focus-visible, summary:focus-visible { outline: 3px solid var(--wbk-blue); outline-offset: 3px; }
+.wbk-dir-link { position: fixed !important; top: 12px; right: 12px; z-index: 1001; }
+.diagram-wrap { width: 100%; max-width: 100%; overflow-x: auto; padding: 4px 0 6px; }
+.diagram-wrap svg { display: block; width: 100%; min-width: 620px; height: auto; }
+svg text { font-family: inherit; font-size: var(--wbk-svg-size); dominant-baseline: auto; }
+html[data-font-size="large"] { --wbk-svg-size: 17.5px; }
+html[data-font-size="xlarge"] { --wbk-svg-size: 19px; }
+.wbk-formula { display: block math; width: 100%; margin: 10px 0 12px; padding: 10px 12px; overflow-x: auto; white-space: nowrap;
+  border: 1px solid var(--wbk-border); border-radius: 10px; background: var(--wbk-formula); color: var(--wbk-ink);
+  font-family: Cambria Math, "Latin Modern Math", "STIX Two Math", "Times New Roman", serif; font-size: 1.15em; line-height: 1.8; text-align: center; }
+.inline-math { font-family: Cambria Math, "Latin Modern Math", "STIX Two Math", "Times New Roman", serif; white-space: nowrap; }
+.premise { margin: 8px 0; padding: 8px 12px; border: 1px solid rgba(24,95,165,.25); border-radius: 8px; background: rgba(24,95,165,.07); color: var(--wbk-muted); font-size: .85rem; line-height: 1.7; }
+details.wb-det > summary { display: inline-flex; align-items: center; gap: .42em; margin: .62em 0 .42em; padding: .3em .95em;
+  border: 1px solid rgba(83,74,183,.35); border-radius: 999px; background: rgba(83,74,183,.08); color: var(--wbk-purple);
+  font-size: .82rem; font-weight: 600; line-height: 1.5; cursor: pointer; list-style: none; }
+details.wb-det > summary::-webkit-details-marker { display: none; }
+details.wb-det > summary::before { content: "▸"; }
+details.wb-det[open] > summary::before { content: "▾"; }
+details.wb-det[open] > summary { margin-bottom: .3em; }
+.wb-ansbody { padding: 0; }
+.wb-ansbody.key { border-left: 4px solid var(--wbk-green); background: rgba(15,110,86,.11); border-radius: 0 8px 8px 0; padding: .6rem 1rem; }
+.wb-ansbody.pit { border-left: 4px solid #D85A30; background: rgba(216,90,48,.11); border-radius: 0 8px 8px 0; padding: .6rem 1rem; }
+.foot { font-size: .75rem; }
+@media (max-width: 700px) {
+  body { padding-left: .75rem; padding-right: .75rem; }
+  .wbk-toolbar { margin-left: -.75rem; margin-right: -.75rem; border-radius: 0; }
+  .wbk-toolbar .wbk-title { flex-basis: 100%; margin-right: 0; }
+  .ctls { gap: 10px; }
+  .card { padding: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+@media print { details.wb-det > .wb-ansbody { display: block !important; } }
+html[data-theme="dark"] .wbk-toolbar { box-shadow: 0 4px 14px rgba(0,0,0,.28); }
+html[data-theme="dark"] .wbk-dir-link { color: #fff !important; }
+html[data-theme="dark"] .premise { background: rgba(167,159,247,.1); border-color: rgba(167,159,247,.35); }
 </style>
-</head>
+<style>html[data-wbk-font=large]{font-size:17.5px!important}html[data-wbk-font=xlarge]{font-size:19px!important}html[data-wbk-font=standard]{font-size:16px!important}.wbk-toolbar{position:static!important}.cwrap.diagram-wrap{height:auto!important;overflow:visible!important}#cRg{aspect-ratio:680/320;height:auto!important;display:block;width:100%}#svg4{max-width:810px!important}svg text{font-size:15px!important}</style><style>h2[id^=part]{scroll-margin-top:84px}</style></head>
 <body>
+<div class="wbk-toolbar" role="toolbar" aria-label="阅读工具">
+  <span class="wbk-title">物理可视化专题 · 力的合成与分解</span>
+  <button id="wbAnsAll" type="button" aria-pressed="false">展开提示</button>
+</div>
+
 <!-- WBKit shell：apply 脚本注入 body 起点；交互按钮由 shell.js 幂等创建。 -->
 <a class="wbk-skip" href="#wbk-main">跳至正文</a>
 <button class="wbk-top" id="wbkTop" type="button" aria-label="返回页首" title="返回页首" hidden>↑<span>顶部</span></button>
 <div class="wbk-toast" id="wbkToast" role="status" aria-live="polite" aria-atomic="true"></div>
 <button id="themeBtn" type="button" aria-label="切换到深色模式" title="切换深色 / 浅色">深色</button>
-<a href="index.html" style="display:table;margin:0 auto 16px;background:var(--tc-534AB7, #534AB7);color:var(--tc-FFFFFF, #fff);padding:7px 14px;border-radius:999px;font-size:13px;text-decoration:none;box-shadow:0 2px 8px rgba(var(--tc-shadow-rgb,0,0,0),.18);">⌂ 返回目录</a>
+<a href="index.html#return-first-6" style="position:fixed;top:12px;right:12px;z-index:999;background:var(--tc-534AB7, #534AB7);color:var(--tc-FFFFFF, #fff);padding:7px 14px;border-radius:999px;font-size:13px;text-decoration:none;box-shadow:0 2px 8px rgba(var(--tc-shadow-rgb,0,0,0),.18);" data-home="true">← 课件目录</a>
 <div class="wrap" id="wbk-main">
-  <h1>力的合成与分解<span class="course-credit" aria-label="课件制作 Lemin Huang">Lemin Huang</span></h1>
+  <h1>力的合成与分解</h1>
   <p class="sub">平行四边形定则 ｜ 合力范围 ｜ 正交分解 ｜ 斜面模型与受力分析步骤</p>
 
-  <h2>一、平行四边形定则：合力不是"加起来"</h2>
+  <h2 id="part1" >一、平行四边形定则：合力不是“加起来”</h2>
   <p class="intro">力是矢量，合成遵循平行四边形定则。拖动 <math><mrow><msub><mi>F</mi><mn>1</mn></msub></mrow></math>、<math><mrow><msub><mi>F</mi><mn>2</mn></msub></mrow></math> 和夹角 θ，看合力（绿色）怎么变——同向变大、反向变小。</p>
   <div class="card">
     <div class="ctls">
-      <label class="ctl"><math><mrow><msub><mi>F</mi><mn>1</mn></msub></mrow></math> = <b id="bF1">6</b> N<input type="range" id="sF1" min="1" max="12" step="1" value="6"></label>
-      <label class="ctl"><math><mrow><msub><mi>F</mi><mn>2</mn></msub></mrow></math> = <b id="bF2">4</b> N<input type="range" id="sF2" min="1" max="12" step="1" value="4"></label>
-      <label class="ctl">夹角 θ = <b id="bTh">60</b>°<input type="range" id="sTh" min="0" max="180" step="5" value="60"></label>
+      <label class="ctl"><span class="ctl-label"><math><mrow><msub><mi>F</mi><mn>1</mn></msub></mrow></math> = <b id="bF1">6</b> N</span><input type="range" id="sF1" min="1" max="12" step="1" value="6"></label>
+      <label class="ctl"><span class="ctl-label"><math><mrow><msub><mi>F</mi><mn>2</mn></msub></mrow></math> = <b id="bF2">4</b> N</span><input type="range" id="sF2" min="1" max="12" step="1" value="4"></label>
+      <label class="ctl"><span class="ctl-label">夹角 θ = <b id="bTh">60</b>°</span><input type="range" id="sTh" min="0" max="180" step="5" value="60"></label>
     </div>
-    <svg id="svg1" viewBox="0 0 680 340" width="100%" role="img" aria-label="平行四边形定则演示"></svg>
+    <math class="wbk-formula" display="block" aria-label="合力公式"><mrow><mi>F</mi><mo>=</mo><msqrt><mrow><msup><msub><mi>F</mi><mn>1</mn></msub><mn>2</mn></msup><mo>+</mo><msup><msub><mi>F</mi><mn>2</mn></msub><mn>2</mn></msup><mo>+</mo><mn>2</mn><msub><mi>F</mi><mn>1</mn></msub><msub><mi>F</mi><mn>2</mn></msub><mi>cos</mi><mi>θ</mi></mrow></msqrt></mrow></math><div class="diagram-wrap"><svg id="svg1" viewBox="0 0 680 340" width="100%" role="img" aria-label="平行四边形定则演示"></svg></div>
     <div class="diagram-key" id="svg1Key"><span class="info">蓝色 <math><mrow><msub><mi>F</mi><mn>1</mn></msub></mrow></math></span><span class="bad">棕色 <math><mrow><msub><mi>F</mi><mn>2</mn></msub></mrow></math></span><span class="ok" id="sumKey">绿色合力 F</span><span>虚线补成平行四边形</span></div>
     <div class="grid metrics">
       <div class="metric"><div class="lab">合力 <math><mrow><mrow><mi>F</mi><mo>=</mo><msqrt><mrow><msup><msub><mi>F</mi><mn>1</mn></msub><mn>2</mn></msup><mo>+</mo><msup><msub><mi>F</mi><mn>2</mn></msub><mn>2</mn></msup><mo>+</mo><mn>2</mn><msub><mi>F</mi><mn>1</mn></msub><msub><mi>F</mi><mn>2</mn></msub><mi>cos</mi><mi>θ</mi></mrow></msqrt></mrow></mrow></math></div><div class="val ok" id="mF">8.72 N</div></div>
       <div class="metric"><div class="lab"><math><mrow><mrow><mi>θ</mi><mo>=</mo><mn>90</mn><mo>°</mo><mtext> 时 </mtext><mi>F</mi><mo>=</mo><msqrt><mrow><msup><msub><mi>F</mi><mn>1</mn></msub><mn>2</mn></msup><mo>+</mo><msup><msub><mi>F</mi><mn>2</mn></msub><mn>2</mn></msup></mrow></msqrt></mrow></mrow></math></div><div class="val info" id="mF90">7.21 N</div></div>
       <div class="metric"><div class="lab">合力范围 <math><mrow><mrow><mrow><mo>|</mo><msub><mi>F</mi><mn>1</mn></msub><mo>−</mo><msub><mi>F</mi><mn>2</mn></msub><mo>|</mo><mo>≤</mo><mi>F</mi><mo>≤</mo><msub><mi>F</mi><mn>1</mn></msub><mo>+</mo><msub><mi>F</mi><mn>2</mn></msub></mrow></mrow></mrow></math></div><div class="val" id="mRg">2 ~ 10 N</div></div>
     </div>
-    <div class="key">口诀：θ 越小合力越大。θ = 0° 取最大 <math><mrow><msub><mi>F</mi><mn>1</mn></msub></mrow></math>+<math><mrow><msub><mi>F</mi><mn>2</mn></msub></mrow></math>；θ = 180° 取最小 |<math><mrow><msub><mi>F</mi><mn>1</mn></msub></mrow></math>−<math><mrow><msub><mi>F</mi><mn>2</mn></msub></mrow></math>|；θ = 90° 用勾股。三力共点平衡时，任一力是其余两力合力的平衡力（大小相等、方向相反）。</div>
+    <details class="wb-det"><summary>查看关键结论</summary><div class="wb-ansbody key">口诀：θ 越小合力越大。θ = 0° 取最大 <math><mrow><msub><mi>F</mi><mn>1</mn></msub></mrow></math>+<math><mrow><msub><mi>F</mi><mn>2</mn></msub></mrow></math>；θ = 180° 取最小 |<math><mrow><msub><mi>F</mi><mn>1</mn></msub></mrow></math>−<math><mrow><msub><mi>F</mi><mn>2</mn></msub></mrow></math>|；θ = 90° 用勾股。三力共点平衡时，任一力是其余两力合力的平衡力（大小相等、方向相反）。</div></details>
   </div>
 
-  <h2>二、合力随夹角怎么变？</h2>
-  <p class="intro">把上一模块"扫"一遍：横轴是夹角 θ，纵轴是合力 F。两条虚线是理论边界 <math><mrow><msub><mi>F</mi><mn>1</mn></msub></mrow></math>+<math><mrow><msub><mi>F</mi><mn>2</mn></msub></mrow></math> 与 |<math><mrow><msub><mi>F</mi><mn>1</mn></msub></mrow></math>−<math><mrow><msub><mi>F</mi><mn>2</mn></msub></mrow></math>|，曲线永远被夹在中间。</p>
+  <h2 id="part2" >二、合力随夹角怎么变？</h2>
+  <p class="intro">把上一模块“扫”一遍：横轴是夹角 θ，纵轴是合力 F。两条虚线是理论边界 <math><mrow><msub><mi>F</mi><mn>1</mn></msub></mrow></math>+<math><mrow><msub><mi>F</mi><mn>2</mn></msub></mrow></math> 与 |<math><mrow><msub><mi>F</mi><mn>1</mn></msub></mrow></math>−<math><mrow><msub><mi>F</mi><mn>2</mn></msub></mrow></math>|，曲线永远被夹在中间。</p>
   <div class="card">
     <div class="ctls">
-      <label class="ctl"><math><mrow><msub><mi>F</mi><mn>1</mn></msub></mrow></math> = <b id="bC1">6</b> N<input type="range" id="sC1" min="1" max="12" step="1" value="6"></label>
-      <label class="ctl"><math><mrow><msub><mi>F</mi><mn>2</mn></msub></mrow></math> = <b id="bC2">4</b> N<input type="range" id="sC2" min="1" max="12" step="1" value="4"></label>
+      <label class="ctl"><span class="ctl-label"><math><mrow><msub><mi>F</mi><mn>1</mn></msub></mrow></math> = <b id="bC1">6</b> N</span><input type="range" id="sC1" min="1" max="12" step="1" value="6"></label>
+      <label class="ctl"><span class="ctl-label"><math><mrow><msub><mi>F</mi><mn>2</mn></msub></mrow></math> = <b id="bC2">4</b> N</span><input type="range" id="sC2" min="1" max="12" step="1" value="4"></label>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--tc-5F5E5A, #5F5E5A);margin-bottom:6px;">
       <span style="display:flex;align-items:center;gap:4px;"><span style="width:10px;height:10px;border-radius:2px;background:var(--tc-185FA5, #185FA5);"></span>合力 F(θ)</span>
       <span style="display:flex;align-items:center;gap:4px;"><span style="width:10px;height:2px;background:var(--tc-888780, #888780);"></span>最大 <math><mrow><msub><mi>F</mi><mn>1</mn></msub></mrow></math>+<math><mrow><msub><mi>F</mi><mn>2</mn></msub></mrow></math></span>
       <span style="display:flex;align-items:center;gap:4px;"><span style="width:10px;height:2px;background:var(--tc-E24B4A, #E24B4A);"></span>最小 |<math><mrow><msub><mi>F</mi><mn>1</mn></msub></mrow></math>−<math><mrow><msub><mi>F</mi><mn>2</mn></msub></mrow></math>|</span>
     </div>
-    <div class="cwrap"><svg id="cRg" role="img" aria-label="合力随夹角变化曲线" width="100%" height="100%" style="font-family:Times New Roman,Microsoft YaHei,serif"></svg></div>
+    <div class="cwrap diagram-wrap"><svg id="cRg" role="img" aria-label="合力随夹角变化曲线" viewBox="0 0 680 320" width="100%" style="font-family:Times New Roman,Microsoft YaHei,serif"></svg></div>
   </div>
 
-  <h2>三、正交分解：把斜的力"拆直"</h2>
+  <h2 id="part3" >三、正交分解：把斜的力“拆直”</h2>
   <p class="intro">分解是合成的逆操作，且<b>不唯一</b>——但按 x、y 互相垂直的两个方向分解（正交分解）最能简化计算。拖动 F 和方向角 θ 看两个分量。</p>
   <div class="card">
     <div class="ctls">
-      <label class="ctl">F = <b id="bD1">50</b> N<input type="range" id="sD1" min="10" max="100" step="5" value="50"></label>
-      <label class="ctl">θ = <b id="bD2">37</b>°<input type="range" id="sD2" min="0" max="90" step="1" value="37"></label>
+      <label class="ctl"><span class="ctl-label">F = <b id="bD1">50</b> N</span><input type="range" id="sD1" min="10" max="100" step="5" value="50"></label>
+      <label class="ctl"><span class="ctl-label">θ = <b id="bD2">37</b>°</span><input type="range" id="sD2" min="0" max="90" step="1" value="37"></label>
     </div>
-    <svg id="svg3" viewBox="0 0 680 300" width="100%" role="img" aria-label="力的正交分解"></svg>
+    <math class="wbk-formula" display="block" aria-label="正交分解公式"><mrow><msub><mi>F</mi><mi>x</mi></msub><mo>=</mo><mi>F</mi><mi>cos</mi><mi>θ</mi><mo>,</mo><mspace width="1em"/><msub><mi>F</mi><mi>y</mi></msub><mo>=</mo><mi>F</mi><mi>sin</mi><mi>θ</mi></mrow></math><div class="diagram-wrap"><svg id="svg3" viewBox="0 0 680 300" width="100%" role="img" aria-label="力的正交分解"></svg></div>
     <div class="diagram-key" id="svg3Key"><span class="bad">棕色原力 F</span><span class="info">水平分量 <math><msub><mi>F</mi><mi>x</mi></msub></math></span><span class="ok">竖直分量 <math><msub><mi>F</mi><mi>y</mi></msub></math></span><span id="componentKey"></span></div>
     <div class="grid metrics">
       <div class="metric"><div class="lab">水平分量 <math><mrow><mrow><msub><mi>F</mi><mi>x</mi></msub><mo>=</mo><mi>F</mi><mi>cos</mi><mi>θ</mi></mrow></mrow></math></div><div class="val info" id="mFx">39.9 N</div></div>
       <div class="metric"><div class="lab">竖直分量 <math><mrow><mrow><msub><mi>F</mi><mi>y</mi></msub><mo>=</mo><mi>F</mi><mi>sin</mi><mi>θ</mi></mrow></mrow></math></div><div class="val ok" id="mFy">30.1 N</div></div>
       <div class="metric"><div class="lab">回头验算 <math><mrow><mrow><msqrt><mrow><msup><msub><mi>F</mi><mi>x</mi></msub><mn>2</mn></msup><mo>+</mo><msup><msub><mi>F</mi><mi>y</mi></msub><mn>2</mn></msup></mrow></msqrt></mrow></mrow></math></div><div class="val" id="mChk">50.0 N</div></div>
     </div>
-    <div class="key">记两组三角函数值：37° → sin≈0.6、cos≈0.8；53° → sin≈0.8、cos≈0.6。高考物理的"黄金角"。</div>
+    <details class="wb-det"><summary>查看关键结论</summary><div class="wb-ansbody key">记两组三角函数值：37° → sin≈0.6、cos≈0.8；53° → sin≈0.8、cos≈0.6。高考物理的"黄金角"。</div></details>
   </div>
 
-  <h2>四、斜面模型：受力分析的"标准战役"</h2>
-  <p class="intro">物体放在倾角 θ 的斜面上匀速下滑（勾选框仅控制箭头显示，匀速条件始终要求 <math><mrow><mrow><mi>μ</mi><mo>=</mo><mi>tan</mi><mi>θ</mi></mrow></mrow></math>）。看重力怎么按"沿斜面 / 垂直斜面"两个效果分解。</p>
+  <h2 id="part4" >四、斜面模型：受力分析的“标准战役”</h2>
+  <p class="intro">物体放在倾角 θ 的斜面上匀速下滑（勾选框仅控制箭头显示，匀速条件始终要求 <math><mrow><mrow><mi>μ</mi><mo>=</mo><mi>tan</mi><mi>θ</mi></mrow></mrow></math>）。看重力怎么按“沿斜面 / 垂直斜面”两个效果分解。</p>
   <div class="card">
     <div class="ctls">
-      <label class="ctl">斜面倾角 θ = <b id="bE1">30</b>°<input type="range" id="sE1" min="10" max="45" step="1" value="30"></label>
+      <label class="ctl"><span class="ctl-label">斜面倾角 θ = <b id="bE1">30</b>°</span><input type="range" id="sE1" min="10" max="45" step="1" value="30"></label>
       <label style="font-size:13px;display:flex;align-items:center;gap:6px;"><input type="checkbox" id="ckF" checked> 显示匀速下滑时的摩擦力 f</label>
     </div>
-    <svg id="svg4" viewBox="50 30 430 385" width="100%" role="img" aria-label="斜面受力分析"></svg>
+    <math class="wbk-formula" display="block" aria-label="斜面分解公式"><mrow><msub><mi>F</mi><mo>∥</mo></msub><mo>=</mo><mi>mg</mi><mi>sin</mi><mi>θ</mi><mo>,</mo><mspace width="1em"/><msub><mi>F</mi><mo>⊥</mo></msub><mo>=</mo><mi>mg</mi><mi>cos</mi><mi>θ</mi></mrow></math><div class="premise">物理前提：数值演示取 <math class="inline-math" aria-label="m等于1千克，g等于10牛每千克"><mi>m</mi><mo>=</mo><mn>1.0</mn><mi>kg</mi><mo>,</mo><mspace width=".5em"/><mi>g</mi><mo>=</mo><mn>10</mn><mi>N/kg</mi></math>。匀速下滑表示沿斜面方向合力为零，因此摩擦力大小为 <math class="inline-math" aria-label="f等于mg乘sinθ"><mi>f</mi><mo>=</mo><mi>mg</mi><mi>sin</mi><mi>θ</mi></math>。</div><div class="diagram-wrap"><svg id="svg4" viewBox="0 0 680 340" width="100%" role="img" aria-label="斜面受力分析"></svg></div>
     <div class="diagram-key" id="svg4Key"><span class="bad">重力 mg ↓</span><span class="info">支持力 N ↖</span><span class="ok" id="frictionKey">摩擦力 f ↗</span><span>虚线为重力分量，沿斜面向下和垂直压向斜面</span></div>
     <div class="grid metrics">
       <div class="metric"><div class="lab">下滑分力 <math><mrow><mrow><mi>m</mi><mi>g</mi><mi>sin</mi><mi>θ</mi></mrow></mrow></math></div><div class="val bad" id="mS1">5.0 N</div></div>
       <div class="metric"><div class="lab">压紧分力 <math><mrow><mrow><mi>m</mi><mi>g</mi><mi>cos</mi><mi>θ</mi></mrow></mrow></math></div><div class="val" id="mS2">8.7 N</div></div>
       <div class="metric"><div class="lab">支持力 <math><mrow><mrow><mi>N</mi><mo>=</mo><mi>m</mi><mi>g</mi><mi>cos</mi><mi>θ</mi></mrow></mrow></math></div><div class="val info" id="mS3">8.7 N</div></div>
-      <div class="metric"><div class="lab">匀速时 <math><mrow><mrow><mi>f</mi><mo>=</mo><mrow><mi>m</mi><mi>g</mi><mi>sin</mi><mi>θ</mi></mrow><mo>，</mo><mi>μ</mi><mo>=</mo><mi>tan</mi><mi>θ</mi></mrow></mrow></math></div><div class="val ok" id="mS4">μ = 0.58</div></div>
+      <div class="metric"><div class="lab">匀速时 <math><mrow><mrow><mi>f</mi><mo>=</mo><mrow><mi>m</mi><mi>g</mi><mi>sin</mi><mi>θ</mi></mrow><mo>，</mo><mi>μ</mi><mo>=</mo><mi>tan</mi><mi>θ</mi></mrow></mrow></math></div><div class="val ok" id="mS4">f = 5.0 N，μ = 0.58</div></div>
     </div>
   </div>
 
-  <h2>五、受力分析四步法</h2>
+  <h2 id="part5" >五、受力分析四步法</h2>
   <div class="card">
     <div class="step"><div class="no">1</div><div><b>先画重力</b>——作用点在重心，方向竖直向下，永远第一个画。</div></div>
     <div class="step"><div class="no">2</div><div><b>再画弹力</b>——绕物体找一圈接触点：支撑面给支持力（垂直于面），绳子给拉力（沿绳指向收缩方向）。</div></div>
     <div class="step"><div class="no">3</div><div><b>然后画摩擦力</b>——有弹力、有粗糙面、有相对运动（或趋势）三者缺一不可；方向沿接触面，与相对运动（趋势）方向相反。</div></div>
     <div class="step"><div class="no">4</div><div><b>最后画其他已知外力</b>，再检查：每个力必须能找到施力物体——找不到施力物体的力就是你编出来的。</div></div>
-    <div class="pit">易错点：沿斜面下滑的重力分量已包含在重力中。向心力由实际受力的径向合力提供。画实际受力时，两者都不能再额外算一次。</div>
-    <div class="pit">易错点：摩擦力方向不一定与运动方向相反——它反对的是"相对运动"。传送带问题里摩擦力完全可能与运动方向相同（那就是动力）。</div>
+    <details class="wb-det"><summary>查看易错提示</summary><div class="wb-ansbody pit">易错点：沿斜面下滑的重力分量已包含在重力中。向心力由实际受力的径向合力提供。画实际受力时，两者都不能再额外算一次。</div></details>
+    <details class="wb-det"><summary>查看易错提示</summary><div class="wb-ansbody pit">易错点：摩擦力方向不一定与运动方向相反——它反对的是“相对运动”。传送带问题里摩擦力完全可能与运动方向相同（那就是动力）。</div></details>
   </div>
 
-  <p class="foot">力的合成与分解课件 · 单文件离线版</p>
+  <p class="foot">力的合成与分解课件 · 作者：Lemin Huang · 图形与公式均内嵌，支持离线打开</p>
 </div>
 
 <script>
-/* ===== 一、平行四边形定则 ===== */
 (function(){
-const g=i=>document.getElementById(i);
-function upd(){
-const F1=+g('sF1').value,F2=+g('sF2').value,th=+g('sTh').value;
-g('bF1').textContent=F1;g('bF2').textContent=F2;g('bTh').textContent=th;
-const rad=th*Math.PI/180,s=Math.min(20, 145 / Math.max(F1, F2)),ox=110,oy=170;
-const fx=F1*Math.cos(rad/2),fy=F1*Math.sin(rad/2),gx=F2*Math.cos(-rad/2),gy=F2*Math.sin(-rad/2);
-const X=v=>ox+v*s,Y=v=>oy-v*s;
-const F=Math.sqrt(F1*F1+F2*F2+2*F1*F2*Math.cos(rad));
-g('mF').textContent=F.toFixed(2)+' N';
-g('mF90').textContent=Math.sqrt(F1*F1+F2*F2).toFixed(2)+' N';
-g('mRg').textContent=Math.abs(F1-F2)+' ~ '+(F1+F2)+' N';
-let d='<defs>';
-[['mB','#185FA5'],['mC','#993C1D'],['mG','#0F6E56'],['mY','#888780']].forEach(m=>{
-d+='<marker id="'+m[0]+'" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="'+m[1]+'" stroke-width="1.5" stroke-linecap="round"/></marker>';});
-d+='</defs>';
-d+='<line x1="40" y1="'+oy+'" x2="650" y2="'+oy+'" stroke="#D3D1C7" stroke-width="0.5"/>';
-d+='<line x1="'+ox+'" y1="'+oy+'" x2="'+X(fx)+'" y2="'+Y(fy)+'" stroke="#185FA5" stroke-width="2.5" marker-end="url(#mB)"/>';
-d+='<line x1="'+ox+'" y1="'+oy+'" x2="'+X(gx)+'" y2="'+Y(gy)+'" stroke="#993C1D" stroke-width="2.5" marker-end="url(#mC)"/>';
-d+='<line x1="'+X(fx)+'" y1="'+Y(fy)+'" x2="'+X(fx+gx)+'" y2="'+Y(fy+gy)+'" stroke="#888780" stroke-width="1" stroke-dasharray="5 4" fill="none"/>';
-d+='<line x1="'+X(gx)+'" y1="'+Y(gy)+'" x2="'+X(fx+gx)+'" y2="'+Y(fy+gy)+'" stroke="#888780" stroke-width="1" stroke-dasharray="5 4" fill="none"/>';
-d+='<line x1="'+ox+'" y1="'+oy+'" x2="'+X(fx+gx)+'" y2="'+Y(fy+gy)+'" stroke="#0F6E56" stroke-width="3" marker-end="url(#mG)"/>';
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement;
+  const safeGet = key => { try { return localStorage.getItem(key); } catch (e) { return null; } };
+  const safeSet = (key, value) => { try { localStorage.setItem(key, value); } catch (e) {} };
 
+  const savedTheme = safeGet('wb-courseware-theme');
+  if (savedTheme === 'dark' || savedTheme === 'light') root.dataset.theme = savedTheme;
+  const savedSize = safeGet('wb-t07-font-size');
+  if (savedSize === 'standard' || savedSize === 'large' || savedSize === 'xlarge') root.dataset.fontSize = savedSize;
+  const themeButton = $('wbTheme');
+  const sizeButtons = Array.from(document.querySelectorAll('[data-font-size]'));
+  function refreshControls(){
+    if (themeButton) {
+      const dark = root.dataset.theme === 'dark';
+      themeButton.textContent = dark ? '浅色主题' : '深色主题';
+      themeButton.setAttribute('aria-pressed', String(dark));
+    }
+    sizeButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.fontSize === root.dataset.fontSize)));
+  }
+  if (themeButton) themeButton.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    safeSet('wb-courseware-theme', root.dataset.theme);
+    refreshControls();
+  });
+  sizeButtons.forEach(button => button.addEventListener('click', () => {
+    root.dataset.fontSize = button.dataset.fontSize;
+    safeSet('wb-t07-font-size', root.dataset.fontSize);
+    refreshControls();
+  }));
+  refreshControls();
 
+  const details = () => Array.from(document.querySelectorAll('details.wb-det'));
+  const answerButton = $('wbAnsAll');
+  function refreshAnswerButton(){
+    if (!answerButton) return;
+    const allOpen = details().length > 0 && details().every(item => item.open);
+    answerButton.textContent = allOpen ? '收起提示' : '展开提示';
+    answerButton.setAttribute('aria-pressed', String(allOpen));
+  }
+  if (answerButton) answerButton.addEventListener('click', () => {
+    const open = !(details().length > 0 && details().every(item => item.open));
+    details().forEach(item => { item.open = open; });
+    refreshAnswerButton();
+  });
+  details().forEach(item => item.addEventListener('toggle', refreshAnswerButton));
+  refreshAnswerButton();
 
+  function marker(id, color){
+    return '<marker id="'+id+'" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">'
+      + '<path d="M2 1L8 5L2 9" fill="none" stroke="'+color+'" stroke-width="1.5" stroke-linecap="round"/></marker>';
+  }
+  function text(x, y, value, color, anchor){
+    return '<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" fill="'+color+'"'+(anchor ? ' text-anchor="'+anchor+'"' : '')+'>'+value+'</text>';
+  }
+  function line(x1, y1, x2, y2, color, width, markerId, dash){
+    return '<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="'+color+'" stroke-width="'+width+'"'+(markerId ? ' marker-end="url(#'+markerId+')"' : '')+(dash ? ' stroke-dasharray="'+dash+'"' : '')+'/>';
+  }
 
-g('svg1').innerHTML=d;
-if (F < 1e-8) g('svg1').querySelector('line[marker-end="url(#mG)"]').remove();
-g('sumKey').textContent = F < 1e-8 ? '合力为零，方向未定义' : '绿色合力 F';
-}
-['sF1','sF2','sTh'].forEach(i=>g(i).addEventListener('input',upd));upd();
-})();
+  /* 一、平行四边形定则。标签跟随每一支矢量，端点重合和零矢量各自采用专门布局。 */
+  (function(){
+    const ids = ['sF1','sF2','sTh'];
+    function draw(){
+      const F1 = Number($('sF1').value), F2 = Number($('sF2').value), th = Number($('sTh').value);
+      $('bF1').textContent = F1; $('bF2').textContent = F2; $('bTh').textContent = th;
+      const svg=$('svg1'),rad=th*Math.PI/180,c=Math.cos(rad/2),sn=Math.sin(rad/2),F=Math.sqrt(F1*F1+F2*F2+2*F1*F2*Math.cos(rad))
+ const blue='#185FA5',red='#A32D2D',green='#0F6E56',grey='#5F5E5A',ox=130,oy=166,k=Math.min(135/Math.max(F1,F2),280/(F1+F2))
+ let d='<defs>'+marker('fa',blue)+marker('fb',red)+marker('fc',green)+'</defs>'
+ const x=ox+F1*k*c,y=oy-F1*k*sn,X=ox+F2*k*c,Y=oy+F2*k*sn
+ if(th===0||th===180){
+   const sc=12,x0=th?230:85
+   for(let [i,v,l,col,m] of [[0,F1,'F₁',blue,'fa'],[1,th?-F2:F2,'F₂',red,'fb'],[2,th?F1-F2:F1+F2,'F合',green,'fc']]){
+    let h=78+i*84;d+=text(13,h+5,l,col)
+    if(v)d+=line(x0,h,x0+sc*v,h,col,3,m)
+    else d+=text(x0+15,h+4,'零矢量，无方向',green)
+   }
+   d+=line(x0,42,x0,280,grey,1,null,'3 5')+text(225,316,'共线力平移到三行比较，虚线对齐起点',grey,'middle')
+ }else{
+   d+=line(x,y,x+X-ox,y+Y-oy,grey,1.4,null,'6 5')+line(X,Y,x+X-ox,y+Y-oy,grey,1.4,null,'6 5')
+   d+=line(ox,oy,x,y,blue,3,'fa')+line(ox,oy,X,Y,red,3,'fb')+line(ox,oy,x+X-ox,y+Y-oy,green,3,'fc')
+   d+=text(ox-23,oy+6,'O',grey)
+   let r=39;d+='<path d="M'+(ox+r*c)+' '+(oy-r*sn)+' A39 39 0 0 1 '+(ox+r*c)+' '+(oy+r*sn)+'" stroke="#854F0B" fill="none" stroke-dasharray="3 2"/>'
+ }
+ d+=text(463,78,'F₁ = '+F1+' N',blue)+text(463,135,'F₂ = '+F2+' N',red)+text(463,192,'θ = '+th+'°','#854F0B')+text(463,249,'F合 = '+F.toFixed(2)+' N',green)
+ svg.innerHTML=d;
+ $('mF').textContent = F.toFixed(2)+' N';
+      $('mF90').textContent = Math.sqrt(F1*F1 + F2*F2).toFixed(2)+' N';
+      $('mRg').textContent = Math.abs(F1-F2)+' ~ '+(F1+F2)+' N';
+    }
+    ids.forEach(id => $(id).addEventListener('input', draw)); draw();
+  })();
 
-/* ===== 二、合力-夹角曲线 ===== */
-(function(){
-const g=i=>document.getElementById(i);
+  /* 二、合力随夹角变化。使用内联 SVG，保持单文件离线可用。 */
+  (function(){
+    function draw(){
+      const F1 = Number($('sC1').value), F2 = Number($('sC2').value), svg = $('cRg');
+      $('bC1').textContent = F1; $('bC2').textContent = F2;
+      const W=680, H=320, left=66, right=30, top=48, bottom=46, plotW=W-left-right, plotH=H-top-bottom;
+      const max = Math.max(F1+F2, 1), x = t => left + plotW*t/180, y = value => H-bottom - plotH*value/max;
+      const vals = []; for (let t=0;t<=180;t+=10) vals.push({t, f:Math.sqrt(F1*F1+F2*F2+2*F1*F2*Math.cos(t*Math.PI/180))});
+      let d = '<defs><clipPath id="curveClip"><rect x="'+left+'" y="'+top+'" width="'+plotW+'" height="'+plotH+'"/></clipPath></defs>';
+      d += line(left,H-bottom,W-right,H-bottom,'#5F5E5A',1,null,null)+line(left,H-bottom,left,top,'#5F5E5A',1,null,null);
+      [0,45,90,135,180].forEach(t => { d += line(x(t),H-bottom,x(t),H-bottom+5,'#5F5E5A',1,null,null)+text(x(t),H-bottom+22,String(t),'#5F5E5A','middle'); });
+      [0,max/2,max].forEach(v => { d += line(left-5,y(v),left,y(v),'#5F5E5A',1,null,null)+text(left-9,y(v)+5,v.toFixed(1),'#5F5E5A','end'); });
+      d += text(W/2,H-8,'夹角 θ / °','#5F5E5A','middle')+text(45,23,'F / N','#5F5E5A');
+      d += line(x(0),y(F1+F2),x(180),y(F1+F2),'#888780',1,null,'6 5');
+      d += line(x(0),y(Math.abs(F1-F2)),x(180),y(Math.abs(F1-F2)),'#E24B4A',1,null,'6 5');
+      let path=''; vals.forEach((point,i) => { path += (i?' L ':'M ')+x(point.t).toFixed(1)+' '+y(point.f).toFixed(1); });
+      d += '<path d="'+path+'" fill="none" stroke="#185FA5" stroke-width="3" stroke-linecap="round" clip-path="url(#curveClip)"/>';
+      d += '<path d="M '+x(0).toFixed(1)+' '+y(vals[0].f).toFixed(1)+' '+path.slice(path.indexOf(' L '))+' L '+x(180).toFixed(1)+' '+(H-bottom)+' L '+x(0).toFixed(1)+' '+(H-bottom)+' Z" fill="rgba(24,95,165,.08)" stroke="none" clip-path="url(#curveClip)"/>';
+      svg.innerHTML = d;
+    }
+    ['sC1','sC2'].forEach(id => $(id).addEventListener('input', draw)); draw();
+  })();
 
-function upd(){
-const F1=+g('sC1').value,F2=+g('sC2').value;
-g('bC1').textContent=F1;g('bC2').textContent=F2;
-const upper = F1 + F2, lower = Math.abs(F1 - F2);
-drawTopicCurve(g('cRg'), {
-  xLabel:'夹角 θ / °', yLabel:'F / N', xUnit:'°', yUnit:'N',
-  maxX:180, maxY:upper, at:90, color:'#185FA5', limits:[upper, lower],
-  value:angle => Math.hypot(F1 + F2 * Math.cos(angle * Math.PI / 180), F2 * Math.sin(angle * Math.PI / 180))
-});
-}
-window.addEventListener('resize', upd);
-['sC1','sC2'].forEach(i=>g(i).addEventListener('input',upd));upd();
-})();
+  /* 三、正交分解 */
+  (function(){
+    function draw(){
+      const F=Number($('sD1').value), th=Number($('sD2').value), rad=th*Math.PI/180, scale=184/F,ox=80,oy=244
+ $('bD1').textContent=F; $('bD2').textContent=th
+ const fx=F*Math.cos(rad),fy=F*Math.sin(rad),x=ox+scale*fx,y=oy-scale*fy
+ let d='<defs>'+marker('xa','#185FA5')+marker('ya','#0F6E56')+marker('ra','#993C1D')+'</defs>'
+ d+=line(28,oy,377,oy,'#888780',1.5)+line(ox,287,ox,21,'#888780',1.5)+text(389,249,'x','#555')+text(53,28,'y','#555')
+ if(th>0&&th<90){
+  d+=line(x,y,x,oy,'#888780',1,null,'5 4')+line(x,y,ox,y,'#888780',1,null,'5 4')
+  d+=line(ox,oy,x,oy,'#185FA5',3,'xa')+line(ox,oy,ox,y,'#0F6E56',3,'ya')
+  d+='<path d="M120 244A40 40 0 0 0 '+(ox+40*Math.cos(rad))+' '+(oy-40*Math.sin(rad))+'" stroke="#854F0B" fill="none"/>'
+ }
+ d+=line(ox,oy,x,y,'#993C1D',3,'ra')
+ d+=text(447,55,'F = '+F+' N','#993C1D')+text(447,106,'与 x 轴夹角 '+th+'°','#854F0B')+text(447,157,'Fₓ = '+fx.toFixed(1)+' N','#185FA5')+text(447,208,'Fᵧ = '+fy.toFixed(1)+' N','#0F6E56')
+ if(!th||th===90)d+=text(447,259,'非零分量与 F 重合','#555')
+ $('svg3').innerHTML=d;
+ $('mFx').textContent=fx.toFixed(1)+' N'; $('mFy').textContent=fy.toFixed(1)+' N'; $('mChk').textContent=Math.sqrt(fx*fx+fy*fy).toFixed(1)+' N';
+    }
+    ['sD1','sD2'].forEach(id => $(id).addEventListener('input', draw)); draw();
+  })();
 
-/* ===== 三、正交分解 ===== */
-(function(){
-const g=i=>document.getElementById(i);
-function upd(){
-const F=+g('sD1').value,th=+g('sD2').value;
-g('bD1').textContent=F;g('bD2').textContent=th;
-const rad=th*Math.PI/180,s=Math.min(3.4, 171 / F),ox=90,oy=240;
-const fx=F*Math.cos(rad),fy=F*Math.sin(rad);
-const X=v=>ox+v*s,Y=v=>oy-v*s;
-let d='<defs><marker id="ar3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round"/></marker><marker id="arB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#185FA5" stroke-width="1.5" stroke-linecap="round"/></marker><marker id="arG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#0F6E56" stroke-width="1.5" stroke-linecap="round"/></marker></defs>';
-d+='<line x1="'+ox+'" y1="'+oy+'" x2="630" y2="'+oy+'" stroke="#5F5E5A" stroke-width="1" marker-end="url(#ar3)"/>';
-d+='<line x1="'+ox+'" y1="'+oy+'" x2="'+ox+'" y2="50" stroke="#5F5E5A" stroke-width="1" marker-end="url(#ar3)"/>';
-
-
-d+='<line x1="'+X(fx)+'" y1="'+Y(fy)+'" x2="'+X(fx)+'" y2="'+oy+'" stroke="#888780" stroke-width="1" stroke-dasharray="5 4" fill="none"/>';
-d+='<line x1="'+X(fx)+'" y1="'+Y(fy)+'" x2="'+ox+'" y2="'+Y(fy)+'" stroke="#888780" stroke-width="1" stroke-dasharray="5 4" fill="none"/>';
-d+='<line x1="'+ox+'" y1="'+oy+'" x2="'+X(fx)+'" y2="'+oy+'" stroke="#185FA5" stroke-width="2.5" marker-end="url(#arB)"/>';
-d+='<line x1="'+ox+'" y1="'+oy+'" x2="'+ox+'" y2="'+Y(fy)+'" stroke="#0F6E56" stroke-width="2.5" marker-end="url(#arG)"/>';
-d+='<line x1="'+ox+'" y1="'+oy+'" x2="'+X(fx)+'" y2="'+Y(fy)+'" stroke="#993C1D" stroke-width="3" marker-end="url(#ar3)"/>';
-d+='<rect x="'+(X(fx)-8)+'" y="'+(oy-8)+'" width="8" height="8" fill="none" stroke="#888780" stroke-width="0.5"/>';
-
-
-
-g('svg3').innerHTML=d;
-if (fx < 1e-8) g('svg3').querySelector('line[marker-end="url(#arB)"]').remove();
-if (fy < 1e-8) g('svg3').querySelector('line[marker-end="url(#arG)"]').remove();
-g('componentKey').textContent = fx < 1e-8 ? '水平分量为零，竖直分量与 F 重合' :
-  (fy < 1e-8 ? '竖直分量为零，水平分量与 F 重合' : '');
-g('mFx').textContent=fx.toFixed(1)+' N';g('mFy').textContent=fy.toFixed(1)+' N';
-g('mChk').textContent=Math.sqrt(fx*fx+fy*fy).toFixed(1)+' N';
-}
-['sD1','sD2'].forEach(i=>g(i).addEventListener('input',upd));upd();
-})();
-
-/* ===== 四、斜面受力分析 ===== */
-(function(){
-const g=i=>document.getElementById(i);
-function upd(){
-const th=+g('sE1').value,showF=g('ckF').checked;
-g('bE1').textContent=th;
-const rad=th*Math.PI/180,m=1,g0=10,sc=6;
-const mg=m*g0,N=mg*Math.cos(rad),fs=mg*Math.sin(rad);
-g('mS1').textContent=fs.toFixed(1)+' N';g('mS2').textContent=N.toFixed(1)+' N';
-g('mS3').textContent=N.toFixed(1)+' N';g('mS4').textContent='μ = '+Math.tan(rad).toFixed(2);
-const gx=100,gy=380,L=320,h=L*Math.tan(rad),ax=gx+L,ay=gy-h;
-const bx=(gx+ax)/2,by=(gy+ay)/2;
-let d='<defs>';
-[['mA','#5F5E5A'],['mR','#A32D2D'],['slope_mB','#185FA5'],['slope_mG','#0F6E56'],['slope_mY','#854F0B']].forEach(mk=>{
-d+='<marker id="'+mk[0]+'" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="'+mk[1]+'" stroke-width="1.5" stroke-linecap="round"/></marker>';});
-d+='</defs>';
-d+='<polygon points="'+gx+','+gy+' '+ax+','+ay+' '+ax+','+gy+'" fill="#F1EFE8" stroke="#888780" stroke-width="1"/>';
-d+='<rect x="'+(bx-9)+'" y="'+(by-9)+'" width="18" height="18" fill="#CECBF6" stroke="#534AB7" stroke-width="1"/>';
-d+='<line x1="'+bx+'" y1="'+by+'" x2="'+bx+'" y2="'+(by+mg*sc)+'" stroke="#A32D2D" stroke-width="2.5" marker-end="url(#mR)"/>';
-
-d+='<line x1="'+bx+'" y1="'+by+'" x2="'+(bx-Math.sin(rad)*N*sc)+'" y2="'+(by-Math.cos(rad)*N*sc)+'" stroke="#185FA5" stroke-width="2.5" marker-end="url(#slope_mB)"/>';
-
-d+='<line x1="'+bx+'" y1="'+by+'" x2="'+(bx-Math.cos(rad)*fs*sc)+'" y2="'+(by+Math.sin(rad)*fs*sc)+'" stroke="#854F0B" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#slope_mY)"/>';
-
-d+='<line x1="'+bx+'" y1="'+by+'" x2="'+(bx+Math.sin(rad)*N*sc)+'" y2="'+(by+Math.cos(rad)*N*sc)+'" stroke="#854F0B" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#slope_mY)"/>';
-
-if(showF){
-d+='<line x1="'+bx+'" y1="'+by+'" x2="'+(bx+Math.cos(rad)*fs*sc)+'" y2="'+(by-Math.sin(rad)*fs*sc)+'" stroke="#0F6E56" stroke-width="2.5" marker-end="url(#slope_mG)"/>';
-
-}
-g('svg4').innerHTML=d; g('frictionKey').hidden = !showF;
-}
-['sE1','ckF'].forEach(i=>g(i).addEventListener('input',upd));upd();
+  /* 四、斜面受力分析 */
+  (function(){
+    function draw(){
+      const th=Number($('sE1').value), showF=$('ckF').checked, rad=th*Math.PI/180, m=1, g0=10, sc=4;
+      $('bE1').textContent=th;
+      const mg=m*g0, N=mg*Math.cos(rad), fs=mg*Math.sin(rad);
+      $('mS1').textContent=fs.toFixed(1)+' N'; $('mS2').textContent=N.toFixed(1)+' N'; $('mS3').textContent=N.toFixed(1)+' N'; $('mS4').textContent='f = '+fs.toFixed(1)+' N，μ = '+Math.tan(rad).toFixed(2);
+      const a=Math.sin(rad),b=Math.cos(rad),cx=177,cy=157,blue='#185FA5',red='#A32D2D',green='#0F6E56',gold='#854F0B'
+ let d='<defs>'+marker('sn',blue)+marker('sf',green)+marker('sg',red)+marker('sp',gold)+'</defs>'
+ d+=text(177,25,'斜面上的实际受力','#333','middle')+text(510,25,'把重力沿斜面和法线分解','#333','middle')
+ d+=line(cx-153*b+17*a,cy+153*a+17*b,cx+153*b+17*a,cy-153*a+17*b,'#777',3)
+ d+='<rect x="151" y="140" width="52" height="34" fill="#aaa" opacity=".45" transform="rotate('+(-th)+' 177 157)"/>'
+ d+=line(cx,cy,cx,cy+90,red,3,'sg')+line(cx,cy,cx-a*b*90,cy-b*b*90,blue,3,'sn')
+ if(showF&&fs>0)d+=line(cx,cy,cx+b*a*90,cy-a*a*90,green,3,'sf')
+ d+=text(21,296,'N = '+N.toFixed(1)+' N',blue)+text(145,296,'mg = 10 N',red)+text(21,327,showF?'f = '+fs.toFixed(1)+' N':'摩擦力未显示',green)+text(145,327,'θ = '+th+'°',gold)
+ const u=510,w=88,r=155,x=u-a*b*r,y=w+a*a*r,X=u+a*b*r,Y=w+b*b*r
+ d+=line(u,w,u,w+r,red,3,'sg')
+ if(fs>0)d+=line(u,w,x,y,gold,2.5,'sp','6 3')+line(u,w,X,Y,gold,2.5,'sp','6 3')+line(x,y,u,w+r,'#999',1.5,null,'3 5')+line(X,Y,u,w+r,'#999',1.5,null,'3 5')
+ d+=text(510,289,'沿斜面　mg sinθ = '+fs.toFixed(1)+' N',gold,'middle')+text(510,320,'压向斜面　mg cosθ = '+N.toFixed(1)+' N',gold,'middle')
+ $('frictionKey').textContent=showF?'摩擦力 f 沿斜面向上':'已隐藏摩擦力箭头'
+ $('svg4').innerHTML=d;
+    }
+    ['sE1','ckF'].forEach(id => $(id).addEventListener('input', draw)); draw();
+  })();
 })();
 </script>
 

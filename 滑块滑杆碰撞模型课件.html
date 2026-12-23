@@ -30,7 +30,8 @@ function topicSetReadout(id, value, keepUnit) {
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>滑块滑杆碰撞模型 · 2022广东高考题可视化课件 · Lemin Huang</title>
+<meta name="author" content="Lemin Huang">
+<title>滑块滑杆碰撞模型 · 2022广东高考题可视化课件</title>
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; padding: 2rem 1rem 4rem; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: var(--tc-FAFAF8, #FAFAF8); color: var(--tc-2C2C2A, #2C2C2A); font-size: 14px; line-height: 1.6; }
@@ -106,6 +107,20 @@ body,button,input,select,textarea{font-family:"Times New Roman","Microsoft YaHei
 svg text{font-family:"Times New Roman","Microsoft YaHei","PingFang SC",serif;}
 math{font-family:"Times New Roman","Cambria Math","Latin Modern Math","STIX Two Math",serif;font-size:1.06em;line-height:1.7;}
 math:not([display="block"]){max-width:none;vertical-align:baseline;}
+/* T06 layout repair: equations occupy their own readable rows at all three font sizes. */
+.sol{overflow-wrap:anywhere;}
+.sol .equation-line{display:block;max-width:100%;margin:8px 0;overflow-x:auto;overflow-y:hidden;}
+.sol .equation-line math[display="block"]{display:block math;margin:0;min-width:max-content;text-align:left;line-height:1.75;}
+.sol .equation-note{margin:6px 0 0;}
+.card svg{display:block;max-width:100%;height:auto;}
+.card > svg text{font-size:13px;}
+.card > svg text[font-size="14"]{font-size:14px;}
+.t06-support-metric .lab{display:flex;flex-direction:column;align-items:flex-start;gap:3px;}
+.t06-support-metric .lab math{display:block;max-width:100%;overflow-x:auto;white-space:nowrap;}
+.t06-support-metric .wbk-formula{margin:0;padding:0;border:0;background:transparent;overflow:visible;}
+@media (max-width:560px){.card{overflow-x:auto;}.card > svg{min-width:560px;max-width:none;}.sol .equation-line{padding-bottom:2px;}}
+@media print{.sol .equation-line{overflow:visible;}.t06-support-metric .lab math{overflow:visible;}}
+
 #themeBtn{position:fixed;left:18px;top:16px;z-index:930;display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 12px;border:1px solid var(--line-soft,rgba(0,0,0,.12));border-radius:999px;background:var(--surface,#fff);color:var(--primary-ink,#453CA0);font:650 12.5px/1 "Times New Roman","Microsoft YaHei",serif;cursor:pointer;box-shadow:var(--shadow,0 2px 8px rgba(0,0,0,.12));}
 #themeBtn:hover{border-color:var(--primary,#534AB7);}
 #themeBtn:focus-visible{outline:3px solid var(--wbk-focus,#185FA5);outline-offset:3px;}
@@ -562,37 +577,26 @@ html[data-theme="dark"] svg text[paint-order="stroke"] tspan{stroke:var(--wbk-tc
 }
 </style>
 <!-- WBKIT:END -->
-<meta name="author" content="Lemin Huang">
-<style>
-.course-credit {
-  display:inline-block; white-space:nowrap; vertical-align:baseline;
-  font:italic 500 15px/1.15 Georgia, "Times New Roman", serif;
-  letter-spacing:.018em; color:inherit; border-inline-start:1px solid currentColor;
-  padding-inline-start:10px; margin-inline-start:12px;
-}
-.hero .hero-eyebrow {flex-wrap:wrap}
-.hero-eyebrow .course-credit {margin-inline-start:0; font-size:14px}
-</style>
-</head>
+<style>.metric .lab{white-space:normal!important;overflow:visible!important}.metric{min-width:190px}.metrics{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))!important}</style><style>h2[id^=part]{scroll-margin-top:84px}</style></head>
 <body>
 <!-- WBKit shell：apply 脚本注入 body 起点；交互按钮由 shell.js 幂等创建。 -->
 <a class="wbk-skip" href="#wbk-main">跳至正文</a>
 <button class="wbk-top" id="wbkTop" type="button" aria-label="返回页首" title="返回页首" hidden>↑<span>顶部</span></button>
 <div class="wbk-toast" id="wbkToast" role="status" aria-live="polite" aria-atomic="true"></div>
 <button id="themeBtn" type="button" aria-label="切换到深色模式" title="切换深色 / 浅色">深色</button>
-<a href="index.html" style="position:fixed;top:12px;right:12px;z-index:999;background:var(--tc-534AB7, #534AB7);color:var(--tc-FFFFFF, #fff);padding:7px 14px;border-radius:999px;font-size:13px;text-decoration:none;box-shadow:0 2px 8px rgba(var(--tc-shadow-rgb,0,0,0),.18);">⌂ 返回目录</a>
+<a href="index.html#return-topics-3" style="position:fixed;top:12px;right:12px;z-index:999;background:var(--tc-534AB7, #534AB7);color:var(--tc-FFFFFF, #fff);padding:7px 14px;border-radius:999px;font-size:13px;text-decoration:none;box-shadow:0 2px 8px rgba(var(--tc-shadow-rgb,0,0,0),.18);" data-home="true">← 课件目录</a>
 <div class="wrap" id="wbk-main">
-  <h1>滑块-滑杆碰撞模型<span class="course-credit" aria-label="课件制作 Lemin Huang">Lemin Huang</span></h1>
+  <h1>滑块-滑杆碰撞模型</h1>
   <p class="sub">2022 广东高考真题 ｜ 减速上滑 → 完全非弹性碰撞 → 竖直上抛，三阶段拆解</p>
 
-  <h2>一、原题重现</h2>
+  <h2 id="part1" >一、原题重现</h2>
   <div class="card">
     <p style="margin:0 0 8px;">某同学受自动雨伞开伞过程的启发，设计了如图所示的物理模型：竖直放置在水平桌面上的滑杆上套有一个滑块，初始时它们处于静止状态。当滑块从 A 处以初速度 <b><math><mrow><msub><mi>v</mi><mn>0</mn></msub></mrow></math> = 10 <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><mi mathvariant="normal">s</mi></mrow></mrow></math></b> 向上滑动时，受到滑杆的摩擦力 <b>f = 1 N</b>，滑块滑到 B 处与滑杆发生<b>完全非弹性碰撞</b>，带动滑杆离开桌面一起竖直向上运动。已知滑块质量 <b>m = 0.2 kg</b>，滑杆质量 <b>M = 0.6 kg</b>，A、B 间距离 <b>l = 1.2 m</b>，g 取 10 <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><msup><mi mathvariant="normal">s</mi><mn>2</mn></msup></mrow></mrow></math>，不计空气阻力。求：</p>
     <p style="margin:0;"><b>(1)</b> 滑块在静止时和向上滑动的过程中，桌面对滑杆支持力的大小 <math><mrow><msub><mi>N</mi><mn>1</mn></msub></mrow></math> 和 <math><mrow><msub><mi>N</mi><mn>2</mn></msub></mrow></math>；<br><b>(2)</b> 滑块碰撞前瞬间的速度大小 <math><mrow><msub><mi>v</mi><mn>1</mn></msub></mrow></math>；<br><b>(3)</b> 滑杆向上运动的最大高度 h。</p>
-    <div class="key" style="margin-top:10px;">审题三抓手：①"完全非弹性碰撞"→ 碰后共速，动量守恒；②滑杆<b>碰前一直压在桌面</b>上（支持力会变），碰后离桌；③全程三段用三个不同的规律——运动学、动量守恒、竖直上抛，<b>不许一杆子捅到底</b>。</div>
+    <div class="key" style="margin-top:10px;">审题三抓手：①"完全非弹性碰撞"→ 碰后共速，动量守恒；②滑杆<b>碰前一直压在桌面</b>上（支持力会变），碰后离桌；③全程三段用三个不同的规律——运动学、动量守恒、竖直上抛，<b>碰撞前后要分开列式</b>。</div>
   </div>
 
-  <h2>二、全过程模拟</h2>
+  <h2 id="part2" >二、全过程模拟</h2>
   <p class="intro">拖动参数（已按高考原参数预置），点"播放全过程"看三阶段慢放：滑块减速爬升 → 碰撞闪光 → 带动滑杆一起升到最高点。数据卡实时对应三个阶段的答案。</p>
   <div class="card">
     <div class="ctls">
@@ -605,8 +609,8 @@ html[data-theme="dark"] svg text[paint-order="stroke"] tspan{stroke:var(--wbk-tc
     <div id="phBox" class="phase">三阶段：①滑块匀减速上滑 ②B 处完全非弹性碰撞 ③整体竖直上抛至最高点</div>
     <svg id="svg1" viewBox="0 0 680 440" width="100%" role="img" aria-label="滑块滑杆模型全过程模拟"></svg>
     <div class="grid metrics">
-      <div class="metric"><div class="lab"><math><mrow><mrow><mtext>(1) 静止时 </mtext><msub><mi>N</mi><mn>1</mn></msub><mo>=</mo><mrow><mo>(</mo><mi>M</mi><mo>+</mo><mi>m</mi><mo>)</mo><mi>g</mi></mrow></mrow></mrow></math></div><div class="val info" id="mN1">8.0 N</div></div>
-      <div class="metric"><div class="lab"><math><mrow><mrow><mtext>(1) 滑动中 </mtext><msub><mi>N</mi><mn>2</mn></msub><mo>=</mo><mrow><mi>M</mi><mi>g</mi><mo>−</mo><mi>f</mi></mrow></mrow></mrow></math></div><div class="val info" id="mN2">5.0 N</div></div>
+      <div class="metric t06-support-metric"><div class="lab"><span>(1) 静止时</span><math display="block" aria-label="静止时支持力公式"><mrow><msub><mi>N</mi><mn>1</mn></msub><mo>=</mo><mrow><mo>(</mo><mi>M</mi><mo>+</mo><mi>m</mi><mo>)</mo><mi>g</mi></mrow></mrow></math></div><div class="val info" id="mN1">8.0 N</div></div>
+      <div class="metric t06-support-metric"><div class="lab"><span>(1) 滑动中</span><math display="block" aria-label="滑动中支持力公式"><mrow><msub><mi>N</mi><mn>2</mn></msub><mo>=</mo><mi>M</mi><mi>g</mi><mo>−</mo><mi>f</mi></mrow></math></div><div class="val info" id="mN2">5.0 N</div></div>
       <div class="metric"><div class="lab">(2) 碰前速度 <math><mrow><msub><mi>v</mi><mn>1</mn></msub></mrow></math></div><div class="val vio" id="mV1">8.00 <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><mi mathvariant="normal">s</mi></mrow></mrow></math></div></div>
       <div class="metric"><div class="lab">(3) 碰后共速 <math><mrow><msub><mi>v</mi><mn>2</mn></msub></mrow></math></div><div class="val bad" id="mV2">2.00 <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><mi mathvariant="normal">s</mi></mrow></mrow></math></div></div>
       <div class="metric"><div class="lab"><math><mrow><mrow><mtext>(3) 最大高度 </mtext><mi>h</mi><mo>=</mo><mfrac><msup><msub><mi>v</mi><mn>2</mn></msub><mn>2</mn></msup><mrow><mn>2</mn><mi>g</mi></mrow></mfrac></mrow></mrow></math></div><div class="val ok" id="mH">0.20 m</div></div>
@@ -614,7 +618,7 @@ html[data-theme="dark"] svg text[paint-order="stroke"] tspan{stroke:var(--wbk-tc
     </div>
   </div>
 
-  <h2>三、三阶段拆解</h2>
+  <h2 id="part3" >三、三阶段拆解</h2>
   <div class="card">
   <svg viewBox="0 0 680 210" width="100%" role="img" aria-label="三阶段流程图">
     <rect x="20" y="30" width="190" height="120" rx="12" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
@@ -640,31 +644,57 @@ html[data-theme="dark"] svg text[paint-order="stroke"] tspan{stroke:var(--wbk-tc
   </svg>
   </div>
 
-  <h2>四、分问详解（按原题参数）</h2>
+  <h2 id="part4" >四、分问详解（按原题参数）</h2>
   <div class="card">
-    <div class="sol"><b>(1) 桌面支持力。</b>静止时对滑块和滑杆整体列平衡式：<math><mrow><mrow><msub><mi>N</mi><mn>1</mn></msub><mo>=</mo><mrow><mo>(</mo><mi>M</mi><mo>+</mo><mi>m</mi><mo>)</mo><mi>g</mi></mrow><mo>=</mo><mrow><mn>0.8</mn><mo>×</mo><mn>10</mn></mrow><mo>=</mo></mrow></mrow></math> <b>8 N</b>。上滑时滑块受向下的滑动摩擦力 f，由牛顿第三定律，滑块反过来给滑杆<b>向上的</b>摩擦力 f，滑杆仍静止：<math><mrow><mrow><msub><mi>N</mi><mn>2</mn></msub><mo>=</mo><mrow><mi>M</mi><mi>g</mi><mo>−</mo><mi>f</mi></mrow><mo>=</mo><mrow><mn>6</mn><mo>−</mo><mn>1</mn></mrow><mo>=</mo></mrow></mrow></math> <b>5 N</b>。</div>
-    <div class="sol"><b>(2) 碰前速度。</b>滑块上滑时受重力与向下的摩擦力，匀减速：
-    <div class="math" style="margin:6px 0;"><math><mrow><mrow><mi>a</mi><mo>=</mo><mfrac><mrow><mi>m</mi><mi>g</mi><mo>+</mo><mi>f</mi></mrow><mi>m</mi></mfrac><mo>=</mo><mrow><mi>g</mi><mo>+</mo><mfrac><mi>f</mi><mi>m</mi></mfrac></mrow><mo>=</mo><mn>15</mn><mi mathvariant="normal">m</mi><mo>/</mo><msup><mi mathvariant="normal">s</mi><mn>2</mn></msup></mrow></mrow></math><br><math><mrow><mrow><msup><msub><mi>v</mi><mn>1</mn></msub><mn>2</mn></msup><mo>=</mo><mrow><msup><msub><mi>v</mi><mn>0</mn></msub><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>a</mi><mi>l</mi></mrow><mo>=</mo><mrow><mn>100</mn><mo>−</mo><mn>2</mn><mo>×</mo><mn>15</mn><mo>×</mo><mn>1.2</mn></mrow><mo>=</mo><mn>64</mn><mo>→</mo><msub><mi>v</mi><mn>1</mn></msub><mo>=</mo></mrow></mrow></math> <b>8 <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><mi mathvariant="normal">s</mi></mrow></mrow></math></b></div></div>
-    <div class="sol"><b>(3) 最大高度。</b>B 处完全非弹性碰撞（碰撞瞬间内力远大于重力，动量守恒）：
-    <div class="math" style="margin:6px 0;"><math><mrow><mrow><mi>m</mi><msub><mi>v</mi><mn>1</mn></msub><mo>=</mo><mrow><mo>(</mo><mi>m</mi><mo>+</mo><mi>M</mi><mo>)</mo><msub><mi>v</mi><mn>2</mn></msub></mrow><mo>→</mo><msub><mi>v</mi><mn>2</mn></msub><mo>=</mo><mfrac><mrow><mn>0.2</mn><mo>×</mo><mn>8</mn></mrow><mn>0.8</mn></mfrac><mo>=</mo><mn>2</mn><mi mathvariant="normal">m</mi><mo>/</mo><mi mathvariant="normal">s</mi></mrow></mrow></math><br>碰后整体竖直上抛：<math><mrow><mrow><mi>h</mi><mo>=</mo><mfrac><msup><msub><mi>v</mi><mn>2</mn></msub><mn>2</mn></msup><mrow><mn>2</mn><mi>g</mi></mrow></mfrac><mo>=</mo><mfrac><mn>4</mn><mn>20</mn></mfrac><mo>=</mo></mrow></mrow></math> <b>0.2 m</b></div></div>
-    <div class="key">为什么碰撞时敢忽略重力？碰撞时间极短，滑杆即将离桌，桌面支持力和重力的总冲量可忽略——这是"碰撞用动量守恒"的通行证。但碰后整体上抛阶段时间不短，重力必须回来，所以改用上抛公式。</div>
+    <div class="sol"><b>(1) 桌面支持力。</b>静止时对滑块和滑杆整体列平衡式。
+    <div class="equation-line"><math display="block" aria-label="静止时桌面对滑杆的支持力 N1">
+      <mrow><msub><mi>N</mi><mn>1</mn></msub><mo>=</mo><mrow><mo>(</mo><mi>M</mi><mo>+</mo><mi>m</mi><mo>)</mo><mi>g</mi></mrow><mo>=</mo><mrow><mn>0.8</mn><mo>×</mo><mn>10</mn></mrow><mo>=</mo><mn>8</mn><mi mathvariant="normal">N</mi></mrow>
+    </math></div>
+    上滑时滑块受到向下的滑动摩擦力，滑块给滑杆的反作用力向上，滑杆仍保持与桌面接触。
+    <div class="equation-line"><math display="block" aria-label="滑动时桌面对滑杆的支持力 N2">
+      <mrow><msub><mi>N</mi><mn>2</mn></msub><mo>=</mo><mi>M</mi><mi>g</mi><mo>−</mo><mi>f</mi><mo>=</mo><mrow><mn>6</mn><mo>−</mo><mn>1</mn></mrow><mo>=</mo><mn>5</mn><mi mathvariant="normal">N</mi></mrow>
+    </math></div>
+    支持条件为 <math><mrow><msub><mi>N</mi><mn>2</mn></msub><mo>=</mo><mi>M</mi><mi>g</mi><mo>−</mo><mi>f</mi><mo>≥</mo><mn>0</mn></mrow></math>，默认参数下方向向上且大小为 <b>5 N</b>。</div>
+    <div class="sol"><b>(2) 碰前速度。</b>滑块上滑时受重力与向下的摩擦力，做匀减速直线运动。
+    <div class="equation-line"><math display="block" aria-label="滑块上滑减速度">
+      <mrow><mi>a</mi><mo>=</mo><mfrac><mrow><mi>m</mi><mi>g</mi><mo>+</mo><mi>f</mi></mrow><mi>m</mi></mfrac><mo>=</mo><mi>g</mi><mo>+</mo><mfrac><mi>f</mi><mi>m</mi></mfrac><mo>=</mo><mn>15</mn><mi mathvariant="normal">m</mi><mo>/</mo><msup><mi mathvariant="normal">s</mi><mn>2</mn></msup></mrow>
+    </math></div>
+    <div class="equation-line"><math display="block" aria-label="碰撞前速度平方">
+      <mrow><msup><msub><mi>v</mi><mn>1</mn></msub><mn>2</mn></msup><mo>=</mo><msup><msub><mi>v</mi><mn>0</mn></msub><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>a</mi><mi>l</mi><mo>=</mo><mn>100</mn><mo>−</mo><mn>2</mn><mo>×</mo><mn>15</mn><mo>×</mo><mn>1.2</mn><mo>=</mo><mn>64</mn></mrow>
+    </math></div>
+    <div class="equation-line"><math display="block" aria-label="碰撞前速度">
+      <mrow><msub><mi>v</mi><mn>1</mn></msub><mo>=</mo><mn>8</mn><mi mathvariant="normal">m</mi><mo>/</mo><mi mathvariant="normal">s</mi></mrow>
+    </math></div></div>
+    <div class="sol"><b>(3) 最大高度。</b>B 处发生完全非弹性碰撞。碰撞持续时间极短，碰撞内力的冲量远大于重力和桌面支持力的冲量，因此沿竖直方向用动量守恒。
+    <div class="equation-line"><math display="block" aria-label="碰撞动量守恒">
+      <mrow><mi>m</mi><msub><mi>v</mi><mn>1</mn></msub><mo>=</mo><mrow><mo>(</mo><mi>m</mi><mo>+</mo><mi>M</mi><mo>)</mo></mrow><msub><mi>v</mi><mn>2</mn></msub></mrow>
+    </math></div>
+    <div class="equation-line"><math display="block" aria-label="碰后共同速度">
+      <mrow><msub><mi>v</mi><mn>2</mn></msub><mo>=</mo><mfrac><mrow><mn>0.2</mn><mo>×</mo><mn>8</mn></mrow><mn>0.8</mn></mfrac><mo>=</mo><mn>2</mn><mi mathvariant="normal">m</mi><mo>/</mo><mi mathvariant="normal">s</mi></mrow>
+    </math></div>
+    碰后整体离开桌面，只受重力做竖直上抛运动。
+    <div class="equation-line"><math display="block" aria-label="整体上抛最大高度">
+      <mrow><mi>h</mi><mo>=</mo><mfrac><msup><msub><mi>v</mi><mn>2</mn></msub><mn>2</mn></msup><mrow><mn>2</mn><mi>g</mi></mrow></mfrac><mo>=</mo><mfrac><mn>4</mn><mn>20</mn></mfrac><mo>=</mo><mn>0.2</mn><mi mathvariant="normal">m</mi></mrow>
+    </math></div></div>
+    <div class="key">碰撞前滑杆满足 <math><mrow><msub><mi>N</mi><mn>2</mn></msub><mo>=</mo><mi>M</mi><mi>g</mi><mo>−</mo><mi>f</mi><mo>≥</mo><mn>0</mn></mrow></math>，默认参数给出 <b>N₂ = 5 N</b>，所以滑杆一直压在桌面上。碰撞时间极短，外力冲量相对碰撞内力冲量可以忽略，碰撞阶段使用动量守恒。碰后共同速度 <math><mrow><msub><mi>v</mi><mn>2</mn></msub><mo>=</mo><mn>2</mn><mi mathvariant="normal">m</mi><mo>/</mo><mi mathvariant="normal">s</mi><mo>&gt;</mo><mn>0</mn></mrow></math> 且方向向上，桌面失去接触，第三阶段只受重力。</div>
   </div>
 
-  <h2>五、易错点与检验</h2>
+  <h2 id="part5" >五、易错点与检验</h2>
   <div class="card">
     <div class="pit">判断摩擦方向时先看相对运动。滑块相对杆向上滑，受到向下的摩擦力，杆受到向上的反作用力，桌面的支持力因而变小。</div>
     <div class="pit">上滑时系统所受合外力向下，应用牛顿第二定律配合运动学，或对滑块用动能定理。</div>
+    <div class="key">临界检查：<math><mrow><msup><msub><mi>v</mi><mn>1</mn></msub><mn>2</mn></msup><mo>=</mo><msup><msub><mi>v</mi><mn>0</mn></msub><mn>2</mn></msup><mo>−</mo><mn>2</mn><mo>(</mo><mi>g</mi><mo>+</mo><mfrac><mi>f</mi><mi>m</mi></mfrac><mo>)</mo><mi>l</mi></mrow></math>。等于零时滑块恰停在 B，不发生碰撞；小于零时到不了 B，三阶段碰撞模型不再延伸。若停止后静摩擦能够保持平衡，支持力回到 <math><mrow><msub><mi>N</mi><mn>1</mn></msub><mo>=</mo><mn>8</mn><mi mathvariant="normal">N</mi></mrow></math>。阶段一还要求 <math><mrow><mi>M</mi><mi>g</mi><mo>−</mo><mi>f</mi><mo>≥</mo><mn>0</mn></mrow></math>，否则滑杆会提前离桌。</div>
     <div class="pit">第(3)问把 h 算成从 B 点由 <math><mrow><msub><mi>v</mi><mn>1</mn></msub></mrow></math> 起跳：碰后速度不是 <math><mrow><msub><mi>v</mi><mn>1</mn></msub></mrow></math> 而是共速的 <math><mrow><msub><mi>v</mi><mn>2</mn></msub></mrow></math>，动能先在碰撞里损失一大截（动能由 6.4 J 降到 1.6 J，损失 4.8 J，只剩四分之一）。</div>
     <div class="key">结果合理性检验：碰后 <math><mrow><msub><mi>v</mi><mn>2</mn></msub></mrow></math> = 2 <math><mrow><mrow><mi mathvariant="normal">m</mi><mo>/</mo><mi mathvariant="normal">s</mi></mrow></mrow></math> &gt; 0 且向上 → 滑杆确实离桌 ✓；碰后动能 1.6 J 等于上升时增加的重力势能 (M+m)gh。</div>
   </div>
 
-  <p class="foot">2022 广东高考 · 滑块滑杆模型 · 动画与计算均在本地运行</p>
+  <p class="foot">2022 广东高考 · 滑块滑杆模型 · 动画与计算均在本地运行 · 作者：Lemin Huang</p>
 </div>
 
 <script>
 (function(){
 const g=i=>document.getElementById(i);
-const m=0.2,M=0.6,G=10,SC=150;
+const m=0.2,M=0.6,G=10;
 let raf=null,t0=null;
 function calc(){
 const v0=+g('sv0').value,f=+g('sf').value,l=+g('sl').value;
@@ -685,7 +715,7 @@ return {v0,f,l,a,v1,v2,h,ok,disc};
 }
 function draw(st,dyn){
 const c=calc();
-const l=c.l,rx=330,rw=8,cx=334,rodBot=402,rodTop=rodBot-l*SC;
+const SC=298/(c.l+c.h),l=c.l,rx=330,rw=8,cx=334,rodBot=402,rodTop=rodBot-l*SC-16;
 const dy=dyn?dyn.dy*SC:0;
 let s='<defs><marker id="a7" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#5F5E5A" stroke-width="1.5" stroke-linecap="round"/></marker></defs>';
 s+='<line x1="120" y1="402" x2="560" y2="402" stroke="#5F5E5A" stroke-width="2"/>';
@@ -694,18 +724,18 @@ s+='<rect x="'+rx+'" y="'+(rodTop-dy)+'" width="'+rw+'" height="'+(rodBot-rodTop
 s+='<rect x="316" y="'+(rodTop-dy-8)+'" width="36" height="7" rx="2" fill="#8B897F" stroke="#5F5E5A" stroke-width="1"/>';
 let syC;
 if(!dyn){syC=rodBot-8;}
-else if(dyn.phase>=2){syC=rodTop-dy-8;}
+else if(dyn.phase>=2){syC=rodTop-dy+8;}
 else{syC=rodBot-8-dyn.s*SC;}
 const flash2=dyn&&dyn.flash;
 s+='<rect x="322" y="'+(syC-8)+'" width="24" height="16" rx="3" fill="'+(flash2?'#E24B4A':'#534AB7')+'" stroke="#3C3489" stroke-width="1"/>';
-s+='<text x="366" y="'+(rodTop-dy-3)+'" font-size="13" fill="#2C2C2A">B</text>';
+s+='<text x="366" y="'+(rodTop-dy+12)+'" font-size="13" fill="#2C2C2A">B</text>';
 s+='<text x="366" y="'+(rodBot-dy-4)+'" font-size="13" fill="#2C2C2A">A</text>';
-s+='<line x1="384" y1="'+(rodTop-dy)+'" x2="384" y2="'+(rodBot-dy)+'" stroke="#5F5E5A" stroke-width="1" marker-start="url(#a7)" marker-end="url(#a7)"/>';
-s+='<line x1="377" y1="'+(rodTop-dy)+'" x2="391" y2="'+(rodTop-dy)+'" stroke="#5F5E5A" stroke-width="1"/>';
-s+='<line x1="377" y1="'+(rodBot-dy)+'" x2="391" y2="'+(rodBot-dy)+'" stroke="#5F5E5A" stroke-width="1"/>';
+s+='<line x1="384" y1="'+(rodTop+8-dy)+'" x2="384" y2="'+(rodBot-8-dy)+'" stroke="#5F5E5A" stroke-width="1" marker-start="url(#a7)" marker-end="url(#a7)"/>';
+s+='<line x1="377" y1="'+(rodTop+8-dy)+'" x2="391" y2="'+(rodTop+8-dy)+'" stroke="#5F5E5A" stroke-width="1"/>';
+s+='<line x1="377" y1="'+(rodBot-8-dy)+'" x2="391" y2="'+(rodBot-8-dy)+'" stroke="#5F5E5A" stroke-width="1"/>';
 s+='<text x="397" y="'+((rodTop+rodBot)/2-dy+5)+'" font-size="14" font-style="italic" fill="#2C2C2A">l = '+l.toFixed(1)+' m</text>';
 if(!dyn||dyn.phase<3){
-const ly=Math.round(rodTop+30);
+const ly=Math.round(rodTop-dy+(syC<rodTop+80?122:35));
 s+='<text x="240" y="'+(ly+4)+'" font-size="13" fill="#5F5E5A" text-anchor="end">滑杆</text>';
 s+='<line x1="244" y1="'+ly+'" x2="329" y2="'+ly+'" stroke="#888780" stroke-width="1"/>';
 }
