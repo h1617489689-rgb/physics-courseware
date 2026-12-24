@@ -2492,5 +2492,165 @@ window.addEventListener('keydown',e=>{
 refresh();start();queue()
 })("第9讲 动力学和能量学观点的应用课件");
 
+// 课堂批注。工具栏始终按视口尺寸绘制，不参与讲义缩放。
+;(()=>{
+ const deck=document.querySelector('#course-ink')?null:document.querySelector('#deck')
+ const base=deck?document:document.querySelector('#course-ink').shadowRoot
+ const old=s=>base.querySelector(s)
+ const hide=document.createElement('style')
+ hide.textContent=deck?
+  '#noteBar,#notePen,#clean{display:none!important}#deck{transform:translate(-50%,-50%) scale(var(--pad-fit))!important;top:var(--pad-y)!important}':
+  '#pen,#bar{display:none!important}'
+ ;(deck?document.head:base).append(hide)
+ if(!deck){
+  const safe=document.createElement('style')
+  safe.textContent='body button#wbkTop.wbk-top{bottom:max(88px,calc(env(safe-area-inset-bottom) + 76px))!important}body #wbAnsBar{bottom:max(86px,calc(env(safe-area-inset-bottom) + 76px))!important}@media(max-width:660px){body button#wbkTop.wbk-top,body #wbAnsBar{bottom:142px!important}}'
+  document.head.append(safe)
+ }
+ const refs=deck?[...base.querySelectorAll('#noteBar button')]:[...base.querySelectorAll('[data-pen]'),old('#erase'),old('#undo'),old('#redo'),old('#wipe'),old('#export'),old('#import')]
+ const host=document.createElement('div');host.id='ipad-station'
+ ;(deck?document.body:base).append(host)
+ const root=host.attachShadow({mode:'open'})
+ const icons={
+  pen:'M4 15 16.2 2.8a1.7 1.7 0 0 1 2.4 0l2.6 2.6a1.7 1.7 0 0 1 0 2.4L9 20l-6 1z M14 5l5 5 M13 21h8',
+  stop:'M4 12.3v-1a1.7 1.7 0 0 1 3.4 0V6a1.7 1.7 0 0 1 3.4 0v5-7a1.7 1.7 0 0 1 3.4 0v7-5a1.7 1.7 0 0 1 3.4 0v6-3a1.7 1.7 0 0 1 3.4 0v6a7 7 0 0 1-7 7h-1.2A7 7 0 0 1 7 19l-4.7-5a1.8 1.8 0 0 1 1.7-2.8',
+  clean:'M3 9V4h5 M16 4h5v5 M3 15v5h5 M21 15v5h-5 M8 12h8',
+  show:'m6 14 6-6 6 6 M5 19h14',
+  rubber:'m3 12 9-9a1.5 1.5 0 0 1 2 0l7 7a1.5 1.5 0 0 1 0 2l-9 9H8l-5-5a3 3 0 0 1 0-4ZM7 8l10 9M12 21h10',
+  undo:'m9 5-6 6 6 6 M3 11h12a5.5 5.5 0 1 1 0 11h-3',
+  redo:'m15 5 6 6-6 6 M21 11H9a5.5 5.5 0 1 0 0 11h3',
+  del:'M3.5 6h17 M9 6V3h6v3 M6 6l1 15h10l1-15 M10 10v7M14 10v7',
+  out:'M12 15V2m-5 5 5-5 5 5 M4 13v7h16v-7',
+  into:'M12 2v13m-5-5 5 5 5-5 M4 15v5h16v-5',
+  more:'M4 12h.1M12 12h.1M20 12h.1',
+  high:'M5 13 15 3l6 6-10 10H8l-3-3ZM7 11l6 6 M4 17l-2 4h5l1-2'
+ }
+ const svg=id=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="'+(id==='more'?4:1.9)+'" d="'+icons[id]+'"/></svg>'
+ const button=(id,icon,txt,lab=txt)=>'<button id="'+id+'" title="'+lab+'" aria-label="'+lab+'">'+svg(icon)+txt+'</button>'
+ const dot=(i,c,txt)=>'<button id="i'+i+'" aria-label="'+txt+'" title="'+txt+'"><i style="background:'+c+'"></i></button>'
+ root.innerHTML=`<style>
+:host{position:fixed;inset:0;pointer-events:none;z-index:2147483620;font:600 16px/1.2 "Microsoft YaHei",system-ui,sans-serif;user-select:none;-webkit-user-select:none;color-scheme:light;--violet:#5145bc;--ink:#29354c;--sheet:#fff;--tint:#eeecff}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+.station,.kit,.pop{display:flex;align-items:center;gap:4px}
+.station{--keep:82px;--safe-edge:max(14px,env(safe-area-inset-bottom));position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));padding:7px;border:1px solid #dcdfe9;box-shadow:0 4px 22px #1b25431a,0 2px 4px #171e330f;background:var(--sheet);border-radius:21px;pointer-events:auto;touch-action:none;max-width:calc(100% - 18px)}
+button{position:relative;display:inline-flex;gap:7px;justify-content:center;align-items:center;min-width:46px;min-height:46px;padding:0;border:0;border-radius:14px;background:transparent;color:var(--ink);font:inherit;cursor:pointer;touch-action:manipulation;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #988fea}button:disabled{opacity:.33;cursor:default}
+button:active{transform:scale(.97);background:#efeffa}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+#move{min-width:44px;color:#848ba0;margin-left:-4px;margin-right:-4px;cursor:move;touch-action:none}
+#draw,#quiet,#recover{width:96px;min-height:48px}
+#draw{background:var(--violet);color:#fff}
+#draw[aria-pressed=true]{background:#0a7465}
+#quiet{background:#f2f2f9;color:#423a9b}
+#recover{padding:0 9px;min-height:44px;width:82px;border-radius:14px;color:#474176;background:#ffffffde;font-size:15px;gap:4px}
+#recover svg{width:18px;height:18px}
+.compact{background:transparent;box-shadow:0 2px 7px #272a4910;border:1px solid #aaa9c36b;padding:0;border-radius:15px;opacity:.8}
+.kit i{height:22px;width:22px;border-radius:50%}
+.kit button[aria-pressed=true]{background:var(--tint);box-shadow:inset 0 0 0 2px var(--violet);color:var(--violet)}
+#i3 svg{background:linear-gradient(transparent 75%,#ffdd51 75%);width:24px;height:24px}
+.split{height:24px;width:1px;background:#dcdde8;margin:0 4px}
+.pop{position:absolute;bottom:calc(100% + 10px);padding:7px 9px 11px;box-shadow:0 6px 30px #14223926;background:white;flex-direction:column;border:1px solid #eceaf1;border-radius:19px;align-items:stretch;gap:2px;min-width:178px}
+.down .pop{bottom:auto;top:calc(100% + 10px)}
+.pop button{padding:0 14px;justify-content:flex-start;gap:12px}
+.pop button svg{width:19px;height:19px}
+#i7{color:#ad412f}
+#feedback{color:#087563;text-align:center;border-top:1px solid #eee;padding:10px 0 2px;font-size:13px;font-weight:500}
+@media (max-width:660px){.station:not(.compact){flex-wrap:wrap;justify-content:flex-end;max-width:355px}.kit{order:-1;flex-basis:100%;gap:0}.kit .split{margin:0 1px}.station{--keep:134px}.kit button{min-width:44px}.station:not(.compact){max-width:min(355px,calc(100% - 18px))}}
+@media print{:host{display:none!important}}
+@media(max-height:430px){.pop{max-height:200px;overflow-y:auto}.station{bottom:6px}}
+</style>`+
+ '<div class="station" role="toolbar" aria-label="触屏批注">'+
+ '<div class="pop" hidden>'+button('i6','redo','重做')+button('i7','del',deck?'清本页':'清本屏')+button('i8','out','导出批注')+button('i9','into','导入批注')+'<div id="feedback"></div></div>'+
+ '<button id="move" aria-label="拖动工具栏" title="拖动工具栏"><svg viewBox="0 0 24 24"><path stroke-width="3.5" d="M9 5h.01M15 5h.01M9 12h.01M15 12h.01M9 19h.01M15 19h.01"/></svg></button>'+
+ '<div class="kit" hidden>'+dot(0,'#e34146','红笔')+dot(1,'#1a75df','蓝笔')+dot(2,'#202b3e','墨笔')+button('i3','high','','荧光笔')+'<span class="split"></span>'+
+ button('i4','rubber','','橡皮')+button('i5','undo','','撤销')+button('more','more','','更多')+'<span class="split"></span></div>'+
+ button('draw','pen','批注')+button('quiet','clean','净屏')+button('recover','show','展开')+'</div>'
+ const $=s=>root.querySelector(s),grp=$('.station'),menu=$('.pop'),kit=$('.kit'),grip=$('#move'),draw=$('#draw'),quiet=$('#quiet'),rec=$('#recover')
+ const originalPen=old(deck?'#notePen':'#pen'),clean=old(deck?'#clean':'#quiet')
+ let pos=null,drag=null,state='',inkOn=false,hidden=false
+ function place(){
+  let w=innerWidth,h=innerHeight
+  if(deck){
+   let keep=+getComputedStyle(grp).getPropertyValue('--keep').replace('px','')||82
+   const gap=pos?14:parseFloat(getComputedStyle(grp).bottom)||14
+   let room=Math.max(160,h-keep-Math.max(0,gap-14))
+   let scale=Math.min(w/1440,room/810)
+   deck.style.setProperty('--pad-fit',scale)
+   deck.style.setProperty('--pad-y',Math.min(h/2,room-scale*405)+'px')
+  }
+  if(pos){
+   let x=Math.max(8,Math.min(pos.x*w,w-grp.offsetWidth-8))
+   let y=Math.max(8,Math.min(pos.y*h,h-grp.offsetHeight-8))
+   grp.style.right=x+'px';grp.style.bottom=y+'px'
+  }
+  const yy=grp.getBoundingClientRect();grp.classList.toggle('down',yy.top<278&&h-yy.bottom>yy.top)
+  if(!menu.hidden){
+   let rect=grp.getBoundingClientRect()
+   menu.style.right=Math.max(0,Math.min(180,rect.right-menu.offsetWidth-8))+'px'
+  }
+ }
+ function sync(){
+  inkOn=deck?deck.classList.contains('writing'):!old('#bar').hidden
+  hidden=deck?deck.classList.contains('clean'):old('#bar').hidden&&old('#pen').hidden
+  if(state!==[inkOn,hidden].join()){
+   menu.hidden=true
+   state=[inkOn,hidden].join()
+   grp.classList.toggle('compact',hidden)
+   kit.hidden=!inkOn||hidden
+   grip.hidden=draw.hidden=quiet.hidden=hidden
+   rec.hidden=!hidden
+   draw.innerHTML=svg(inkOn?'stop':'pen')+(inkOn?'停笔':'批注')
+   draw.setAttribute('aria-label',inkOn?'停笔':'批注')
+   draw.title=inkOn?'停笔后拖动页面':'开始批注'
+   draw.setAttribute('aria-pressed',inkOn)
+   rec.title=inkOn?'展开工具栏，正在批注':'展开工具栏'
+   place()
+  }
+  refs.forEach((b,i)=>{
+   let x=$('#i'+i)
+   if(x.disabled!==b.disabled)x.disabled=b.disabled
+   if(i<=4)x.setAttribute('aria-pressed',b.getAttribute('aria-pressed')||'false')
+  })
+  $('#feedback').textContent=old(deck?'#noteMsg':'#status').textContent
+  $('#more').setAttribute('aria-expanded',String(!menu.hidden))
+ }
+ // 直接处理工具键上的触摸结束，避免连续书写后浏览器抑制下一次合成 click。
+ root.addEventListener('touchend',e=>{
+  const t=e.changedTouches[0],b=e.target.closest?.('button')
+  if(!t||!b||b===grip||b.disabled||e.touches.length||!e.cancelable)return
+  const r=b.getBoundingClientRect()
+  if(t.clientX<r.left||t.clientX>r.right||t.clientY<r.top||t.clientY>r.bottom)return
+  e.preventDefault();b.click()
+ },{passive:false})
+ window.addEventListener('scroll',()=>{if(!menu.hidden){menu.hidden=true;sync()}},true)
+ const switchClean=()=>{clean.click();sync()}
+ draw.onclick=()=>{(deck||!inkOn?originalPen:old('#off')).click();sync()}
+ quiet.onclick=rec.onclick=switchClean
+ $('#more').onclick=()=>{menu.hidden=!menu.hidden;place();sync()}
+ refs.forEach((b,i)=>$('#i'+i).onclick=()=>{menu.hidden=true;b.click();sync()})
+ grip.onpointerdown=e=>{
+  const r=grp.getBoundingClientRect()
+  drag={x:r.right-e.clientX,y:r.bottom-e.clientY}
+  grip.setPointerCapture(e.pointerId);menu.hidden=true;e.preventDefault()
+ }
+ grip.onpointermove=e=>{
+  if(!drag)return
+  pos={x:(innerWidth-e.clientX-drag.x)/innerWidth,y:(innerHeight-e.clientY-drag.y)/innerHeight};place()
+ }
+ grip.onlostpointercapture=()=>drag=null
+ window.addEventListener('pointerdown',e=>{
+  if(!menu.hidden&&!e.composedPath().includes(host)){menu.hidden=true;sync()}
+ },true)
+ const mo=new MutationObserver(sync)
+ for(const el of [deck||originalPen,old(deck?'#noteBar':'#bar'),...refs]){
+  mo.observe(el,{attributes:true,attributeFilter:['class','hidden','disabled','aria-pressed']})
+ }
+ mo.observe(old(deck?'#noteMsg':'#status'),{childList:true,subtree:true,characterData:true})
+ window.addEventListener('resize',place)
+ window.addEventListener('keydown',()=>queueMicrotask(sync))
+ sync()
+})();
+
 </script>
 </body></html>
