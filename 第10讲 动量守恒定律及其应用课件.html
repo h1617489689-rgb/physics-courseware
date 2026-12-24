@@ -2080,4 +2080,414 @@ for(const b of document.querySelectorAll('[data-labs]'))b.onclick=()=>activities
 })()
 
 
-})()</script></body></html>
+})()</script><script id="course-ink-script">
+// 将每笔附着到图、公式或段落。滚动、折叠和切换页面时按该元素重新定位。
+((course)=>{
+'use strict'
+if(document.getElementById('course-ink'))return
+const host=document.createElement('div')
+host.id='course-ink'
+host.style.cssText='all:initial!important;position:fixed!important;inset:0!important;pointer-events:none!important;z-index:2147483600!important;display:block!important;overflow:hidden!important;'
+document.body.append(host)
+const ui=host.attachShadow({mode:'open'})
+ui.innerHTML=`<style>
+:host{color-scheme:light}
+*{box-sizing:border-box;font:600 15px/1.35 "Microsoft YaHei","DengXian",sans-serif;color:#243041}
+[hidden]{display:none!important}
+canvas{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+button,#grip{border:1px solid #dfe1e9;background:#fff;min-height:38px;display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:10px;cursor:pointer;padding:7px 10px;white-space:nowrap;user-select:none;touch-action:manipulation}
+button:not(:disabled):hover{background:#f0effc;border-color:#aaa4e1;color:#4536ab}
+button:focus-visible{outline:3px solid #a8a3ef}button:disabled{opacity:.42;cursor:default}
+button[aria-pressed=true]{background:#efedff;border-color:#5046b9;box-shadow:inset 0 0 0 1px #5046b9;color:#4033aa}
+#pen,#off{color:white;background:#5046b9;border-color:#5046b9}
+#pen:hover,#off:hover{background:#392b93;color:white}
+#pen{position:absolute;right:12px;top:44%;border-radius:14px;flex-direction:column;padding:11px 8px 9px;box-shadow:0 3px 14px #25235b29;pointer-events:auto;gap:5px}
+#pen svg{width:22px;height:22px;stroke:white;stroke-width:1.9;fill:none}
+#pen small{color:white;font-size:12px;line-height:1;font-family:Consolas,sans-serif;background:#ffffff2e;border-radius:4px;padding:3px 6px}
+#bar{position:absolute;left:50%;bottom:15px;transform:translateX(-50%);max-width:calc(100vw - 12px);width:max-content;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px;background:#fffffff7;border:1px solid #dcdce6;border-radius:16px;padding:8px;box-shadow:0 5px 28px #19274124,0 1px 4px #292a5412;pointer-events:auto}
+#grip{border:0;cursor:move;touch-action:none;padding:3px 5px;font-size:23px;color:#7c80a0;line-height:1.05;letter-spacing:-6px;min-width:23px;padding-right:10px}
+#grip:hover{background:#f2f0fc}
+i{height:14px;width:14px;border-radius:50%;background:var(--c);display:inline-block}
+#status{font-size:13px;color:#07695c;min-width:62px;padding:0 3px;text-align:center;white-space:nowrap}
+@media(max-width:1160px){button,#grip{padding:6px 8px}#bar{gap:4px}*{font-size:14px}}
+@media(max-width:1024px){#pen{right:5px;top:auto;bottom:86px;padding:8px 6px}#bar{max-width:min(600px,calc(100vw - 12px))}}
+</style>
+<canvas id="course-ink-layer" aria-hidden="true"></canvas>
+<button id="pen" title="批注 · P　　隐藏工具 · V　　全屏 · F" aria-label="批注 P"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 16 4Q18 2 20 4T20 8L8 20 3 21Z M14 6l4 4 M12 20h9"/></svg>批注<small>P</small></button>
+<div role="toolbar" aria-label="课件批注" id="bar" hidden>
+<div title="拖动工具栏" id="grip">⠿</div>
+<button data-pen="0" title="红笔"><i style="--c:#df3039"></i>红笔</button>
+<button data-pen="1" title="蓝笔"><i style="--c:#1066df"></i>蓝笔</button>
+<button data-pen="2" title="墨笔，深色底上自动改用白色"><i style="--c:#1d263a"></i>墨笔</button>
+<button data-pen="3" title="荧光笔"><i style="--c:#ffcc14"></i>荧光</button>
+<button id="erase" title="切换整笔擦除 · E">橡皮 E</button>
+<button id="undo" title="撤销 · Ctrl + Z">撤销</button><button id="redo" title="重做 · Ctrl + Y">重做</button>
+<button id="wipe" title="清除在当前视口内的笔画，可撤销">清本屏</button>
+<button id="export" title="导出本课全部正文批注。分步精讲的笔迹请在放映页单独导出。">导出</button>
+<button id="import" title="合并本课的正文批注 JSON">导入</button>
+<input id="file" type="file" accept=".json" hidden>
+<span id="status" role="status"></span>
+<button id="quiet" title="隐藏批注工具，仍可写。按 V 恢复">净屏 V</button>
+<button id="off" title="回到操作模式，笔迹保留">停笔 P</button>
+</div>`
+const $=s=>ui.querySelector(s),all=s=>[...ui.querySelectorAll(s)]
+const ctx=$('canvas').getContext('2d'),bar=$('#bar'),pen=$('#pen'),file=$('#file'),msg=$('#status')
+const cols=['#df3039','#1066df','#1d263a','#ffcc14']
+const storage='physics.scroll.ink.1/'+course
+let notes=[],history=[],future=[],current=null,writing=false,rubber=false,tone=0,quiet=false,fid=0,tmp=false,timer,offset=null,drag=null,backing=null,booted=false
+const clip=(x,lo,hi)=>Math.max(lo,Math.min(x,hi))
+function store(){
+ if(!booted)return
+ const snapshot=JSON.stringify(notes)
+ try{
+  if(backing){
+   const tx=backing.transaction('pages','readwrite')
+   tx.objectStore('pages').put(snapshot,storage)
+   tx.oncomplete=()=>{tmp=false;status()}
+   tx.onabort=()=>{tmp=true;status()}
+  }else{localStorage.setItem(storage,snapshot);tmp=false}
+ }catch{tmp=true}
+ status()
+}
+function start(){
+ let settled=false
+ const done=raw=>{
+  if(settled)return
+  settled=booted=true
+  try{
+   const prev=JSON.parse(raw||'[]')
+   if(Array.isArray(prev))notes=prev.concat(notes)
+   if(history.length){history=history.map(a=>prev.concat(a));store()}
+  }catch{tmp=true}
+  refresh();queue()
+ }
+ const fallback=()=>{if(settled)return;try{done(localStorage.getItem(storage))}catch{tmp=true;done()}}
+ try{
+  let req=indexedDB.open('physics-class-ink-v1',1)
+  req.onupgradeneeded=()=>req.result.createObjectStore('pages')
+  req.onsuccess=()=>{
+   if(settled){req.result.close();return}
+   const get=req.result.transaction('pages').objectStore('pages').get(storage)
+   get.onsuccess=()=>{backing=req.result;done(get.result)}
+   get.onerror=fallback
+  }
+  req.onerror=req.onblocked=fallback
+ }catch{fallback()}
+}
+function status(){
+ if(!timer)msg.textContent=tmp?'临时保存，请导出':booted?'本机保存':'载入中'
+}
+function tip(t){
+ clearTimeout(timer);msg.textContent=t
+ timer=setTimeout(()=>{timer=0;status()},2600)
+}
+function refresh(){
+ pen.hidden=writing||quiet
+ bar.hidden=!writing||quiet
+ host.classList.toggle('draw',writing)
+ document.documentElement.classList.toggle('course-ink-writing',writing)
+ document.documentElement.classList.toggle('course-ink-eraser',writing&&rubber)
+ $('#erase').setAttribute('aria-pressed',rubber)
+ all('[data-pen]').forEach((b,i)=>b.setAttribute('aria-pressed',!rubber&&i===tone))
+ $('#undo').disabled=!history.length;$('#redo').disabled=!future.length;$('#wipe').disabled=!notes.length
+ status();watch()
+}
+function change(on){finish();writing=on;quiet=false;rubber=false;refresh();place()}
+function toggleQuiet(){quiet=!quiet;refresh();place()}
+function place(){
+ if(!offset||bar.hidden)return
+ bar.style.bottom='auto';bar.style.transform='none'
+ bar.style.left=clip(offset.x,5,innerWidth-bar.offsetWidth-5)+'px'
+ bar.style.top=clip(offset.y,5,innerHeight-bar.offsetHeight-5)+'px'
+}
+const style=document.createElement('style')
+style.textContent=`html.course-ink-writing body,html.course-ink-writing body *:not(input,button,summary,select,textarea,a,a *,button *,label,label *,[role=button],[role=button] *){cursor:crosshair!important;touch-action:none;user-select:none;-webkit-user-select:none}
+html.course-ink-eraser body,html.course-ink-eraser body *:not(input,button,summary,select,textarea,a,a *,button *,label,label *){cursor:cell!important}
+@media print{html body #course-ink{display:none!important}}`
+document.head.append(style)
+const blocked='input,select,textarea,option,summary,a[href],button,[contenteditable="true"],[role=button],[role=tab],[role=slider],label,.nav,.wbk-toolbar,.wbk-float-tools,.wbk-top,.wbk-toast,#wbAnsBar,dialog,iframe'
+const drawing='svg,img,canvas,.wbk-stage,.plot,.q-img,.figure,.diagram-wrap,.scene,.stage,.model-view,.drawing,.art,.pic'
+const content='p,li,td,th,pre,blockquote,h1,h2,h3,h4,h5,h6,figcaption,.q-t,.q-full,.answer-line,.answer-body,.wb-ansbody,.ansline,.math,.eq,.hero-copy,.ans,.option,.stem,.cell,.kpi,.metric,.key,.concl,.formula,.note,.callout,.mission,.journal,.solution'
+const blocks='section,article,details,.card,.bench,.e-lab,.q,.hero,.hero-fig,.sec,.ex,.figure,.wbk-unit,.v2-stage-col,.model,.lab,.wrap,main'
+const inside=(t)=>t===host||t.closest?.('dialog,iframe')||t.isContentEditable
+const editable=t=>t.matches?.('input:not([type=range]):not([type=checkbox]):not([type=radio]),textarea,select,[contenteditable=true]')||t.isContentEditable
+const enabled=t=>!(inside(t)||t.closest?.(blocked))||(!inside(t)&&t.closest?.('button img,button svg[viewBox]')&&t.closest('button').clientWidth>130&&t.closest('button').clientHeight>90)
+function anchor(t){
+ const picture=t.closest(drawing)
+ if(picture&&!picture.closest('math')&&picture.getBoundingClientRect().width>55){
+  if(picture.matches('svg'))return picture.closest('svg:not(svg svg)')||picture
+  return picture
+ }
+ let e=t.closest(content)
+ if(e&&e.getBoundingClientRect().width>20)return e
+ e=t.closest(blocks)
+ if(e&&e.getBoundingClientRect().height<1200)return e
+ if(t!==document.documentElement&&t!==document.body&&t.getBoundingClientRect().width>70&&t.getBoundingClientRect().height<1200)return t
+ return e||document.querySelector('main,.wrap')||document.body
+}
+// id + 同类兄弟序号可跨 SVG 重绘重建。动态 SVG 本身不依赖内部图元 id。
+function address(el){
+ let path=[],cur=el
+ while(cur&&cur!==document.body){
+  if(cur.id&&!cur.matches('svg,math')&&document.getElementById(cur.id)===cur)return [cur.id,...path]
+  let n=0,t=cur.localName
+  for(let sib=cur.previousElementSibling;sib;sib=sib.previousElementSibling)if(sib.localName===t)n++
+  path.unshift([t,n]);cur=cur.parentElement
+ }
+ return ['',...path]
+}
+function locate(a){
+ let el=a[0]?document.getElementById(a[0]):document.body
+ for(let j=1;el&&j<a.length;j++){
+  const [tag,index]=a[j]
+  let n=0,child=el.firstElementChild
+  while(child){if(child.localName===tag&&n++===index)break;child=child.nextElementSibling}
+  el=child
+ }
+ return el
+}
+function variant(e){
+ if(!e.matches(drawing))return ''
+ const scope=e.closest('.bench,.e-lab,.model,.card,.q,.hero-fig,.hero,figure,.layout,article,section')
+ if(!scope)return ''
+ let key=[]
+ for(const sel of scope.querySelectorAll('select,input[type=radio]:checked'))key.push(sel.localName==='select'?sel.selectedIndex:sel.value)
+ for(const a of scope.querySelectorAll('.seg,.tabs,.tabbar,.switch,[role=tablist],.modes,.mode-switch,.wbk-seg,.subtabs,.choices,.selector')){
+  const buttons=[...a.querySelectorAll('button,[role=tab]')]
+  if(buttons.length>1)key.push(buttons.findIndex(b=>b.matches('[aria-selected=true],[aria-pressed=true],.active,.on,.sel,.selected,.current')))
+ }
+ return key.join('|')
+}
+function dark(e){
+ for(let p=e;p;p=p.parentElement){
+  const c=getComputedStyle(p).backgroundColor.match(/[\d.]+/g)
+  if(c&&c.length>=3&&(c.length===3||+c[3]>.7))return +c[0]*.3+ +c[1]*.59+ +c[2]*.11<115
+ }
+ return false
+}
+function resolve(line,memo){
+ const key=JSON.stringify(line.a)
+ if(!memo.has(key)){
+  const el=locate(line.a)
+  let ref=null
+  if(el&&el.isConnected&&!el.closest('details:not([open]),[hidden]')&&el.checkVisibility?.({visibilityProperty:true})!==false){
+   let r=el.getBoundingClientRect()
+   if(r.width>0&&r.height>0&&r.bottom>-80&&r.top<innerHeight+80&&r.left<innerWidth+80&&r.right>-80&&getComputedStyle(el).visibility!=='hidden'){
+    ref={el,r,v:variant(el)}
+   }
+  }
+  memo.set(key,ref)
+ }
+ const ref=memo.get(key)
+ if(!ref||ref.v!==line.v)return null
+ const {r}=ref,sx=r.width/line.w
+ const sy=line.scale?r.height/line.h:1
+ return {ref,x:r.left,y:r.top,sx,sy}
+}
+function path(line,pos){
+ const pts=line.p
+ const {ref,x,y,sx,sy}=pos
+ ctx.globalAlpha=line.c===3?.36:1
+ if(line.c===2&&ref.dark==null)ref.dark=dark(ref.el)
+ ctx.strokeStyle=line.c===2&&ref.dark?'#f6f7ff':cols[line.c]
+ ctx.lineWidth=line.c===3?22:3.2
+ ctx.beginPath()
+ ctx.moveTo(x+pts[0]*sx,y+pts[1]*sy)
+ for(let i=2;i<pts.length;i+=2)ctx.lineTo(x+pts[i]*sx,y+pts[i+1]*sy)
+ if(pts.length===2)ctx.lineTo(x+pts[0]*sx+.01,y+pts[1]*sy)
+ ctx.stroke()
+}
+function paint(){
+ fid=0
+ const c=ctx.canvas,k=Math.min(devicePixelRatio||1,2)
+ const w=Math.round(innerWidth*k),h=Math.round(innerHeight*k)
+ if(c.width!==w||c.height!==h){c.width=w;c.height=h}
+ ctx.setTransform(k,0,0,k,0,0)
+ ctx.clearRect(0,0,innerWidth,innerHeight)
+ ctx.lineCap=ctx.lineJoin='round'
+ if(!notes.length&&!current)return
+ const memo=new Map()
+ ctx.save()
+ let clipY=0
+ for(const e of document.querySelectorAll('body>.nav,body>header,.wbk-toolbar,#wbAnsBar')){
+  const b=e.getBoundingClientRect()
+  if(b.top<=1&&b.bottom>0&&b.height<170&&['sticky','fixed'].includes(getComputedStyle(e).position))clipY=Math.max(clipY,b.bottom)
+ }
+ if(clipY){ctx.beginPath();ctx.rect(0,clipY,innerWidth,innerHeight-clipY);ctx.clip()}
+ for(const v of notes){const pos=resolve(v,memo);if(pos)path(v,pos)}
+ if(current?.line?.p.length)path(current.line,current.pos)
+ ctx.restore()
+}
+function queue(){if(!fid)fid=requestAnimationFrame(paint)}
+function seen(v,memo){
+ const pos=resolve(v,memo)
+ if(!pos)return false
+ const {x,y,sx,sy}=pos
+ for(let i=0;i<v.p.length;i+=2){
+  const X=x+v.p[i]*sx,Y=y+v.p[i+1]*sy
+  if(X>=0&&X<=innerWidth&&Y>=0&&Y<=innerHeight)return true
+ }
+ return false
+}
+function hit(line,pos,X,Y){
+ const {x,y,sx,sy}=pos,a=line.p,r=line.c===3?18:10
+ for(let i=0;i<a.length;i+=2){
+  const u=x+a[i]*sx,v=y+a[i+1]*sy,dx=((a[i+2]??a[i])-a[i])*sx,dy=((a[i+3]??a[i+1])-a[i+1])*sy
+  const t=clip(((X-u)*dx+(Y-v)*dy)/(dx*dx+dy*dy||1),0,1)
+  if((X-u-t*dx)**2+(Y-v-t*dy)**2<=r*r)return true
+ }
+ return false
+}
+function commit(next,prev=notes){
+ history.push(prev);if(history.length>50)history.shift()
+ future=[];notes=next;store();refresh();queue()
+}
+function undo(back){
+ finish()
+ const a=back?history:future,b=back?future:history
+ if(!a.length)return
+ b.push(notes);notes=a.pop();store();refresh();queue()
+}
+function point(e){
+ const X=e.clientX,Y=e.clientY
+ if(!current.line){
+  const memo=new Map()
+  notes=notes.filter(v=>{const p=resolve(v,memo);return !p||!hit(v,p,X,Y)})
+ }else{
+  const a=current.line.p,pos=current.pos
+  const x=Math.round(2*(X-pos.x))/2,y=Math.round(2*(Y-pos.y))/2
+  if(a.length<2||a.at(-2)!==x||a.at(-1)!==y)a.push(x,y)
+ }
+}
+function finish(){
+ if(!current)return
+ const {before,line}=current;current=null
+ if(line?.p.length)commit(notes.concat(line))
+ else if(notes.length!==before.length)commit(notes,before)
+}
+function pause(t){
+ for(let el=t;el&&el!==document.documentElement;el=el.parentElement){
+  if(!el.matches('figure,article,.v2-stage-col,.hero-fig,.bench,.e-lab,.card,.hero,.q,.layout,.lab,.sim,.wbk-unit,.model,section,.wrap,main'))continue
+  const btns=[...el.querySelectorAll('button')].filter(b=>!b.disabled&&b.offsetWidth&&b.offsetHeight&&/^(?:[⏸❚▶Ⅱ▮⏯⚫⏹\s️]*)(?:暂停|停止播放|停止演示)/.test(b.textContent.trim()))
+  if(!btns.length)continue
+  const r=t.getBoundingClientRect()
+  if(!t.isConnected)break
+  const score=b=>{let z=b.getBoundingClientRect();return Math.hypot(z.left-r.left,z.top-r.bottom)}
+  btns.sort((a,b)=>score(a)-score(b))[0].click()
+  break
+ }
+}
+let lastStroke=0
+window.addEventListener('pointerdown',e=>{
+ if(!writing||!e.isPrimary||![0,5].includes(e.button)||!enabled(e.target)||document.querySelector('dialog[open]'))return
+ const t=e.target,el=anchor(t),r=el.getBoundingClientRect()
+ if(!r.width||!r.height)return
+ const a=address(el)
+ if(!locate(a))return
+ e.preventDefault();e.stopImmediatePropagation()
+ finish()
+ pause(t)
+ const el2=locate(a)||el,bb=el2.getBoundingClientRect()
+ if(!bb.width||!bb.height)return
+ const line=rubber||e.button===5?null:{a,w:bb.width,h:bb.height,c:tone,p:[],v:variant(el2),scale:el2.matches(drawing)||bb.height<=250}
+ current={id:e.pointerId,line,before:notes,pos:{ref:{el:el2},x:bb.left,y:bb.top,sx:1,sy:1}}
+ try{document.documentElement.setPointerCapture(e.pointerId)}catch{}
+ point(e);queue()
+},true)
+window.addEventListener('pointermove',e=>{
+ if(!current||e.pointerId!==current.id)return
+ e.stopImmediatePropagation();e.preventDefault()
+ if(current.line)for(const a of e.getCoalescedEvents?.()||[])point(a)
+ point(e);queue()
+},true)
+for(const type of ['pointerup','pointercancel','lostpointercapture'])window.addEventListener(type,e=>{
+ if(!current||current.id!==e.pointerId)return
+ if(type==='pointerup')point(e)
+ lastStroke=performance.now();finish()
+},true)
+window.addEventListener('click',e=>{
+ if(writing&&e.detail&&performance.now()-lastStroke<330&&enabled(e.target)){
+  e.stopImmediatePropagation();e.preventDefault()
+ }
+},true)
+window.addEventListener('blur',finish)
+window.addEventListener('scroll',()=>{finish();if(notes.length)queue()},true)
+window.addEventListener('resize',()=>{finish();place();queue()})
+for(const ev of ['toggle','load','transitionend','animationend','input','change','hashchange','click','fullscreenchange','pageshow'])window.addEventListener(ev,()=>{if(notes.length)queue()},true)
+new ResizeObserver(()=>{if(notes.length)queue()}).observe(document.body)
+document.fonts?.ready.then(queue)
+let watcher
+function watch(){
+ if(!notes.length){watcher?.disconnect();watcher=null;return}
+ if(watcher)return
+ watcher=new MutationObserver(entries=>{
+  if(!current&&entries.some(t=>!(t.target instanceof SVGElement)&&!t.target.closest?.('svg')&&!t.target.matches?.('input[type=range]')))queue()
+ })
+ watcher.observe(document.body,{subtree:true,attributes:true,attributeFilter:['hidden','open','aria-selected','aria-pressed','class']})
+}
+pen.onclick=()=>change(true)
+$('#off').onclick=()=>change(false)
+$('#undo').onclick=()=>undo(true)
+$('#redo').onclick=()=>undo(false)
+$('#wipe').onclick=()=>{
+ finish();const memo=new Map(),left=notes.filter(v=>!seen(v,memo))
+ if(left.length===notes.length){tip('本屏无笔迹');return}
+ commit(left);tip('已清本屏，可撤销')
+}
+all('[data-pen]').forEach(b=>b.onclick=()=>{rubber=false;tone=+b.dataset.pen;refresh()})
+$('#erase').onclick=()=>{rubber=!rubber;refresh()}
+$('#quiet').onclick=toggleQuiet
+$('#export').onclick=()=>{
+ finish()
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob([JSON.stringify({format:'physics-scroll-1',course,notes})],{type:'application/json'}))
+ link.download=course+'-正文批注-'+Date.now()+'.json'
+ ui.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),5000)
+ tip('已请求导出正文')
+}
+$('#import').onclick=()=>file.click()
+file.onchange=async()=>{
+ const f=file.files[0];if(!f)return
+ file.value=''
+ try{
+  if(f.size>32*1024*1024)throw Error()
+  const d=JSON.parse(await f.text())
+  if(d.format!=='physics-scroll-1'||d.course!==course){tip('请选本课正文备份');return}
+  for(const v of d.notes){
+   if(![0,1,2,3].includes(v.c)||!Number.isFinite(v.w)||!Number.isFinite(v.h)||v.w<=0||v.h<=0||!Array.isArray(v.a)||v.a.length>90||typeof v.a[0]!=='string'||typeof v.v!=='string'||!v.a.slice(1).every(t=>Array.isArray(t)&&typeof t[0]==='string'&&Number.isInteger(t[1]))||!Array.isArray(v.p)||v.p.length<2||v.p.length%2||!v.p.every(n=>Number.isFinite(n)&&Math.abs(n)<1000000))throw Error()
+  }
+  const done=new Set(notes.map(a=>JSON.stringify(a)))
+  const extra=d.notes.filter(v=>!done.has(JSON.stringify(v)))
+  if(extra.length)commit(notes.concat(extra))
+  tip('新增 '+extra.length+' 笔')
+ }catch{tip('无法读取批注文件')}
+}
+const grip=$('#grip')
+grip.onpointerdown=e=>{
+ const r=bar.getBoundingClientRect()
+ drag={id:e.pointerId,x:e.clientX-r.left,y:e.clientY-r.top};grip.setPointerCapture(e.pointerId);e.preventDefault()
+}
+grip.onpointermove=e=>{if(drag?.id!==e.pointerId)return;offset={x:e.clientX-drag.x,y:e.clientY-drag.y};place()}
+grip.onlostpointercapture=()=>drag=null
+window.addEventListener('keydown',e=>{
+ if(e.altKey||e.repeat||document.querySelector('dialog[open]')||editable(e.target))return
+ const k=e.key.toLowerCase(),ctrl=e.ctrlKey||e.metaKey
+ if(k==='p'&&!ctrl)change(!writing)
+ else if(k==='v'&&!ctrl)toggleQuiet()
+ else if(k==='f'&&!ctrl){
+  const run=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+  run?.catch(()=>tip('请按 F11 全屏'))
+ }
+ else if(!writing)return
+ else if(k==='escape')change(false)
+ else if(k==='e'&&!ctrl)$('#erase').click()
+ else if(k==='z'&&ctrl)undo(!e.shiftKey)
+ else if(k==='y'&&ctrl)undo(false)
+ else return
+ e.preventDefault();e.stopImmediatePropagation()
+},true)
+refresh();start();queue()
+})("第10讲 动量守恒定律及其应用课件");
+
+</script>
+</body></html>
