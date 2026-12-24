@@ -1,0 +1,1017 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-lesson="wave-sync">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Lemin Huang">
+<title>机械波的形成与图像 · 高二同步 · Lemin Huang</title>
+<style>
+:root{
+  --bg:#F4F3EE; --bg-2:#FBFAF6;
+  --surface:#FFFFFF; --surface-2:#F4F2EC; --surface-3:#EDEAE2;
+  --ink:#1B1A17; --ink-2:#3B3934; --muted:#6B6860; --faint:#8D8A82;
+  --line:rgba(24,22,18,.16); --line-soft:rgba(24,22,18,.085);
+  --primary:#4B42AE; --primary-2:#6A61D6; --primary-soft:#EDEAFB; --primary-ink:#3E36A0;
+  --ok:#0F6E56; --warn:#A9550A; --danger:#A32D2D; --blue:#185FA5;
+  --viz-bg:#FFFFFF; --grid:rgba(75,66,174,.085);
+  --c-curve:#534AB7; --c-ok:#0F6E56; --c-red:#A32D2D; --c-warn:#B45309;
+  --c-blue:#185FA5; --c-axis:#888780; --c-text:#5F5E5A;
+  --nav-bg:rgba(244,243,238,.86);
+  --shadow:0 1px 2px rgba(24,22,18,.05), 0 12px 32px -16px rgba(24,22,18,.22);
+  --shadow-lg:0 30px 70px -34px rgba(24,22,18,.34);
+  --r:16px; --r-md:12px; --r-sm:9px;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --maxw:1160px;
+}
+html[data-theme="dark"]{
+  --bg:#070B14; --bg-2:#0A101C;
+  --surface:#0F1726; --surface-2:#141D2E; --surface-3:#1A2438;
+  --ink:#E9EEF9; --ink-2:#C6D2E5; --muted:#8C9BB5; --faint:#6F7D95;
+  --line:rgba(255,255,255,.16); --line-soft:rgba(255,255,255,.075);
+  --primary:#8E86F2; --primary-2:#A79FF7; --primary-soft:rgba(124,116,232,.16); --primary-ink:#B7B0FB;
+  --ok:#4ADE80; --warn:#F5B544; --danger:#FF8585; --blue:#6CB6F0;
+  --viz-bg:#0B1220; --grid:rgba(142,134,242,.12);
+  --c-curve:#A79FF7; --c-ok:#4ADE80; --c-red:#FF8F8F; --c-warn:#F5B544;
+  --c-blue:#74BCF2; --c-axis:#7C8AA3; --c-text:#AEBACE;
+  --nav-bg:rgba(7,11,20,.84);
+  --shadow:0 1px 0 rgba(255,255,255,.04), 0 20px 44px -22px rgba(0,0,0,.85);
+  --shadow-lg:0 40px 90px -40px rgba(0,0,0,.95);
+}
+
+*{box-sizing:border-box}
+:root{--on:white;--shadow:0 4px 18px #29254806;--red:#b62e3f;--green:#067254;--minor:#eae9f1;--softline:#d5d4e3;--fade:#767687;--wash:#f8f8fe;--muted:#605f68;--measure:#88420c;--gridline:#eeeeF7}
+html[data-theme=dark]{color-scheme:dark;--on:#121328;--red:#ff9099;--green:#72e6bf;--minor:#26354b;--softline:#384964;--fade:#a0aec5;--wash:#131d31;--muted:#b7c0d0;--measure:#ffbf83;--gridline:#1b283c}
+body,button,input,select{font-family:"Times New Roman","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;color:var(--ink);font-size:16px}
+body{margin:0;background:var(--bg);line-height:1.72}
+[hidden]{display:none!important}
+button,summary,nav a{touch-action:manipulation;cursor:pointer}
+button,nav a{border:1px solid var(--line);background:var(--surface);padding:8px 15px;min-height:44px;line-height:1.4;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:11px;white-space:nowrap;text-decoration:none;font-weight:500}
+button:hover:not(:disabled),nav a:hover{background:var(--surface-2);border-color:var(--primary)}
+button:disabled{opacity:.5;cursor:default}
+button svg,.travel svg,.legend svg{width:19px;height:19px;flex-shrink:0;vertical-align:middle}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+button.primary,button.primary:hover:not(:disabled){background:var(--primary);color:var(--on);border-color:transparent;font-weight:600}
+button.primary:hover:not(:disabled){filter:brightness(1.08)}
+button.soft,button[aria-pressed=true]{background:var(--primary-soft);color:var(--primary-ink);border-color:transparent;font-weight:600}
+button.text{border:0;background:none;color:var(--primary-ink);padding:0 3px;font-size:14px}
+header{background:var(--surface);border-bottom:1px solid var(--line-soft)}
+.band,main{width:min(1240px,94%);margin:auto}
+.band,.brand,.tools,nav,.bar,.caption,footer,.legend,.keys,.seg,.choices,.timeline,.position,.strip,.travel{display:flex;align-items:center}
+.band{min-height:78px;justify-content:space-between;gap:12px}
+.brand{gap:11px;font-size:18px;font-weight:bold;line-height:1.45;white-space:nowrap}
+.brand small{display:block;font-size:12px;font-weight:500;letter-spacing:1.5px;color:var(--muted)}
+nav{gap:3px}
+nav a,.tools button{background:none;color:var(--muted);border-color:transparent;padding-inline:13px}
+nav a[aria-current=page]{font-weight:600;background:var(--primary-soft);color:var(--primary-ink)}
+.tools button{width:44px;padding:0}
+.tools{gap:1px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(27px,2.45vw,37px);line-height:1.38;letter-spacing:-.03em}
+.heading{padding:clamp(20px,3.7vh,42px) 0 clamp(18px,3vh,29px)}
+.heading p{font-size:17px;margin-top:9px;color:var(--ink-2)}
+h2{font-size:20px;line-height:1.5}
+h2 small{font-weight:400;color:var(--muted);font-size:14px;margin-left:6px}
+.layout{display:grid;grid-template-columns:minmax(0,2.13fr) minmax(315px,1fr);align-items:start;gap:22px}
+article,aside,dialog,#help{padding:23px;background:var(--surface);border:1px solid var(--line-soft);border-radius:20px;box-shadow:var(--shadow);min-width:0}
+.bar,.caption,footer,.position{justify-content:space-between;gap:9px}
+.bar{flex-wrap:wrap;margin-bottom:12px;min-height:44px}
+.seg{border-radius:13px;background:var(--surface-2);padding:3px;gap:2px}
+.seg button{background:none;border:1px solid transparent;font-size:14px;color:var(--muted);padding:6px 14px}
+.seg button[aria-pressed=true]{background:var(--surface);color:var(--primary-ink);box-shadow:0 1px 4px var(--line);font-weight:600}
+aside{padding:25px 24px}
+.asideTitle{font-size:14px;font-weight:bold;color:var(--primary-ink);display:flex;align-items:center;gap:9px;margin:0 0 11px}
+.asideTitle:before{content:"";width:21px;height:3px;border-radius:3px;background:var(--primary)}
+aside p,details p,.compare p,dialog p{color:var(--ink-2);margin:12px 0}
+aside p:last-child,details p:last-child{margin-bottom:0}
+strong{color:var(--primary-ink)}
+details{margin-top:15px;border-top:1px solid var(--line-soft);padding-top:8px}
+summary{font-size:15px;color:var(--primary-ink);font-weight:600;line-height:1.65;min-height:44px;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:23px;font-weight:400}
+details[open]>summary:after{content:"−"}
+details p{margin:6px 0;font-size:15px}
+.focus,.formula{padding:14px 16px;border-radius:12px;margin:15px 0 0;background:var(--wash);color:var(--ink-2);line-height:1.75}
+.formula{font-size:21px}
+math,mi,mn,mtext{font-family:"Times New Roman","Cambria Math",serif}
+.plot{width:100%;min-width:0;position:relative}
+.plot>svg{display:block;width:100%;overflow:visible;font-size:14px}
+.plot svg text{fill:var(--ink-2);font-variant-numeric:tabular-nums}
+.plot.pick{cursor:crosshair;touch-action:pan-y}
+#source,#local{background:linear-gradient(var(--gridline) 1px,transparent 1px),linear-gradient(90deg,var(--gridline) 1px,transparent 1px),var(--wash);background-size:24px 24px;border-radius:14px;overflow:hidden}
+.caption{color:var(--muted);font-size:14px;line-height:1.55;gap:5px;margin:4px 0}
+.caption b{color:var(--ink);font-size:16px}
+.travel{font-weight:600;color:var(--blue);gap:8px}
+.travel svg{width:40px}
+.traceKey,.red{color:var(--red)}
+.green{color:var(--green)}
+.legend{gap:6px 21px;justify-content:center;font-size:14px;flex-wrap:wrap;margin:8px 0}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.strip{background:var(--wash);color:var(--ink-2);border-radius:11px;padding:12px 15px;font-size:15px;gap:6px 22px;flex-wrap:wrap;margin:10px 0}
+.strip b,.timeline output,#progress{font-variant-numeric:tabular-nums}
+.strip span{display:inline-flex;gap:6px;align-items:center}
+.strip b{font-size:17px}
+.timeline{gap:10px;margin-top:14px;flex-wrap:wrap}
+.timeline button{min-width:44px;padding-inline:10px}
+.timeline .primary{min-width:98px}
+.timeline output{white-space:nowrap;color:var(--primary-ink);min-width:72px;text-align:center;font-size:17px;font-weight:600}
+input[type=range]{width:100%;min-width:40px;accent-color:var(--primary);height:44px;cursor:pointer;margin:0;flex:1 1 80px}
+.keys,.choices{flex-wrap:wrap;gap:8px;margin-top:15px}
+.keys button,.choices button{font-size:14px;padding:7px 13px}
+.choices button{flex:1}
+#motion button[data-result=good],#options button[data-result=good]{color:var(--green);border-color:var(--green);background:color-mix(in srgb,var(--green) 7%,var(--surface))}
+#motion button[data-result=bad],#options button[data-result=bad]{color:var(--red);border-color:var(--red);background:color-mix(in srgb,var(--red) 6%,var(--surface))}
+.position,.keys:where(#arrivals,#forceKeys,#recordKeys){border-top:1px solid var(--line-soft);padding-top:12px;margin-top:12px}
+.position{font-size:15px;gap:16px}
+.position output{min-width:60px;font-weight:600;color:var(--red)}
+#feedback:empty{display:none}
+#both .bar{margin-bottom:5px}
+#both .position{margin-top:7px;padding-top:5px}
+#both .timeline{margin-top:5px}
+#both .strip{margin:5px 0;padding-block:9px}
+#help{margin-top:18px;padding:7px 22px}
+footer{margin:22px 0 32px}
+footer #credit{font-size:15px;color:var(--muted);letter-spacing:.4px}
+#progress{font-size:15px;color:var(--muted)}
+#question{font-size:18px;font-weight:bold;margin:14px 0}
+#options,.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#options button{white-space:normal;text-align:left;justify-content:flex-start;gap:12px;padding:12px 15px;line-height:1.65}
+#options button b{color:var(--primary-ink)}
+#numbers{margin:0 0 22px;gap:6px}
+#numbers button{min-width:44px;font-size:16px;padding-inline:6px}
+#numbers button[aria-pressed=true]{border:2px solid var(--primary)}
+#numbers button.solved{color:var(--green);text-decoration:underline;text-underline-offset:5px}
+#paperQuestions{display:none}
+.compare{gap:20px}
+.compare>div{min-width:0}
+.compare p{font-size:15px}
+dialog{color:var(--ink);max-width:min(440px,94%);box-shadow:var(--shadow-lg)}
+dialog::backdrop{background:#14182b75}
+@media(max-width:1170px){
+nav a{padding-inline:9px;font-size:14px}
+.tools button{width:40px}
+.layout{gap:16px;grid-template-columns:minmax(0,2fr) minmax(310px,1fr)}
+article,aside{padding:18px}
+}
+@media(max-width:1030px){
+.band{flex-wrap:wrap;gap:4px;padding:9px 0}
+nav{order:3;width:100%;justify-content:space-between}
+nav a{flex:auto}
+}
+@media(max-width:880px){
+.layout{grid-template-columns:1fr}
+.band,main{width:min(94%,760px)}
+h1{font-size:27px}
+.heading p{font-size:16px}
+aside{padding:20px}
+}
+@media(max-width:630px){
+h1{font-size:24px}
+.heading{padding:18px 0 14px}
+.heading p{font-size:15px;margin-top:6px}
+.brand{font-size:16px;gap:8px}
+.brand svg{width:31px}
+.brand small{letter-spacing:1px}
+#full{display:none}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px}
+nav a{padding:5px 1px;font-size:13px}
+nav a:last-child{grid-column:span 2}
+.bar{gap:5px 8px;margin-bottom:8px}
+.bar h2{font-size:17px}
+.bar h2 small{display:none}
+.seg button{padding:5px 9px;font-size:13px}
+article,aside{padding:14px;border-radius:15px}
+.strip{font-size:14px;padding:9px 11px;gap:4px 13px}
+.strip b{font-size:15px}
+.timeline{gap:6px;margin-top:7px}
+.timeline .primary{min-width:82px}
+.timeline button{font-size:14px;padding-inline:9px}
+.timeline output{font-size:15px;min-width:49px}
+.timeline input{order:5;flex:1 1 100%;height:44px}
+.timeline button:last-child{margin-left:auto}
+.position{gap:9px;font-size:14px}
+.position output{min-width:53px}
+.keys,.choices{gap:6px}
+.keys button{padding:6px 9px}
+.caption{font-size:13px}
+.caption b{font-size:14px}
+footer #credit{display:none}
+footer button{font-size:14px;padding-inline:10px}
+.compare,#options{grid-template-columns:1fr}
+#numbers{gap:5px}
+.legend{font-size:13px;gap:4px 12px}
+#sourceNote span:last-child{width:100%}
+}
+@media(max-width:385px){
+article{padding:12px}
+.seg button{padding-inline:8px}
+.bar h2{font-size:16px}
+.keys button{font-size:13px}
+}
+@media(min-width:881px) and (max-height:850px){
+.heading{padding:17px 0 16px}
+.heading h1{font-size:29px}
+.heading p{margin-top:4px;font-size:16px}
+.band{min-height:66px}
+article,aside{padding:17px 20px}
+footer{margin:14px 0}
+aside p{margin:9px 0}
+}
+#arrivals{display:contents}
+#start .player+.keys{border-top:1px solid var(--line-soft);padding-top:12px;margin-top:12px}
+.compare>div{display:grid;grid-template-rows:auto 1fr auto auto}
+.compare .caption{margin-bottom:5px}
+@media(max-width:630px){
+ .tools button{width:44px}
+ .keys:has(#arrivals) button{padding-inline:7px}
+}
+@media(min-width:1031px) and (max-height:820px){
+ .band{min-height:58px}
+ .heading{padding:13px 0}
+ .layout{gap:17px}
+ article,aside{padding:14px 19px}
+ .bar{margin-bottom:7px}
+ .strip{margin-block:6px;padding-block:9px}
+ .timeline{margin-top:6px}
+ .position,#start .player+.keys,#recordKeys,#forceKeys{padding-top:6px;margin-top:7px}
+ footer{margin:10px 0}
+ #both .caption{margin:0}
+ #both .bar{margin-bottom:0}
+}
+body.printing #paperQuestions{display:block}
+body.printing .paperQ .plot{max-width:530px}
+body.printing .layout{display:block}
+body.printing main{width:min(686px,100%)}
+@page{size:A4;margin:14mm}
+@media print{
+html,body{background:white;print-color-adjust:exact}
+main{width:100%}
+header,footer,button,.player,.position,.keys,.seg,#help,#practice .layout,.choices,#feedback,#progress,.tools,dialog{display:none!important}
+section,section[hidden],#paperQuestions{display:block!important}
+section{break-before:page}
+section:first-child{break-before:auto}
+article,aside{box-shadow:none;border:none;padding:10px 0}
+.layout{display:block}
+.heading{padding:6px 0 8px}
+.heading h1{font-size:25px}
+h2{font-size:17px}
+body,aside p,.heading p,.strip,details p{font-size:14px}
+.bar{min-height:0}
+details:not([open]){display:none}
+details{margin-top:5px;padding:0}
+summary{min-height:25px}
+summary:after{display:none}
+ .plot,.paperQ{break-inside:avoid}
+ .plot>svg{height:auto}
+ .compare{grid-template-columns:1fr 1fr}
+.paperQ{padding:10px 0;border-top:1px solid var(--line)}
+.paperQ ol{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px}
+.paperQ .plot{max-width:530px}
+.paperQ .solution{display:none}
+body.teacher .paperQ .solution{display:block}
+}
+
+.catalog-back{color:var(--primary-ink);font-size:13px;display:inline-flex;align-items:center;gap:5px;text-decoration:none;font-weight:500}
+.catalog-back:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<header><div class="band">
+<div class="brand"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="12" fill="var(--primary)"/><path d="M5 20 Q9 20 12 12 T20 20 T28 28 Q31 20 35 20" fill="none" stroke="var(--on)" stroke-width="2.5" stroke-linecap="round"/><circle cx="20" cy="20" r="3.1" fill="var(--on)"/></svg>
+<div>机械波的形成与图像<div><a class="catalog-back" href="index.html#return-second-1" aria-label="返回高二同步目录">← 高二同步目录</a></div></div></div>
+<nav aria-label="课程目录"></nav>
+<div class="tools">
+<button id="theme" aria-label="切换深浅主题" title="切换深浅主题"></button>
+<button id="full" aria-label="全屏授课" title="全屏授课"></button>
+<button id="print" aria-label="打印课件" title="打印课件"></button>
+</div></div></header>
+<noscript>请用支持 JavaScript 的浏览器打开这份课件。</noscript>
+<main>
+<section id="start">
+<div class="heading"><h1>绳子上下动，波怎么往右走？</h1>
+<p>想象你握住一根长绳的左端，抬一下，再放回原处。盯住红点 A，看看它会不会跟着鼓包跑到 B 那里。</p></div>
+<div class="layout">
+<article>
+<div class="bar"><h2>从绳端开始</h2><div class="seg"><button data-kind="single">抖一次</button><button data-kind="train">连续抖动</button></div></div>
+<div class="plot" id="source"></div>
+<div id="sourceNote" class="strip"></div>
+<div class="player"></div>
+<div class="keys"><span class="keys" id="arrivals"></span><button class="soft" id="snapshot" hidden>拍下此刻</button></div>
+</article>
+<aside>
+<div class="asideTitle">先看谁在动</div>
+<h2>绳上的点轮流升起、落下</h2>
+<p>看台上做“人浪”时，观众依次起立、坐下，每个人都留在自己的座位上。绳上各点的动作也有先后。</p>
+<p>抖动的绳端是<strong>波源</strong>。绳子是传递振动的<strong>介质</strong>。在物理里，绳上很小的一段可以看成一个<strong>质点</strong>。</p>
+<p id="sourceExplain"></p><details id="delay"><summary>为什么绳子会弯成一高一低？</summary><p>各点开始振动的时刻不同。同一时刻，有的刚升到最高处，有的已经回到原位，还有的正往下走。比如连续抖动到第 9 秒，A 在最高处，B 在最低处。把这些不同的高度连起来，就看到了波形。</p><button id="delayExample" class="soft">看第 9 秒的 A 和 B</button></details>
+<details><summary>绳端已经停了，鼓包还会走吗？</summary><p>会。选“抖一次”，看第 6 秒。左端已经回到原位，A 刚好到达最高处，接下来轮到 B 升起。手抖动绳端时做了功。运动起来的绳段又通过拉力对下一段做功。就这样，绳上的质点留在各自的平衡位置附近，能量却能传到远处。</p></details>
+</aside>
+</div>
+</section>
+<section id="force" hidden>
+<div class="heading"><h1>隔壁那段绳子，为什么也会动？</h1>
+<p>把相邻的几小段绳子放大，想成用绷紧的轻绳串起来的小珠。先抬高左端，按住其余小珠，接着松开小珠，再慢慢把左端放回去。</p></div>
+<div class="layout">
+<article>
+<div class="bar"><h2>放大看相邻的小珠</h2><div class="seg"><button data-bead="1">看甲受力</button><button data-bead="2">看乙受力</button></div></div>
+<div id="local" class="plot"></div>
+<div class="legend" id="forceLegend"></div>
+<div class="strip" id="forceNote"></div>
+<div class="player"></div>
+<div class="keys" id="forceKeys"></div>
+</article>
+<aside>
+<div class="asideTitle">力改变运动</div>
+<h2 id="forceTitle"></h2><p id="forceStory"></p>
+<p>两边绳子都沿自身方向拉小珠。左右的拉力在水平方向相互抵消，把两股拉力上下方向的作用合起来，就知道小珠的速度会怎样变化。</p>
+<p><strong>相邻的部分能互相拉动，每一段又都有惯性。</strong>甲先动，绳子一斜，乙才受到向上的拉力。乙要花一点时间才能明显升高，再带动丙。这样，起伏就逐段向前传开了。</p>
+<details><summary>为什么甲升高以后又会落下来？</summary><p>点“上升变慢”。甲已经比左右两边都高，两段绳子都斜着往下拉它。甲先减速，到最高处时速度变为零。这时向下的拉力还在，接着甲就往下走了。</p></details><details><summary>为什么过了原来的高度还不停？</summary><p>选“越过原位”。甲经过原来的高度时，已经有了向下的速度。即使这时合力向上，也要先让它减速，才能让它停下、转向。合力决定速度怎样变，速度决定它眼下往哪儿走。</p></details>
+<details><summary>绳子拉得更紧，会有什么变化？</summary><p>同一根绳子，在相同的弯曲程度下，拉力越大，带动旁边那一段的作用就越强，波传得越快。张力相同时，单位长度的绳子越重，越难带动，波传得越慢。</p></details><details><summary>把绳子剪断，还能传过去吗？</summary><p>假如事先就把甲、乙之间剪断，留出空隙而且两边不接触，甲再动也拉不到乙。机械波靠介质内部的相互作用传播，在真空中没有介质能接着振动。</p></details>
+</aside>
+</div>
+</section>
+<section id="space" hidden>
+<div class="heading"><h1>给整条绳子拍张照片</h1>
+<p>绳端持续有节奏地抖动，等波传遍画面后重新计时。暂停在任意一刻，沿绳子从左读到右，就得到了波形图。</p></div>
+<div class="layout">
+<article>
+<div class="bar"><h2>波形图 <small>同一时刻</small></h2><div class="seg"><button data-measure="point">读位置</button><button data-measure="lambda">量波长</button><button data-measure="amp">量振幅</button></div></div>
+<div class="caption"><span>位移 <i>y</i>（cm）</span><span id="photoTime"></span><span class="travel"></span></div>
+<div class="plot pick" id="photo"></div>
+<div class="strip" id="photoNote"></div>
+<div class="player"></div>
+<div class="position"></div>
+</article>
+<aside>
+<div class="asideTitle">横轴是位置，单位是米</div>
+<h2>往右读一步，换了一个点</h2>
+<p>横轴 <i>x</i> 告诉你看的是绳上的哪一点。绳子原来拉直的高度就是平衡位置。纵轴 <i>y</i> 记录这个点高出或低于它多少，向上为正，向下为负。</p>
+<div class="focus" id="photoTip"></div><details><summary>照片是怎么变成图的？</summary><p>在绳子原来拉直的高度画一条水平线，记为位移零。沿这条线标上距离，再把每个点相对这条线的高度画出来。上方最高处叫波峰，下方最低处叫波谷。</p><button id="toRope" class="soft">看拍照前的绳子</button></details>
+<details><summary>两个点一样高，就隔了一个波长吗？</summary><p>回到 0 秒。3 米和 6 米处都在平衡位置，一个在下坡，一个在上坡。它们只隔了半个波长。量波长时，找相邻的两个波峰或相邻的两个波谷最方便。</p></details>
+<details><summary>波形图是绳上某个点走过的路吗？</summary><p>在这列横波中，每个点的运动轨迹是竖直的一小段直线。把同一时刻各点的位置连起来，才得到弯曲的波形。</p></details>
+</aside>
+</div>
+</section>
+<section id="time" hidden>
+<div class="heading"><h1>盯住一个点，记下它的高低</h1>
+<p>把镜头对准 6 米处的 A。左边看它上下动，右边每过一会儿就记一个高度。把这些记录连起来，就是 A 的振动图像。</p></div>
+<div class="layout">
+<article>
+<div class="bar"><h2>振动图像 <small>同一个点</small></h2><button class="soft" id="record">从零开始记录</button></div>
+<div class="caption"><span>实物 A</span><span>位移 <i>y</i>（cm）</span><span class="traceKey">A 的记录</span></div>
+<div class="plot pick" id="history"></div>
+<div class="strip" id="timeNote"></div>
+<div class="player"></div>
+<div class="keys" id="recordKeys"></div>
+</article>
+<aside>
+<div class="asideTitle">横轴是时间，单位是秒</div>
+<h2>往右读一步，时间过去了</h2>
+<p>横轴 <i>t</i> 表示什么时候。纵轴仍是位移。曲线越往右越高，A 正在上升；越往右越低，A 正在下降。到最高或最低处，A 的速度瞬间为零。</p>
+<div class="focus" id="timeTip"></div>
+<details><summary>为什么两次经过原位还不一定算一轮？</summary><p>点 0 秒和 2 秒对比。A 都在平衡位置，第一次向下，第二次向上。直到 4 秒，A 又从这里向下通过，才完成一次完整的振动。这段时间叫<strong>周期</strong>。</p></details>
+<details><summary>图上的红点为什么往右走？</summary><p>左边的 A 始终在原处上下运动。右边是记录笔，笔尖向右走表示时间在过去。它和 A 始终一样高。</p></details>
+</aside>
+</div>
+</section>
+<section id="both" hidden>
+<div class="heading"><h1>看波的传播方向，红点会怎样动？</h1>
+<p>把第 4 秒的波形当作照片。先猜红点的运动方向，再看稍晚的波形。换个传播方向，照片完全一样，答案还一样吗？</p></div>
+<div class="layout">
+<article>
+<div class="bar"><h2>同一列波，两种记录</h2><div class="seg"><button data-dir="1">向右传</button><button data-dir="-1">向左传</button></div></div>
+<div class="caption"><span><b>波形图</b>　位移 <i>y</i>（cm）</span><span class="travel"></span></div>
+<div class="plot pick" id="twinX"></div>
+<div class="caption"><span><b>振动图像</b>　位移 <i>y</i>（cm）</span><button class="text" id="cover"></button></div>
+<div class="plot pick" id="twinT"></div>
+<div class="strip" id="twinNote"></div>
+<div class="player"></div><div class="position"></div>
+</article>
+<aside>
+<div class="asideTitle">先猜，再验证</div>
+<h2 id="askMotion">红点此刻怎么动？</h2>
+<div class="choices" id="motion"><button data-guess="1">向上</button><button data-guess="-1">向下</button><button data-guess="0">速度为零</button></div>
+<p id="feedback" role="status"></p>
+<div class="keys"><button class="soft" id="peek">看 0.25 秒后</button><button id="same">回到第 4 秒</button></div>
+<div id="whyMove" class="focus"></div>
+<details><summary>能从振动图像反推波往哪儿传吗？</summary><p>例如在第 4 秒，6 米处的波形向右上方倾斜。若该点的振动图像此时正在下降，它下一刻会更低。照片中较低的部分在左边，所以波从左往右传。若它正在上升，传播方向就反过来。</p></details>
+<details><summary>波峰、波谷有什么特别？</summary><p>到达最高或最低处的那一瞬间，速度为零。随后波峰处的点向下，波谷处的点向上。只凭这一点的瞬时速度，分不出波往哪边传。</p></details>
+</aside>
+</div>
+</section>
+<section id="practice" hidden>
+<div class="heading"><h1>试一试，先看横轴再回答</h1><p>每题都可以重新选择。想验证自己的判断，可以回到前面的动画，拖到对应时刻再看一遍。</p></div>
+<div class="layout"><article id="quizCard">
+<div class="bar"><h2 id="qTitle"></h2><span id="progress"></span></div>
+<div id="qPlot"></div><p id="question"></p><div id="options"></div>
+</article>
+<aside><div class="asideTitle">随堂练习 · 示意值</div><div class="keys" id="numbers"></div>
+<div id="answer" aria-live="polite"></div>
+<div class="keys"><button id="retry">重做本题</button><button class="primary" id="nextQ">下一题</button></div>
+</aside></div>
+<div id="paperQuestions"></div>
+</section>
+<section id="review" hidden>
+<div class="heading"><h1>拿到一张图，先问横轴在换什么</h1><p>从左向右读，换的是绳上的位置，还是观察的时刻？先说清这一句，再看高度和运动方向。</p></div>
+<div class="layout">
+<article>
+<div class="compare"><div><h2>波形图 · 一张合影</h2><p>同一时刻，不同的点。相邻两个波峰之间的距离是<strong>波长</strong>。</p><div class="caption"><span>位移 <i>y</i>（cm）</span></div><div class="plot" id="sumX"></div></div>
+<div><h2>振动图像 · 一个点的记录</h2><p>同一个点，不同的时刻。相邻两次到达最低处的时间间隔是<strong>周期</strong>。</p><div class="caption"><span>位移 <i>y</i>（cm）</span></div><div class="plot" id="sumT"></div></div></div>
+<div class="focus"><strong>两图在同一时刻、同一位置读出的位移一定相同。</strong> 振动图像能直接看出升降。看波形图时，还要知道波的传播方向。</div>
+</article>
+<aside><div class="asideTitle">把距离和时间连起来</div><h2>一个周期，波走多远？</h2>
+<p>跟着一个波峰看。经过一个周期，后面的波峰正好补到它原来的位置。原来的波峰前进了一个波长。</p>
+<p>这列波的波长 <i>λ</i> 为 6 米，周期 <i>T</i> 为 4 秒。用走过的距离除以所用的时间，就得到波速 <i>v</i>。</p>
+<div class="formula"><math display="block"><mi>v</mi><mo>=</mo><mfrac><mi>λ</mi><mi>T</mi></mfrac><mo>=</mo><mfrac><mrow><mn>6</mn><mspace width=".2em"/><mtext>m</mtext></mrow><mrow><mn>4</mn><mspace width=".2em"/><mtext>s</mtext></mrow></mfrac><mo>=</mo><mn>1.5</mn><mspace width=".2em"/><mtext>m/s</mtext></math></div>
+<p>这是波峰前进的速度。绳上的红点在这 4 秒里完成一次上下振动，回到了出发的位置。</p>
+<button class="soft" id="follow">跟着波峰看 4 秒</button>
+</aside>
+</div>
+<details id="help"><summary>使用说明与模型条件</summary><p>点击目录切换内容。按空格键播放或暂停，左右方向键翻页。操作滑块时，用方向键微调。选择打印可切换学生版和教师版。</p><p>本课取向上为正，平衡位置的位移为零。这里用理想的、均匀的长绳研究小振幅横波，只考虑一列行波，忽略阻尼、重力影响和反射。竖直位移作了放大，所有数值均为教学示意值。受力演示另用等质量小珠说明相邻部分之间的作用。图中的上下振动是横波的特点，声音在空气中传播时，空气微团沿着传播方向来回振动。</p><p>高二物理同步课 · 机械波的形成与图像　1.0　Lemin Huang</p></details>
+</section>
+<footer><button id="prev"></button><span id="credit">Lemin Huang</span><button id="next" class="primary"></button></footer>
+</main>
+<dialog id="printer"><form method="dialog"><h2>打印整份课件</h2><p>学生版留出作答空间，教师版附随堂练习解析。</p><div class="keys"><button value="cancel">取消</button><button value="student">学生版</button><button class="primary" value="teacher">教师版</button></div></form></dialog>
+<script>
+"use strict";
+const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+const clean=n=>Math.abs(n)<1e-8?0:n;
+const fmt=n=>String(+clean(n).toFixed(2)).replace('-','−');
+const wave={amp:2,period:4,length:6,get speed(){return this.length/this.period}};
+const phase=(x,t,d=1)=>2*Math.PI*(x/wave.length-d*t/wave.period);
+const yAt=(x,t,d=1)=>clean(wave.amp*Math.sin(phase(x,t,d)));
+const sense=(x,t,d)=>Math.sign(clean(-d*Math.cos(phase(x,t,d))));
+const motion=s=>s===0?'瞬时速度为零':s>0?'向上运动':'向下运动';
+const el=(id,html)=>{$('#'+id).innerHTML=html};
+const text=(id,v)=>{$('#'+id).textContent=v};
+const colors={rope:'var(--c-curve)',blue:'var(--blue)',red:'var(--red)',green:'var(--green)',axis:'var(--fade)',grid:'var(--minor)',ink:'var(--ink)',soft:'var(--softline)',paper:'var(--surface)',gold:'var(--measure)'};
+const {rope,blue,red,green,axis,grid,ink,soft,paper,gold}=colors;
+const shapes={
+ play:'M6 4L19 12 6 20Z',pause:'M8 5V19 M16 5V19',restart:'M4 10A8 8 0 1 1 6 17 M4 4V10H10',
+ step:'M5 5L15 12 5 19Z M19 5V19',left:'M20 12H4 M11 5L4 12 11 19',right:'M4 12H20 M13 5L20 12 13 19',
+ full:'M4 9V4H9 M15 4H20V9 M4 15V20H9 M15 20H20V15',small:'M9 4V9H4 M15 4V9H20 M9 20V15H4 M15 20V15H20',
+ moon:'M20 15A9 9 0 0 1 9 3A9.1 9.1 0 1 0 20 15Z',sun:'M12 7A5 5 0 1 0 12 17A5 5 0 1 0 12 7 M12 1V3 M12 21V23 M1 12H3 M21 12H23 M4 4L5.5 5.5 M18.5 18.5L20 20 M4 20L5.5 18.5 M18.5 5.5L20 4',
+ print:'M6 9V3H18V9 M6 17H3V9H21V17H18 M6 14H18V21H6Z M17 11.5H18'
+};
+function icon(key){
+ return `<svg aria-hidden="true" viewBox="0 0 24 24" fill="${key==='play'?'currentColor':'none'}" stroke="currentColor" stroke-width="${key==='pause'?4:1.9}" stroke-linecap="round" stroke-linejoin="round"><path d="${shapes[key]}"/></svg>`;
+}
+function label(x,y,str,col=ink,size=14,anchor='middle',bold=false){
+ return `<text x="${x}" y="${y}" text-anchor="${anchor}" style="fill:${col};font-size:${size}px;font-weight:${bold?600:400}">${str}</text>`
+}
+function path(points,color,w=2,dash='',extra=''){
+ return `<path d="${points}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round" ${dash?'stroke-dasharray="'+dash+'"':''} ${extra}/>`
+}
+function line(x1,y1,x2,y2,col=axis,w=1.2,dash=''){
+ return path(`M${x1} ${y1}L${x2} ${y2}`,col,w,dash)
+}
+function dot(x,y,r,col,edge=paper,w=1.7,extra=''){
+ return `<circle cx="${x}" cy="${y}" r="${r}" fill="${col}" stroke="${edge}" stroke-width="${w}" ${extra}/>`
+}
+function arrow(x,y,u,v,col,w=2.2,size=8){
+ const len=Math.hypot(u-x,v-y);
+ if(len<1)return '';
+ const c=(u-x)/len,s=(v-y)/len,a=Math.min(size,len*.48),b=a*.53;
+ const p=u-c*a,q=v-s*a;
+ return line(x,y,p+c*.7,q+s*.7,col,w)+`<path d="M${u} ${v}L${p-b*s} ${q+b*c}L${p+b*s} ${q-b*c}Z" fill="${col}"/>`;
+}
+function curve(end,x,y,n=240){
+ let d='';
+ for(let i=0;i<=n;i++){const u=end*i/n;d+=(i?'L':'M')+x(u).toFixed(2)+' '+y(u).toFixed(2)}
+ return d
+}
+function show(node,w,h,desc,content){
+ node.innerHTML=`<svg width="100%" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${desc}">${content}</svg>`;
+}
+function travel(d){
+ const arr=`<svg viewBox="0 0 40 18" aria-hidden="true">${arrow(d>0?1:39,9,d>0?39:1,9,blue)}</svg>`;
+ return d>0?'向右传播'+arr:arr+'向左传播';
+}
+function bracket(x1,x2,y,str){
+ return line(x1,y-5,x1,y+5,gold)+line(x2,y-5,x2,y+5,gold)+line(x1,y,x2,y,gold,1.6)+label((x1+x2)/2,y-7,str,gold,14,'middle',true)
+}
+function chart(node,o){
+ const w=node.getBoundingClientRect().width;
+ if(w<80)return;
+ const narrow=w<475,timed=!!o.time;
+ const max=timed?8:12, t=o.t??4, x0=o.x??6, d=o.dir??1;
+ const h=o.h|| (narrow?225:276), left=o.live?(narrow?82:108):34, end=w-17;
+ const top=o.ruler?50:33,base=h-48,mid=(top+base)/2,span=(base-top)/2;
+ const X=u=>left+(end-left)*u/max,Y=y=>mid-y*span/wave.amp;
+ const y=(u,k=t)=>timed?yAt(x0,u,d):yAt(u,k,d);
+ const u0=timed?t:x0,v=yAt(x0,t,d),spot=X(u0),mark=Y(v);
+ const font=narrow?13:14;
+ node.dataset.start=left;node.dataset.end=end;node.dataset.max=max;
+ let z='';
+ for(let i=0;i<=max;i++){
+  z+=line(X(i),top-5,X(i),base+4,grid,1);
+  if(!narrow||i%2===0)z+=label(X(i),base+22,i,ink,font);
+ }
+ for(let j=-2;j<=2;j++){
+  if(j!==0)z+=line(left,Y(j),end,Y(j),grid,1);
+  if(Math.abs(j)!==1)z+=label(left-10,Y(j)+4,fmt(j),ink,font,'end');
+ }
+ z+=arrow(left,base+5,left,top-15,axis,1.3,6)+arrow(left,mid,end+12,mid,axis,1.3,6);
+ z+=label(end,h-4,timed?'时间 <tspan font-style="italic">t</tspan>（s）':'位置 <tspan font-style="italic">x</tspan>（m）',ink,font,'end',true);
+ if(o.hide){
+  z+=`<rect x="${left+1}" y="${top-8}" width="${end-left}" height="${base-top+16}" fill="var(--wash)" rx="8"/>`;
+  z+=label((left+end)/2,mid+5,'先用上图判断，再打开记录',rope,14);
+  show(node,w,h,'振动记录暂时遮住',z);return;
+ }
+ if(o.live){
+  const p=(left-30)/2;
+  z+=line(p,top-4,p,base+4,soft,3)+line(p-12,mid,p+12,mid,axis,1.3,'3 3');
+  z+=line(p,mark,left-32,mark,red,1.2,'4 5')+line(left,mark,spot,mark,red,1.2,'4 5')+dot(p,mark,7.4,red)+label(p,top-14,'A',red,16,'middle',true);
+ }
+ if(o.point!==false){
+  z+=line(spot,top-6,spot,base+5,red,1.15,'4 4');
+  if(!o.live&&Math.abs(v)>.04)z+=line(left,mark,spot,mark,red,1,'4 4');
+ }
+ if(o.peek){
+  z+=path(curve(max,X,u=>Y(y(u,t+.25))),blue,2.5,'6 5');
+ }
+ const endPlot=timed&&!o.complete?t:max;
+ if(endPlot>0)z+=path(curve(endPlot,X,u=>Y(y(u))),timed?red:rope,3);
+ if(!timed&&o.beads){
+  for(let i=0;i<=24;i++)z+=dot(X(i/2),Y(y(i/2)),narrow?2.35:3.45,rope,rope,0);
+ }
+ if(timed&&o.live)for(let i=0;i<=t;i++)z+=dot(X(i),Y(y(i)),4.8,red,paper,1.35);
+ if(o.ruler){
+  const p=timed?1:(1.5+wave.speed*t)%6;
+  const q=p+(timed?4:6);
+  for(const a of [p,q])z+=line(X(a),23,X(a),Y(y(a)),gold,1.15,'3 4')+dot(X(a),Y(y(a)),4.4,gold);
+  z+=bracket(X(p),X(q),23,timed?'周期 4 秒':'波长 6 米');
+ }
+ if(o.amp){
+  const peak=(1.5+wave.speed*t)%6;
+  const xx=X(peak);
+  z+=line(xx,top,xx,mid,gold,2.3)+line(xx-6,mid,xx+6,mid,gold,2)+line(xx-6,top,xx+6,top,gold,2);
+  z+=label(Math.min(w-65,Math.max(61,xx)),top-15,'振幅 2 厘米',gold,14,'middle',true);
+ }
+ if(o.point!==false){
+  if(o.peek)z+=dot(spot,Y(yAt(x0,t+.25,d)),5,paper,blue,2.4);
+  z+=dot(spot,mark,10.6,red,'none',0,'opacity=".14"')+dot(spot,mark,6.3,red,paper,1.9,'data-mark="true"');
+  if(!o.ruler&&!o.amp&&!o.live){
+   let desc=o.tag||(timed?fmt(t)+' 秒':fmt(x0)+' 米');
+   z+=label(clamp(spot,43,w-42),15,desc,red,14,'middle',true);
+  }
+ }
+ show(node,w,h,(timed?'振动图像，横轴是时间，单位秒。':'波形图，横轴是位置，单位米。')+'纵轴为位移，单位厘米。'+(o.point===false?'':fmt(x0)+' 米处在 '+fmt(t)+' 秒的位移为 '+fmt(v)+' 厘米。'),z);
+}
+function srcHeight(x,t,kind){
+ const lag=t-x/wave.speed;
+ if(lag<=0)return 0;
+ if(kind==='single')return lag>=4?0:2*Math.sin(Math.PI*lag/4)**2;
+ return clean(2*Math.sin(Math.PI*lag/2));
+}
+function drawSource(node,t,kind,camera){
+ const w=node.clientWidth;if(w<80)return;
+ const slim=w<480,h=slim?245:window.innerHeight<=820?236:285, l=slim?36:52,r=w-(slim?19:37);
+ const X=x=>l+x*(r-l)/12, mid=kind==='single'?h*.65:h*.504;
+ const Y=x=>mid-srcHeight(x,t,kind)*(kind==='single'?h*.20:h*.128);
+ const A=X(6),B=X(9);
+ let z=line(l-17,mid,r+10,mid,axis,1.35,'5 5');if(camera){z=arrow(l,h*.805,l,h*.17,axis,1.4)+arrow(l,mid,r+12,mid,axis,1.4);for(const j of [-2,0,2])z+=label(l-10,mid-j*h*.128+4,fmt(j),ink,13,'end');for(const j of [2,4,8,10,12]){z+=line(X(j),mid-4,X(j),mid+4,axis,1.4);if(!slim||j===12)z+=label(X(j),h-16,j+' 米',ink,14)} }
+ z+=label(camera?9:l,24,camera?'位移（厘米）':'波源',ink,14,camera?'start':'middle',true);
+ z+=label(A,24,'A',red,17,'middle',true)+label(B,24,'B',green,17,'middle',true);
+ z+=label(l,h-16,'0 米',ink,14)+label(A,h-16,'6 米',ink,14)+label(B,h-16,'9 米',ink,14);
+ if(!camera)z+=line(l,h*.225,l,h*.78,soft,7)+line(l,h*.225,l,h*.78,axis,1.3);
+ for(const [u,col] of [[A,red],[B,green]])z+=line(u,35,u,h-40,col,1.15,'3 5');
+ if(!camera)z+=arrow(X(.95),42,X(4.8),42,blue,2.4,9)+label(X(2.85),30,'向右传',blue,14,'middle',true);
+ const coords=curve(12,X,Y,300);
+ z+=path(coords,rope,5);
+ for(let i=0;i<=24;i++)z+=dot(X(i/2),Y(i/2),slim?2.9:4.2,rope,paper,1);
+ if(!camera)z+=`<rect x="${l-10}" y="${Y(0)-13}" width="20" height="26" rx="5" fill="${rope}" stroke="${paper}" stroke-width="1.6"/>`;
+ if(!camera)for(let j=-1;j<=1;j++)z+=line(l-4,Y(0)+j*4,l+4,Y(0)+j*4,paper,1.3);
+ for(const [u,col] of [[6,red],[9,green]]){
+  z+=dot(X(u),Y(u),14,col,'none',0,'opacity=".15"')+dot(X(u),Y(u),8.2,col,paper,2.6,'data-x="'+u+'"');
+ }
+ z+=label(w-6,23,camera?'波形图':'示意图',ink,12.5,'end');
+ show(node,w,h,'绳端'+(kind==='single'?'抖动一次':'连续振动')+'。A 在 6 米处，B 在 9 米处。',z);
+}
+// 水平张力、间距和小珠质量取单位值。只给出左端运动，其余小珠由相邻绳段的拉力驱动。
+function solveChain(){
+ const y=new Float64Array(44),v=y.slice(),a=y.slice(),samples=[],dt=.001;
+ for(let k=0;k<=4000;k++){
+  y[0]=(1+Math.cos(Math.PI*clamp((k*dt-.5)/1.8,0,1)))/2;
+  for(let i=1;i<43;i++)a[i]=y[i-1]-2*y[i]+y[i+1];
+  if(k%10===0)samples.push({y:y.slice(0,5),v:v.slice(0,5),a:a.slice(0,5)});
+  for(let i=1;i<43;i++){v[i]+=dt*a[i];y[i]+=dt*v[i]}
+ }
+ return samples
+}
+const chain=solveChain();
+function drawBeads(node,t,n,showForces=true){
+ const w=node.clientWidth;if(w<80)return;
+ const slim=w<485,h=slim?233:263,mid=h*.64,l=slim?27:44,dx=(w-2*l)/3.44;
+ const {y,v,a}=chain[Math.round(t*100)];
+ const X=i=>l+i*dx,Y=i=>mid-y[i]*h*.39;
+ let z=line(8,mid,w-8,mid,axis,1,'5 5');
+ for(let i=0;i<4;i++){
+  const co=i===n&&showForces?red:ink;
+  z+=line(X(i),41,X(i),h-35,soft,1.2,'4 4');
+  z+=label(X(i),23,['左端','甲','乙','丙'][i],co,15,'middle',true);
+  const stopX=Math.min(X(i+1),w-6);z+=line(X(i),Y(i),stopX,Y(i)+(Y(i+1)-Y(i))*(stopX-X(i))/dx,axis,3.1);
+ }
+ if(showForces)for(const k of [n-1,n+1]){
+  const u=X(n)+(X(k)-X(n))*.69,vv=Y(n)+(Y(k)-Y(n))*.69;
+  z+=arrow(X(n),Y(n),u,vv,gold,3.5,10)
+ }
+ const len=Math.abs(a[n])*h*.39*.69;
+ if(showForces&&Math.abs(a[n])>1e-10)z+=arrow(X(n),Y(n),X(n),Y(n)-Math.sign(a[n])*Math.max(24,len),red,3.3,10);
+ if(showForces&&Math.abs(v[n])>1e-10){
+  const dir=Math.sign(v[n]),side=dir*(Y(n+1)-Y(n-1))>=0?1:-1,x=X(n)+side*Math.min(33,.36*dx);
+  const sy=Y(n)-dir*(8+Math.max(0,(Y(n)-Y(n+side))*dir*Math.abs(x-X(n))/dx));
+  z+=arrow(x,sy,x,sy-dir*(14+Math.abs(v[n])*43),blue,2.8,9);
+ }
+ for(let i=0;i<4;i++)z+=dot(X(i),Y(i),i===n&&showForces?8.6:7.3,i===n&&showForces?red:rope,paper,2,'data-i="'+i+'"');
+ z+=label(w-12,h-11,showForces?'竖直位移已放大 · 箭头仅表示方向':'示意 · 竖直位移已放大',ink,12.5,'end');
+ show(node,w,h,'等质量小珠用绷紧的轻绳相连。现在观察'+(n===1?'甲':'乙')+'受力。',z);
+}
+
+const chapters=['start','force','space','time','both','practice','review'];
+const titles=['波的形成','为什么会传','波形图','振动图像','两图对照','试一试','总结'];
+const state={
+ start:{t:6,max:12,kind:'single',intro:true},
+ force:{t:0,max:4,n:1,rate:.4},
+ space:{t:0,max:8,x:1.5,measure:'point',follow:false},
+ time:{t:4,max:8,rate:.75},
+ both:{t:4,max:8,x:6,dir:1,hide:true,peek:false,guess:null,rate:.6}
+};
+let page='start',frame=0,last=0;
+function buttons(id,keys,attr){
+ el(id,keys.map(([t,str])=>`<button data-${attr}="${t}">${str}</button>`).join(''))
+}
+function pressed(attr,v){
+ for(const b of all('[data-'+attr+']'))b.setAttribute('aria-pressed',String(b.getAttribute('data-'+attr)===String(v)));
+}
+function players(){
+ for(const div of all('.player')){
+  const id=div.closest('section').id,o=state[id],local=id==='force';
+  div.innerHTML=`<div class="timeline"><button class="primary go"></button>
+  <button class="zero" aria-label="回到起点" title="回到起点">${icon('restart')}</button>
+  <input type="range" min="0" max="${o.max}" value="${o.t}" step="0.01" aria-label="${local?'小珠运动进度':'时刻，单位为秒'}">
+  <output aria-live="off"></output>
+  <button class="step" aria-label="${local?'前进一步':'前进 0.25 秒'}" title="${local?'前进一步':'前进 0.25 秒'}">${icon('step')}${local?'单步':'0.25 秒'}</button></div>`;
+  div.querySelector('.go').onclick=toggle;
+  div.querySelector('.zero').onclick=()=>seek(0);
+  div.querySelector('.step').onclick=()=>seek(o.t+(local?.1:.25));
+  div.querySelector('input').oninput=e=>seek(e.target.valueAsNumber);
+ }
+ for(const div of all('.position')){
+  const id=div.closest('section').id;
+  div.innerHTML=`<label for="${id}Pos">换个观察点</label><input id="${id}Pos" type="range" min="0" max="12" step=".5" value="${state[id].x}"><output></output>`;
+  div.querySelector('input').oninput=e=>choosePoint(e.target.valueAsNumber);
+ }
+ for(const node of all('.pick')){
+  node.addEventListener('click',e=>{
+   if(node.id==='twinT'&&state.both.hide)return;
+   const a=+node.dataset.start,b=+node.dataset.end,m=+node.dataset.max;
+   const v=clamp((e.clientX-node.getBoundingClientRect().left-a)/(b-a),0,1)*m;
+   if(node.id==='history'||node.id==='twinT')seek(Math.round(4*v)/4);
+   else choosePoint(Math.round(2*v)/2);
+  })
+ }
+}
+function choosePoint(x){
+ stop();const o=state[page];
+ o.x=x;
+ if(page==='space'){o.measure='point';o.follow=false}
+ if(page==='both'){o.peek=false;o.guess=null}
+ render();
+}
+function syncPlayer(id,o){
+ const div=$('#'+id+' .timeline'),playing=!!frame&&id===page;
+ div.querySelector('input').value=o.t.toFixed(2);
+ const action=playing?'暂停':o.intro?'从头播放':o.t>=o.max?'重播':'播放';
+ const btn=div.querySelector('.go');
+ if(btn.textContent!==action)btn.innerHTML=icon(playing?'pause':'play')+action;
+ div.querySelector('output').textContent=id==='force'?Math.round(100*o.t/o.max)+'%':o.t.toFixed(2)+' 秒';
+ div.querySelector('.step').disabled=o.t>=o.max;
+ const p=$('#'+id+' .position');
+ if(p){p.querySelector('input').value=o.x;p.querySelector('output').textContent=fmt(o.x)+' 米'}
+}
+function stop(){
+ cancelAnimationFrame(frame);frame=0;
+}
+function seek(t){
+ const o=state[page];
+ stop();
+ if(page==='start'){o.intro=false;o.camera=false}
+ if(page==='space')o.follow=false;
+ if(page==='both'){o.peek=false;o.guess=null}
+ o.t=clamp(Math.round(t*100)/100,0,o.max);
+ render()
+}
+function tick(now){
+ const o=state[page],duration=o.follow?4:o.max;
+ o.t=Math.min(duration,o.t+clamp(now-last,0,80)*(o.rate??1)/1000);
+ last=now;
+ if(o.t>=duration){frame=0}else{frame=requestAnimationFrame(tick)}
+ render();
+}
+function toggle(){
+ const o=state[page];if(!o)return;
+ if(frame){stop();o.t=+o.t.toFixed(2);render();return}
+ if(o.t>=o.max||o.intro||o.follow&&o.t>=4)o.t=0;
+ if(page==='start'){o.intro=false;o.camera=false}
+ if(page==='both'){o.peek=false;o.guess=null;o.hide=false}
+ last=performance.now();frame=requestAnimationFrame(tick);render()
+}
+function playFrom(t){seek(t);toggle()}
+function render(id=page){
+ const o=state[id];
+ if(o)syncPlayer(id,o);
+ if(id==='start')sourceScene(o);
+ else if(id==='force')forceScene(o);
+ else if(id==='space')spaceScene(o);
+ else if(id==='time')timeScene(o);
+ else if(id==='both')doubleScene(o);
+ else if(id==='practice')quizScene();
+ else if(id==='review'){
+  chart($('#sumX'),{t:0,ruler:true,point:false,h:198});
+  chart($('#sumT'),{time:true,t:8,ruler:true,point:false,h:198})
+ }
+}
+function sourceScene(o){
+ const {t,kind}=o,single=kind==='single';
+ if(single||t<8)o.camera=false;drawSource($('#source'),t,kind,o.camera);
+ pressed('kind',kind);
+ const read=x=>t<x/wave.speed?'还没传到':single&&t>=x/wave.speed+4?'回到原位':t===x/wave.speed?'刚刚传到':fmt(srcHeight(x,t,kind))+' 厘米';
+ $('#snapshot').hidden=single;$('#snapshot').disabled=t<8;text('snapshot',t<8?'8 秒后可拍照':o.camera?'回看绳子':'拍下此刻');const status=single?(t<4?'左端先抬高再放回':t<6?'手已停下，A 开始上升':t<8?t===6?'A 刚好升到最高处':'A 逐渐落下，B 接着升起':t<10?t===8?'B 刚好升到最高处':'A 已复位，B 正在落下':t<12?'鼓包继续向右传':'鼓包已传出画面'):(t<4?'A 和 B 都还没动':t<6?'A 先开始振动':'B 比 A 晚 2 秒开始振动');
+ el('sourceNote',`<span class="red">A <b>${read(6)}</b></span><span class="green">B <b>${read(9)}</b></span><span>${status}</span>`);
+ el('sourceExplain',o.camera?'<strong>这就是刚才那一刻的波形图。</strong>原来绳子拉直的高度是位移零。横轴标出绳上的位置，纵轴表示各点离开平衡位置有多高或多低。':single?'这里传向右边的是绳子的起伏。A 和 B 只在各自的位置上下运动。<strong>振动在介质中传播，就形成了机械波。</strong>':'绳端每隔 4 秒重复一次动作，各点也依次重复。它们上下振动，波向右传播。<strong>振动方向与传播方向垂直，这样的波叫横波。</strong>');
+}
+function sourceButtons(){
+ const single=state.start.kind==='single';
+ buttons('arrivals',single?[[0,'起点'],[2,'绳端最高'],[4,'传到 A'],[6,'A 最高'],[8,'B 最高']]:[[0,'起点'],[4,'传到 A'],[6,'传到 B'],[9,'一高一低'],[10,'第 10 秒']],'arrival');
+}
+function forceScene(o){
+ const {t,n}=o,{v,a}=chain[Math.round(t*100)];
+ const title=n===1?'甲':'乙';
+ pressed('bead',n);
+ drawBeads($('#local'),t,n);
+ const direction=m=>Math.abs(m)<1e-10?'为零':m>0?'向上':'向下';
+ el('forceNote',`<span>${title}的合力 <b class="red">${direction(a[n])}</b></span><span>${title}的速度 <b style="color:var(--blue)">${direction(v[n])}</b></span>`);
+ let heading,story;
+ if(!v[n]&&!a[n]){
+  heading='刚松手时，乙为什么没动？';
+  story='乙两边的绳子都水平，拉力大小相等，方向相反。此刻乙的合力为零，速度也为零。切回甲看看有什么不同。'
+ }else if(!v[n]){
+  heading='左边斜着拉，右边水平拉';
+  story='左边的绳子朝左上方拉甲，右边的绳子只往右拉。两个水平分力抵消了，还剩一个向上的分力。刚松手时，甲的速度为零，接下来会向上动。'
+ }else if(a[n]*v[n]<0){
+  heading=title+'还在'+(v[n]>0?'上升':'下降')+'，但越来越慢';
+  story=(n===1&&t>=1.45&&t<=1.9?'甲比左右两边都高，两边的绳子都往下拉它。':'')+'看蓝箭头，'+title+'的速度'+direction(v[n])+'。红箭头表示合力，方向相反，所以'+title+'正在减速。'+(t>3.45&&n===1?'它已经越过原来的高度，仍在向下走。':'转向之前，速度要先减小到零。');
+ }else{
+  heading=title+'正在加速'+(v[n]>0?'上升':'下降');
+  story=(n===2&&a[n]>0&&t<1.5?'甲升起来，甲和乙之间的绳子斜了。左边的绳子斜着向上拉乙。':'随着绳子形状改变，两边拉力的方向也会改变。')+'此刻合力和速度都'+direction(v[n])+'，所以'+title+'越动越快。';
+ }
+ text('forceTitle',heading);text('forceStory',story)
+}
+function spaceScene(o){
+ const {t,x,measure,follow}=o;
+ const ruler=measure==='lambda',amp=measure==='amp',v=yAt(x,t);
+ pressed('measure',measure);
+ $('#space .travel').innerHTML=travel(1);
+ const node=$('#photo');text('photoTime','第 '+t.toFixed(2)+' 秒');
+ chart(node,{t,x,beads:true,ruler,amp,point:!(ruler||amp||follow)});
+ if(follow){
+  const peak=1.5+t*wave.speed,xx=+node.dataset.start+peak*(node.dataset.end-node.dataset.start)/12;
+  const svg=node.querySelector('svg');
+  if(svg)svg.insertAdjacentHTML('beforeend',dot(xx,33,7,gold)+label(xx,15,'同一波峰',gold,14,'middle',true));
+  el('photoNote','<span>波峰的位置 <b>'+fmt(peak)+' 米</b></span><span>已前进 <b>'+fmt(t*wave.speed)+' 米</b></span>');
+  el('photoTip','跟着棕色标记看。经过 4 秒，这个波峰从 1.5 米处传到 7.5 米处。标记跟着最高处走，沿途轮流有不同的质点升到这里。');return;
+ }
+ el('photoNote',ruler?'相邻两个波峰的水平距离是 <b>6 米</b>':amp?'从平衡位置到最高处的竖直距离是 <b>2 厘米</b>':`<span>位置 <b>${fmt(x)} 米</b></span><span class="red">位移 <b>${fmt(v)} 厘米</b></span><span>${v===0?'恰在平衡位置':v>0?'在平衡位置上方':'在平衡位置下方'}</span>`);
+ let tip='试着点图上不同的位置。<strong>先读横轴，再竖直找到曲线，最后横着读高度。</strong>此刻选中的点'+(v===0?'在平衡位置。':(v>0?'高于':'低于')+'平衡位置 '+fmt(Math.abs(v))+' 厘米。');
+ if(ruler)tip='<strong>波长</strong>描述波形在空间里隔多远重复一次。相邻两个波峰之间，恰好有一整段完整的起伏。波向前传时，这段距离保持不变。';
+ if(amp)tip='<strong>振幅</strong>是偏离平衡位置的最大距离。最高处比平衡位置高 2 厘米，最低处比它低 2 厘米，峰和谷的高度差是振幅的两倍。';
+ el('photoTip',tip);
+}
+function timeScene(o){
+ const t=o.t,v=yAt(6,t),m=sense(6,t,1),ruler=t>=5;
+ chart($('#history'),{time:true,t,x:6,live:true,ruler});
+ el('timeNote',`<span>A 始终在 <b>6 米处</b></span><span class="red">位移 <b>${fmt(v)} 厘米</b></span><span>${motion(m)}</span>`);
+ el('timeTip',ruler?'在第 1 秒和第 5 秒，A 都到达最低点。两次之间恰好完成一轮振动，<strong>周期为 4 秒。</strong>':m===0?'A 刚到'+(v>0?'最高':'最低')+'处，接下来要向'+(v>0?'下':'上')+'运动。<strong>离平衡位置最远的瞬间，速度为零。</strong>':t===0?'按下播放，看记录笔怎样画出第一段曲线。':'第 '+fmt(t)+' 秒，A '+(v===0?'正经过平衡位置':v>0?'高于平衡位置':'低于平衡位置')+'，此刻正在'+(m>0?'上升':'下降')+'。<strong>高度说的是位置，升降说的是运动方向。</strong>');
+}
+function doubleScene(o){
+ const {t,x,dir,hide,guess,peek}=o,v=yAt(x,t,dir),m=sense(x,t,dir),w=yAt(x,t+.25,dir);
+ const compact=window.innerHeight<=850||window.innerWidth<650;
+ pressed('dir',dir);
+ $('#both .travel').innerHTML=travel(dir);
+ const params={t,x,dir,h:compact?147:184};
+ chart($('#twinX'),{...params,peek,beads:true});
+ chart($('#twinT'),{...params,time:true,hide});
+ text('cover',hide?'显示振动记录':'遮住振动记录');
+ text('peek',peek?'收起稍后波形':'看 0.25 秒后');
+ el('twinNote',`<span>位置 <b>${fmt(x)} 米</b></span><span class="red">此刻位移 <b>${fmt(v)} 厘米</b></span>`+(peek?`<span style="color:var(--blue)">虚线 · 稍后 <b>${fmt(w)} 厘米</b></span>`:hide?'':'<span>'+motion(m)+'</span>'));
+ const from=dir>0?'左':'右',to=dir>0?'右':'左';
+ const right=guess===m;
+ el('feedback',guess===null?'':'<strong class="'+(right?'green':'red')+'">'+(right?'判断正确。':'再看一次。')+'</strong>红点此刻'+motion(m)+'。'+(m===0?'接下来向'+(v>0?'下':'上')+'运动。':''));
+ all('[data-guess]').forEach(b=>{b.dataset.result=guess===+b.dataset.guess?(right?'good':'bad'):''});
+ let why=`把整条波形往${to}挪一小段，红点的横坐标保持不变。它接下来会到达<strong>${from}边紧挨着它的点此刻的高度</strong>。`;
+ if(guess!==null||peek){
+  why+=m===0?'此刻它在'+(v>0?'波峰':'波谷')+'，即将转向。':`紧挨着的${from}侧更${m>0?'高':'低'}，所以它正往${m>0?'上':'下'}走。`;
+  if(peek)why+='蓝色虚线表示稍后整条绳的形状，空心圆标出这个点稍后的位置。';
+ }else why+='切换传播方向时，画面会回到第 4 秒。';
+ if(x===0&&dir>0||x===12&&dir<0)why='画面外的绳子仍在延伸。把波形向'+to+'平移一点，观察它在原来横坐标处的高度变化。';
+ if(peek&&m!==0&&m*sense(x,t+.25,dir)<0)why+=' 这 0.25 秒内它经过了转折点，先向'+(m>0?'上':'下')+'再向'+(m>0?'下':'上')+'。判断此刻的运动方向要看刚开始的一小段。';el('whyMove',why)
+}
+
+const questions=[
+ {title:'绳子怎样把动作传下去',fig:'beads',
+ q:'左端已抬高，甲、乙、丙刚刚同时松开。哪句话能解释甲为什么先向上动？',
+ options:['甲比乙轻','甲受到的合力向上','甲在松开前已有向上的速度','乙先向上拉甲'],key:1,
+ hint:'从甲出发，沿绳子分别向两侧看。',explain:'左段绳斜着向上拉甲，右段水平拉甲。两个水平分力抵消，还剩向上的分力。此刻甲、乙都由静止释放，乙两侧的绳子仍然水平。',back:1},
+ {title:'看懂一个负号',fig:'x',x:4.5,t:0,
+ q:'图中 P 位于 4.5 米处。它此刻的位移是多少？',
+ options:['4.5 米','2 厘米','−2 厘米','−4 厘米'],key:2,
+ hint:'先找表示平衡位置的水平线，再看 P 在它的哪一侧。',explain:'4.5 米是 P 的横坐标。P 在平衡位置下方 2 厘米，取向上为正，位移就是 −2 厘米。峰和谷的高度差才是 4 厘米。',back:2},
+ {title:'同一个点，两次经过原位',fig:'t',x:6,t:2,
+ q:'图中记录的是同一个点。第 2 秒末，它正怎样运动？',
+ options:['向上经过平衡位置','向下经过平衡位置','停在平衡位置','沿横轴向右运动'],key:0,
+ hint:'时间向右增加。看看标记右边紧接着的一小段曲线。',explain:'纵坐标为零，说明它刚好经过平衡位置。再过一小会儿，位移变成正值，说明它正向上运动。位移为零时，速度可以很大。',back:3},
+ {title:'照片能告诉我们多少',fig:'x',x:6,t:4,
+ q:'只给这一张波形图，没有给传播方向。P 此刻向上还是向下？',
+ options:['向上','向下','瞬时速度为零','还不能确定'],key:3,
+ hint:'试着把整条曲线向左和向右各挪一点。',explain:'P 左边稍低，右边稍高。若波向右传，稍低的部分会移到这里，P 向下。若波向左传，P 就向上。需要再知道传播方向。',back:4},
+ {title:'换个方向再想一次',fig:'x',x:3,t:4,dir:-1,
+ q:'这列横波向左传播。3 米处的 P 此刻怎样运动？',
+ options:['向上运动','向下运动','向左运动','暂时静止'],key:1,
+ hint:'波向左传，哪一侧的波形会移到 P 这里？',explain:'曲线向左平移一小段，P 右边紧挨着的一段会移到它的位置。那里稍低，因此 P 向下运动。波向左传，绳上的点仍只上下运动。',back:4},
+ {title:'用两张图找传播方向',fig:'pair',x:6,t:4,
+ q:'上图是第 4 秒的波形，下图是 6 米处 P 的振动记录。这列波往哪边传播？',
+ options:['向右传播','向左传播','向下传播','有两张图也无法判断'],key:0,
+ hint:'先读下面的图，判断 P 在第 4 秒怎样运动。再找上图哪一侧略低。',explain:'下图显示 P 在第 4 秒向下经过平衡位置。上图中紧靠 P 左边的部分更低，说明左边的波形会传到 P。波向右传播。',back:4},
+ {title:'同一列波，两种间隔',fig:'measure',
+ q:'这两张图来自同一列波。哪一项给出了正确的波长、周期和波速？',
+ options:['3 米，2 秒，1.5 米/秒','4 米，6 秒，约 0.67 米/秒','6 米，4 秒，1.5 米/秒','6 米，2 秒，3 米/秒'],key:2,
+ hint:'在上图找两个相邻波峰，在下图找连续两次到达最低处的时刻。',explain:'相邻波峰在 1.5 米和 7.5 米处，相距 6 米。相邻两次到达最低处在第 1 秒和第 5 秒，相隔 4 秒。4 秒传播 6 米，波速为 1.5 米/秒。',back:6}
+];
+const responses=questions.map(()=>null);
+let qi=0;
+function qFigure(root,q){
+ root.replaceChildren();
+ const addPlot=(caption)=>{
+  const title=document.createElement('div');title.className='caption';title.innerHTML=caption;root.append(title);
+  const node=document.createElement('div');node.className='plot';root.append(node);return node
+ };
+ if(q.fig==='beads'){
+  drawBeads(addPlot('绷紧的轻绳与等质量小珠 · 刚松手'),0,1,false);return
+ }
+ const two=['measure','pair'].includes(q.fig);
+ function one(time){
+  const caption=(time?'振动图像':'波形图')+'　位移 <i>y</i>（cm）';
+  const node=addPlot('<span>'+caption+'</span>'+(q.dir?'<span class="travel">'+travel(q.dir)+'</span>':''));
+  chart(node,{x:q.x??6,t:q.t??4,time,complete:true,point:q.fig!=='measure',tag:time?fmt(q.t??4)+' 秒':'P',h:two?165:219});
+ }
+ one(q.fig==='t');
+ if(two)one(true);
+}
+function quizScene(){
+ const q=questions[qi],given=responses[qi],correct=given===q.key;
+ const good=responses.filter((v,i)=>v===questions[i].key).length;
+ text('qTitle',qi+1+'　'+q.title);text('progress','已答对 '+good+' / '+questions.length);
+ qFigure($('#qPlot'),q);
+ text('question',q.q);
+ el('options',q.options.map((o,i)=>`<button data-opt="${i}" aria-pressed="${i===given}" data-result="${given===i?correct?'good':'bad':''}"><b>${String.fromCharCode(65+i)}</b>${o}</button>`).join(''));
+ el('numbers',questions.map((e,i)=>`<button aria-label="第 ${i+1} 题${responses[i]===e.key?'，已答对':''}" class="${responses[i]===e.key?'solved':''}" data-num="${i}" aria-pressed="${i===qi}">${i+1}</button>`).join(''));
+ const solution=`<p><strong>答案 ${String.fromCharCode(65+q.key)}</strong>　${q.explain}</p>`;
+ const left=responses.findIndex((v,i)=>v!==questions[i].key);
+ el('answer',(given===null?'':`<h2 class="${correct?'green':'red'}">${correct?'答对了':'再想一想'}</h2>`)+(correct?solution:`<p>${q.hint}</p><details><summary>查看答案与理由</summary>${solution}</details>`)+`<p><button class="text" data-back="${q.back}">回看 · ${titles[q.back]} ${icon('right')}</button></p>`);
+ text('nextQ',good===questions.length?'看总结':qi===questions.length-1&&left!==qi?'看未答对的题':qi===questions.length-1?'看总结':'下一题');
+ $('#retry').disabled=given===null;
+}
+function printExercises(){
+ const list=$('#paperQuestions');list.innerHTML='';
+ for(const [i,q] of questions.entries()){
+  const div=document.createElement('div');div.className='paperQ';
+  div.innerHTML=`<h2>${i+1}　${q.title}</h2><div></div><p>${q.q}</p><ol type="A">${q.options.map(o=>'<li>'+o+'</li>').join('')}</ol><p class="solution"><strong>答案 ${String.fromCharCode(65+q.key)}</strong>　${q.explain}</p>`;
+  list.append(div);qFigure(div.querySelector('div'),q);
+ }
+}
+
+function navigate(id,update=true){
+ stop();page=chapters.includes(id)?id:'start';
+ if(update&&location.hash!=='#'+page)history.replaceState(null,'','#'+page);
+ const i=chapters.indexOf(page);
+ for(const s of all('main>section'))s.hidden=s.id!==page;
+ for(const a of all('nav a'))if(a.hash==='#'+page)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+ el('prev',i?icon('left')+titles[i-1]:'从头演示'+icon('restart'));
+ el('next',(i===chapters.length-1?'回到开头':titles[i+1])+icon('right'));
+ render();window.scrollTo(0,0)
+}
+function theme(t){
+ document.documentElement.dataset.theme=t;el('theme',icon(t==='dark'?'sun':'moon'));
+}
+$('nav').innerHTML=chapters.map((name,i)=>`<a href="#${name}">${titles[i]}</a>`).join('');
+$('nav').onclick=e=>{const a=e.target.closest('a');if(a){e.preventDefault();navigate(a.hash.slice(1))}};
+window.onhashchange=()=>navigate(location.hash.slice(1),false);
+$('#prev').onclick=()=>page==='start'?playFrom(0):navigate(chapters[chapters.indexOf(page)-1]);
+$('#next').onclick=()=>navigate(chapters[(chapters.indexOf(page)+1)%chapters.length]);
+$('#theme').onclick=()=>theme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+el('full',icon('full'));el('print',icon('print'));
+$('#full').hidden=!document.fullscreenEnabled;
+$('#full').onclick=async()=>{
+ if(document.fullscreenElement)await document.exitFullscreen();
+ else await document.documentElement.requestFullscreen();
+};
+document.onfullscreenchange=()=>{
+ const isFull=!!document.fullscreenElement,b=$('#full');
+ b.innerHTML=icon(isFull?'small':'full');b.title=isFull?'退出全屏':'全屏授课';b.setAttribute('aria-label',b.title)
+};
+$('#print').onclick=()=>{stop();render();$('#printer').returnValue='';$('#printer').showModal()};
+$('#printer').onclose=()=>{
+ const action=$('#printer').returnValue;
+ if(['student','teacher'].includes(action)){
+  document.body.classList.toggle('teacher',action==='teacher');window.print()
+ }
+};
+let printBackup=null;
+function beforePrint(){
+ if(printBackup)return;
+ stop();
+ printBackup={theme:document.documentElement.dataset.theme,settings:JSON.parse(JSON.stringify(state)),details:all('details').map(d=>d.open)};
+ document.body.classList.add('printing');theme('light');
+ for(const s of all('main>section'))s.hidden=false;
+ Object.assign(state.start,{kind:'single',t:6});
+ Object.assign(state.force,{n:1,t:0});
+ Object.assign(state.space,{measure:'lambda',t:0,follow:false});
+ Object.assign(state.time,{t:5});
+ Object.assign(state.both,{t:4,x:6,dir:1,peek:false,hide:false,guess:null});
+ for(const id of chapters)if(id!=='practice')render(id);
+ for(const d of all('details'))d.open=d.id!=='help'&&document.body.classList.contains('teacher');
+ printExercises();
+}
+function afterPrint(){
+ if(!printBackup)return;
+ for(const [id,o] of Object.entries(printBackup.settings))Object.assign(state[id],o);
+ theme(printBackup.theme);all('details').forEach((d,i)=>d.open=!!printBackup.details[i]);
+ document.body.classList.remove('teacher','printing');text('paperQuestions','');printBackup=null;
+ for(const s of all('main>section'))s.hidden=s.id!==page;
+ render()
+}
+window.addEventListener('beforeprint',beforePrint);
+window.addEventListener('afterprint',afterPrint);
+document.addEventListener('keydown',e=>{
+ if(e.target.closest('button,summary,input,select,a,dialog')||e.ctrlKey||e.metaKey||e.altKey||$('#printer').open)return;
+ if(e.code==='Space'&&state[page]){e.preventDefault();toggle()}
+ const n=chapters.indexOf(page)+(e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0);
+ if(chapters[n]&&chapters[n]!==page){e.preventDefault();navigate(chapters[n])}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&frame){stop();render()}});
+const redraw=()=>{if(!printBackup)render()};
+window.addEventListener('resize',redraw);
+sourceButtons();
+buttons('forceKeys',[[0,'刚松手'],[.75,'甲先升起'],[1.5,'上升变慢'],[2.25,'乙接着升'],[3.5,'越过原位']],'instant');
+buttons('recordKeys',[[0,'0 秒'],[1,'1 秒'],[2,'2 秒'],[3,'3 秒'],[4,'4 秒'],[5,'量周期']],'record');
+el('forceLegend',[[gold,'两侧拉力'],[red,'合力'],[blue,'速度']].map(([c,s])=>`<span style="color:${c}"><svg viewBox="0 0 24 20" aria-hidden="true">${arrow(1,10,23,10,c,2.5,8)}</svg>${s}</span>`).join(''));
+function direction(dir){
+ Object.assign(state.both,{dir,hide:true,guess:null,peek:false});seek(4);
+}
+$('main').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const k=b.dataset;
+ if(k.kind){state.start.kind=k.kind;sourceButtons();playFrom(0)}
+ if(k.arrival)seek(+k.arrival);
+ if(k.bead){state.force.n=+k.bead;render()}
+ if(k.instant){state.force.n=+k.instant===2.25?2:1;seek(+k.instant)}
+ if(k.measure){stop();state.space.measure=k.measure;state.space.follow=false;render()}
+ if(k.record)seek(+k.record);
+ if(k.dir)direction(+k.dir);
+ if(k.guess){stop();state.both.guess=+k.guess;state.both.hide=false;state.both.peek=true;render()}
+ if(k.opt){
+  responses[qi]=+k.opt;render();
+  if(e.detail===0)$('#options button[data-opt="'+k.opt+'"]').focus({preventScroll:true});
+  if(window.innerWidth<=880)$('#answer').scrollIntoView({block:'nearest'});
+ }
+ if(k.num){qi=+k.num;render();window.scrollTo(0,0)}
+ if(k.back)navigate(chapters[+k.back]);
+});
+$('#record').onclick=()=>playFrom(0);
+function ropePhoto(t){
+ stop();Object.assign(state.start,{kind:'train',t,intro:false,camera:false});sourceButtons();
+ navigate('start');
+}
+$('#delayExample').onclick=()=>ropePhoto(9);
+$('#toRope').onclick=()=>ropePhoto(8+((state.space.t+2)%4));
+$('#snapshot').onclick=()=>{
+ stop();state.start.camera=!state.start.camera;render();
+};
+$('#cover').onclick=()=>{state.both.hide=!state.both.hide;render()};
+$('#same').onclick=()=>direction(state.both.dir);
+$('#peek').onclick=()=>{stop();state.both.peek=!state.both.peek;render()};
+$('#retry').onclick=()=>{responses[qi]=null;render();window.scrollTo(0,0)};
+$('#nextQ').onclick=()=>{
+ const left=responses.findIndex((v,i)=>v!==questions[i].key);
+ if(left<0||qi===questions.length-1&&left===qi){navigate('review');return}
+ qi=qi<questions.length-1?qi+1:left;render();window.scrollTo(0,0)
+};
+$('#follow').onclick=()=>{
+ Object.assign(state.space,{measure:'point',t:0,follow:true});navigate('space');toggle()
+};
+players();theme('light');navigate(location.hash.slice(1),false);
+
+</script>
+</body>
+</html>
