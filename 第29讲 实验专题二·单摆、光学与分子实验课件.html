@@ -1544,7 +1544,22 @@ function arrangePractice(){
 }
 window.addEventListener('load',()=>requestAnimationFrame(arrangePractice),{once:true})
 
-start();finishGuide()})();</script><script id="course-ink-script">
+start();finishGuide()})();</script><script id="course-key-position">
+// 检查页可直接复现指定关键位置。普通选题与课内跳转保持原有起始条件。
+window.addEventListener('load',()=>{
+ const index=new URLSearchParams(location.search).get('frame')
+ if(index===null||!/^\d{1,2}$/.test(index)||!/^#lab-\d{2}$/.test(location.hash))return
+ const lab=document.querySelector(location.hash)
+ if(!lab)return
+ const button=lab.querySelectorAll('[data-key],.keyframes button')[Number(index)]
+ if(!button)return
+ if(lab.matches('.trial'))lab.open=true
+ button.click()
+ requestAnimationFrame(()=>lab.scrollIntoView({behavior:'instant',block:'start'}))
+},{once:true})
+
+</script>
+<script id="course-ink-script">
 // 将每笔附着到图、公式或段落。滚动、折叠和切换页面时按该元素重新定位。
 ((course)=>{
 'use strict'
