@@ -908,6 +908,84 @@ button#wbkTop.wbk-top{right:4px;bottom:52px;width:30px;height:30px;min-height:30
 main.doc section.sec{scroll-margin-top:0;padding-top:16px;margin-top:28px}.doc .sec .sec-head{margin-top:20px}.doc .bench .transport .play{min-width:65px}.doc .keyframes button:hover{background:var(--primary);color:var(--surface)}html[data-theme=dark] .taskname b{color:#111627}.doc .bench button{transition:none}
 @media print{.doc .problem details:not([open]){display:none!important}.doc .bench .transport,.doc .bench .keyframes,.doc .actions5{display:none!important}}
 .doc .field-table{width:100%;border-collapse:collapse;margin:18px auto}.doc .field-table :is(th,td){padding:7px 12px;border-bottom:1px solid var(--line);text-align:center}.doc .field-table th{background:var(--primary-soft);color:var(--primary-ink)}.doc .field-table tbody tr:last-child td:last-child{color:var(--c-warn);font-weight:bold}
+</style><style id="pair-style">
+.doc .pick-anchor,.doc .pick-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px 12px;font-size:15px;color:var(--primary-ink);font-weight:700;margin:8px 0}
+.doc .pick-explain{display:grid;gap:6px}
+.doc .pick-explain>div{display:flex;align-items:baseline;gap:10px;font-size:16px;line-height:1.85}
+.doc .pick-explain>div>b{flex-shrink:0;padding-right:3px}.doc .pick-explain b{color:var(--primary-ink);font-family:var(--mono);font-size:14px}
+.doc .pick-explain math,.example-set math.pick-math{font-family:"Cambria Math",math;font-size:1.07em;math-style:normal;white-space:nowrap;max-width:100%;margin:0 .08em}
+.doc .pick-result{border-top:1px solid var(--line);margin-top:10px;padding:9px 1px 0;color:var(--primary-ink);font-size:14px;line-height:1.7}
+@media screen and (min-width:1081px){
+ .in-exercise .nav-inner{max-width:1440px}
+ .in-exercise .nav-links a{padding-inline:7px}
+}
+@media screen and (min-width:1081px) and (max-width:1250px){
+ .in-exercise .nav-brand .nav-tt{display:none}
+}
+@media screen and (max-width:720px){
+ .in-exercise .nav-brand .nav-tt{display:none}
+}
+@media screen{
+ .in-exercise.pen-in-header #wbkTop{z-index:122;top:var(--ex-roof);bottom:auto;right:var(--ex-nav-r);width:44px;min-width:44px;height:44px;min-height:44px;padding:0}
+ .in-exercise.pen-in-header #wbkTop span{display:none}
+ .in-exercise.ex-narrow #nav::after{content:"";background:var(--surface);position:absolute;top:100%;width:100%;height:55px;border-bottom:1px solid var(--line);left:0}
+ html:has(.in-exercise.ex-narrow){scroll-padding-top:124px!important}
+ .in-exercise.ex-narrow #wbkTop{left:12px;right:auto}
+}
+.proof-panes{--p:var(--c-curve);--g:var(--c-ok);--o:var(--c-warn);--b:var(--c-blue);--a:var(--ink);--l:var(--line);--s:var(--surface);font-size:15px;color:var(--ink);line-height:1.55}
+.doc .proof-panes svg{display:block;width:100%;height:auto;max-width:none;background:none;font-family:var(--sans);overflow:hidden}.proof-panes svg text{font-size:16px;font-weight:600}
+/* 六讲原有的双图实验只增加解析区、同款关键位置和窄屏选图。 */
+.doc #practice .pick-guide{min-width:0;padding:9px 0 0;max-width:100%;letter-spacing:normal}
+.doc #practice .pick-head>span{font-size:14px;font-weight:500;line-height:1.5}
+.doc #practice .original-label{font-size:15px;color:var(--ok);margin:14px 0 4px;font-weight:700;padding-top:12px;border-top:1px solid var(--line)}
+.doc #practice .pick-result{overflow-wrap:anywhere;margin:0 0 12px;border-top:none;padding:7px 12px;background:var(--surface-2);border-radius:10px}
+.doc #practice .pick-explain>div{font-size:var(--wbk-fs-body);overflow-wrap:anywhere}
+.doc #practice .pick-explain>div>div,.doc #practice .panes>svg{min-width:0;max-width:100%}
+.doc #practice .e-route{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:13px;margin-top:12px;border-top:1px solid var(--line);font-size:15px}
+.doc #practice :is(.e-route,.qsource) a,.doc #practice .course-return{display:inline-flex;align-items:center;min-height:42px;max-width:100%;color:var(--primary-ink);font-weight:600;text-decoration:none}
+.doc #practice :is(.e-route,.qsource) a:hover,.course-return:hover{text-decoration:underline}
+.doc #practice .qsource a.see-exp{margin-left:auto}
+.doc #practice .qsource a.see-exp+a{margin-left:0}
+.doc #practice .qsource,.doc #practice .trial,.doc #practice #focus{scroll-margin-top:14px}
+.doc #practice .mission{display:grid;gap:4px;line-height:1.7;font-size:15px;color:var(--ink-2);margin:9px 0 13px}
+.doc #practice .mission b{font-size:var(--wbk-fs-body);color:var(--ink)}
+.doc #practice .pair-tabs{display:none}
+.doc #practice :is(.pair-tabs,.keyframes,.transport) button[aria-pressed=true]{background:var(--primary);color:var(--surface)}
+.doc #practice :is(.keyframes,.transport,.pair-tabs,.actions5) button{min-height:44px;flex-shrink:0}
+.doc #practice :is(.transport,.settings) input[type=range]{height:32px;min-width:70px}
+.doc #practice .panes>svg{margin:0;width:100%;height:auto}
+.doc #practice .panes svg text{paint-order:stroke fill;stroke:var(--surface);stroke-width:2px;stroke-linejoin:round;letter-spacing:0}
+.doc #practice .panes svg text[fill="var(--s)"]{stroke:none}
+.doc #practice .panes{overflow:visible}
+@media screen and (max-width:810px){
+ .doc #practice .pair-tabs{display:flex;gap:6px;margin:10px 0 4px}
+ .doc #practice .pair-tabs button{flex:1}
+ .doc #practice .panes[data-side="0"] svg:nth-child(2),.doc #practice .panes[data-side="1"] svg:first-child{display:none}
+ .doc #practice .panes[data-side] svg{border:0}
+ .doc #practice .trial .bench{padding:6px 0}
+ .doc #practice .settings label{flex-wrap:wrap;min-width:0}
+ .doc #practice .settings select{max-width:100%;min-width:105px}
+ .doc #practice .seek{flex-wrap:wrap;min-width:0}
+ .doc #practice .transport{gap:6px}
+ .doc #practice .transport button{padding-inline:10px}
+ .doc #practice .qsource{gap:6px}
+}
+@media print{
+ .doc #practice :is(.pair-tabs,.e-route,.course-return,.keyframes,.transport,.qsource a){display:none!important}
+ .doc #practice .panes{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .doc #practice .panes svg{display:block!important}
+ .doc #practice .pick-guide{break-inside:avoid}
+ .doc #practice .pick-explain>div{font-size:11pt}
+}
+@media screen and (max-width:460px){
+ .doc .bench .settings label{max-width:100%;min-width:0;flex-wrap:wrap}
+ .doc #practice .field-table{width:100%;table-layout:auto}
+ .doc #practice .field-table :is(th,td){padding:6px 2px;min-width:0;font-size:14px;white-space:normal}
+ .doc #practice .field-table :is(th,td):first-child{min-width:3.5em}
+}
+.doc #practice .burst-picks{display:flex;flex-wrap:wrap;gap:8px 26px}
+.doc #practice .burst-picks>span{white-space:nowrap}
+
 </style></head>
 <body>
 <!-- WBKit shell：apply 脚本注入 body 起点；交互按钮由 shell.js 幂等创建。 -->
@@ -1139,11 +1217,133 @@ function bars(title,values,cap,foot=''){
 }
 const r=(t,lo,hi,step,value,unit='')=>({t,lo,hi,step,value,unit}),sel=(t,labels,value=0)=>({t,labels:labels.split('/'),value})
 function reg(k,params,label,init,draw){labs[k]={params,label,init,draw}}
+const proofs={"piston":{"task":"把截面积调大，同一重物会让活塞多降还是少降？","note":"示例取 h 为 30 cm，活塞质量 2 kg，外界压强 100 kPa，g 取 10 m/s²。进度表示逐步增加载荷后的平衡态。","steps":["先看活塞。上表面的大气压力和总重力由气体压力平衡，加载使压强增加<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mi>M</mi><mi>g</mi></mrow><mrow><mi>S</mi></mrow></mfrac></mrow></math>。","右图横轴是已加载的质量，直线斜率是<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mi>g</mi></mrow><mrow><mi>S</mi></mrow></mfrac></mrow></math>。截面积越大，同一载荷引起的压强变化越小。","气柱温度不变，初、末满足<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msub><mi>p</mi><mn>1</mn></msub><mi>h</mi><mo>=</mo><msub><mi>p</mi><mn>2</mn></msub><mo stretchy=\"false\">(</mo><mi>h</mi><mo>−</mo><mi>Δ</mi><mi>h</mi><mo stretchy=\"false\">)</mo></mrow></math>。代入两次平衡压强就能求下降量。"]},"airlock":{"task":"气闸舱的压强降到一半时，工作舱的压强也会增加一半吗？","note":"双图模拟等温抽送。绝热时另用能量守恒判断温度。","steps":["两舱初压相同，但工作舱容积更大。抽走同一份气体，两个舱内的压强变化量不同。","等温时总物质的量不变，把两舱的压强和容积乘积相加。末态气体全部在工作舱内。","原题中<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><msub><mi>V</mi><mn>2</mn></msub></mrow><mrow><msub><mi>V</mi><mn>1</mn></msub></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>5</mn></mrow></mfrac></mrow></math>，故增压 20 kPa。绝热时抽气机对气体做正功，末温升高。"]},"tube":{"task":"都让两面相平，注汞和加热时左液面的移动方向一样吗？","note":"进度表示液面差从 16 cm 减到零。等截面，忽略管口和弯管的附加影响。","steps":["左液面原来更高，封闭气体压强为 76 减 16，即 60 cmHg。两面相平时压强为 76 cmHg。","注汞保持等温，左气柱压缩到 15 cm。左面升 4 cm，右面升 20 cm，加入量折合液柱 24 cm。","不加汞时两面各移 8 cm，左气柱变长到 27 cm。用<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mi>p</mi><mi>L</mi></mrow><mrow><mi>T</mi></mrow></mfrac></mrow></math>不变，得到 540 K。"]},"spray":{"task":"打到 4 atm 就开阀，5 L 药液能全部喷出吗？","note":"打气时关阀，喷出时停止打气。忽略液柱压强，温度不变。","steps":["初始空气只占 1 L。每次补入相当于 1 atm 下 0.2 L 的空气，打两次后为 1.4 atm。","打 15 次后为 4 atm。开阀后看曲线与大气压线的交点，气体膨胀到 4 L，仍余 2 L 药液。","喷完要求等压体积至少为 6 L。由<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mn>1</mn><mo>+</mo><mn>0.2</mn><mi>n</mi><mo>≥</mo><mn>6</mn></mrow></math>得到至少打 25 次，超过时先喷完再泄压。"]},"kiln":{"task":"阀门打开时曲线为何转平？窑里还剩多少气体？","note":"体积不变，阀门开启后压强保持不变。温度轴用开尔文。","steps":["开阀前气体质量不变，等容升温，压强与绝对温度成正比。","原题在 600 K 开阀，压强从 100 kPa 升到 200 kPa。虚线给出始终封闭的对照。","开阀后温度继续升高，气体逸出。剩余质量比为<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mn>600</mn></mrow><mrow><mn>1500</mn></mrow></mfrac><mo>=</mo><mn>0.40</mn></mrow></math>，所以排出 60%。"]},"pump":{"task":"第一次拉满前，要从展柜容积里扣掉鼎的哪一部分？","note":"一次拉满后排气，单向阀防止回流。图中整数点表示各次拉满后的状态，原题只问第一次。","steps":["鼎的空腔也能充气，只扣掉材料体积。初始气体体积是<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mn>14</mn></mrow><mrow><mn>16</mn></mrow></mfrac><msub><mi>V</mi><mn>0</mn></msub></mrow></math>。","第一次拉满时还要加泵筒容积，合计<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mn>15</mn></mrow><mrow><mn>16</mn></mrow></mfrac><msub><mi>V</mi><mn>0</mn></msub></mrow></math>。这一步压强随总体积增大而减小。","等温条件给出<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><msub><mi>p</mi><mn>1</mn></msub><mo>=</mo><mfrac><mrow><mn>14</mn></mrow><mrow><mn>15</mn></mrow></mfrac><msub><mi>p</mi><mn>0</mn></msub></mrow></math>。继续抽气时，每次减掉的是同一比例，压强的减少量越来越小。"]},"bottle":{"task":"大瓶里还有氧气，为什么已经装不满下一瓶？","note":"从移入室内达到热平衡后开始计数。每只小瓶起初为真空，只靠压差分装。","steps":["先把温度从 250 K 换到 300 K。大瓶等容，压强从 300 kPa 升到 360 kPa。","两瓶最终必须都能达到 200 kPa。大瓶每下降 5 kPa，正好装满原题中的一只 5 L 小瓶。","只可利用高于 200 kPa 的部分。原题从 360 降到 200 kPa，最多装满 32 瓶。改容积后只计装满的整数瓶。"]},"tyre":{"task":"末压是原来的四分之三，质量也只剩四分之三吗？","note":"扫描不同末态，横轴是绝对压强。固定轮胎体积，图线只比较状态。","steps":["体积一定时，质量与绝对压强成正比，与绝对温度成反比。初态温度为 320 K。","原题末温为 300 K，末压为 2.40 atm。质量比<math xmlns=\"http://www.w3.org/1998/Math/MathML\"><mrow><mfrac><mrow><mn>2.40</mn><mo>×</mo><mn>320</mn></mrow><mrow><mn>3.20</mn><mo>×</mo><mn>300</mn></mrow></mfrac><mo>=</mo><mn>0.80</mn></mrow></math>，放出五分之一。","外逸气体膨胀做功，温度下降意味着分子平均动能降低，不能推出每个分子都变慢。"]}}
+// 原始实验与解析共用 draw 的同一次输出。旧播放器的快慢、选项、读数记录和复位入口保持有效。
+let active=null
+function pauseAll(){if(active)active()}
+function pair(el,guide,params,label,stop){
+ const q=el.closest('.problem'),detail=el.closest('.trial'),answer=q.querySelector('.solution'),i=+q.id.substring(1)
+ const pad=n=>String(n).padStart(2,'0'),pick='pick-'+pad(i),id='lab-'+pad(i)
+ detail.id=id
+ q.dataset.item=i
+ const heading=q.querySelector('.qsource')
+ heading.id=pick
+ const up=heading.querySelector('a')
+ up.insertAdjacentHTML('beforebegin','<a class="see-exp" href="#'+id+'">直接看实验 ↓</a>')
+ heading.querySelector('.see-exp').addEventListener('click',()=>{detail.open=true})
+ const next=i<8?i+1:1,nm=document.getElementById('q'+next).querySelector('h3').textContent
+ answer.insertAdjacentHTML('afterend','<div class="e-route"><a href="#practice">↑ 返回选题</a><a href="#pick-'+pad(next)+'">'+(next===1?'回顾首题':'下一题')+' · '+nm+' →</a></div>')
+ const note=el.querySelector('.mission')
+ note.innerHTML='<b>'+guide.task+'</b><div>'+guide.note+'</div>'
+ const block=document.createElement('div')
+ block.className='pick-guide'
+ block.innerHTML='<div class="pick-head">对照图解<span></span></div><div class="panes proof-panes"></div><div class="pick-result"></div><div class="pick-explain">'+guide.steps.map((s,j)=>'<div><b>'+(j+1)+'</b><div>'+s+'</div></div>').join('')+'</div><div class="original-label">按原题条件核对</div>'
+ answer.querySelector('summary').after(block)
+ answer.addEventListener('toggle',stop)
+ const head=block.querySelector('.pick-head span'),mirror=block.querySelector('.panes'),out=block.querySelector('.pick-result')
+ const controls=el.querySelector('.transport'),panes=el.querySelector('.panes')
+ const switcher=document.createElement('div')
+ switcher.className='pair-tabs'
+ switcher.innerHTML='<button type="button" aria-pressed="true">看左图</button><button type="button" aria-pressed="false">看右图</button>'
+ panes.before(switcher)
+ const choose=i=>{panes.dataset.side=i;[...switcher.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i))}
+ ;[...switcher.children].forEach((b,j)=>b.onclick=()=>choose(j))
+ choose(0)
+ controls.querySelector('.reset').addEventListener('click',()=>choose(0))
+ const track=controls.querySelector('.seek input')
+ track.setAttribute('step','0.001')
+ return {paint(left,right,data,t,values,status,slow,marks){
+   const same=params.every((x,j)=>x.value===values[j])
+   const now=params.map((p,j)=>p.t+' '+(p.labels?p.labels[values[j]]:values[j]+p.unit)).join('　')
+   el.dataset.progress=String(t)
+   el.dataset.params=JSON.stringify(values)
+   el.dataset.observation=JSON.stringify(data)
+   track.setAttribute('aria-valuetext',status)
+   track.value=t*1000
+   mirror.innerHTML=left+right
+   head.textContent=(same?'默认条件':'调整后 · 只看当前实验')+'　'+label+' '+status
+   out.textContent='当前图中　'+Object.entries(data).map(([k,v])=>k+' '+v).join('　·　')+(now?'　｜　'+now:'')
+   const menu=el.querySelectorAll('.keyframes button')
+   let was=false
+   menu.forEach((b,j)=>{
+     const [,pos,set]=marks[j]
+     const hit=!was&&abs(t-(typeof pos==='function'?pos():pos))<1e-6&&(!set||values.every((v,k)=>v===set[k]))
+     b.setAttribute('aria-pressed',hit)
+     if(hit)was=true
+   })
+   controls.querySelector('.slow').textContent=slow?'慢放中':'慢放'
+ }}
+}
+function finishGuide(){
+ const holder=document.querySelector('#practice .picklist')
+ holder.id='focus'
+ holder.insertAdjacentHTML('afterend','<a class="course-return" href="高三选题.html#lesson-'+(parseInt(document.title.match(/第\s*(\d+)\s*讲/)[1]))+'">高三选题 ↗</a>')
+ const position=()=>{
+  const dest=document.getElementById(location.hash.slice(1))
+  if(!dest||!dest.closest('#practice'))return
+  if(dest.matches('details.trial'))dest.open=true
+  if(dest.matches('.qsource,details.trial,#focus'))requestAnimationFrame(()=>dest.scrollIntoView({block:'start',behavior:'instant'}))
+ }
+ window.addEventListener('hashchange',position);window.addEventListener('load',position)
+ position()
+ window.addEventListener('beforeprint',pauseAll)
+ document.addEventListener('pointerdown',e=>{if(e.target.closest('#course-ink,#ipad-station,.ink-toolbar,[data-ink-tool]'))pauseAll()},true)
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseAll()})
+}
+function landmarks(key,initial,read,original){
+ const defs={
+ magnet:[...original,['第 4 次',.8,[1,0]],['断开对照',.8,[1,1]]],
+ phone:[['不计串联电阻',0],['题设工作点',.625,[5]],['电阻增大',1]],
+ half:[['正峰值',.25],['过零',.5],['负峰值时刻',.75],['移除二极管',.75,[1,10]]],
+ slider:[['起振',0],['0.01 s',.25],['中性面',.5],['负峰值',.75],['周期末',1]],
+ auto:[['接 a',.25,[0,3]],['接 b',.25,[1,3]],['过零',.5],['负峰值',.75]],
+ loss:[['起点',0],['正峰值',.25],['过零',.5],['负峰值',.75]],
+ sun:[...original,['切到功率图',140/190,[1]]],
+ guard:[['读截距',0],['中间一点',.5],['9 Ω',1],['实值多 0.5 Ω',1,[0,.5]]],
+ volt:[['15 Ω',0],['9 Ω',.5],['3 Ω',1],['理想表',.6,[0,2]],['有分流',.6,[2,2]]],
+ ranges:[['位置 1 满偏',1,[0]],['位置 2 满偏',1,[1]],['欧姆调零',1,[2]],['欧姆挡 3/5',.6,[2]]],
+ microohm:[['最大阻值',0,[0]],['短接调零',.28,[0]],['接入未知电阻',.28,[1]],['断开表笔',.28,[2]]],
+ black:[...original,['B、C 换向',1,[1,1,0]],['红 A 黑 C',.5,[0,2,0]],['揭开核对',.5,[0,2,1]]],
+ fault:[...original,['断电测 B 灯',1,[0,1,1]]],
+ cone:[['最大侧移',0],['经过中线',.25],['对侧最远',.5],['转满一圈',1]],
+ gates:[['第一个峰',0],['下一峰',()=>1/read()[0]],['一个周期',.2,[10]],['原题两标记',1,[10]]],
+ skew:[['界面无偏移',0],['右端下移一半',.5],['偏移最大',1]],
+ head:[['第 1 条',0],['第 6 条',5/9],['第 10 条',1]],
+ colors:[['第 1 条',0],['第 6 条',1],['比较第一组',1,[0]],['比较第二组',1,[1]]],
+ oil:[['少计边缘',0],['参考 131 格',.525],['多计边缘',1],['75 滴只有 0.90 mL',.525,[.9]]],
+ drug:[['起始刻度',0],['推到中间',.5],['继续推入',1],['忽略软管',.5,[4,0]]],
+ compress:[['开始',0],['缓慢上拉',1,[0]],['快速压缩',1,[1]]],
+ dots:[['离开槽口',0],['读 12 cm',12/14],['核对拟合',12/14,[.71]],['末端',1]],
+ sensor:[['刚开始',0],['比较 5 rad/s',.5],['比较 10 rad/s',1]],
+ wheel:[['尚未转动',0],['转速一半',.5],['达到最大转速',1]],
+ strip:[['A 点',0],['B 点',.5],['C 点',1]],
+ impact:[['槽口',0],['飞行一半',.5],['落点',1],['右移 3 cm',1,[0,3]]],
+ cars:[...original,['看车 2 过 B', (121+59*3)/321,[0]],['弹性正碰后',1,[1]]],
+ metals:[['达到甲门槛',()=>read()[0]/5],['只有甲逸出',()=>(read()[0]+read()[1])/10],['达到乙门槛',()=>read()[1]/5],['两者都逸出',1]],
+ threshold:[['门槛以下',.2],['截止频率',()=>read()[0]/.4135668/12],['超过门槛',1]],
+ wave:[['左侧一级暗纹',.25],['中央亮纹',.5],['右侧一级暗纹',.75]],
+ scatter:[['入射',0],['最近处',()=>closestPass(...read())],['出射方向',1],['正面入射',.5,[0,16]]],
+ level:[['高能级',0],['跃迁示意',.5],['落到低能级',1],['核对 121.6 nm',1,[0,2.25]]],
+ series:[['2 → 1',0],['3 → 1',.2],['3 → 2',.4],['4 → 1',.6],['4 → 2',.8],['4 → 3',1]],
+ decay:[['开始',0],['一个半衰期',()=>read()[0]/20],['第 11 年',.55],['第 20 年',1]],
+ burst:[['开始',0],['进行一半',.5],['累计总量',1],['题设一分钟',1,[60]]],
+ piston:[['未加载',0],['一半载荷',.5],['全部加载',1]],
+ airlock:[['两舱等压',0],['抽走一半',.5],['全部转入',1]],
+ tube:[['初始',0],['注汞至相平',1,[0]],['加热至相平',1,[1]]],
+ spray:[['打两次',0,[2]],['开阀前',0,[15]],['喷至等压',1,[15]],['刚好喷完',1,[25]]],
+ kiln:[['初温',0],...original],pump:[['抽气前',0],['拉满一次',.1],['拉满两次',.2],['十次',1]],
+ bottle:[['未分装',0],['装满一瓶',()=>1/Math.floor(160/read()[0])],['倒数第二瓶',()=>1-1/Math.floor(160/read()[0])],['最后一瓶',1]],
+ tyre:[['比较低末压',0],['题设末态',.5,[300]],['质量不变',()=>((read()[0]/100)-1.6)/1.6]],
+ }
+ return defs[key]||(original.length>=3?original:[['起始',0],...original,['居中',.5],['末端',1]])
+}
+
 function bind(el){
  const key=el.dataset.lab,hero=!!el.closest('header'),get=s=>el.querySelector(s),{params,label,init,draw}=labs[el.dataset.lab]
  let t=init,run=false,slow=false,id=0,before=0,rows=[],values=params.map(p=>p.value)
  get('.settings').innerHTML=params.map((p,i)=>'<label>'+p.t+(p.labels?'<select aria-label="'+p.t+'">'+p.labels.map((l,j)=>'<option value="'+j+'">'+l+'</option>').join('')+'</select>':`<input aria-label="${p.t}" type="range" min="${p.lo}" max="${p.hi}" step="${p.step}"><output></output>`)+'</label>').join('')
  get('.transport').innerHTML=`<label class="seek">${label}<input type="range" min="0" max="1000" step="1" aria-label="${label}"><output></output></label><button class="play">播放</button><button class="slow">慢放</button><button class="back">后退</button><button class="next">前进</button><button class="again">重播</button><button class="reset">复位</button>`+(hero?'':'<button class="save">记录读数</button><button class="clear" hidden>清空记录</button>')
+ const instance=el.closest(".problem")?pair(el,proofs[key],params,label,stop):null
  const steps={nuclear:2,pump:10,bottle:()=>Math.floor(160/values[0]),series:5,tape:7,strip:2,fringe:9,head:9,colors:5,film:16,gates:()=>values[0],pins:3,users:5,optics:3,vernier:10}
  const presets={
  nuclear:[['先填粒子',0],['查质量数',.5],['再查电荷数',1]],
@@ -1157,11 +1357,12 @@ function bind(el){
  decay:[['第 11 年',.55],['一个半衰期',()=>values[0]/20]],head:[['第 1 条',0],['第 10 条',1]],fringe:[['第 1 条',0],['第 6 条',5/9],['第 10 条',1]],
  tape:[['第一点',0],['中间点',3/7],['第八点',1]]
  }
+ if(instance)presets[key]=landmarks(key,values,()=>values,presets[key]||[])
  if(!hero&&presets[key]){
   let quick=document.createElement('div');quick.className="keyframes"
-  for(let [txt,v] of presets[key]){
+  for(let [txt,v,set] of presets[key]){
    const button=document.createElement('button');button.textContent=txt
-   button.onclick=()=>{stop();if(key==='micro')values[0]=0;t=typeof v==='function'?v():v;display()}
+   button.onclick=()=>{stop();if(set)values=set.slice();if(key==='micro')values[0]=0;t=clamp(typeof v==='function'?v():v,0,1);display()}
    quick.append(button)
   }
   get('.transport').before(quick)
@@ -1177,10 +1378,11 @@ function bind(el){
   seek.value=round(t*1000);seek.nextElementSibling.textContent=status||round(100*t)+'%'
   get('.play').textContent=run?'暂停':t===1?'从头播放':'播放'
   get('.slow').setAttribute('aria-pressed',slow)
+  if(instance)instance.paint(left,right,data,t,values,seek.nextElementSibling.textContent,slow,presets[key])
  }
- function stop(){cancelAnimationFrame(id);run=false;get('.play').textContent=t===1?'从头播放':'播放'}
+ function stop(){if(active===stop)active=null;cancelAnimationFrame(id);run=false;get('.play').textContent=t===1?'从头播放':'播放'}
  function frame(now){if(!run)return;if(now-before>=32){t=min(1,t+min(90,now-before)/(slow?20000:7000));before=now;if(t===1)stop();display()}if(run)id=requestAnimationFrame(frame)}
- function play(replay){stop();if(replay||t>=1)t=0;run=true;before=performance.now();display();id=requestAnimationFrame(frame)}
+ function play(replay){pauseAll();stop();active=stop;if(replay||t>=1)t=0;run=true;before=performance.now();display();id=requestAnimationFrame(frame)}
  controls.forEach((c,i)=>c.oninput=()=>{stop();values[i]=+c.value;display()})
  seek.oninput=()=>{stop();t=+seek.value/1000;display()}
  get('.play').onclick=()=>run?stop():play(false)
@@ -1261,7 +1463,45 @@ reg('dual',[r('初始高度 h',10,30,5,20,' cm')],'外压与初压之比',.5,(t,
  return [svg('上下两段的截面积之比为 2∶1',s),graph('两处距离随压强变化','k = p/p₀','长度 / cm',3,h,x=>h*l(x),k,{x0:1,f2:x=>h/x,note:'紫线为 L，绿线为 h₂'}),{'外压比':fmt(k),'上段 L':fmt(h*l(k))+' cm','下室 h₂':fmt(h/k)+' cm','A 下移':fmt(h*(1-l(k)))+' cm','B 下移':fmt(h-h/k)+' cm'},fmt(k)]
 })
 
-start()})();</script><script id="course-ink-script">
+function arrangePractice(){
+ const all=document.getElementById('wbAnsBar'),actions=document.querySelector('#focus .e-global')
+ if(actions&&all)actions.append(all)
+ const host=document.querySelector('#course-ink')?.shadowRoot?.querySelector('#ipad-station')
+ const tree=host?.shadowRoot,pen=tree?.querySelector('#draw')
+ if(!pen)return
+ const st=document.createElement('style')
+ st.textContent='@media screen{:host([data-ex-top]) .station:not([style]):has(#draw[aria-pressed=false]){top:var(--ex-dock,3px);bottom:auto;right:var(--ex-right);padding:3px;gap:2px;border-radius:16px}:host([data-ex-top]) .station:not([style]):has(#draw[aria-pressed=false]) :is(#draw,#quiet){width:70px;min-height:44px;padding:0 4px;font-size:14px}:host([data-ex-top]) .station:not([style]):has(#draw[aria-pressed=false]) #move{width:44px;min-width:44px;min-height:44px}}'
+ tree.append(st)
+ new MutationObserver(()=>{if(pen.getAttribute('aria-pressed')==='true')pauseAll()}).observe(pen,{attributeFilter:['aria-pressed']})
+ const visible=new Set(),root=document.body
+ function docking(){
+  const view=visible.size>0
+  root.classList.toggle('in-exercise',view)
+  const box=s=>document.querySelector(s)?.getBoundingClientRect()
+  const nav=box('.nav-act'),a=box('.nav-brand'),b=box('.nav-links')
+  if(!a||!nav||!host.isConnected)return
+  const end=innerWidth-nav.right>251, gap=b?.width?b.left-a.right:nav.left-a.right
+  const narrow=!end&&gap<249, right=end||narrow?10:Math.round(innerWidth-a.right-gap/2-120)
+  host.style.setProperty('--ex-right',right+'px')
+  host.style.setProperty('--ex-dock',narrow?'62px':'3px')
+  root.style.setProperty('--ex-nav-r',(right+195)+'px')
+  root.style.setProperty('--ex-roof',narrow?'66px':'8px')
+  host.toggleAttribute('data-ex-top',view)
+  root.classList.toggle('pen-in-header',view)
+  root.classList.toggle('ex-narrow',view&&narrow)
+ }
+ const obs=new IntersectionObserver(items=>{
+  for (let item of items) item.isIntersecting?visible.add(item.target):visible.delete(item.target)
+  docking()
+ },{rootMargin:'-55px 0px -22px'})
+ document.querySelectorAll('#practice').forEach(r=>obs.observe(r))
+ const watch=new ResizeObserver(docking)
+ document.querySelectorAll('.nav-inner,.nav-brand,.nav-links,.nav-act').forEach(x=>watch.observe(x))
+ window.addEventListener('resize',docking)
+}
+window.addEventListener('load',()=>requestAnimationFrame(arrangePractice),{once:true})
+
+start();finishGuide()})();</script><script id="course-ink-script">
 // 将每笔附着到图、公式或段落。滚动、折叠和切换页面时按该元素重新定位。
 ((course)=>{
 'use strict'

@@ -271,6 +271,88 @@ summary:after{display:none}
 body.teacher .paperQ .solution{display:block}
 }
 
+/* Direction finding shares the existing diagrams, player and selected point. */
+.directionTitle,.methodTabs,.samplePoints,.testTimes,.reviewWays>div{display:flex;align-items:center;gap:7px}
+.directionTitle{justify-content:space-between}
+#directionPanel .asideTitle{margin:13px 0 6px}
+#directionPanel .methodTabs{gap:3px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+#directionPanel .methodTabs button{padding:6px 4px;min-height:44px}
+#directionPanel .choices{margin:6px 0}
+#directionPanel .choices button{padding-inline:6px}
+#directionPanel .focus{margin:6px 0;padding:9px 12px;font-size:15px;line-height:1.55}
+#directionPanel .testTimes,#directionPanel .samplePoints{margin:7px 0 0;gap:6px}
+#directionPanel .testTimes button,#directionPanel .samplePoints button{flex:1 auto;font-size:14px;padding:6px 7px}
+#detailWave{background:var(--wash);border-radius:12px;margin-top:8px;overflow:hidden}
+#detailWave:not([hidden])+.focus{margin-top:0;border-top-left-radius:0;border-top-right-radius:0}
+#detailWave:not([hidden]){border-bottom-left-radius:0;border-bottom-right-radius:0}
+#feedback{margin:6px 0;line-height:1.5;font-size:15px}
+#toDirections{margin-top:12px}
+@media screen{
+ body:has(#course-ink) main{padding-bottom:90px}
+ body:has(#course-ink) :is(button,summary,input){scroll-margin-bottom:96px}
+}
+@media screen and (min-width:1031px){
+ body:has(#course-ink):has(#both:not([hidden])) .brand{margin-right:194px}
+ body:has(#course-ink):has(#both:not([hidden])) nav a{padding-inline:clamp(4px,calc(4.5vw - 43px),13px)}
+}
+@media screen and (min-width:1031px) and (max-width:1160px){
+ body:has(#course-ink):has(#both:not([hidden])) .band{gap:4px}
+ body:has(#course-ink):has(#both:not([hidden])) nav a{font-size:14px;padding-inline:4px}
+}
+.verifyWays{border-top:1px solid var(--line-soft);padding-top:10px;color:var(--primary-ink)}
+.verifyWays button,.reviewWays button{font-size:14px;padding:6px 10px}
+.reviewWays{margin-top:20px;padding-top:15px;border-top:1px solid var(--line-soft)}
+.reviewWays>div{margin:9px 0;font-size:15px;gap:12px}
+.reviewWays p{margin:7px 0;font-size:15px;color:var(--ink-2)}
+.reviewWays button{background:var(--primary-soft);color:var(--primary-ink);border-color:transparent}
+.printWays{display:none}
+#both .plot{font-variant-numeric:tabular-nums}
+#both .strip{font-variant-numeric:tabular-nums}
+#both .caption .text{min-height:36px}
+@media screen and (min-width:881px) and (max-height:860px){
+ #both .heading{padding:13px 0 11px}
+ #both .bar{margin-bottom:0}
+ #directionPanel{padding:12px 17px}
+ #directionPanel .asideTitle{margin-top:7px}
+ #both .heading p{font-size:15px}
+}
+@media screen and (max-width:880px) and (min-width:665px){
+ #both .layout{grid-template-columns:minmax(0,1.38fr) minmax(286px,1fr);gap:10px}
+ #both article,#directionPanel{padding:12px}
+ #both .bar{flex-wrap:wrap}
+ #both .bar h2{font-size:16px}
+ #both .bar button{padding:5px 8px;font-size:14px}
+ #both .caption{font-size:13px}
+ #both .timeline{flex-wrap:wrap;gap:5px}
+ #both .timeline input{order:6;flex:1 1 100%}
+ #both .timeline button{padding-inline:8px;font-size:14px}
+ #both .timeline .primary{min-width:72px}
+ #both .strip{font-size:14px;gap:6px 14px}
+ #both .strip b{font-size:15px}
+ #both .position{gap:6px}
+}
+@media screen and (max-width:664px){
+ #both .heading p{font-size:15px}
+ #both .bar{flex-wrap:wrap}
+ #both .bar button{padding:5px 8px;font-size:13px}
+ #both .caption .text{min-height:44px}
+ #directionPanel{padding:13px}
+ #both .strip{gap:4px 11px}
+ .reviewWays>div{align-items:flex-start}
+}
+@media screen and (max-width:380px){
+ #both .bar h2{font-size:15px}
+ #both .caption{flex-wrap:wrap}
+ #both .caption,.travel{gap:4px}
+ #both .travel svg{width:27px}
+ #directionPanel .methodTabs button{font-size:13px}
+ #directionPanel .testTimes button{font-size:13px;padding-inline:4px}
+}
+@media print{
+ #directionPanel .asideTitle,#directionPanel .directionTitle,#whyMove,#detailWave,.reviewWays{display:none!important}
+ .printWays{display:block;font-size:14px;line-height:1.6}
+}
+
 .catalog-back{color:var(--primary-ink);font-size:13px;display:inline-flex;align-items:center;gap:5px;text-decoration:none;font-weight:500}
 .catalog-back:hover{text-decoration:underline}
 </style>
@@ -346,7 +428,9 @@ body.teacher .paperQ .solution{display:block}
 <div class="asideTitle">横轴是位置，单位是米</div>
 <h2>往右读一步，换了一个点</h2>
 <p>横轴 <i>x</i> 告诉你看的是绳上的哪一点。绳子原来拉直的高度就是平衡位置。纵轴 <i>y</i> 记录这个点高出或低于它多少，向上为正，向下为负。</p>
-<div class="focus" id="photoTip"></div><details><summary>照片是怎么变成图的？</summary><p>在绳子原来拉直的高度画一条水平线，记为位移零。沿这条线标上距离，再把每个点相对这条线的高度画出来。上方最高处叫波峰，下方最低处叫波谷。</p><button id="toRope" class="soft">看拍照前的绳子</button></details>
+<div class="focus" id="photoTip"></div>
+<button class="soft" id="toDirections">用这张波形图练习判向 →</button>
+<details><summary>照片是怎么变成图的？</summary><p>在绳子原来拉直的高度画一条水平线，记为位移零。沿这条线标上距离，再把每个点相对这条线的高度画出来。上方最高处叫波峰，下方最低处叫波谷。</p><button id="toRope" class="soft">看拍照前的绳子</button></details>
 <details><summary>两个点一样高，就隔了一个波长吗？</summary><p>回到 0 秒。3 米和 6 米处都在平衡位置，一个在下坡，一个在上坡。它们只隔了半个波长。量波长时，找相邻的两个波峰或相邻的两个波谷最方便。</p></details>
 <details><summary>波形图是绳上某个点走过的路吗？</summary><p>在这列横波中，每个点的运动轨迹是竖直的一小段直线。把同一时刻各点的位置连起来，才得到弯曲的波形。</p></details>
 </aside>
@@ -376,7 +460,7 @@ body.teacher .paperQ .solution{display:block}
 </section>
 <section id="both" hidden>
 <div class="heading"><h1>看波的传播方向，红点会怎样动？</h1>
-<p>把第 4 秒的波形当作照片。先猜红点的运动方向，再看稍晚的波形。换个传播方向，照片完全一样，答案还一样吗？</p></div>
+<p>先判断红点此刻怎样运动，再换三种方法验证。切换传播方向时回到第 4 秒，比较同一张波形图。</p></div>
 <div class="layout">
 <article>
 <div class="bar"><h2>同一列波，两种记录</h2><div class="seg"><button data-dir="1">向右传</button><button data-dir="-1">向左传</button></div></div>
@@ -387,13 +471,20 @@ body.teacher .paperQ .solution{display:block}
 <div class="strip" id="twinNote"></div>
 <div class="player"></div><div class="position"></div>
 </article>
-<aside>
-<div class="asideTitle">先猜，再验证</div>
-<h2 id="askMotion">红点此刻怎么动？</h2>
+<aside id="directionPanel">
+<div class="directionTitle"><h2 id="askMotion">红点此刻怎么动？</h2><button type="button" class="text" id="guessAgain">重新判断</button></div>
 <div class="choices" id="motion"><button data-guess="1">向上</button><button data-guess="-1">向下</button><button data-guess="0">速度为零</button></div>
 <p id="feedback" role="status"></p>
-<div class="keys"><button class="soft" id="peek">看 0.25 秒后</button><button id="same">回到第 4 秒</button></div>
+<div class="asideTitle">判向三法</div>
+<div class="seg methodTabs" role="group" aria-label="用同一个点比较三种判向方法">
+<button data-way="slope">上下坡法</button><button data-way="side">同侧法</button><button data-way="shift">微平移法</button>
+</div>
+<div class="plot" id="detailWave" hidden></div>
 <div id="whyMove" class="focus"></div>
+<div class="keys testTimes"><button class="soft" id="peek">看 0.25 秒后</button><button id="same">回到第 4 秒</button></div>
+<div class="keys samplePoints" aria-label="第 4 秒的四个典型位置">
+<button data-example="6">6 米</button><button data-example="3">3 米</button><button data-example="1.5">波峰</button><button data-example="4.5">波谷</button></div>
+<div class="printWays"><b>上下坡法</b>　顺着波的传播方向看，上坡时质点向下运动，下坡时向上运动。<br><b>同侧法</b>　把质点附近很短的一段波形看成直线。从同一点画出水平的传播箭头和竖直的振动箭头，两个箭头落在直线同侧。<br><b>微平移法</b>　把波形沿传播方向平移一小段，比较同一横坐标处的新旧高度。峰谷处瞬时速度为零。</div>
 <details><summary>能从振动图像反推波往哪儿传吗？</summary><p>例如在第 4 秒，6 米处的波形向右上方倾斜。若该点的振动图像此时正在下降，它下一刻会更低。照片中较低的部分在左边，所以波从左往右传。若它正在上升，传播方向就反过来。</p></details>
 <details><summary>波峰、波谷有什么特别？</summary><p>到达最高或最低处的那一瞬间，速度为零。随后波峰处的点向下，波谷处的点向上。只凭这一点的瞬时速度，分不出波往哪边传。</p></details>
 </aside>
@@ -418,6 +509,12 @@ body.teacher .paperQ .solution{display:block}
 <div class="compare"><div><h2>波形图 · 一张合影</h2><p>同一时刻，不同的点。相邻两个波峰之间的距离是<strong>波长</strong>。</p><div class="caption"><span>位移 <i>y</i>（cm）</span></div><div class="plot" id="sumX"></div></div>
 <div><h2>振动图像 · 一个点的记录</h2><p>同一个点，不同的时刻。相邻两次到达最低处的时间间隔是<strong>周期</strong>。</p><div class="caption"><span>位移 <i>y</i>（cm）</span></div><div class="plot" id="sumT"></div></div></div>
 <div class="focus"><strong>两图在同一时刻、同一位置读出的位移一定相同。</strong> 振动图像能直接看出升降。看波形图时，还要知道波的传播方向。</div>
+<div class="reviewWays"><h2>从波形图判断振动方向</h2>
+<p>先确定波往哪边传。下面三种方法都用在这列沿一个方向传播的横波上。选一种方法，回到图上验证。</p>
+<div><button data-see="slope">上下坡法</button><span>顺着波传播的方向看，上坡时质点向下，下坡时质点向上。</span></div>
+<div><button data-see="side">同侧法</button><span>从同一个点画两支箭头。沿波形在该点的切线看，波的传播箭头与质点的振动箭头在同侧。</span></div>
+<div><button data-see="shift">微平移法</button><span>波形沿传播方向稍移，固定横坐标比较高度。升高表示向上，降低表示向下。</span></div>
+<p>在波峰、波谷，质点瞬时速度为零。只有一张波形图且传播方向未知时，通常无法判断其他点的振动方向。</p></div>
 </article>
 <aside><div class="asideTitle">把距离和时间连起来</div><h2>一个周期，波走多远？</h2>
 <p>跟着一个波峰看。经过一个周期，后面的波峰正好补到它原来的位置。原来的波峰前进了一个波长。</p>
@@ -529,10 +626,14 @@ function chart(node,o){
   if(!o.live&&Math.abs(v)>.04)z+=line(left,mark,spot,mark,red,1,'4 4');
  }
  if(o.peek){
-  z+=path(curve(max,X,u=>Y(y(u,t+.25))),blue,2.5,'6 5');
+  z+=path(curve(max,X,u=>Y(y(u,t+(o.delay??.25)))),blue,2.5,'6 5');
  }
  const endPlot=timed&&!o.complete?t:max;
  if(endPlot>0)z+=path(curve(endPlot,X,u=>Y(y(u))),timed?red:rope,3);
+ if(timed&&o.future&&t+o.future<=max+1e-9){
+  z+='<g data-future>'+path(curve(o.future,u=>X(t+u),u=>Y(y(t+u)),30),blue,2.4,'4 3')
+    +dot(X(t+o.future),Y(y(t+o.future)),4.8,paper,blue,2.2)+'</g>';
+ }
  if(!timed&&o.beads){
   for(let i=0;i<=24;i++)z+=dot(X(i/2),Y(y(i/2)),narrow?2.35:3.45,rope,rope,0);
  }
@@ -549,8 +650,9 @@ function chart(node,o){
   z+=line(xx,top,xx,mid,gold,2.3)+line(xx-6,mid,xx+6,mid,gold,2)+line(xx-6,top,xx+6,top,gold,2);
   z+=label(Math.min(w-65,Math.max(61,xx)),top-15,'振幅 2 厘米',gold,14,'middle',true);
  }
+ if(o.guide&&!timed)z+=waveMarks(o.guide,{X,Y,spot,mark,left,end,base,top,mid,span});
  if(o.point!==false){
-  if(o.peek)z+=dot(spot,Y(yAt(x0,t+.25,d)),5,paper,blue,2.4);
+  if(o.peek)z+=dot(spot,Y(yAt(x0,t+(o.delay??.25),d)),5,paper,blue,2.4);
   z+=dot(spot,mark,10.6,red,'none',0,'opacity=".14"')+dot(spot,mark,6.3,red,paper,1.9,'data-mark="true"');
   if(!o.ruler&&!o.amp&&!o.live){
    let desc=o.tag||(timed?fmt(t)+' 秒':fmt(x0)+' 米');
@@ -630,13 +732,13 @@ function drawBeads(node,t,n,showForces=true){
 }
 
 const chapters=['start','force','space','time','both','practice','review'];
-const titles=['波的形成','为什么会传','波形图','振动图像','两图对照','试一试','总结'];
+const titles=['波的形成','为什么会传','波形图','振动图像','两图判向','试一试','总结'];
 const state={
  start:{t:6,max:12,kind:'single',intro:true},
  force:{t:0,max:4,n:1,rate:.4},
  space:{t:0,max:8,x:1.5,measure:'point',follow:false},
  time:{t:4,max:8,rate:.75},
- both:{t:4,max:8,x:6,dir:1,hide:true,peek:false,guess:null,rate:.6}
+ both:{t:4,max:8,x:6,dir:1,hide:true,peek:false,guess:null,method:'ask',rate:.6}
 };
 let page='start',frame=0,last=0;
 function buttons(id,keys,attr){
@@ -677,7 +779,7 @@ function choosePoint(x){
  stop();const o=state[page];
  o.x=x;
  if(page==='space'){o.measure='point';o.follow=false}
- if(page==='both'){o.peek=false;o.guess=null}
+ if(page==='both'){o.peek=o.method==='shift';o.guess=null}
  render();
 }
 function syncPlayer(id,o){
@@ -699,7 +801,7 @@ function seek(t){
  stop();
  if(page==='start'){o.intro=false;o.camera=false}
  if(page==='space')o.follow=false;
- if(page==='both'){o.peek=false;o.guess=null}
+ if(page==='both'){o.peek=o.method==='shift';o.guess=null}
  o.t=clamp(Math.round(t*100)/100,0,o.max);
  render()
 }
@@ -715,7 +817,7 @@ function toggle(){
  if(frame){stop();o.t=+o.t.toFixed(2);render();return}
  if(o.t>=o.max||o.intro||o.follow&&o.t>=4)o.t=0;
  if(page==='start'){o.intro=false;o.camera=false}
- if(page==='both'){o.peek=false;o.guess=null;o.hide=false}
+ if(page==='both'){o.peek=o.method==='shift';o.guess=null;o.hide=false}
  last=performance.now();frame=requestAnimationFrame(tick);render()
 }
 function playFrom(t){seek(t);toggle()}
@@ -795,28 +897,182 @@ function timeScene(o){
  el('timeNote',`<span>A 始终在 <b>6 米处</b></span><span class="red">位移 <b>${fmt(v)} 厘米</b></span><span>${motion(m)}</span>`);
  el('timeTip',ruler?'在第 1 秒和第 5 秒，A 都到达最低点。两次之间恰好完成一轮振动，<strong>周期为 4 秒。</strong>':m===0?'A 刚到'+(v>0?'最高':'最低')+'处，接下来要向'+(v>0?'下':'上')+'运动。<strong>离平衡位置最远的瞬间，速度为零。</strong>':t===0?'按下播放，看记录笔怎样画出第一段曲线。':'第 '+fmt(t)+' 秒，A '+(v===0?'正经过平衡位置':v>0?'高于平衡位置':'低于平衡位置')+'，此刻正在'+(m>0?'上升':'下降')+'。<strong>高度说的是位置，升降说的是运动方向。</strong>');
 }
+
+// One travelling transverse wave. Use the same position and instant for all three views.
+const methodNames={slope:'上下坡法',side:'同侧法',shift:'微平移法'};
+const shortNum=(n,k=5)=>String(+clean(n).toFixed(k)).replace('-','−');
+function waveReading(x,t,dir){
+ const th=phase(x,t,dir),v=yAt(x,t,dir),m=sense(x,t,dir);
+ const slope=Math.sign(clean(Math.cos(th)))*dir;
+ const half=wave.period/2;
+ // A crest or trough next reaches this x after the positive remainder below.
+ const until=((dir*(x/wave.speed-wave.period/4)-t)%half+half)%half;
+ const dt=m===0||until>=.25-1e-10?.25:until/2;
+ const dx=wave.speed*dt,from=x-dir*dx,later=yAt(x,t+dt,dir);
+ return {x,t,dir,th,v,m,slope,until,dt,dx,from,later,
+  way:dir>0?'右':'左',upstream:dir>0?'左':'右',up:m>0?'上':'下',hill:slope>0?'上坡':'下坡'};
+}
+function useWay(k){
+ stop();
+ const o=state.both;
+ o.method=k;o.hide=k==='ask';o.peek=k==='shift';
+ if(k==='ask')o.guess=null;
+ render();
+}
+function openDirections(x,t,dir,k){
+ stop();
+ Object.assign(state.both,{x,t,dir,method:k,guess:null,hide:k==='ask',peek:k==='shift'});
+ navigate('both');
+}
+function waveMarks(g,box){
+ const {spot,mark,X,Y,left,end,top,base}=box;
+ const {m,dir,th,method,x,from,later,t}=g;
+ if(!m||method==='ask')return '';
+ let s='';
+ // Only the short piece of the wave between adjacent extrema has one slope sign.
+ const a=Math.acos(clamp(Math.abs(Math.sin(th)),0,1))/Math.PI*wave.length/2;
+ const dx=Math.min(.65,.85*a),unit=X(1)-X(0);
+ if(method==='slope'||method==='side'){
+   const low=Math.max(0,x-dx),high=Math.min(12,x+dx);
+   s+=path(curve(high-low,u=>X(low+u),u=>Y(yAt(low+u,t,dir)),26),gold,5);
+   const maxArrow=dir===1?end-spot:spot-left;
+   if(maxArrow>17){
+    const len=Math.min(42,maxArrow-2);
+    s+=arrow(spot,mark,spot+dir*len,mark,paper,5,11)+arrow(spot,mark,spot+dir*len,mark,blue,2.65,8);
+   }
+   const len=m>0?mark-top+4:base-mark+5;
+   if(len>15)s+=arrow(spot,mark,spot,mark-m*Math.min(28,len),red,2.7,8);
+ }else if(method==='shift'&&from>=0&&from<=12&&unit*Math.abs(from-x)>10){
+   s+=dot(X(from),Y(later),4,gold)+line(X(from),Y(later),spot,Y(later),blue,1.6,'3 3');
+ }
+ return '<g data-guide="'+method+'">'+s+'</g>'
+}
+function directionLens(node,g){
+ const {m,v,x,t,dir,th,method,way,up,dx,from,later}=g;
+ node.hidden=method==='ask';
+ if(node.hidden){node.replaceChildren();return}
+ const w=Math.floor(node.getBoundingClientRect().width),h=132;
+ if(w<100)return;
+ const cx=w/2,cy=66,r=Math.min(w*.32,113),aim=dir>0?'start':'end';
+ let content='',alt='';
+ const P=(a,b)=>dot(a,b,5.6,red,paper,1.6,'data-main="P"');
+ const words=(x,y,str,col,side='middle')=>label(x,y,str,col,14,side,true);
+ const flow=(x1,x2,y)=>'<g data-wave="'+dir+'">'+arrow(x1,y,x2,y,blue,2.7,8)+'</g>';
+ const vertical=(sx,sy,len)=>'<g data-motion="'+m+'">'+arrow(sx,sy,sx,sy-m*len,red,2.7,8)+'</g>';
+ if(!m){
+   const crest=v>0,peak=crest?34:98,dy=crest?1:-1;
+   content+=path(curve(2,u=>cx+(u-1)*r,u=>peak+dy*58*(1-Math.cos((u-1)*Math.PI/2)),96),rope,3);
+   content+=line(cx-r*.52,peak,cx+r*.52,peak,gold,1.7,'5 4')+P(cx,peak);
+   content+=words(cx,crest?17:123,'此刻速度为零',red);
+   content+=line(cx,peak+dy*10,cx,peak+dy*42,blue,2.3,'4 3')+arrow(cx,peak+dy*36,cx,peak+dy*53,blue,2.3,8);
+   content+=words(cx+10,peak+dy*42+4,'随后向'+(crest?'下':'上'),blue,'start');
+   alt=(crest?'波峰':'波谷')+'处速度为零，随后向'+(crest?'下':'上');
+ }else if(method==='side'){
+   // The two rays leave P in the same open half-plane of the tangent.
+   const halfWidth=Math.min(.45*w,135),dy=Math.min(54,halfWidth*.51),sign=Math.sign(Math.cos(th));
+   const y1=cy+sign*dy,y2=cy-sign*dy,y3=m>0?5:h-5;
+   const x1=cx-halfWidth,x2=cx+halfWidth;
+   content+='<polygon data-side="'+(m>0?'above':'below')+'" points="'+[x1,y1,x2,y2,x2,y3,x1,y3].join(' ')+'" fill="'+blue+'" opacity=".12"/>';
+   content+=line(x1,y1,x2,y2,rope,2.8)+flow(cx,cx+dir*r*.64,cy)+vertical(cx,cy,44);
+   content+=words(cx+dir*(r*.64+7),cy+4,'波',blue,aim);
+   content+=words(cx+dir*10,cy-m*39+4,'质点',red,aim);
+   content+=words(cx-dir*15,cy+m*17+4,'P',red)+P(cx,cy);
+   alt='把波形在 P 附近看成一条直线。向'+way+'的波与向'+up+'运动的质点，两箭头都在浅色一侧。';
+ }else if(method==='slope'){
+   const range=Math.min(.85,.78*Math.acos(clamp(Math.abs(Math.sin(th)),0,1)));
+   const offset=u=>Math.sin(th+u*range)-Math.sin(th);
+   const gain=36/Math.max(1e-12,Math.abs(offset(-1)),Math.abs(offset(1)));
+   content+=line(cx-r,cy,cx+r,cy,axis,1.15,'4 4');
+   content+=path(curve(2,u=>cx+r*(u-1),u=>cy-gain*offset(u-1),68),rope,3.1);
+   content+=flow(cx-dir*r*.58,cx+dir*r*.58,13);
+   content+=words(cx-dir*r*.67,18,'波',blue,dir>0?'end':'start');
+   content+=vertical(cx,cy,38)+P(cx,cy);
+   content+=words(cx+dir*11,cy-m*36+4,'向'+up,red,aim);
+   content+=words(cx,125,'沿传播方向看是'+g.hill,gold);
+   alt='波向'+way+'传播，沿这个方向是'+g.hill+'，质点向'+up+'运动。';
+ }else{
+   const radius=Math.min(1.6*dx,.6);
+   const X=u=>cx+(u-x)/radius*r;
+   const val=(u,dt)=>yAt(u,t+dt,dir);
+   const samples=[v,later];
+   for(let j=0;j<49;j++)for(let k of [0,g.dt])samples.push(val(x-radius+2*radius*j/48,k));
+   const hi=Math.max(...samples),lo=Math.min(...samples);
+   const Y=y=>30+84*(hi-y)/Math.max(1e-14,hi-lo);
+   const plot=dt=>curve(2*radius,u=>X(x-radius+u),u=>Y(val(x-radius+u,dt)),100);
+   content+=line(cx,22,cx,h-6,axis,1.2,'4 4');
+   content+=path(plot(0),rope,2.8)+path(plot(g.dt),blue,2.4,'5 4');
+   content+=line(cx-r,13,cx-r+16,13,rope,2.5)+words(cx-r+22,18,'现在',rope,'start');
+   content+=line(cx+10,13,cx+26,13,blue,2.5,'4 3')+words(cx+32,18,'稍后',blue,'start');
+   content+=flow(X(from),cx,Y(later))+dot(X(from),Y(later),4.3,gold);
+   const len=Math.abs(Y(v)-Y(later));
+   if(len>=12)content+=vertical(cx,Y(v),len);
+   content+=P(cx,Y(v))+dot(cx,Y(later),4.7,paper,blue,2.3,'data-new="true"');
+   alt='波形向'+way+'平移，原来在'+g.upstream+'边的高度传到 P。P 的横坐标保持不变，质点向'+up+'运动。';
+ }
+ show(node,w,h,alt,content);
+ node.dataset.way=method;
+ node.dataset.motion=m;
+}
+
+function reason(g){
+ const {x,v,m,way,up,upstream,method,slope,dt,dx,later}=g;
+ if(method==='ask')return '先看波往哪边传，再选红点的振动方向。也可以直接选一种方法，局部图会跟着观察点变化。';
+ if(!m)return '<strong>红点在波'+(v>0?'峰':'谷')+'，瞬时速度为零。</strong>两边的曲线都比它'+(v>0?'低':'高')+'，接下来它才向'+(v>0?'下':'上')+'运动。只看这点的瞬时速度，无法判断波往哪边传。';
+ if(method==='slope')return '顺着波向<strong>'+way+'</strong>看，坡面逐渐'+(slope>0?'升高':'降低')+'。<strong>上坡向下，下坡向上。</strong>这里是'+g.hill+'，红点向'+up+'运动。';
+ if(method==='side')return '把 P 附近的一小段波形看成直线。从 P 画水平的蓝箭头，再画<strong>同侧</strong>的竖直红箭头。两箭头都在浅色区域，红点向'+up+'运动。';
+ const narrow=dt<.25-1e-8;
+ const diff=later-v;
+ const dxText=dx<.000005?'很小一段':shortNum(dx,6)+' 米';
+ const change=Math.abs(diff)<.000005?'略微'+(m>0?'升高':'降低'):(m>0?'升高':'降低')+'约 '+shortNum(Math.abs(diff),Math.abs(diff)<.01?5:2)+' 厘米';
+ return '波形向'+way+'移 '+dxText+'。<strong>固定横坐标</strong>，从红点看到空心点，质点'+change+'。'+(narrow?'临近转向，观察间隔已缩短。':'原来'+upstream+'侧的高度传到这里。');
+}
 function doubleScene(o){
- const {t,x,dir,hide,guess,peek}=o,v=yAt(x,t,dir),m=sense(x,t,dir),w=yAt(x,t+.25,dir);
+ const {t,x,dir,hide,guess}=o;
+ const g=waveReading(x,t,dir),{v,m,dt,later}=g;
+ const method=o.method||'ask',peek=o.peek||method==='shift';
+ g.method=method;
  const compact=window.innerHeight<=850||window.innerWidth<650;
- pressed('dir',dir);
+ pressed('dir',dir);pressed('way',method);pressed('example',Math.abs(t-4)<1e-8?x:null);
  $('#both .travel').innerHTML=travel(dir);
  const params={t,x,dir,h:compact?147:184};
- chart($('#twinX'),{...params,peek,beads:true});
- chart($('#twinT'),{...params,time:true,hide});
+ chart($('#twinX'),{...params,peek,beads:true,delay:dt,guide:g,tag:'P · '+fmt(x)+' 米'});
+ chart($('#twinT'),{...params,time:true,hide,future:peek?dt:0,tag:'P · '+fmt(t)+' 秒'});
  text('cover',hide?'显示振动记录':'遮住振动记录');
- text('peek',peek?'收起稍后波形':'看 0.25 秒后');
- el('twinNote',`<span>位置 <b>${fmt(x)} 米</b></span><span class="red">此刻位移 <b>${fmt(v)} 厘米</b></span>`+(peek?`<span style="color:var(--blue)">虚线 · 稍后 <b>${fmt(w)} 厘米</b></span>`:hide?'':'<span>'+motion(m)+'</span>'));
- const from=dir>0?'左':'右',to=dir>0?'右':'左';
+ text('peek',peek?'收起稍后波形':'看 '+shortNum(dt,5)+' 秒后');
+ const precise=dt<.25-1e-9&&peek;
+ const read=y=>precise?shortNum(y,6):fmt(y);
+ let words='<span>位置 <b>'+fmt(x)+' 米</b></span><span class="red">此刻位移 <b>'+read(v)+' 厘米</b></span>';
+ if(peek)words+='<span style="color:var(--blue)">'+shortNum(dt,6)+' 秒后 <b>'+read(later)+' 厘米</b></span>';
+ else if(!hide)words+='<span>'+motion(m)+'</span>';
+ el('twinNote',words);
  const right=guess===m;
- el('feedback',guess===null?'':'<strong class="'+(right?'green':'red')+'">'+(right?'判断正确。':'再看一次。')+'</strong>红点此刻'+motion(m)+'。'+(m===0?'接下来向'+(v>0?'下':'上')+'运动。':''));
+ el('feedback',guess===null?'':'<strong class="'+(right?'green':'red')+'">'+(right?'判断正确。':'再看一次。')+'</strong>红点此刻'+motion(m)+'。');
  all('[data-guess]').forEach(b=>{b.dataset.result=guess===+b.dataset.guess?(right?'good':'bad'):''});
- let why=`把整条波形往${to}挪一小段，红点的横坐标保持不变。它接下来会到达<strong>${from}边紧挨着它的点此刻的高度</strong>。`;
- if(guess!==null||peek){
-  why+=m===0?'此刻它在'+(v>0?'波峰':'波谷')+'，即将转向。':`紧挨着的${from}侧更${m>0?'高':'低'}，所以它正往${m>0?'上':'下'}走。`;
-  if(peek)why+='蓝色虚线表示稍后整条绳的形状，空心圆标出这个点稍后的位置。';
- }else why+='切换传播方向时，画面会回到第 4 秒。';
- if(x===0&&dir>0||x===12&&dir<0)why='画面外的绳子仍在延伸。把波形向'+to+'平移一点，观察它在原来横坐标处的高度变化。';
- if(peek&&m!==0&&m*sense(x,t+.25,dir)<0)why+=' 这 0.25 秒内它经过了转折点，先向'+(m>0?'上':'下')+'再向'+(m>0?'下':'上')+'。判断此刻的运动方向要看刚开始的一小段。';el('whyMove',why)
+ directionLens($('#detailWave'),g);el('whyMove',reason(g));
+ const main=$('#twinX');main.dataset.now=t;main.dataset.x=x;main.dataset.d=dir;main.dataset.dt=dt;
+ main.dataset.method=method;
+}
+
+
+function placeWaveTools(pad){
+ const st=document.createElement('style');
+ st.textContent='@media screen{:host([data-on-header]) .station:not([style]):has(#draw[aria-pressed=false]){top:var(--dock-y);bottom:auto;right:var(--dock-x);border-radius:16px;padding:3px;gap:2px}:host([data-on-header]) .station:not([style]):has(#draw[aria-pressed=false]) :is(#draw,#quiet){width:70px;min-height:44px;padding:0 4px;font-size:14px}:host([data-on-header]) .station:not([style]):has(#draw[aria-pressed=false]) #move{width:44px;min-width:44px;min-height:44px}}';
+ pad.shadowRoot.append(st);
+ function layout(){
+  const brand=$('.brand').getBoundingClientRect(),nav=$('nav').getBoundingClientRect(),tools=$('.tools').getBoundingClientRect();
+  const right=nav.top<brand.bottom?nav.left:tools.left,room=right-brand.right;
+  const use=page==='both'&&room>=196&&brand.top>=-2&&innerWidth>=665;
+  pad.toggleAttribute('data-on-header',use);
+  if(use){
+   pad.style.setProperty('--dock-x',Math.max(10,innerWidth-(right+brand.right)/2-94)+'px');
+   pad.style.setProperty('--dock-y',Math.max(3,(brand.top+brand.bottom)/2-26)+'px');
+  }
+ }
+ const ro=new ResizeObserver(layout);
+ for(const item of all('.brand,.band,nav,.tools'))ro.observe(item);
+ new MutationObserver(layout).observe($('#both'),{attributes:true,attributeFilter:['hidden']});
+ window.addEventListener('resize',layout);
+ window.addEventListener('scroll',layout,{passive:true});layout();
 }
 
 const questions=[
@@ -835,15 +1091,15 @@ const questions=[
  {title:'照片能告诉我们多少',fig:'x',x:6,t:4,
  q:'只给这一张波形图，没有给传播方向。P 此刻向上还是向下？',
  options:['向上','向下','瞬时速度为零','还不能确定'],key:3,
- hint:'试着把整条曲线向左和向右各挪一点。',explain:'P 左边稍低，右边稍高。若波向右传，稍低的部分会移到这里，P 向下。若波向左传，P 就向上。需要再知道传播方向。',back:4},
+ hint:'试着把整条曲线向左和向右各挪一点。',explain:'微平移法要先知道往哪边移。P 左低右高，波向右传时左侧较低的高度传到 P，P 向下。波向左传时右侧较高的高度传到 P，P 向上。',back:4},
  {title:'换个方向再想一次',fig:'x',x:3,t:4,dir:-1,
  q:'这列横波向左传播。3 米处的 P 此刻怎样运动？',
  options:['向上运动','向下运动','向左运动','暂时静止'],key:1,
- hint:'波向左传，哪一侧的波形会移到 P 这里？',explain:'曲线向左平移一小段，P 右边紧挨着的一段会移到它的位置。那里稍低，因此 P 向下运动。波向左传，绳上的点仍只上下运动。',back:4},
+ hint:'波向左传，哪一侧的波形会移到 P 这里？',explain:'用上下坡法，沿着波向左看，P 处是上坡，所以 P 向下。再把波形向左平移一小段，P 右边较低的部分移到同一位置，也能看出 P 向下。',back:4},
  {title:'用两张图找传播方向',fig:'pair',x:6,t:4,
  q:'上图是第 4 秒的波形，下图是 6 米处 P 的振动记录。这列波往哪边传播？',
  options:['向右传播','向左传播','向下传播','有两张图也无法判断'],key:0,
- hint:'先读下面的图，判断 P 在第 4 秒怎样运动。再找上图哪一侧略低。',explain:'下图显示 P 在第 4 秒向下经过平衡位置。上图中紧靠 P 左边的部分更低，说明左边的波形会传到 P。波向右传播。',back:4},
+ hint:'先读下面的图，判断 P 在第 4 秒怎样运动。再找上图哪一侧略低。',explain:'下图的时间向右增加，P 在第 4 秒向下穿过平衡位置。用同侧法，在上图从 P 竖直向下画箭头。波形在这里左低右高，同侧的水平箭头只能指向右，所以波向右传。',back:4},
  {title:'同一列波，两种间隔',fig:'measure',
  q:'这两张图来自同一列波。哪一项给出了正确的波长、周期和波速？',
  options:['3 米，2 秒，1.5 米/秒','4 米，6 秒，约 0.67 米/秒','6 米，4 秒，1.5 米/秒','6 米，2 秒，3 米/秒'],key:2,
@@ -878,8 +1134,9 @@ function quizScene(){
  el('options',q.options.map((o,i)=>`<button data-opt="${i}" aria-pressed="${i===given}" data-result="${given===i?correct?'good':'bad':''}"><b>${String.fromCharCode(65+i)}</b>${o}</button>`).join(''));
  el('numbers',questions.map((e,i)=>`<button aria-label="第 ${i+1} 题${responses[i]===e.key?'，已答对':''}" class="${responses[i]===e.key?'solved':''}" data-num="${i}" aria-pressed="${i===qi}">${i+1}</button>`).join(''));
  const solution=`<p><strong>答案 ${String.fromCharCode(65+q.key)}</strong>　${q.explain}</p>`;
+ const verify=q.back===4?'<div class="verifyWays"><strong>用本题的图验证</strong><div class="keys"><button data-testway="slope">上下坡法</button><button data-testway="side">同侧法</button><button data-testway="shift">微平移法</button></div>'+(qi===3?'<p>先假设向右传播，再切换为向左传播。</p>':'')+'</div>':'';
  const left=responses.findIndex((v,i)=>v!==questions[i].key);
- el('answer',(given===null?'':`<h2 class="${correct?'green':'red'}">${correct?'答对了':'再想一想'}</h2>`)+(correct?solution:`<p>${q.hint}</p><details><summary>查看答案与理由</summary>${solution}</details>`)+`<p><button class="text" data-back="${q.back}">回看 · ${titles[q.back]} ${icon('right')}</button></p>`);
+ el('answer',(given===null?'':`<h2 class="${correct?'green':'red'}">${correct?'答对了':'再想一想'}</h2>`)+(correct?solution+verify:`<p>${q.hint}</p><details><summary>查看答案与理由</summary>${solution}${verify}</details>`)+`<p><button class="text" data-back="${q.back}">回看 · ${titles[q.back]} ${icon('right')}</button></p>`);
  text('nextQ',good===questions.length?'看总结':qi===questions.length-1&&left!==qi?'看未答对的题':qi===questions.length-1?'看总结':'下一题');
  $('#retry').disabled=given===null;
 }
@@ -939,7 +1196,7 @@ function beforePrint(){
  Object.assign(state.force,{n:1,t:0});
  Object.assign(state.space,{measure:'lambda',t:0,follow:false});
  Object.assign(state.time,{t:5});
- Object.assign(state.both,{t:4,x:6,dir:1,peek:false,hide:false,guess:null});
+ Object.assign(state.both,{t:4,x:6,dir:1,peek:false,hide:false,guess:null,method:'side'});
  for(const id of chapters)if(id!=='practice')render(id);
  for(const d of all('details'))d.open=d.id!=='help'&&document.body.classList.contains('teacher');
  printExercises();
@@ -968,7 +1225,7 @@ buttons('forceKeys',[[0,'刚松手'],[.75,'甲先升起'],[1.5,'上升变慢'],[
 buttons('recordKeys',[[0,'0 秒'],[1,'1 秒'],[2,'2 秒'],[3,'3 秒'],[4,'4 秒'],[5,'量周期']],'record');
 el('forceLegend',[[gold,'两侧拉力'],[red,'合力'],[blue,'速度']].map(([c,s])=>`<span style="color:${c}"><svg viewBox="0 0 24 20" aria-hidden="true">${arrow(1,10,23,10,c,2.5,8)}</svg>${s}</span>`).join(''));
 function direction(dir){
- Object.assign(state.both,{dir,hide:true,guess:null,peek:false});seek(4);
+ Object.assign(state.both,{dir,hide:state.both.method==='ask',guess:null});seek(4);
 }
 $('main').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const k=b.dataset;
@@ -979,14 +1236,18 @@ $('main').addEventListener('click',e=>{
  if(k.measure){stop();state.space.measure=k.measure;state.space.follow=false;render()}
  if(k.record)seek(+k.record);
  if(k.dir)direction(+k.dir);
- if(k.guess){stop();state.both.guess=+k.guess;state.both.hide=false;state.both.peek=true;render()}
+ if(k.guess){state.both.guess=+k.guess;useWay(state.both.method==='ask'?'shift':state.both.method)}
+ if(k.way)useWay(k.way);
+ if(k.example){state.both.x=+k.example;seek(4)}
+ if(k.see)openDirections(6,4,1,k.see);
+ if(k.testway){const q=questions[qi];openDirections(q.x,q.t,q.dir??1,k.testway)}
  if(k.opt){
   responses[qi]=+k.opt;render();
   if(e.detail===0)$('#options button[data-opt="'+k.opt+'"]').focus({preventScroll:true});
   if(window.innerWidth<=880)$('#answer').scrollIntoView({block:'nearest'});
  }
  if(k.num){qi=+k.num;render();window.scrollTo(0,0)}
- if(k.back)navigate(chapters[+k.back]);
+ if(k.back){const q=questions[qi];if(q.back===4)openDirections(q.x,q.t,q.dir??1,'ask');else navigate(chapters[+k.back])}
 });
 $('#record').onclick=()=>playFrom(0);
 function ropePhoto(t){
@@ -999,8 +1260,10 @@ $('#snapshot').onclick=()=>{
  stop();state.start.camera=!state.start.camera;render();
 };
 $('#cover').onclick=()=>{state.both.hide=!state.both.hide;render()};
-$('#same').onclick=()=>direction(state.both.dir);
-$('#peek').onclick=()=>{stop();state.both.peek=!state.both.peek;render()};
+$('#same').onclick=()=>seek(4);
+$('#guessAgain').onclick=()=>useWay('ask');
+$('#toDirections').onclick=()=>openDirections(state.space.x,state.space.t,1,'ask');
+$('#peek').onclick=()=>useWay(state.both.peek?'ask':'shift');
 $('#retry').onclick=()=>{responses[qi]=null;render();window.scrollTo(0,0)};
 $('#nextQ').onclick=()=>{
  const left=responses.findIndex((v,i)=>v!==questions[i].key);
@@ -1011,6 +1274,16 @@ $('#follow').onclick=()=>{
  Object.assign(state.space,{measure:'point',t:0,follow:true});navigate('space');toggle()
 };
 players();theme('light');navigate(location.hash.slice(1),false);
+// The browser otherwise tries to scroll a direct section link past the course header.
+window.addEventListener('load',()=>requestAnimationFrame(()=>{
+ if(chapters.includes(location.hash.slice(1)))window.scrollTo({top:0,behavior:'instant'});
+ const pad=$('#course-ink')?.shadowRoot?.querySelector('#ipad-station');
+ const draw=pad?.shadowRoot?.querySelector('#draw');
+ if(pad)placeWaveTools(pad);
+ if(draw)new MutationObserver(()=>{
+  if(draw.getAttribute('aria-pressed')==='true'&&frame){stop();render()}
+ }).observe(draw,{attributes:true,attributeFilter:['aria-pressed']});
+}),{once:true});
 
 </script>
 <script id="course-ink-script">
